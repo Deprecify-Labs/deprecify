@@ -1,0 +1,42 @@
+# Slack Web API method retirements. Source: Slack's developer changelog.
+provider = "slack"
+
+[[deprecation]]
+id = "slack-files-upload"
+title = "Slack's files.upload method is sunset"
+kind = "shutdown"
+announced = 2024-04-09
+sunset = 2025-11-12
+replacement = "files.getUploadURLExternal and files.completeUploadExternal: files_upload_v2 (Python), uploadV2 (Node.js), FilesUploadV2Request (Java)."
+source = "https://docs.slack.dev/changelog/2024-04-a-better-way-to-upload-files-is-here-to-stay"
+notes = "Apps created after 16 May 2024 could never use it. The sunset moved from 11 March 2025 to 12 November 2025."
+symbols.pypi = ["slack_sdk**.files_upload"]
+symbols.npm = ["@slack**.files.upload"]
+symbols.maven = ["com.slack.api**.filesUpload"]
+symbols.http = ["https://slack.com/api/files.upload"]
+examples.pypi = '''
+from slack_sdk import WebClient
+WebClient(token="t").files_upload(channels="C1", file="report.pdf")
+'''
+examples.npm = '''
+import { WebClient } from "@slack/web-api";
+const web = new WebClient("t");
+await web.files.upload({ channels: "C1", file: "report.pdf" });
+'''
+examples.maven = '''
+import com.slack.api.methods.MethodsClient;
+
+class Example {
+    void run(MethodsClient methods) throws Exception {
+        methods.filesUpload(r -> r.channels(java.util.List.of("C1")));
+    }
+}
+'''
+safe.pypi = '''
+from slack_sdk import WebClient
+WebClient(token="t").files_upload_v2(channel="C1", file="report.pdf")
+'''
+safe.npm = '''
+import { WebClient } from "@slack/web-api";
+await new WebClient("t").files.uploadV2({ channel_id: "C1", file: "report.pdf" });
+'''

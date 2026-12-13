@@ -1,0 +1,49 @@
+# AWS SDK end of support. Sources: AWS's end-of-support announcements.
+provider = "aws"
+
+[[deprecation]]
+id = "aws-sdk-javascript-v2-end-of-support"
+provider = "aws-sdk-js-v2"
+title = "The AWS SDK for JavaScript v2 (aws-sdk) reached end of support"
+kind = "end-of-support"
+sunset = 2025-09-08
+replacement = "The AWS SDK for JavaScript v3: modular @aws-sdk/client-* packages."
+source = "https://aws.amazon.com/blogs/developer/announcing-end-of-support-for-aws-sdk-for-javascript-v2/"
+notes = "npm marks aws-sdk as no longer receiving updates."
+sdks = ["npm"]
+examples.npm = '''
+import AWS from "aws-sdk";
+new AWS.S3().getObject({ Bucket: "b", Key: "k" });
+'''
+safe.npm = '''
+import { S3Client, GetObjectCommand } from "@aws-sdk/client-s3";
+new S3Client({}).send(new GetObjectCommand({ Bucket: "b", Key: "k" }));
+'''
+
+[[deprecation]]
+id = "aws-sdk-java-v1-end-of-support"
+provider = "aws-sdk-java-v1"
+title = "The AWS SDK for Java 1.x reached end of support"
+kind = "end-of-support"
+sunset = 2025-12-31
+replacement = "The AWS SDK for Java 2.x (software.amazon.awssdk)."
+source = "https://aws.amazon.com/blogs/developer/announcing-end-of-support-for-aws-sdk-for-java-v1-x-on-december-31-2025/"
+sdks = ["maven"]
+examples.maven = '''
+import com.amazonaws.services.s3.AmazonS3ClientBuilder;
+
+class Example {
+    void run() {
+        AmazonS3ClientBuilder.defaultClient().listBuckets();
+    }
+}
+'''
+safe.maven = '''
+import software.amazon.awssdk.services.s3.S3Client;
+
+class Example {
+    void run() {
+        S3Client.create().listBuckets();
+    }
+}
+'''

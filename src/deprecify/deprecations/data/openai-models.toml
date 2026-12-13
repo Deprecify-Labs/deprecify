@@ -1,0 +1,327 @@
+# OpenAI model shutdowns on the OpenAI API, from https://developers.openai.com/api/docs/deprecations
+# Fine-tuned models follow their base model's schedule. Azure OpenAI has its own schedule.
+provider = "openai"
+
+[[deprecation]]
+id = "openai-models-2027-06-01"
+title = "gpt-realtime-2 and gpt-live-1 shut down on the OpenAI API"
+kind = "shutdown"
+announced = 2026-12-01
+sunset = 2027-06-01
+replacement = "gpt-realtime-2.1 and gpt-live-1.1."
+source = "https://developers.openai.com/api/docs/deprecations"
+models = ["gpt-realtime-2", "gpt-live-1"]
+
+[[deprecation]]
+id = "openai-models-2027-04-01"
+title = "GPT-5.1, GPT-5.3-Codex and GPT-5.4 nano shut down on the OpenAI API"
+kind = "shutdown"
+announced = 2026-10-01
+sunset = 2027-04-01
+replacement = "gpt-6.2-sol for GPT-5.1 and GPT-5.3-Codex; gpt-6-luna for GPT-5.4 nano."
+source = "https://developers.openai.com/api/docs/deprecations"
+models = ["gpt-5.1", "gpt-5.1-2025-11-13", "gpt-5.3-codex", "gpt-5.4-nano", "gpt-5.4-nano-2026-03-17"]
+
+[[deprecation]]
+id = "openai-models-2027-02-26"
+title = "Whisper and the GPT-4o transcription models shut down on the OpenAI API"
+kind = "shutdown"
+announced = 2026-08-26
+sunset = 2027-02-26
+replacement = "gpt-live-transcribe or gpt-transcribe."
+source = "https://developers.openai.com/api/docs/deprecations"
+models = [
+  "whisper-1", "gpt-4o-transcribe", "gpt-4o-mini-transcribe",
+  "gpt-4o-mini-transcribe-2025-12-15", "gpt-4o-transcribe-diarize",
+]
+
+[[deprecation]]
+id = "openai-models-2027-02-10"
+title = "gpt-image-2 shuts down on the OpenAI API"
+kind = "shutdown"
+announced = 2026-11-10
+sunset = 2027-02-10
+replacement = "gpt-image-2.6-sunburst or gpt-image-2.6-flare."
+source = "https://developers.openai.com/api/docs/deprecations"
+models = ["gpt-image-2", "gpt-image-2-2026-04-21"]
+
+[[deprecation]]
+id = "openai-models-2027-02-01"
+title = "gpt-5.5-cyber-preview shuts down on the OpenAI API"
+kind = "shutdown"
+announced = 2026-11-05
+sunset = 2027-02-01
+replacement = "The most capable cyber model available to your organisation."
+source = "https://developers.openai.com/api/docs/deprecations"
+models = ["gpt-5.5-cyber-preview"]
+
+[[deprecation]]
+id = "openai-models-2027-01-20"
+title = "The GPT-4o-era realtime and audio models shut down on the OpenAI API"
+kind = "shutdown"
+announced = 2026-07-20
+sunset = 2027-01-20
+replacement = "gpt-realtime-2.1 or gpt-realtime-2.1-mini for realtime, gpt-audio-1.5 for audio, gpt-4o-mini-transcribe-2025-12-15 for transcription."
+source = "https://developers.openai.com/api/docs/deprecations"
+models = [
+  "gpt-realtime", "gpt-realtime-2025-08-28", "gpt-4o-realtime", "gpt-realtime-mini",
+  "gpt-realtime-mini-2025-12-15", "gpt-4o-mini-realtime", "gpt-audio", "gpt-audio-2025-08-28",
+  "gpt-4o-audio", "gpt-audio-mini", "gpt-audio-mini-2025-12-15", "gpt-4o-mini-audio",
+  "gpt-4o-mini-transcribe-2025-03-20",
+]
+
+[[deprecation]]
+id = "openai-models-2027-01-14"
+title = "GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini shut down on the OpenAI API"
+kind = "shutdown"
+announced = 2026-10-14
+sunset = 2027-01-14
+replacement = "gpt-6-luna."
+source = "https://developers.openai.com/api/docs/deprecations"
+models = [
+  "gpt-4o", "gpt-4o-2024-08-06", "gpt-4o-2024-11-20", "gpt-4o-mini", "gpt-4o-mini-2024-07-18",
+  "gpt-4.1", "gpt-4.1-2025-04-14", "gpt-4.1-mini", "gpt-4.1-mini-2025-04-14",
+]
+
+[[deprecation]]
+id = "openai-models-2027-01-06"
+title = "The TTS models shut down on the OpenAI API"
+kind = "shutdown"
+announced = 2026-10-01
+sunset = 2027-01-06
+replacement = "gpt-realtime-2.1-mini."
+source = "https://developers.openai.com/api/docs/deprecations"
+models = ["tts-1", "tts-1-hd", "gpt-4o-mini-tts", "gpt-4o-mini-tts-2025-03-20", "gpt-4o-mini-tts-2025-12-15"]
+
+[[deprecation]]
+id = "openai-models-2026-12-11"
+title = "GPT-5, GPT-5 mini, GPT-5 nano, GPT-5 pro, o3 and o3-pro shut down on the OpenAI API"
+kind = "shutdown"
+announced = 2026-06-11
+sunset = 2026-12-11
+replacement = "gpt-6.2-sol for GPT-5, GPT-5 pro, o3 and o3-pro (reasoning.mode: pro for the pro models); gpt-6.1-terra for GPT-5 mini; gpt-6-luna for GPT-5 nano."
+source = "https://developers.openai.com/api/docs/deprecations"
+notes = "OpenAI's page still listed these under upcoming deprecations on 13 December 2026."
+models = [
+  "gpt-5", "gpt-5-2025-08-07", "gpt-5-mini", "gpt-5-mini-2025-08-07", "gpt-5-nano",
+  "gpt-5-nano-2025-08-07", "gpt-5-pro", "gpt-5-pro-2025-10-06", "o3", "o3-2025-04-16",
+  "o3-pro", "o3-pro-2025-06-10",
+]
+
+[[deprecation]]
+id = "openai-models-2026-12-01"
+title = "gpt-image-1-mini and gpt-image-1.5 shut down on the OpenAI API"
+kind = "shutdown"
+announced = 2026-06-02
+sunset = 2026-12-01
+replacement = "gpt-image-2.6-sunburst or gpt-image-2.6-flare."
+source = "https://developers.openai.com/api/docs/deprecations"
+models = ["gpt-image-1-mini", "gpt-image-1.5", "gpt-image-1.5-2025-12-16", "chatgpt-image-latest"]
+
+[[deprecation]]
+id = "openai-models-2026-10-23"
+title = "GPT-3.5 Turbo, GPT-4, GPT-4 Turbo, GPT-4.1 nano, o1, o3-mini and o4-mini shut down on the OpenAI API"
+kind = "shutdown"
+announced = 2026-04-22
+sunset = 2026-10-23
+replacement = "gpt-5.6-sol for GPT-4, GPT-4 Turbo, gpt-4o-2024-05-13, o1, o1-pro and o3-mini; gpt-5.6-terra for GPT-3.5 Turbo and o4-mini; gpt-5.6-luna for GPT-4.1 nano."
+source = "https://developers.openai.com/api/docs/deprecations"
+models = [
+  "gpt-3.5-turbo", "gpt-3.5-turbo-0125", "gpt-4", "gpt-4-0613", "gpt-4-1106-preview",
+  "gpt-4-turbo", "gpt-4-turbo-2024-04-09", "gpt-4o-2024-05-13", "gpt-4.1-nano",
+  "gpt-4.1-nano-2025-04-14", "o1", "o1-2024-12-17", "o1-pro", "o1-pro-2025-03-19", "o3-mini",
+  "o3-mini-2025-01-31", "o4-mini", "o4-mini-2025-04-16",
+]
+
+[[deprecation]]
+id = "openai-gpt-image-1-2026-10-23"
+title = "gpt-image-1 shuts down on the OpenAI API"
+kind = "shutdown"
+announced = 2026-04-22
+sunset = 2026-10-23
+replacement = "gpt-image-2.5-sunburst or gpt-image-2.5-flare."
+source = "https://developers.openai.com/api/docs/deprecations"
+models = ["gpt-image-1"]
+
+[[deprecation]]
+id = "openai-models-2026-09-28"
+title = "gpt-3.5-turbo-instruct, gpt-3.5-turbo-1106, babbage-002 and davinci-002 shut down on the OpenAI API"
+kind = "shutdown"
+announced = 2025-09-26
+sunset = 2026-09-28
+replacement = "gpt-5.6-terra."
+source = "https://developers.openai.com/api/docs/deprecations"
+models = ["gpt-3.5-turbo-instruct", "gpt-3.5-turbo-1106", "babbage-002", "davinci-002"]
+
+[[deprecation]]
+id = "openai-models-2026-08-10"
+title = "gpt-5.2-chat-latest and gpt-5.3-chat-latest shut down on the OpenAI API"
+kind = "shutdown"
+announced = 2026-05-08
+sunset = 2026-08-10
+replacement = "gpt-5.6-sol."
+source = "https://developers.openai.com/api/docs/deprecations"
+models = ["gpt-5.2-chat-latest", "gpt-5.3-chat-latest"]
+
+[[deprecation]]
+id = "openai-models-2026-07-23"
+title = "Computer-use, search, Codex, chat-latest and deep-research previews shut down on the OpenAI API"
+kind = "shutdown"
+announced = 2026-04-22
+sunset = 2026-07-23
+replacement = "gpt-5.6-sol or gpt-5.6-terra; gpt-audio-1.5 and gpt-realtime-2.1-mini for the 2025-10-06 audio and realtime minis."
+source = "https://developers.openai.com/api/docs/deprecations"
+models = [
+  "computer-use-preview", "computer-use-preview-2025-03-11", "gpt-4o-search-preview-2025-03-11",
+  "gpt-4o-mini-search-preview-2025-03-11", "gpt-5-chat-latest", "gpt-5-codex",
+  "gpt-5.1-chat-latest", "gpt-5.1-codex", "gpt-5.1-codex-max", "gpt-5.1-codex-mini",
+  "gpt-5.2-codex", "o3-deep-research", "o3-deep-research-2025-06-26", "o4-mini-deep-research",
+  "o4-mini-deep-research-2025-06-26", "gpt-audio-mini-2025-10-06", "gpt-realtime-mini-2025-10-06",
+]
+
+[[deprecation]]
+id = "openai-dall-e-2026-05-12"
+title = "DALL·E 2 and DALL·E 3 shut down on the OpenAI API"
+kind = "shutdown"
+announced = 2025-11-14
+sunset = 2026-05-12
+replacement = "The GPT Image models (see OpenAI's image generation guide)."
+source = "https://developers.openai.com/api/docs/deprecations"
+models = ["dall-e-2", "dall-e-3"]
+
+[[deprecation]]
+id = "openai-models-2026-05-07"
+title = "The GPT-4o realtime and audio previews shut down on the OpenAI API"
+kind = "shutdown"
+announced = 2025-09-15
+sunset = 2026-05-07
+replacement = "gpt-realtime-1.5, gpt-realtime-mini, gpt-audio-1.5 or gpt-audio-mini."
+source = "https://developers.openai.com/api/docs/deprecations"
+models = [
+  "gpt-4o-realtime-preview", "gpt-4o-realtime-preview-2025-06-03",
+  "gpt-4o-realtime-preview-2024-12-17", "gpt-4o-mini-realtime-preview", "gpt-4o-audio-preview",
+  "gpt-4o-mini-audio-preview",
+]
+
+[[deprecation]]
+id = "openai-models-2026-03-26"
+title = "gpt-4-0314 and the GPT-4 Turbo previews shut down on the OpenAI API"
+kind = "shutdown"
+announced = 2025-09-26
+sunset = 2026-03-26
+replacement = "gpt-5, or gpt-4.1 for latency-sensitive tasks that don't need reasoning (OpenAI's advice at the time)."
+source = "https://developers.openai.com/api/docs/deprecations"
+models = ["gpt-4-0314", "gpt-4-0125-preview", "gpt-4-turbo-preview"]
+
+[[deprecation]]
+id = "openai-models-2026-02-17"
+title = "chatgpt-4o-latest shuts down on the OpenAI API"
+kind = "shutdown"
+announced = 2025-11-18
+sunset = 2026-02-17
+replacement = "gpt-5.1-chat-latest."
+source = "https://developers.openai.com/api/docs/deprecations"
+models = ["chatgpt-4o-latest"]
+
+[[deprecation]]
+id = "openai-models-2026-02-12"
+title = "codex-mini-latest shuts down on the OpenAI API"
+kind = "shutdown"
+announced = 2025-11-17
+sunset = 2026-02-12
+replacement = "gpt-5-codex-mini."
+source = "https://developers.openai.com/api/docs/deprecations"
+models = ["codex-mini-latest"]
+
+[[deprecation]]
+id = "openai-models-2025-10-27"
+title = "The text-moderation models and o1-mini shut down on the OpenAI API"
+kind = "shutdown"
+announced = 2025-04-28
+sunset = 2025-10-27
+replacement = "omni-moderation for moderation; o4-mini for o1-mini."
+source = "https://developers.openai.com/api/docs/deprecations"
+models = ["text-moderation-007", "text-moderation-stable", "text-moderation-latest", "o1-mini"]
+
+[[deprecation]]
+id = "openai-models-2025-10-10"
+title = "The 2024-10-01 GPT-4o realtime and audio previews shut down on the OpenAI API"
+kind = "shutdown"
+announced = 2025-06-10
+sunset = 2025-10-10
+replacement = "gpt-realtime-1.5 and gpt-audio-1.5."
+source = "https://developers.openai.com/api/docs/deprecations"
+models = ["gpt-4o-realtime-preview-2024-10-01", "gpt-4o-audio-preview-2024-10-01"]
+
+[[deprecation]]
+id = "openai-models-2025-07-28"
+title = "o1-preview shuts down on the OpenAI API"
+kind = "shutdown"
+announced = 2025-04-28
+sunset = 2025-07-28
+replacement = "o3."
+source = "https://developers.openai.com/api/docs/deprecations"
+models = ["o1-preview"]
+
+[[deprecation]]
+id = "openai-models-2025-07-14"
+title = "GPT-4.5 preview shuts down on the OpenAI API"
+kind = "shutdown"
+announced = 2025-04-14
+sunset = 2025-07-14
+replacement = "gpt-4.1."
+source = "https://developers.openai.com/api/docs/deprecations"
+models = ["gpt-4.5-preview"]
+
+[[deprecation]]
+id = "openai-models-2025-06-06"
+title = "GPT-4 32k shuts down on the OpenAI API"
+kind = "shutdown"
+announced = 2024-06-06
+sunset = 2025-06-06
+replacement = "gpt-4o."
+source = "https://developers.openai.com/api/docs/deprecations"
+models = ["gpt-4-32k", "gpt-4-32k-0613", "gpt-4-32k-0314"]
+
+[[deprecation]]
+id = "openai-models-2024-12-06"
+title = "GPT-4 Vision previews shut down on the OpenAI API"
+kind = "shutdown"
+announced = 2024-06-06
+sunset = 2024-12-06
+replacement = "gpt-4o."
+source = "https://developers.openai.com/api/docs/deprecations"
+models = ["gpt-4-vision-preview", "gpt-4-1106-vision-preview"]
+
+[[deprecation]]
+id = "openai-models-2024-09-13"
+title = "The June 2023 and March 2023 GPT-3.5 Turbo snapshots shut down on the OpenAI API"
+kind = "shutdown"
+announced = 2023-06-13
+sunset = 2024-09-13
+replacement = "gpt-3.5-turbo (itself shut down on 23 October 2026)."
+source = "https://developers.openai.com/api/docs/deprecations"
+models = ["gpt-3.5-turbo-0613", "gpt-3.5-turbo-16k-0613", "gpt-3.5-turbo-0301"]
+
+[[deprecation]]
+id = "openai-models-2024-01-04"
+title = "The GPT-3 completion models (text-davinci-003 and others) shut down on the OpenAI API"
+kind = "shutdown"
+announced = 2023-07-06
+sunset = 2024-01-04
+replacement = "gpt-3.5-turbo-instruct (itself shut down on 28 September 2026)."
+source = "https://developers.openai.com/api/docs/deprecations"
+models = [
+  "text-ada-001", "text-babbage-001", "text-curie-001", "text-davinci-001", "text-davinci-002",
+  "text-davinci-003", "code-davinci-002",
+]
+
+[[deprecation]]
+id = "openai-models-2023-03-23"
+title = "The Codex models shut down on the OpenAI API"
+kind = "shutdown"
+announced = 2023-03-20
+sunset = 2023-03-23
+replacement = "gpt-4o (OpenAI's later advice)."
+source = "https://developers.openai.com/api/docs/deprecations"
+models = ["code-davinci-001", "code-cushman-001", "code-cushman-002"]

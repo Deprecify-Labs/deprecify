@@ -1,0 +1,27 @@
+# Cohere model shutdowns, from https://docs.cohere.com/docs/deprecations
+provider = "cohere"
+
+[[deprecation]]
+id = "cohere-2026-04-04-embed-english-v2-0"
+title = "Embed v2.0 and Aya Expanse 8B / Aya Vision 8B shut down on the Cohere API"
+kind = "shutdown"
+sunset = 2026-04-04
+replacement = "embed-v4.0, embed-english-v3.0 or embed-multilingual-v3.0 for embeddings; command-r7b-12-2024, command-a-03-2025 or command-a-reasoning-08-2025 for chat."
+source = "https://docs.cohere.com/docs/deprecations"
+models = [
+  "embed-english-v2.0",
+  "embed-english-light-v2.0",
+  "embed-multilingual-v2.0",
+  "c4ai-aya-expanse-8b",
+  "c4ai-aya-vision-8b",
+]
+
+[[deprecation]]
+id = "cohere-2025-04-30-rerank-english-v2-0"
+title = "rerank-english-v2.0, rerank-multilingual-v2.0 shut down on the Cohere API"
+kind = "shutdown"
+announced = 2024-12-02
+sunset = 2025-04-30
+replacement = "rerank-v3.5."
+source = "https://docs.cohere.com/docs/deprecations"
+models = ["rerank-english-v2.0", "rerank-multilingual-v2.0"]

@@ -1,0 +1,44 @@
+# HubSpot API sunsets. Sources: HubSpot's deprecated-APIs page and developer changelog.
+provider = "hubspot"
+
+[[deprecation]]
+id = "hubspot-oauth-v1"
+title = "HubSpot's v1 OAuth API shuts down"
+kind = "shutdown"
+announced = 2026-05-12
+sunset = 2027-02-16
+replacement = "The 2026-03 OAuth endpoints: POST /oauth/2026-03/token, /token/introspect and /token/revoke."
+source = "https://developers.hubspot.com/changelog/v1-oauth-api-deprecation"
+symbols.http = [
+  "https://api.hubapi.com/oauth/v1/token", "https://api.hubapi.com/oauth/v1/access-tokens",
+  "https://api.hubapi.com/oauth/v1/refresh-tokens",
+]
+examples.pypi = '''
+import requests
+requests.post("https://api.hubapi.com/oauth/v1/token", data={})
+'''
+
+[[deprecation]]
+id = "hubspot-contact-lists-v1"
+title = "HubSpot's Contact Lists v1 API is sunset"
+kind = "shutdown"
+sunset = 2026-04-30
+replacement = "The latest Lists API."
+source = "https://developers.hubspot.com/docs/api-reference/latest/deprecated-apis"
+symbols.http = ["https://api.hubapi.com/contacts/v1/lists"]
+examples.npm = '''
+await fetch("https://api.hubapi.com/contacts/v1/lists/all/contacts/all");
+'''
+
+[[deprecation]]
+id = "hubspot-hubdb-v2"
+title = "HubSpot's HubDB v2 API is sunset"
+kind = "shutdown"
+sunset = 2024-12-16
+replacement = "The HubDB v3 API."
+source = "https://developers.hubspot.com/docs/api-reference/latest/deprecated-apis"
+symbols.http = ["https://api.hubapi.com/hubdb/api/v2"]
+examples.pypi = '''
+import requests
+requests.get("https://api.hubapi.com/hubdb/api/v2/tables")
+'''

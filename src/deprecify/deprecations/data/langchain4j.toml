@@ -1,0 +1,33 @@
+# LangChain4j renames in 1.0. Source: the 1.0.0-rc1 release notes.
+provider = "langchain4j"
+
+[[deprecation]]
+id = "langchain4j-chat-language-model-rename"
+title = "LangChain4j renamed ChatLanguageModel to ChatModel"
+kind = "removal"
+sunset = 2025-05-02
+replacement = "ChatModel and StreamingChatModel (dev.langchain4j.model.chat)."
+source = "https://github.com/langchain4j/langchain4j/releases/tag/1.0.0-rc1"
+notes = "Renamed in 1.0.0-rc1 and 1.0.0-beta4, published to Maven Central on 2 May 2025."
+symbols.maven = [
+  "dev.langchain4j.model.chat.ChatLanguageModel",
+  "dev.langchain4j.model.chat.StreamingChatLanguageModel",
+]
+examples.maven = '''
+import dev.langchain4j.model.chat.ChatLanguageModel;
+
+class Assistant {
+    String ask(ChatLanguageModel model) {
+        return model.generate("Hello");
+    }
+}
+'''
+safe.maven = '''
+import dev.langchain4j.model.chat.ChatModel;
+
+class Assistant {
+    String ask(ChatModel model) {
+        return model.chat("Hello");
+    }
+}
+'''
