@@ -16,7 +16,7 @@ It is *"which lines of **my** code will break, when, and what's the tested fix?"
 
 [![CI](https://img.shields.io/github/actions/workflow/status/Deprecify-Labs/deprecify/ci.yml?branch=main&label=CI&logo=githubactions&style=flat-square)](https://github.com/Deprecify-Labs/deprecify/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue?style=flat-square)](LICENSE)
-[![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-3776AB?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
+[![Python](https://img.shields.io/badge/python-3.12%20%7C%203.13%20%7C%203.14-3776AB?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
 [![Status](https://img.shields.io/badge/status-pre--alpha-orange?style=flat-square)](ROADMAP.md)
 [![GitHub stars](https://img.shields.io/github/stars/Deprecify-Labs/deprecify?style=flat-square)](https://github.com/Deprecify-Labs/deprecify/stargazers)
 [![GitHub issues](https://img.shields.io/github/issues/Deprecify-Labs/deprecify?style=flat-square)](https://github.com/Deprecify-Labs/deprecify/issues)
@@ -34,7 +34,7 @@ It is *"which lines of **my** code will break, when, and what's the tested fix?"
 
 <br />
 
-**v0.2 in development** · Python, JavaScript/TypeScript and Java · 108 API providers · 151 tracked deprecations, every one sourced · 16 manifest and lockfile formats · raw HTTP detection · 99% precision on 38 open-source repos · 292 tests · CI on Python 3.11–3.14
+**v0.2 in development** · Python, JavaScript/TypeScript and Java · 108 API providers · 151 tracked deprecations, every one sourced · 16 manifest and lockfile formats · raw HTTP detection · 99% precision on 38 open-source repos · 292 tests · Python 3.12+
 
 </div>
 
@@ -609,7 +609,7 @@ sequenceDiagram
 
 | Layer | Built today | Planned (phase) |
 |---|---|---|
-| Language | Python 3.11+. Scans Python, JavaScript/TypeScript and Java | Kotlin, Go, C# and Ruby (after 31 January) |
+| Language | Python 3.12+. Scans Python, JavaScript/TypeScript and Java | Kotlin, Go, C# and Ruby (after 31 January) |
 | CLI | [Typer](https://typer.tiangolo.com/): `scan`, `check`, `apis`, `deprecations` | `diff`, `migrate`, `mcp`, `agent-check` commands (3–9) |
 | Knowledge base | TOML read with the standard library's `tomllib`; 151 entries, each with a source and tested examples | Changelog watchers that propose updates (2), provider-submitted entries (9) |
 | Code analysis | Standard-library `ast` for Python; [tree-sitter](https://tree-sitter.github.io/) with the JavaScript, TypeScript and Java grammars | [LibCST](https://github.com/Instagram/LibCST) for Python rewrites (5), tree-sitter based rewrites for JS/TS and Java (8) |
@@ -620,7 +620,7 @@ sequenceDiagram
 | Integrations | SARIF 2.1.0 for GitHub code scanning, Markdown for PR comments, `--fail-on` exit codes | GitHub Action, MCP server (7) |
 | Packaging | [hatchling](https://hatch.pypa.io/), [uv](https://docs.astral.sh/uv/), release workflow with PyPI trusted publishing | First PyPI release (1) |
 | Quality | [Ruff](https://docs.astral.sh/ruff/) lint + format, [pytest](https://pytest.org/), [codespell](https://github.com/codespell-project/codespell), [pre-commit](https://pre-commit.com/) hooks (tests on push), [accuracy benchmark](benchmarks/RESULTS.md) on 38 open-source repos | More independent applications in the benchmark (10) |
-| CI | GitHub Actions: every pre-commit hook plus a secret scan of the whole git history, a test matrix on Python 3.11 / 3.12 / 3.13 / 3.14, tag-triggered release | Marketplace listing (7) |
+| CI | GitHub Actions: every pre-commit hook plus a secret scan of the whole git history, tests on Python 3.12 and 3.14 (the oldest and newest supported), tag-triggered release | Marketplace listing (7) |
 | Security | [gitleaks](https://github.com/gitleaks/gitleaks) on every commit and over the whole history in CI, private vulnerability reporting | Sandboxed execution of user tests (6) |
 | Docs | Markdown | MkDocs site on deprecify.dev (9) |
 
@@ -958,7 +958,7 @@ tests/
   test_check.py               Matching rules, deadlines, entry validation, check CLI and SARIF
   test_registry_and_layout.py Registry consistency and the 100-line rule
 .github/
-  workflows/ci.yml       Every pre-commit hook, a history secret scan, tests on Python 3.11–3.14
+  workflows/ci.yml       Every pre-commit hook, a history secret scan, tests on Python 3.12 and 3.14
   workflows/release.yml  Tag-triggered build and PyPI publish (trusted publishing)
   ISSUE_TEMPLATE/        Bug report and API request forms
 benchmarks/
@@ -1005,12 +1005,13 @@ same pull request cancels the older run.
 |---|---|---|
 | `pre-commit` | Every commit hook on every file: whitespace and line endings; YAML/TOML/JSON; merge markers, large files and private keys; `uv.lock` in sync; Ruff lint (pycodestyle, pyflakes, isort, bugbear, pyupgrade, simplify) and format; spelling | `uvx pre-commit run --all-files` |
 | `pre-commit` | Secrets anywhere in the git history (the commit hook only sees staged changes) | `uvx pre-commit run gitleaks-history --hook-stage manual --all-files` |
-| `test (3.11)` … `test (3.14)` | Locked install, then the test suite on each supported Python | `uv sync --locked`, `uv run pytest -q` |
+| `test (3.12)`, `test (3.14)` | Locked install, then the test suite on the oldest and newest supported Python | `uv sync --locked`, `uv run pytest -q` |
 
-The tests run on four Python versions because the Python scanner parses code
-with the running interpreter's `ast`: what parses, and how, changes between
-versions. CI pins uv to the version the `uv-lock` hook uses, so the lockfile is
-checked the same way everywhere. The workflow runs with read-only repository
+Deprecify supports Python 3.12 and later. The tests run on the two ends of that
+range, 3.12 and 3.14, because the Python scanner parses code with the running
+interpreter's `ast`, and differences between versions show up at the ends. CI
+pins uv to the version the `uv-lock` hook uses, so the lockfile is checked the
+same way everywhere. The workflow runs with read-only repository
 permissions. Pushing a `v*` tag
 runs the same checks, confirms the tag matches the package version, builds the
 package and publishes it to PyPI through trusted publishing, with no stored token.

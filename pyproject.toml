@@ -5,7 +5,7 @@ description = "Deprecate your API without breaking your customers. Finds the API
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 authors = [{ name = "Deprecify Labs" }]
 keywords = ["api", "breaking-changes", "deprecation", "migration", "codemod", "openapi", "sdk", "javascript", "typescript", "java"]
 classifiers = [
@@ -13,7 +13,6 @@ classifiers = [
     "Environment :: Console",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
@@ -50,7 +49,7 @@ packages = ["src/deprecify"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py311"
+target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM"]
