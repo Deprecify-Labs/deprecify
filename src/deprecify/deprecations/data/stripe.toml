@@ -1,0 +1,38 @@
+# Stripe deprecations. Source: Stripe's documentation.
+provider = "stripe"
+
+[[deprecation]]
+id = "stripe-sources-api"
+title = "Stripe's Sources API is deprecated"
+kind = "deprecation"
+replacement = "The PaymentMethods and PaymentIntents APIs."
+source = "https://docs.stripe.com/sources"
+notes = "Stripe is turning off non-card payment methods in the Sources API and has not set one date for all of them. Reusable sources for some payment methods need a data migration."
+symbols.pypi = ["stripe.Source", "stripe.*.sources"]
+symbols.npm = ["stripe**.sources"]
+symbols.maven = ["com.stripe.model.Source", "com.stripe.param.SourceCreateParams"]
+symbols.http = ["https://api.stripe.com/v1/sources"]
+examples.pypi = '''
+import stripe
+stripe.Source.create(type="ach_credit_transfer", currency="usd")
+'''
+examples.npm = '''
+import Stripe from "stripe";
+const stripe = new Stripe("key");
+await stripe.sources.create({ type: "ach_credit_transfer", currency: "usd" });
+'''
+examples.maven = '''
+import com.stripe.model.Source;
+
+class Example {
+    void run() throws Exception {
+        Source.retrieve("src_123");
+    }
+}
+'''
+safe.npm = '''
+import Stripe from "stripe";
+const stripe = new Stripe("key");
+await stripe.paymentMethods.create({ type: "card" });
+await stripe.customers.listSources("cus_123");
+'''

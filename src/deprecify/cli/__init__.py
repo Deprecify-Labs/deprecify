@@ -1,0 +1,46 @@
+"""Command-line interface: `deprecify scan`, `check`, `apis` and `deprecations`."""
+
+from __future__ import annotations
+
+from typing import Annotated
+
+import typer
+
+from deprecify import __version__
+from deprecify.cli.apis_command import apis
+from deprecify.cli.check_command import check
+from deprecify.cli.deprecations_command import deprecations
+from deprecify.cli.scan_command import scan
+
+app = typer.Typer(
+    help="Find the APIs your code calls and the breaking changes coming for them.",
+    no_args_is_help=True,
+    add_completion=False,
+)
+
+
+def _version(value: bool) -> None:
+    if value:
+        typer.echo(f"deprecify {__version__}")
+        raise typer.Exit()
+
+
+@app.callback()
+def main(
+    version: Annotated[
+        bool | None,
+        typer.Option("--version", callback=_version, is_eager=True, help="Show version and exit."),
+    ] = None,
+) -> None:
+    """Deprecify: deprecate your API without breaking your customers."""
+
+
+app.command()(scan)
+app.command()(check)
+app.command()(apis)
+app.command()(deprecations)
+
+__all__ = ["app"]
+
+if __name__ == "__main__":
+    app()

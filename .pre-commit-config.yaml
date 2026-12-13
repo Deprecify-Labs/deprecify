@@ -1,11 +1,74 @@
+# Install both hook types once:  pre-commit install
+# Run everything by hand:        pre-commit run --all-files
+#
+# On commit: file hygiene, lockfile, Ruff, spelling and secret scanning.
+# On push:   the test suite (about a second).
+minimum_pre_commit_version: "3.2.0"
+default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit]
+
 repos:
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.6.9
+  # ── File hygiene ─────────────────────────────────────────────────────────────
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
     hooks:
-      - id: ruff
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+        exclude: ^LICENSE$ # keep the Apache text byte for byte
+      - id: end-of-file-fixer
+        exclude: ^LICENSE$
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: check-added-large-files
+        args: [--maxkb=1000]
+      - id: detect-private-key
+      - id: debug-statements
+
+  # ── Dependencies: uv.lock must match pyproject.toml ──────────────────────────
+  - repo: https://github.com/astral-sh/uv-pre-commit
+    rev: 0.11.26 # keep in step with the uv you use, so the lockfile format doesn't churn
+    hooks:
+      - id: uv-lock
+
+  # ── Python: lint and format ──────────────────────────────────────────────────
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.7 # same Ruff as uv.lock
+    hooks:
+      - id: ruff-check
         args: [--fix]
       - id: ruff-format
-  - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.21.2
+
+  # ── Spelling in code and docs ────────────────────────────────────────────────
+  - repo: https://github.com/codespell-project/codespell
+    rev: v2.4.3
     hooks:
-      - id: gitleaks
+      - id: codespell
+        # benchmark review sheets quote third-party source code as it was written
+        exclude: ^(uv\.lock|benchmarks/review/.*\.csv)$
+
+  # ── Secrets ──────────────────────────────────────────────────────────────────
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks # what you're about to commit (staged changes only)
+      - id: gitleaks # every commit in the history; CI runs it with --hook-stage manual
+        alias: gitleaks-history
+        name: Detect hardcoded secrets in the git history
+        entry: gitleaks git --redact --verbose
+        stages: [manual]
+
+  # ── Tests, before anything leaves your machine ───────────────────────────────
+  - repo: local
+    hooks:
+      - id: pytest
+        name: pytest
+        entry: uv run --locked pytest -q
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]

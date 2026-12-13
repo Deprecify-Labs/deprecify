@@ -1,0 +1,42 @@
+# PayPal's legacy SDKs. Sources: the packages' own registry pages.
+provider = "paypal-rest-sdk"
+
+[[deprecation]]
+id = "paypal-rest-sdk-python"
+title = "PayPal's Python REST SDK (paypalrestsdk) is deprecated"
+kind = "end-of-support"
+replacement = "PayPal's Server SDK: paypal-server-sdk."
+source = "https://pypi.org/project/paypalrestsdk/"
+notes = "PyPI describes the package as \"Deprecated\"."
+sdks = ["pypi"]
+examples.pypi = '''
+import paypalrestsdk
+paypalrestsdk.configure({"mode": "sandbox"})
+'''
+
+[[deprecation]]
+id = "paypal-rest-sdk-node"
+title = "PayPal's Node.js REST SDK (paypal-rest-sdk) is no longer supported"
+kind = "end-of-support"
+replacement = "@paypal/paypal-server-sdk."
+source = "https://www.npmjs.com/package/paypal-rest-sdk"
+notes = "npm marks the package \"no longer supported\" and suggests @paypal/paypal-server-sdk."
+sdks = ["npm"]
+examples.npm = '''
+import paypal from "paypal-rest-sdk";
+paypal.configure({ mode: "sandbox" });
+'''
+
+[[deprecation]]
+id = "paypal-checkout-server-sdk-node"
+provider = "paypal-checkout-sdk"
+title = "PayPal's Checkout Node.js SDK (@paypal/checkout-server-sdk) is no longer supported"
+kind = "end-of-support"
+replacement = "@paypal/paypal-server-sdk."
+source = "https://www.npmjs.com/package/@paypal/checkout-server-sdk"
+notes = "npm marks the package \"no longer supported\" and suggests @paypal/paypal-server-sdk."
+sdks = ["npm"]
+examples.npm = '''
+import paypal from "@paypal/checkout-server-sdk";
+new paypal.core.PayPalHttpClient(env);
+'''

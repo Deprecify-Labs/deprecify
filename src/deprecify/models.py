@@ -7,29 +7,36 @@ from dataclasses import asdict, dataclass, field
 
 @dataclass(frozen=True)
 class Dependency:
-    """A package declared in a manifest such as requirements.txt or pyproject.toml."""
+    """A package listed in a manifest (requirements.txt, package.json, pom.xml...) or a lockfile."""
 
     name: str
-    specifier: str
+    specifier: str  # e.g. ">=1.0" as written, or "==1.54.0" from a lockfile
     source: str  # manifest path, relative to the scanned root
+    locked: bool = False  # True when it comes from a lockfile (the version actually installed)
+    ecosystem: str = "pypi"  # "pypi", "npm" or "maven"
 
 
 @dataclass(frozen=True)
 class CallSite:
-    """One place in the code that uses a known API's SDK."""
+    """One place in the code that uses a known API."""
 
     file: str  # relative to the scanned root
     line: int
-    symbol: str  # e.g. "openai.ChatCompletion.create" or "stripe.Charge.create"
+    # e.g. "openai.OpenAI().chat.completions.create" or "POST https://api.stripe.com/v1/charges"
+    symbol: str
+    # "import", "call", "reference" (an attribute or exception) or "http" (a raw HTTP call)
+    kind: str = "call"
 
 
 @dataclass
 class ApiUsage:
-    """Everything the scan found for one API provider."""
+    """Everything the scan found for one API provider in one ecosystem."""
 
     provider: str  # e.g. "openai"
-    package: str  # the PyPI package that provides the SDK
-    declared: Dependency | None = None
+    package: str  # the package that provides the SDK, e.g. "openai" or "com.stripe:stripe-java"
+    ecosystem: str = "pypi"  # "pypi" (Python), "npm" (JavaScript/TypeScript) or "maven" (Java)
+    declared: Dependency | None = None  # what a manifest asks for
+    locked: Dependency | None = None  # what a lockfile pins
     call_sites: list[CallSite] = field(default_factory=list)
 
 
@@ -37,6 +44,7 @@ class ApiUsage:
 class ScanReport:
     root: str
     files_scanned: int
+    languages: dict[str, int] = field(default_factory=dict)  # files scanned per language
     apis: list[ApiUsage] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
 

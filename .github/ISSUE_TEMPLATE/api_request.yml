@@ -6,7 +6,7 @@ body:
     id: api
     attributes:
       label: API / SDK
-      description: e.g. "stripe (PyPI: stripe)"
+      description: 'e.g. "stripe (PyPI: stripe, npm: stripe, Maven: com.stripe:stripe-java)"'
     validations:
       required: true
   - type: textarea

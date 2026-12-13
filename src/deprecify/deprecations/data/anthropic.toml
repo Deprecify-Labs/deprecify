@@ -1,0 +1,117 @@
+# Claude model retirements on Anthropic's own platforms (the Claude API and others it runs).
+# Amazon Bedrock and Google Vertex AI publish their own dates, and use different model IDs.
+# Source: https://platform.claude.com/docs/en/about-claude/model-deprecations
+provider = "anthropic"
+
+[[deprecation]]
+id = "anthropic-claude-opus-4-5"
+title = "Claude Opus 4.5 retires on the Claude API"
+kind = "shutdown"
+announced = 2026-11-23
+sunset = 2027-01-22
+replacement = "claude-opus-5-5."
+source = "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+models = ["claude-opus-4-5-20251101", "claude-opus-4-5"]
+
+[[deprecation]]
+id = "anthropic-claude-sonnet-4-5"
+title = "Claude Sonnet 4.5 retires on the Claude API"
+kind = "shutdown"
+announced = 2026-09-30
+sunset = 2026-11-30
+replacement = "claude-sonnet-5-5."
+source = "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+models = ["claude-sonnet-4-5-20250929", "claude-sonnet-4-5"]
+
+[[deprecation]]
+id = "anthropic-claude-opus-4-1"
+title = "Claude Opus 4.1 retires on the Claude API"
+kind = "shutdown"
+announced = 2026-06-05
+sunset = 2026-08-05
+replacement = "claude-opus-4-8."
+source = "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+models = ["claude-opus-4-1-20250805"]
+
+[[deprecation]]
+id = "anthropic-claude-4-2025-05-14"
+title = "Claude Opus 4 and Claude Sonnet 4 retire on the Claude API"
+kind = "shutdown"
+announced = 2026-04-14
+sunset = 2026-06-15
+replacement = "claude-opus-4-8 for Opus 4; claude-sonnet-5-5 for Sonnet 4."
+source = "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+models = ["claude-opus-4-20250514", "claude-sonnet-4-20250514"]
+
+[[deprecation]]
+id = "anthropic-claude-3-haiku"
+title = "Claude Haiku 3 retires on the Claude API"
+kind = "shutdown"
+announced = 2026-02-19
+sunset = 2026-04-20
+replacement = "claude-haiku-4-5-20251001."
+source = "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+models = ["claude-3-haiku-20240307"]
+
+[[deprecation]]
+id = "anthropic-claude-3-7-sonnet"
+title = "Claude Sonnet 3.7 retires on the Claude API"
+kind = "shutdown"
+announced = 2025-10-28
+sunset = 2026-02-19
+replacement = "claude-sonnet-5-5."
+source = "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+models = ["claude-3-7-sonnet-20250219"]
+
+[[deprecation]]
+id = "anthropic-claude-3-5-haiku"
+title = "Claude Haiku 3.5 retires on the Claude API"
+kind = "shutdown"
+announced = 2025-12-19
+sunset = 2026-02-19
+replacement = "claude-haiku-4-5-20251001."
+source = "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+models = ["claude-3-5-haiku-20241022"]
+
+[[deprecation]]
+id = "anthropic-claude-3-opus"
+title = "Claude Opus 3 retires on the Claude API"
+kind = "shutdown"
+announced = 2025-06-30
+sunset = 2026-01-05
+replacement = "claude-opus-4-8."
+source = "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+models = ["claude-3-opus-20240229"]
+
+[[deprecation]]
+id = "anthropic-claude-3-5-sonnet"
+title = "Claude Sonnet 3.5 retires on the Claude API"
+kind = "shutdown"
+announced = 2025-08-13
+sunset = 2025-10-28
+replacement = "claude-sonnet-5-5."
+source = "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+models = ["claude-3-5-sonnet-20240620", "claude-3-5-sonnet-20241022"]
+
+[[deprecation]]
+id = "anthropic-claude-2-and-3-sonnet"
+title = "Claude 2.0, Claude 2.1 and Claude Sonnet 3 retire on the Claude API"
+kind = "shutdown"
+announced = 2025-01-21
+sunset = 2025-07-21
+replacement = "claude-opus-4-8 for Claude 2; claude-sonnet-5-5 for Sonnet 3."
+source = "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+models = ["claude-2.0", "claude-2.1", "claude-3-sonnet-20240229"]
+
+[[deprecation]]
+id = "anthropic-claude-1-and-instant"
+title = "Claude 1 and Claude Instant retire on the Claude API"
+kind = "shutdown"
+announced = 2024-09-04
+sunset = 2024-11-06
+replacement = "claude-haiku-4-5-20251001."
+source = "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+models = [
+  "claude-1.0", "claude-1.1", "claude-1.2", "claude-1.3",
+  "claude-instant-1.0", "claude-instant-1.1", "claude-instant-1.2",
+]

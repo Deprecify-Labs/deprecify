@@ -54,3 +54,151 @@ def test_cli_scan_text_and_json(tmp_path: Path):
 def test_cli_scan_missing_dir(tmp_path: Path):
     result = runner.invoke(app, ["scan", str(tmp_path / "nope")])
     assert result.exit_code == 2
+
+
+def test_lockfile_pins_attach_only_to_apis_in_use(tmp_path: Path):
+    (tmp_path / "app.py").write_text("from openai import OpenAI\nOpenAI().models.list()\n")
+    (tmp_path / "requirements.txt").write_text("openai>=1.0\n")
+    (tmp_path / "uv.lock").write_text(
+        '[[package]]\nname = "openai"\nversion = "1.54.0"\n\n'
+        '[[package]]\nname = "anthropic"\nversion = "0.40.0"\n'  # transitive, unused
+    )
+    report = scan(tmp_path)
+    assert [u.provider for u in report.apis] == ["openai"]
+    openai = report.apis[0]
+    assert openai.declared.specifier == ">=1.0"
+    assert openai.locked.specifier == "==1.54.0" and openai.locked.source == "uv.lock"
+
+    text = runner.invoke(app, ["scan", str(tmp_path)]).output
+    assert "openai>=1.0 (requirements.txt), locked 1.54.0 (uv.lock)" in text
+    assert "2 uses" in text  # OpenAI() and .models.list(); the import is not a use
+
+    data = json.loads(runner.invoke(app, ["scan", str(tmp_path), "--json"]).stdout)
+    kinds = [site["kind"] for site in data["apis"][0]["call_sites"]]
+    assert kinds == ["import", "call", "call"]
+
+
+def test_setup_py_is_scanned_as_code_and_read_as_manifest(tmp_path: Path):
+    (tmp_path / "setup.py").write_text(
+        "from setuptools import setup\nsetup(install_requires=['stripe==7.0.0'])\n"
+    )
+    (tmp_path / "pay.py").write_text("import stripe\nstripe.Charge.create()\n")
+    report = scan(tmp_path)
+    assert report.files_scanned == 2
+    assert report.apis[0].declared.source == "setup.py"
+
+
+def make_polyglot_repo(root: Path) -> Path:
+    (root / "api").mkdir()
+    (root / "api" / "chat.py").write_text("from openai import OpenAI\nOpenAI().models.list()\n")
+    (root / "requirements.txt").write_text("openai>=1.0\n")
+    (root / "uv.lock").write_text('[[package]]\nname = "openai"\nversion = "1.54.0"\n')
+
+    (root / "web" / "src").mkdir(parents=True)
+    (root / "web" / "src" / "chat.ts").write_text(
+        'import OpenAI from "openai";\nconst c = new OpenAI();\nc.chat.completions.create({});\n'
+    )
+    (root / "web" / "src" / "types.d.ts").write_text('import OpenAI from "openai";\n')
+    (root / "web" / "src" / "vendor.min.js").write_text('require("stripe")\n')
+    (root / "web" / "node_modules" / "openai").mkdir(parents=True)
+    (root / "web" / "node_modules" / "openai" / "index.js").write_text('require("stripe")\n')
+    (root / "web" / "package.json").write_text('{"dependencies": {"openai": "^4.20.0"}}')
+    (root / "web" / "package-lock.json").write_text(
+        '{"lockfileVersion": 3, "packages": {"node_modules/openai": {"version": "4.20.1"}}}'
+    )
+
+    java = root / "billing" / "src" / "main" / "java" / "Pay.java"
+    java.parent.mkdir(parents=True)
+    java.write_text(
+        "import com.stripe.model.Charge;\n"
+        'class Pay { void run() throws Exception { Charge.retrieve("ch_1"); } }\n'
+    )
+    (root / "billing" / "target").mkdir()
+    (root / "billing" / "target" / "Gen.java").write_text("import com.openai.Foo;\n")
+    (root / "billing" / "pom.xml").write_text(
+        "<project><dependencies><dependency><groupId>com.stripe</groupId>"
+        "<artifactId>stripe-java</artifactId><version>24.0.0</version>"
+        "</dependency></dependencies></project>"
+    )
+    return root
+
+
+def test_polyglot_repo_keeps_ecosystems_apart(tmp_path: Path):
+    report = scan(make_polyglot_repo(tmp_path))
+    assert report.files_scanned == 3
+    assert report.languages == {"Python": 1, "TypeScript": 1, "Java": 1}
+    found = {(u.provider, u.ecosystem): u for u in report.apis}
+    assert sorted(found) == [("openai", "npm"), ("openai", "pypi"), ("stripe", "maven")]
+
+    py, npm, java = found["openai", "pypi"], found["openai", "npm"], found["stripe", "maven"]
+    assert py.locked.source == "uv.lock" and npm.locked.source == "web/package-lock.json"
+    assert npm.declared.specifier == "^4.20.0" and npm.locked.specifier == "==4.20.1"
+    assert java.package == "com.stripe:stripe-java" and java.declared.specifier == "24.0.0"
+    assert [s.symbol for s in npm.call_sites] == [
+        'import "openai"',
+        "new openai",
+        "openai().chat.completions.create",
+    ]
+    assert java.call_sites[-1].symbol == "com.stripe.model.Charge.retrieve"
+
+
+def test_cli_labels_languages(tmp_path: Path):
+    repo = make_polyglot_repo(tmp_path)
+    text = runner.invoke(app, ["scan", str(repo)]).output
+    assert "Scanned 3 files (1 Java, 1 Python, 1 TypeScript)" in text
+    assert "● openai (JS/TS)  [openai@^4.20.0 (web/package.json), locked 4.20.1" in text
+    assert "● openai (Python)  [openai>=1.0 (requirements.txt), locked 1.54.0 (uv.lock)]" in text
+    assert "● stripe (Java)  [com.stripe:stripe-java:24.0.0 (billing/pom.xml)]  1 use" in text
+
+    data = json.loads(runner.invoke(app, ["scan", str(repo), "--json"]).stdout)
+    assert data["languages"] == {"Python": 1, "TypeScript": 1, "Java": 1}
+    assert [(a["provider"], a["ecosystem"]) for a in data["apis"]] == [
+        ("openai", "npm"),
+        ("openai", "pypi"),
+        ("stripe", "maven"),
+    ]
+
+
+def test_byte_order_mark_and_coverage_test_folders(tmp_path: Path):
+    """Found by the benchmark: BOM files failed to parse, and tests/coverage was skipped."""
+    (tmp_path / "tests" / "coverage").mkdir(parents=True)
+    (tmp_path / "tests" / "coverage" / "test_x.py").write_text(
+        "import stripe\nstripe.Charge.create()\n"
+    )
+    (tmp_path / "bom.py").write_bytes(b"\xef\xbb\xbfimport openai\nopenai.models.list()\n")
+    (tmp_path / "package.json").write_bytes(b'\xef\xbb\xbf{"dependencies": {"stripe": "^14.0.0"}}')
+    (tmp_path / "coverage" / "lcov-report").mkdir(parents=True)
+    (tmp_path / "coverage" / "lcov-report" / "x.js").write_text('require("openai")\n')
+    report = scan(tmp_path)
+    assert report.errors == []
+    found = {(u.provider, u.ecosystem): u for u in report.apis}
+    assert sorted(found) == [("openai", "pypi"), ("stripe", "npm"), ("stripe", "pypi")]
+    assert found["stripe", "npm"].declared.specifier == "^14.0.0"
+
+
+def test_java_packages_the_repo_declares_are_not_sdks(tmp_path: Path):
+    """Found by the benchmark: langchain4j-examples puts its own code in dev.langchain4j."""
+    own = tmp_path / "src" / "dev" / "langchain4j" / "example"
+    own.mkdir(parents=True)
+    (own / "Util.java").write_text("package dev.langchain4j.example;\npublic class Util {}\n")
+    (own / "App.java").write_text(
+        "package dev.langchain4j.example.app;\n"
+        "import dev.langchain4j.example.Util;\n"
+        "import dev.langchain4j.data.segment.TextSegment;\n"
+        'class App { void f() { Util.go(); TextSegment.from("x"); } }\n'
+    )
+    [usage] = scan(tmp_path).apis
+    assert [s.symbol for s in usage.call_sites] == [
+        "import dev.langchain4j.data.segment.TextSegment",
+        "dev.langchain4j.data.segment.TextSegment.from",
+    ]
+
+
+def test_a_stray_package_declaration_does_not_hide_an_sdk(tmp_path: Path):
+    """Found by the benchmark: one `package com.twilio;` file hid every Twilio call."""
+    (tmp_path / "Snippet.java").write_text("package com.twilio;\nclass Snippet {}\n")
+    (tmp_path / "Send.java").write_text(
+        "import com.twilio.Twilio;\nclass Send { void f() { Twilio.init(a, b); } }\n"
+    )
+    [usage] = scan(tmp_path).apis
+    assert [s.symbol for s in usage.call_sites][-1] == "com.twilio.Twilio.init"

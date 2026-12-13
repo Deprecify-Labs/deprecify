@@ -1,0 +1,50 @@
+# LangChain 1.0 kept a small core and moved everything else to langchain-classic.
+# Sources: the LangChain v1 migration guides for Python and JavaScript.
+provider = "langchain"
+
+[[deprecation]]
+id = "langchain-python-v1-classic"
+title = "LangChain 1.0 moved chains, retrievers, the hub and older modules out of `langchain`"
+kind = "removal"
+sunset = 2025-10-17
+replacement = "pip install langchain-classic and import from langchain_classic, or move to langchain.agents.create_agent and the provider packages (langchain-openai and others)."
+source = "https://docs.langchain.com/oss/python/migrate/langchain-v1"
+notes = "langchain 1.0.0 was published to PyPI on 17 October 2025. In 1.0, `langchain` keeps agents, messages, tools, chat_models (init_chat_model) and embeddings (init_embeddings)."
+symbols.pypi = [
+  "langchain.chains", "langchain.retrievers", "langchain.indexes", "langchain.hub",
+  "langchain.llms", "langchain.vectorstores", "langchain.document_loaders", "langchain.memory",
+  "langchain.prompts", "langchain.schema", "langchain.text_splitter", "langchain.callbacks",
+  "langchain.output_parsers", "langchain.embeddings.CacheBackedEmbeddings",
+  "langchain.embeddings.OpenAIEmbeddings", "langchain.chat_models.Chat*",
+  "langchain.agents.AgentExecutor", "langchain.agents.initialize_agent",
+  "langchain.agents.AgentType", "langchain.agents.load_tools",
+]
+examples.pypi = '''
+from langchain.chains import LLMChain
+from langchain import hub
+prompt = hub.pull("rlm/rag-prompt")
+'''
+safe.pypi = '''
+from langchain.agents import create_agent
+from langchain.chat_models import init_chat_model
+from langchain.embeddings import init_embeddings
+agent = create_agent(init_chat_model("openai:gpt-6-luna"), tools=[])
+'''
+
+[[deprecation]]
+id = "langchain-js-v1-classic"
+title = "LangChain.js 1.0 moved legacy chains and the indexing API to @langchain/classic"
+kind = "removal"
+sunset = 2025-10-18
+replacement = "npm install @langchain/classic and import from @langchain/classic/chains, or move to createAgent from langchain."
+source = "https://docs.langchain.com/oss/javascript/migrate/langchain-v1"
+notes = "The first stable 1.x release, langchain 1.0.1, was published to npm on 18 October 2025. LangChain.js 1.0 also needs Node.js 22 or later."
+symbols.npm = ["langchain/chains", "langchain/indexes", "langchain/output_parsers.OutputFixingParser"]
+examples.npm = '''
+import { LLMChain } from "langchain/chains";
+const chain = new LLMChain({ llm, prompt });
+'''
+safe.npm = '''
+import { createAgent } from "langchain";
+const agent = createAgent({ model: "openai:gpt-6-luna", tools: [] });
+'''

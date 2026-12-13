@@ -1,0 +1,252 @@
+# Groq model shutdowns, from https://console.groq.com/docs/deprecations
+# Model IDs that other hosts also serve (qwen/..., meta-llama/..., moonshotai/...) count
+# only in files that use Groq: `shared_ids = true`.
+provider = "groq"
+
+[[deprecation]]
+id = "groq-2026-09-21-groq-compound"
+title = "groq/compound, groq/compound-mini shut down on the Groq API"
+kind = "shutdown"
+announced = 2026-08-24
+sunset = 2026-09-21
+replacement = "None listed by Groq."
+source = "https://console.groq.com/docs/deprecations"
+models = ["groq/compound", "groq/compound-mini"]
+
+[[deprecation]]
+id = "groq-2026-09-14-qwen-qwen3-6-27b"
+title = "qwen/qwen3.6-27b shuts down on the Groq API"
+kind = "shutdown"
+sunset = 2026-09-14
+replacement = "qwen/qwen3.8-27b."
+source = "https://console.groq.com/docs/deprecations"
+shared_ids = true
+models = ["qwen/qwen3.6-27b"]
+
+[[deprecation]]
+id = "groq-2026-08-16-llama-3-1-8b-instant"
+title = "llama-3.1-8b-instant, llama-3.3-70b-versatile shut down on the Groq API"
+kind = "shutdown"
+announced = 2026-06-17
+sunset = 2026-08-16
+replacement = "openai/gpt-oss-20b for Llama 3.1 8B; openai/gpt-oss-120b or qwen/qwen3.6-27b for Llama 3.3 70B."
+source = "https://console.groq.com/docs/deprecations"
+models = ["llama-3.1-8b-instant", "llama-3.3-70b-versatile"]
+
+[[deprecation]]
+id = "groq-2026-07-17-qwen-qwen3-32b"
+title = "qwen/qwen3-32b, meta-llama/llama-4-scout-17b-16e-instruct shut down on the Groq API"
+kind = "shutdown"
+announced = 2026-06-17
+sunset = 2026-07-17
+replacement = "openai/gpt-oss-120b (or qwen/qwen3.6-27b for Llama 4 Scout)."
+source = "https://console.groq.com/docs/deprecations"
+shared_ids = true
+models = ["qwen/qwen3-32b", "meta-llama/llama-4-scout-17b-16e-instruct"]
+
+[[deprecation]]
+id = "groq-2026-04-15-moonshotai-kimi-k2-instruct-0905"
+title = "moonshotai/kimi-k2-instruct-0905 shuts down on the Groq API"
+kind = "shutdown"
+announced = 2026-03-23
+sunset = 2026-04-15
+replacement = "openai/gpt-oss-120b."
+source = "https://console.groq.com/docs/deprecations"
+shared_ids = true
+models = ["moonshotai/kimi-k2-instruct-0905"]
+
+[[deprecation]]
+id = "groq-2026-03-09-meta-llama-llama-4-maverick-17b-128e-instruct"
+title = "meta-llama/llama-4-maverick-17b-128e-instruct shuts down on the Groq API"
+kind = "shutdown"
+announced = 2026-02-20
+sunset = 2026-03-09
+replacement = "openai/gpt-oss-120b."
+source = "https://console.groq.com/docs/deprecations"
+shared_ids = true
+models = ["meta-llama/llama-4-maverick-17b-128e-instruct"]
+
+[[deprecation]]
+id = "groq-2026-03-05-meta-llama-llama-guard-4-12b"
+title = "meta-llama/llama-guard-4-12b shuts down on the Groq API"
+kind = "shutdown"
+announced = 2026-02-10
+sunset = 2026-03-05
+replacement = "openai/gpt-oss-safeguard-20b."
+source = "https://console.groq.com/docs/deprecations"
+shared_ids = true
+models = ["meta-llama/llama-guard-4-12b"]
+
+[[deprecation]]
+id = "groq-2025-12-31-playai-tts"
+title = "playai-tts, playai-tts-arabic shut down on the Groq API"
+kind = "shutdown"
+announced = 2025-12-23
+sunset = 2025-12-31
+replacement = "canopylabs/orpheus-v1-english and canopylabs/orpheus-arabic-saudi."
+source = "https://console.groq.com/docs/deprecations"
+models = ["playai-tts", "playai-tts-arabic"]
+
+[[deprecation]]
+id = "groq-2025-10-10-moonshotai-kimi-k2-instruct"
+title = "moonshotai/kimi-k2-instruct shuts down on the Groq API"
+kind = "shutdown"
+announced = 2025-09-10
+sunset = 2025-10-10
+replacement = "moonshotai/kimi-k2-instruct-0905 or openai/gpt-oss-120b (Groq's page names both)."
+source = "https://console.groq.com/docs/deprecations"
+shared_ids = true
+models = ["moonshotai/kimi-k2-instruct"]
+
+[[deprecation]]
+id = "groq-2025-10-08-gemma2-9b-it"
+title = "gemma2-9b-it shuts down on the Groq API"
+kind = "shutdown"
+announced = 2025-08-08
+sunset = 2025-10-08
+replacement = "llama-3.1-8b-instant."
+source = "https://console.groq.com/docs/deprecations"
+models = ["gemma2-9b-it"]
+
+[[deprecation]]
+id = "groq-2025-10-02-deepseek-r1-distill-llama-70b"
+title = "deepseek-r1-distill-llama-70b shuts down on the Groq API"
+kind = "shutdown"
+announced = 2025-09-02
+sunset = 2025-10-02
+replacement = "llama-3.3-70b-versatile or openai/gpt-oss-120b."
+source = "https://console.groq.com/docs/deprecations"
+models = ["deepseek-r1-distill-llama-70b"]
+
+[[deprecation]]
+id = "groq-2025-08-30-llama3-70b-8192"
+title = "llama3-70b-8192, llama3-8b-8192 shut down on the Groq API"
+kind = "shutdown"
+announced = 2025-05-31
+sunset = 2025-08-30
+replacement = "llama-3.3-70b-versatile and llama-3.1-8b-instant."
+source = "https://console.groq.com/docs/deprecations"
+models = ["llama3-70b-8192", "llama3-8b-8192"]
+
+[[deprecation]]
+id = "groq-2025-08-23-distil-whisper-large-v3-en"
+title = "distil-whisper-large-v3-en shuts down on the Groq API"
+kind = "shutdown"
+sunset = 2025-08-23
+replacement = "whisper-large-v3-turbo."
+source = "https://console.groq.com/docs/deprecations"
+models = ["distil-whisper-large-v3-en"]
+
+[[deprecation]]
+id = "groq-2025-07-30-mistral-saba-24b"
+title = "mistral-saba-24b shuts down on the Groq API"
+kind = "shutdown"
+sunset = 2025-07-30
+replacement = "qwen/qwen3-32b."
+source = "https://console.groq.com/docs/deprecations"
+models = ["mistral-saba-24b"]
+
+[[deprecation]]
+id = "groq-2025-07-14-qwen-qwq-32b"
+title = "qwen-qwq-32b shuts down on the Groq API"
+kind = "shutdown"
+sunset = 2025-07-14
+replacement = "qwen/qwen3-32b."
+source = "https://console.groq.com/docs/deprecations"
+models = ["qwen-qwq-32b"]
+
+[[deprecation]]
+id = "groq-2025-06-06-llama-guard-3-8b"
+title = "llama-guard-3-8b shuts down on the Groq API"
+kind = "shutdown"
+announced = 2025-05-09
+sunset = 2025-06-06
+replacement = "meta-llama/llama-guard-4-12b."
+source = "https://console.groq.com/docs/deprecations"
+models = ["llama-guard-3-8b"]
+
+[[deprecation]]
+id = "groq-2025-04-14-llama-3-2-1b-preview"
+title = "llama-3.2-1b-preview, llama-3.2-3b-preview, llama-3.2-11b-vision-preview and others shut down on the Groq API"
+kind = "shutdown"
+announced = 2025-04-07
+sunset = 2025-04-14
+replacement = "Groq's page lists one per model, such as llama-3.1-8b-instant, meta-llama/llama-4-scout-17b-16e-instruct and qwen-qwq-32b."
+source = "https://console.groq.com/docs/deprecations"
+models = [
+  "llama-3.2-1b-preview",
+  "llama-3.2-3b-preview",
+  "llama-3.2-11b-vision-preview",
+  "llama-3.2-90b-vision-preview",
+  "deepseek-r1-distill-qwen-32b",
+  "qwen-2.5-32b",
+  "qwen-2.5-coder-32b",
+  "llama-3.3-70b-specdec",
+]
+
+[[deprecation]]
+id = "groq-2025-03-24-deepseek-r1-distill-llama-70b-specdec"
+title = "deepseek-r1-distill-llama-70b-specdec shuts down on the Groq API"
+kind = "shutdown"
+announced = 2025-03-17
+sunset = 2025-03-24
+replacement = "deepseek-r1-distill-llama-70b or deepseek-r1-distill-qwen-32b."
+source = "https://console.groq.com/docs/deprecations"
+models = ["deepseek-r1-distill-llama-70b-specdec"]
+
+[[deprecation]]
+id = "groq-2025-03-20-mixtral-8x7b-32768"
+title = "mixtral-8x7b-32768 shuts down on the Groq API"
+kind = "shutdown"
+announced = 2025-03-05
+sunset = 2025-03-20
+replacement = "mistral-saba-24b or llama-3.3-70b-versatile."
+source = "https://console.groq.com/docs/deprecations"
+models = ["mixtral-8x7b-32768"]
+
+[[deprecation]]
+id = "groq-2025-01-24-llama-3-1-70b-versatile"
+title = "llama-3.1-70b-versatile, llama-3.1-70b-specdec shut down on the Groq API"
+kind = "shutdown"
+announced = 2024-12-06
+sunset = 2025-01-24
+replacement = "llama-3.3-70b-versatile and llama-3.3-70b-specdec."
+source = "https://console.groq.com/docs/deprecations"
+models = ["llama-3.1-70b-versatile", "llama-3.1-70b-specdec"]
+
+[[deprecation]]
+id = "groq-2025-01-06-llama3-groq-8b-8192-tool-use-preview"
+title = "llama3-groq-8b-8192-tool-use-preview, llama3-groq-70b-8192-tool-use-preview shut down on the Groq API"
+kind = "shutdown"
+sunset = 2025-01-06
+replacement = "llama-3.3-70b-versatile."
+source = "https://console.groq.com/docs/deprecations"
+models = ["llama3-groq-8b-8192-tool-use-preview", "llama3-groq-70b-8192-tool-use-preview"]
+
+[[deprecation]]
+id = "groq-2024-12-18-gemma-7b-it"
+title = "gemma-7b-it shuts down on the Groq API"
+kind = "shutdown"
+announced = 2024-12-11
+sunset = 2024-12-18
+replacement = "gemma2-9b-it."
+source = "https://console.groq.com/docs/deprecations"
+models = ["gemma-7b-it"]
+
+[[deprecation]]
+id = "groq-2024-11-25-llama-3-2-90b-text-preview"
+title = "llama-3.2-90b-text-preview shuts down on the Groq API"
+kind = "shutdown"
+sunset = 2024-11-25
+replacement = "llama-3.2-90b-vision-preview, or llama-3.1-70b-versatile for text only."
+source = "https://console.groq.com/docs/deprecations"
+models = ["llama-3.2-90b-text-preview"]
+
+[[deprecation]]
+id = "groq-2024-10-28-llava-v1-5-7b-4096-preview"
+title = "llava-v1.5-7b-4096-preview, llama-3.2-11b-text-preview shut down on the Groq API"
+kind = "shutdown"
+sunset = 2024-10-28
+replacement = "llama-3.2-11b-vision-preview, or llama-3.1-8b-instant for text only."
+source = "https://console.groq.com/docs/deprecations"
+models = ["llava-v1.5-7b-4096-preview", "llama-3.2-11b-text-preview"]

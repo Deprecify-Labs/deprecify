@@ -1,0 +1,66 @@
+"""Large language model APIs."""
+
+from deprecify.known_apis.model import AI_MODELS as C
+from deprecify.known_apis.model import mvn, npm, provider, py
+
+# fmt: off
+PROVIDERS = (
+    provider("anthropic", "Anthropic", C, "https://api.anthropic.com",
+             "https://platform.claude.com/docs/en/about-claude/model-deprecations"),
+    provider("openai", "OpenAI", C, "https://api.openai.com",
+             "https://developers.openai.com/api/docs/deprecations"),
+    provider("google-genai", "Google Gemini API (Google Gen AI SDK)", C,
+             "https://generativelanguage.googleapis.com",
+             "https://aistudio.google.com/docs/deprecations"),
+    provider("google-generativeai", "Google Generative AI SDK (legacy)", C, "",
+             "https://aistudio.google.com/docs/deprecations"),
+    provider("google-vertex-ai", "Google Vertex AI", C, "https://aiplatform.googleapis.com",
+             "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/deprecations"),
+    provider("azure-openai", "Azure OpenAI", C, "",
+             "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/model-retirements"),
+    provider("mistral", "Mistral AI", C, "https://api.mistral.ai", "https://docs.mistral.ai/models"),
+    provider("cohere", "Cohere", C, "https://api.cohere.com https://api.cohere.ai",
+             "https://docs.cohere.com/docs/deprecations"),
+    provider("groq", "Groq", C, "https://api.groq.com", "https://console.groq.com/docs/deprecations"),
+    provider("xai", "xAI", C, "https://api.x.ai"),
+    provider("deepseek", "DeepSeek", C, "https://api.deepseek.com"),
+    provider("together", "Together AI", C, "https://api.together.xyz https://api.together.ai",
+             "https://docs.together.ai/docs/deprecations"),
+    provider("fireworks", "Fireworks AI", C, "https://api.fireworks.ai",
+             "https://docs.fireworks.ai/updates/changelog"),
+    provider("perplexity", "Perplexity", C, "https://api.perplexity.ai"),
+    provider("openrouter", "OpenRouter", C, "https://openrouter.ai/api"),
+)
+
+APIS = (
+    py("anthropic", "anthropic", "anthropic"),
+    npm("anthropic", "@anthropic-ai/sdk"),
+    mvn("anthropic", "com.anthropic:anthropic-java*", "com.anthropic"),
+    py("openai", "openai", "openai"),
+    npm("openai", "openai"),
+    mvn("openai", "com.openai:openai-java*", "com.openai"),
+    py("google-genai", "google-genai", "google.genai"),
+    npm("google-genai", "@google/genai"),
+    mvn("google-genai", "com.google.genai:google-genai", "com.google.genai"),
+    py("google-generativeai", "google-generativeai", "google.generativeai"),
+    npm("google-generativeai", "@google/generative-ai"),
+    py("google-vertex-ai", "google-cloud-aiplatform", "vertexai"),
+    py("google-vertex-ai", "google-cloud-aiplatform", "google.cloud.aiplatform"),
+    npm("google-vertex-ai", "@google-cloud/vertexai"),
+    mvn("google-vertex-ai", "com.google.cloud:google-cloud-vertexai", "com.google.cloud.vertexai"),
+    mvn("google-vertex-ai", "com.google.cloud:google-cloud-aiplatform",
+        "com.google.cloud.aiplatform"),
+    npm("azure-openai", "@azure/openai"),
+    mvn("azure-openai", "com.azure:azure-ai-openai", "com.azure.ai.openai"),
+    py("mistral", "mistralai", "mistralai"),
+    npm("mistral", "@mistralai/mistralai"),
+    py("cohere", "cohere", "cohere"),
+    npm("cohere", "cohere-ai"),
+    mvn("cohere", "com.cohere:cohere-java", "com.cohere.api"),
+    py("groq", "groq", "groq"),
+    npm("groq", "groq-sdk"),
+    py("xai", "xai-sdk", "xai_sdk"),
+    py("together", "together", "together"),
+    npm("together", "together-ai"),
+)
+# fmt: on

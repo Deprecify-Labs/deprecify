@@ -1,0 +1,51 @@
+# Cohere: deprecated endpoints and models with no shutdown date yet.
+# Source: https://docs.cohere.com/docs/deprecations (the 15 September 2025 section)
+provider = "cohere"
+
+[[deprecation]]
+id = "cohere-legacy-endpoints"
+title = "Cohere's Generate, Summarize, Classify and Connectors endpoints are deprecated"
+kind = "deprecation"
+announced = 2025-09-15
+replacement = "The Chat endpoint (Cohere's guide covers moving from Summarize to Chat)."
+source = "https://docs.cohere.com/docs/deprecations"
+notes = "Effective 15 September 2025. Cohere gives no shutdown date. Classify with a fine-tuned Embed model stays usable."
+symbols.pypi = [
+  "cohere.*.generate", "cohere.*.generate_stream", "cohere.*.summarize", "cohere.*.classify",
+  "cohere.*.connectors",
+]
+symbols.npm = [
+  "cohere-ai**.generate", "cohere-ai**.generateStream", "cohere-ai**.summarize",
+  "cohere-ai**.classify", "cohere-ai**.connectors",
+]
+symbols.http = [
+  "https://api.cohere.com/v1/generate", "https://api.cohere.ai/v1/generate",
+  "https://api.cohere.com/v1/summarize", "https://api.cohere.ai/v1/summarize",
+  "https://api.cohere.com/v1/classify", "https://api.cohere.ai/v1/classify",
+  "https://api.cohere.com/v1/connectors", "https://api.cohere.ai/v1/connectors",
+]
+examples.pypi = '''
+import cohere
+co = cohere.Client("key")
+co.generate(prompt="Hello")
+'''
+examples.npm = '''
+import { CohereClient } from "cohere-ai";
+const cohere = new CohereClient({ token: "key" });
+await cohere.summarize({ text: "..." });
+'''
+safe.pypi = '''
+import cohere
+co = cohere.ClientV2("key")
+co.chat(model="command-a-03-2025", messages=[])
+'''
+
+[[deprecation]]
+id = "cohere-command-r-2024-and-command"
+title = "Command R (03-2024), Command R+ (04-2024), Command and Command Light are deprecated"
+kind = "deprecation"
+announced = 2025-09-15
+replacement = "command-r-08-2024, command-r-plus-08-2024 or command-a-03-2025."
+source = "https://docs.cohere.com/docs/deprecations"
+notes = "Cohere gives no shutdown date. The bare ID \"command\" isn't searched for: the word is too common in code."
+models = ["command-r-03-2024", "command-r", "command-r-plus-04-2024", "command-r-plus", "command-light"]

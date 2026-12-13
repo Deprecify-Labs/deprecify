@@ -1,0 +1,67 @@
+"""Payments, billing and commerce APIs."""
+
+from deprecify.known_apis.model import PAYMENTS as C
+from deprecify.known_apis.model import mvn, npm, provider, py
+
+# fmt: off
+PROVIDERS = (
+    provider("stripe", "Stripe", C, "https://api.stripe.com", "https://docs.stripe.com/changelog"),
+    provider("plaid", "Plaid", C,
+             "https://production.plaid.com https://sandbox.plaid.com https://development.plaid.com",
+             "https://plaid.com/docs/changelog/"),
+    provider("paypal", "PayPal", C, "https://api-m.paypal.com https://api-m.sandbox.paypal.com"),
+    provider("paypal-rest-sdk", "PayPal REST SDK (legacy)", C,
+             "https://api.paypal.com https://api.sandbox.paypal.com"),
+    provider("paypal-checkout-sdk", "PayPal Checkout SDK (legacy)", C),
+    provider("shopify", "Shopify", C, "", "https://shopify.dev/changelog"),
+    provider("braintree", "Braintree", C, "https://api.braintreegateway.com"),
+    provider("adyen", "Adyen", C, "",
+             "https://docs.adyen.com/online-payments/release-notes"),
+    provider("square", "Square", C, "https://connect.squareup.com",
+             "https://developer.squareup.com/docs/changelog/connect"),
+    provider("razorpay", "Razorpay", C, "https://api.razorpay.com"),
+    provider("gocardless", "GoCardless", C, "https://api.gocardless.com"),
+    provider("mollie", "Mollie", C, "https://api.mollie.com"),
+    provider("paddle", "Paddle", C, "https://api.paddle.com"),
+    provider("checkout-com", "Checkout.com", C, "https://api.checkout.com"),
+)
+
+APIS = (
+    py("stripe", "stripe", "stripe"),
+    npm("stripe", "stripe"),
+    mvn("stripe", "com.stripe:stripe-java", "com.stripe"),
+    py("plaid", "plaid-python", "plaid"),
+    npm("plaid", "plaid"),
+    mvn("plaid", "com.plaid:plaid-java", "com.plaid.client"),
+    py("paypal", "paypal-server-sdk", "paypalserversdk"),
+    npm("paypal", "@paypal/paypal-server-sdk"),
+    mvn("paypal", "com.paypal.sdk:paypal-server-sdk", "com.paypal.sdk"),
+    py("paypal-rest-sdk", "paypalrestsdk", "paypalrestsdk"),
+    npm("paypal-rest-sdk", "paypal-rest-sdk"),
+    mvn("paypal-rest-sdk", "com.paypal.sdk:rest-api-sdk", "com.paypal.api"),
+    npm("paypal-checkout-sdk", "@paypal/checkout-server-sdk"),
+    py("shopify", "ShopifyAPI", "shopify"),
+    npm("shopify", "@shopify/shopify-api"),
+    py("braintree", "braintree", "braintree"),
+    npm("braintree", "braintree"),
+    mvn("braintree", "com.braintreepayments.gateway:braintree-java", "com.braintreegateway"),
+    py("adyen", "Adyen", "Adyen"),
+    npm("adyen", "@adyen/api-library"),
+    mvn("adyen", "com.adyen:adyen-java-api-library", "com.adyen"),
+    npm("square", "square"),
+    mvn("square", "com.squareup:square", "com.squareup.square"),
+    py("razorpay", "razorpay", "razorpay"),
+    npm("razorpay", "razorpay"),
+    mvn("razorpay", "com.razorpay:razorpay-java", "com.razorpay"),
+    py("gocardless", "gocardless-pro", "gocardless_pro"),
+    npm("gocardless", "gocardless-nodejs"),
+    mvn("gocardless", "com.gocardless:gocardless-pro", "com.gocardless"),
+    py("mollie", "mollie-api-python", "mollie"),
+    npm("mollie", "@mollie/api-client"),
+    py("paddle", "paddle-python-sdk", "paddle_billing"),
+    npm("paddle", "@paddle/paddle-node-sdk"),
+    py("checkout-com", "checkout-sdk", "checkout_sdk"),
+    npm("checkout-com", "checkout-sdk-node"),
+    mvn("checkout-com", "com.checkout:checkout-sdk-java", "com.checkout"),
+)
+# fmt: on

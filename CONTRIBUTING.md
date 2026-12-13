@@ -11,16 +11,72 @@ uv sync
 uv run pytest
 ```
 
-Optional but recommended (lint, formatting and secret scanning on every commit):
+Optional but recommended: pre-commit hooks.
 
 ```bash
 uv tool install pre-commit
 pre-commit install
 ```
 
+`pre-commit install` sets up two hooks:
+
+- **On commit:** whitespace and line-ending fixes; YAML, TOML and JSON checks; merge-conflict markers, large files and private keys; `uv.lock` in sync with `pyproject.toml`; Ruff lint and format; spelling (codespell); secret scanning (gitleaks).
+- **On push:** the test suite, which takes about a second.
+
+To run every hook on every file: `pre-commit run --all-files`. CI runs exactly that on every pull request, plus `pre-commit run gitleaks-history --hook-stage manual --all-files`, which scans the whole git history for secrets (the commit hook only sees what you're committing).
+
 ## Add a new API
 
-Deprecify recognises API SDKs listed in [`src/deprecify/known_apis.py`](src/deprecify/known_apis.py). To add one, append a `KnownApi(...)` line with the provider name, the PyPI package and its import name, and add a test in `tests/test_python_scanner.py`.
+Providers live in one file per category in
+[`src/deprecify/known_apis/`](src/deprecify/known_apis) (`ai_models.py`,
+`payments.py`, `messaging.py`, `cloud.py` and others). To add one, add two things
+to the right file:
+
+1. A `provider(...)` line in `PROVIDERS`: its registry name, display name,
+   category, API base URLs (space-separated, so raw HTTP calls are found in every
+   language) and, if it has one, the page where it announces deprecations.
+2. One line in `APIS` per ecosystem its SDK ships in:
+   - `py("provider", "pypi-package", "import_name")` for Python
+   - `npm("provider", "npm-package")` for JavaScript/TypeScript (the package name is also the import path)
+   - `mvn("provider", "group:artifact", "java.package")` for Java (Maven or Gradle)
+
+Pick import names and Java packages that only the SDK uses: a generic module
+name such as `square` would match a project's own `square.py`. Then add a test
+in `tests/test_python_scanner.py`, `tests/test_javascript_scanner.py` or
+`tests/test_java_scanner.py`, and check `deprecify apis NAME`.
+
+## Add a deprecation
+
+Entries live in one TOML file per provider in
+[`src/deprecify/deprecations/data/`](src/deprecify/deprecations/data). The README
+section "Knowledge-base entry format" shows a full entry. The rules:
+
+- **Cite the provider's own page** in `source`: its deprecation page, changelog,
+  migration guide or package registry notice. Blog posts about it don't count.
+- **Use the provider's exact dates and IDs.** `announced` and `sunset` are TOML
+  dates. Leave `sunset` out when the provider gives none, and say so in `notes`.
+- **Say how to find affected code**, with any of: `symbols.pypi`, `symbols.npm`,
+  `symbols.maven` (call-site patterns in the scanner's notation; run
+  `deprecify scan --all` on a snippet to see it), `symbols.http` (endpoint URLs),
+  `models` (model IDs) or `sdks` (every use of the SDK).
+- **Add `examples`** for every language you give symbols or `sdks` for, and
+  `safe` code that must not match (usually the replacement). The test suite runs
+  both through the real scanner.
+- Model IDs that other hosts also serve (`qwen/...`, `meta-llama/...`) need
+  `shared_ids = true`, so they only count in files that use the provider.
+
+Run `uv run pytest tests/test_knowledge_base.py` to check your entries, and
+`deprecify deprecations --provider NAME` to see them.
+
+To try entries without changing Deprecify, put them in your own TOML file and
+pass it with `deprecify check --kb my-deprecations.toml`.
+
+## Code layout
+
+Each Python module in `src/` stays at or under **100 lines**, and a test
+enforces this. When a module grows past that, split it by responsibility. The
+language scanners show the pattern: one visitor class built in layers, one per
+file, where each layer only calls the layers below it.
 
 ## Before opening a pull request
 

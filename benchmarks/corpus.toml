@@ -1,0 +1,238 @@
+# Repositories for the scanner accuracy benchmark (see RESULTS.md).
+#
+# Each repository is pinned to the commit that was benchmarked, so results can
+# be reproduced. `paths` limits a large repository to the folders that use API
+# SDKs; an SDK's own repository is limited to its examples, so the SDK's
+# internal code isn't counted as usage. Commits pinned on 13 December 2026.
+
+# ── Python apps and libraries that call API SDKs ────────────────────────────
+
+[[repo]]
+name = "simonw/llm"
+commit = "40248e1580da7f273ccc1b0bcf16b7802bdc29fb"
+
+[[repo]]
+name = "567-labs/instructor"
+commit = "b01fff4e01ecab2bdcea6ad24e795bc3f549b89d"
+
+[[repo]]
+name = "TheR1D/shell_gpt"
+commit = "a082bd5327ce0c4ef5a0284d9060e833be9444a6"
+
+[[repo]]
+name = "gpt-engineer-org/gpt-engineer"
+commit = "a90fcd543eedcc0ff2c34561bc0785d2ba83c47e"
+
+[[repo]]
+name = "openai/openai-agents-python"
+commit = "f997fdc44f9a99b6c41d5b75ea59620100144c58"
+
+[[repo]]
+name = "yoheinakajima/babyagi"
+commit = "fa8930ebe72a82e5ad57b356e7cbec96290e5bb2"
+
+[[repo]]
+name = "getzep/graphiti"
+commit = "d34b01a4c3931ee320ced9ac72756075f970d3d1"
+
+[[repo]]
+name = "mem0ai/mem0"
+commit = "50d6f4435b39a94fcc410fc25b45e237849d3bc5"
+
+[[repo]]
+name = "assafelovic/gpt-researcher"
+commit = "38bfe6814ef48dd9b8787b5f851a3c18236848ef"
+
+[[repo]]
+name = "browser-use/browser-use"
+commit = "b9e14693e63f32154d30ba1959d7f83ac35800ab"
+
+[[repo]]
+name = "pydantic/pydantic-ai"
+commit = "a710693104df41d7b9ba1459b243667735b9641b"
+
+[[repo]]
+name = "Netflix/dispatch"
+commit = "dd2837e82a0bf5565b1b4b4b91ea30b7262d4061"
+
+[[repo]]
+name = "saleor/saleor"
+commit = "7131a970fdf1170822d2a31ff88b7366e0ac6266"
+paths = [
+    "saleor/payment",
+]
+
+[[repo]]
+name = "mlflow/mlflow"
+commit = "d937a215629c08eff508dfbb9f98f162dccd755b"
+paths = [
+    "mlflow/store/artifact",
+]
+
+[[repo]]
+name = "home-assistant/core"
+commit = "90965000d71f655ebe5c3338da39760627fd3aac"
+paths = [
+    "homeassistant/components/openai_conversation",
+    "homeassistant/components/anthropic",
+    "homeassistant/components/google_generative_ai_conversation",
+    "homeassistant/components/twilio",
+    "homeassistant/components/slack",
+    "homeassistant/components/sendgrid",
+]
+
+# ── Official samples (Python) ───────────────────────────────────────────────
+
+[[repo]]
+name = "GoogleCloudPlatform/python-docs-samples"
+commit = "d79b3b917a806aa4e444737829c3790aeaa7c30e"
+paths = [
+    "storage",
+    "bigquery",
+    "pubsub",
+]
+
+[[repo]]
+name = "Azure/azure-sdk-for-python"
+commit = "e5345c9da5382ac718401360bd48bda350e3e3c3"
+paths = [
+    "sdk/storage/azure-storage-blob/samples",
+    "sdk/cosmos/azure-cosmos/samples",
+    "sdk/servicebus/azure-servicebus/samples",
+]
+
+# ── Multi-language samples ──────────────────────────────────────────────────
+
+[[repo]]
+name = "awsdocs/aws-doc-sdk-examples"
+commit = "308190d86cb23200f3f508b6314c90605ed04eb6"
+paths = [
+    "python/example_code/s3",
+    "python/example_code/dynamodb",
+    "javascriptv3/example_code/s3",
+    "javascriptv3/example_code/dynamodb",
+    "javav2/example_code/s3",
+    "javav2/example_code/dynamodb",
+    "java/example_code/s3",
+]
+
+[[repo]]
+name = "anthropics/anthropic-quickstarts"
+commit = "e8af19b80b483eb805b54e1559a3498a32006535"
+
+[[repo]]
+name = "stripe-samples/accept-a-payment"
+commit = "a435916227b8faec2f9f6d5069844d03c4531852"
+
+[[repo]]
+name = "stripe-samples/subscription-use-cases"
+commit = "fb6e9d4a01bcbaea17eb3ad686e0e97e79f1def2"
+
+[[repo]]
+name = "stripe-samples/checkout-one-time-payments"
+commit = "c834ba3ae155bd77a6aeb5879b58edd6a944af00"
+
+[[repo]]
+name = "TwilioDevEd/api-snippets"
+commit = "a392576838c82a837a952e39b08af7e343960c93"
+
+# ── JavaScript and TypeScript ───────────────────────────────────────────────
+
+[[repo]]
+name = "mckaywrigley/chatbot-ui"
+commit = "81328b61d2a4ab597a7a057be70e785cf756d9f8"
+
+[[repo]]
+name = "danny-avila/LibreChat"
+commit = "bb784041205eae78eeb96060e8bd9ef45b3cb63a"
+paths = [
+    "api",
+    "packages",
+]
+
+[[repo]]
+name = "Mintplex-Labs/anything-llm"
+commit = "53ac2230e3c7d90cc66c7cb31a61bab70862bda9"
+paths = [
+    "server",
+]
+
+[[repo]]
+name = "novuhq/novu"
+commit = "a4db475bffb6ef5386be1406381a38ab21e7ed3e"
+paths = [
+    "packages/providers",
+]
+
+[[repo]]
+name = "openai/openai-realtime-console"
+commit = "ab8b8f5852b47ec1b9ef73bf566851d0eeafddbb"
+
+[[repo]]
+name = "openai/openai-node"
+commit = "c407729b6b24a1752ff38ab63407c4bd5703be7d"
+paths = [
+    "examples",
+]
+
+[[repo]]
+name = "anthropics/anthropic-sdk-typescript"
+commit = "9d82dcc9543ea0772980ba8aa00ded6f878b02f6"
+paths = [
+    "examples",
+]
+
+[[repo]]
+name = "GoogleCloudPlatform/nodejs-docs-samples"
+commit = "42ecb4a279a87430d95ffdaeaa25a92eff47a883"
+paths = [
+    "functions",
+    "storage",
+    "pubsub",
+]
+
+# ── Java ────────────────────────────────────────────────────────────────────
+
+[[repo]]
+name = "openai/openai-java"
+commit = "d97671fba9f97c8887dd5180db0ba424b5b2c9a1"
+paths = [
+    "openai-java-example",
+]
+
+[[repo]]
+name = "anthropics/anthropic-sdk-java"
+commit = "40ca565b79fde83f874d9081fc1bec5c057193f9"
+paths = [
+    "anthropic-java-example",
+]
+
+[[repo]]
+name = "langchain4j/langchain4j-examples"
+commit = "59263973de368701db0240180d0a0f263bd359ad"
+
+[[repo]]
+name = "GoogleCloudPlatform/java-docs-samples"
+commit = "c81dc86cea76ab3aef6bbf050dca32092f2cbbfe"
+paths = [
+    "storage",
+    "pubsub",
+    "bigquery",
+]
+
+[[repo]]
+name = "Azure/azure-sdk-for-java"
+commit = "706d0c8d43a513f1a19d07f3dd40b580afbd2d65"
+paths = [
+    "sdk/storage/azure-storage-blob/src/samples",
+    "sdk/cosmos/azure-cosmos/src/samples",
+    "sdk/servicebus/azure-messaging-servicebus/src/samples",
+]
+
+[[repo]]
+name = "jenkinsci/github-plugin"
+commit = "69196d6e008905ee5e7dadee0cdf30eddf463d64"
+
+[[repo]]
+name = "killbill/killbill-stripe-plugin"
+commit = "4568926b88be46c7a7ed0475a2c3d4f28225d6dc"

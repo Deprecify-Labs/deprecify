@@ -1,0 +1,216 @@
+# Mistral model retirements on the Mistral API, from https://docs.mistral.ai/models
+# Mistral's table also lists -latest aliases; they are left out because an alias moves to a newer model.
+provider = "mistral"
+
+[[deprecation]]
+id = "mistral-2027-04-30-mistral-large-2512"
+title = "mistral-large-2512, mistral-medium-3-5 shut down on the Mistral API"
+kind = "shutdown"
+announced = 2026-10-31
+sunset = 2027-04-30
+replacement = "Mistral Large 4."
+source = "https://docs.mistral.ai/models"
+models = ["mistral-large-2512", "mistral-medium-3-5"]
+
+[[deprecation]]
+id = "mistral-2027-04-30-voxtral-mini-2602"
+title = "voxtral-mini-2602, voxtral-mini-transcribe-realtime-2602, voxtral-mini-tts-2603 shut down on the Mistral API"
+kind = "shutdown"
+announced = 2026-10-31
+sunset = 2027-04-30
+replacement = "The matching Voxtral 3 models: Voxtral Mini Transcribe 3, Voxtral Mini Transcribe Realtime 3, Voxtral Mini TTS 3."
+source = "https://docs.mistral.ai/models"
+models = ["voxtral-mini-2602", "voxtral-mini-transcribe-realtime-2602", "voxtral-mini-tts-2603"]
+
+[[deprecation]]
+id = "mistral-2026-12-31-codestral-2508"
+title = "codestral-2508 shuts down on the Mistral API"
+kind = "shutdown"
+announced = 2026-11-30
+sunset = 2026-12-31
+replacement = "None listed by Mistral."
+source = "https://docs.mistral.ai/models"
+models = ["codestral-2508"]
+
+[[deprecation]]
+id = "mistral-2026-10-31-zai-glm-5-2"
+title = "zai-glm-5-2, glm-5-2 shut down on the Mistral API"
+kind = "shutdown"
+announced = 2026-09-29
+sunset = 2026-10-31
+replacement = "GLM 5.3."
+source = "https://docs.mistral.ai/models"
+models = ["zai-glm-5-2", "glm-5-2"]
+
+[[deprecation]]
+id = "mistral-2026-09-30-mistral-ocr-4-0"
+title = "mistral-ocr-4-0, labs-leanstral-1-5 shut down on the Mistral API"
+kind = "shutdown"
+announced = 2026-09-29
+sunset = 2026-09-30
+replacement = "OCR 4.1 for OCR 4.0; none listed for Leanstral 1.5."
+source = "https://docs.mistral.ai/models"
+models = ["mistral-ocr-4-0", "labs-leanstral-1-5"]
+
+[[deprecation]]
+id = "mistral-2026-08-31-mistral-medium-2505"
+title = "mistral-medium-2505, mistral-medium-2508 shut down on the Mistral API"
+kind = "shutdown"
+announced = 2026-05-22
+sunset = 2026-08-31
+replacement = "Mistral Medium 3.5."
+source = "https://docs.mistral.ai/models"
+models = ["mistral-medium-2505", "mistral-medium-2508"]
+
+[[deprecation]]
+id = "mistral-2026-07-31-open-mistral-nemo-2407"
+title = "open-mistral-nemo-2407, open-mistral-nemo, magistral-medium-2509 and others shut down on the Mistral API"
+kind = "shutdown"
+announced = 2026-05-22
+sunset = 2026-07-31
+replacement = "Ministral 3 (8B) for Mistral NeMo; Mistral Medium 3.5 for Magistral Medium and Devstral 2."
+source = "https://docs.mistral.ai/models"
+models = ["open-mistral-nemo-2407", "open-mistral-nemo", "magistral-medium-2509", "devstral-2512"]
+
+[[deprecation]]
+id = "mistral-2026-07-31-mistral-small-2506"
+title = "mistral-small-2506, magistral-small-2509 shut down on the Mistral API"
+kind = "shutdown"
+announced = 2026-04-30
+sunset = 2026-07-31
+replacement = "Mistral Small 4."
+source = "https://docs.mistral.ai/models"
+models = ["mistral-small-2506", "magistral-small-2509"]
+
+[[deprecation]]
+id = "mistral-2026-06-30-labs-leanstral-2603"
+title = "labs-leanstral-2603 shuts down on the Mistral API"
+kind = "shutdown"
+announced = 2026-05-22
+sunset = 2026-06-30
+replacement = "Leanstral 1.5."
+source = "https://docs.mistral.ai/models"
+models = ["labs-leanstral-2603"]
+
+[[deprecation]]
+id = "mistral-2026-06-30-mistral-moderation-2411"
+title = "mistral-moderation-2411 shuts down on the Mistral API"
+kind = "shutdown"
+announced = 2026-03-31
+sunset = 2026-06-30
+replacement = "Mistral Moderation 2."
+source = "https://docs.mistral.ai/models"
+models = ["mistral-moderation-2411"]
+
+[[deprecation]]
+id = "mistral-2026-05-31-pixtral-large-2411"
+title = "pixtral-large-2411, mistral-large-2411, devstral-medium-2507 and others shut down on the Mistral API"
+kind = "shutdown"
+announced = 2026-02-27
+sunset = 2026-05-31
+replacement = "Mistral Medium 3.5 for Pixtral Large, Large 2.1 and Devstral Medium; Mistral Small 4 for Devstral Small; OCR 4.1; Voxtral Mini Transcribe 2."
+source = "https://docs.mistral.ai/models"
+models = [
+  "pixtral-large-2411",
+  "mistral-large-2411",
+  "devstral-medium-2507",
+  "devstral-small-2507",
+  "mistral-ocr-2505",
+  "voxtral-mini-2507",
+]
+
+[[deprecation]]
+id = "mistral-2026-04-30-labs-mistral-small-creative"
+title = "labs-mistral-small-creative shuts down on the Mistral API"
+kind = "shutdown"
+announced = 2026-03-31
+sunset = 2026-04-30
+replacement = "Ministral 3 (8B)."
+source = "https://docs.mistral.ai/models"
+models = ["labs-mistral-small-creative"]
+
+[[deprecation]]
+id = "mistral-2026-03-31-labs-devstral-small-2512"
+title = "labs-devstral-small-2512 shuts down on the Mistral API"
+kind = "shutdown"
+announced = 2026-02-27
+sunset = 2026-03-31
+replacement = "Mistral Medium 3.5."
+source = "https://docs.mistral.ai/models"
+models = ["labs-devstral-small-2512"]
+
+[[deprecation]]
+id = "mistral-2025-12-31-pixtral-12b-2409"
+title = "pixtral-12b-2409, ministral-3b-2410, ministral-8b-2410 and others shut down on the Mistral API"
+kind = "shutdown"
+announced = 2025-12-02
+sunset = 2025-12-31
+replacement = "Ministral 3 (14B, 3B or 8B) and OCR 4.1."
+source = "https://docs.mistral.ai/models"
+models = ["pixtral-12b-2409", "ministral-3b-2410", "ministral-8b-2410", "mistral-ocr-2503"]
+
+[[deprecation]]
+id = "mistral-2025-11-30-mistral-small-2409"
+title = "mistral-small-2409, codestral-2501, mistral-small-2501 and others shut down on the Mistral API"
+kind = "shutdown"
+announced = 2025-11-06
+sunset = 2025-11-30
+replacement = "Mistral Small 4; Codestral for Codestral 25.01."
+source = "https://docs.mistral.ai/models"
+models = ["mistral-small-2409", "codestral-2501", "mistral-small-2501", "mistral-small-2503"]
+
+[[deprecation]]
+id = "mistral-2025-11-30-devstral-small-2505"
+title = "devstral-small-2505, magistral-medium-2506, magistral-small-2506 and others shut down on the Mistral API"
+kind = "shutdown"
+announced = 2025-10-31
+sunset = 2025-11-30
+replacement = "Mistral Medium 3.5 or Mistral Small 4."
+source = "https://docs.mistral.ai/models"
+models = [
+  "devstral-small-2505",
+  "magistral-medium-2506",
+  "magistral-small-2506",
+  "magistral-medium-2507",
+  "magistral-small-2507",
+]
+
+[[deprecation]]
+id = "mistral-2025-09-30-mistral-saba-2502"
+title = "mistral-saba-2502 shuts down on the Mistral API"
+kind = "shutdown"
+announced = 2025-06-10
+sunset = 2025-09-30
+replacement = "Mistral Small 4."
+source = "https://docs.mistral.ai/models"
+models = ["mistral-saba-2502"]
+
+[[deprecation]]
+id = "mistral-2025-06-16-codestral-2405"
+title = "codestral-2405, mistral-medium-2312, mistral-small-2402 and others shut down on the Mistral API"
+kind = "shutdown"
+announced = 2024-11-30
+sunset = 2025-06-16
+replacement = "Codestral, Mistral Medium 3.5, Mistral Small 4 and Mistral Large 3."
+source = "https://docs.mistral.ai/models"
+models = ["codestral-2405", "mistral-medium-2312", "mistral-small-2402", "mistral-large-2402"]
+
+[[deprecation]]
+id = "mistral-2025-06-06-open-codestral-mamba"
+title = "open-codestral-mamba shuts down on the Mistral API"
+kind = "shutdown"
+announced = 2025-06-06
+sunset = 2025-06-06
+replacement = "Codestral 24.05."
+source = "https://docs.mistral.ai/models"
+models = ["open-codestral-mamba"]
+
+[[deprecation]]
+id = "mistral-2025-03-30-open-mixtral-8x7b"
+title = "open-mixtral-8x7b, open-mixtral-8x22b, open-mistral-7b and others shut down on the Mistral API"
+kind = "shutdown"
+announced = 2024-11-30
+sunset = 2025-03-30
+replacement = "Mistral Small 4 for the Mixtral models; Ministral 3 (8B) for Mistral 7B; Mistral Large 3 for Large 2.0."
+source = "https://docs.mistral.ai/models"
+models = ["open-mixtral-8x7b", "open-mixtral-8x22b", "open-mistral-7b", "mistral-large-2407"]

@@ -1,0 +1,69 @@
+"""What the knowledge base holds, and what `deprecify check` reports."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import date
+
+from deprecify.models import CallSite, ScanReport
+
+# What kind of change an entry describes.
+KINDS = {
+    "shutdown": "stops working",  # a model, endpoint or API version is switched off
+    "removal": "was removed",  # an SDK release removed or renamed it
+    "end-of-support": "loses support",  # the SDK gets no more fixes, security ones included
+    "deprecation": "is deprecated",  # announced, with no removal date yet
+}
+
+
+@dataclass(frozen=True)
+class Deprecation:
+    """One entry in the knowledge base. Every entry cites the page it comes from."""
+
+    id: str
+    provider: str
+    title: str
+    kind: str  # a key of KINDS
+    source: str  # the provider's own page that announces it
+    replacement: str = ""
+    announced: date | None = None
+    sunset: date | None = None  # when it stops working, was removed or loses support
+    notes: str = ""
+    symbols: dict[str, tuple[str, ...]] = field(default_factory=dict)  # ecosystem|"http"
+    models: tuple[str, ...] = ()  # model IDs, found as string literals in code
+    sdks: tuple[str, ...] = ()  # ecosystems where every use of the provider's SDK counts
+    examples: dict[str, str] = field(default_factory=dict)  # code that must be found
+    safe: dict[str, str] = field(default_factory=dict)  # code that must not be found
+    # The model IDs are also used by other hosts: count them only in files using the provider.
+    shared_ids: bool = False
+
+
+@dataclass
+class KnowledgeBase:
+    entries: list[Deprecation]
+
+    @property
+    def models(self) -> dict[str, list[Deprecation]]:
+        """Model ID -> the entries that retire it."""
+        found: dict[str, list[Deprecation]] = {}
+        for entry in self.entries:
+            for model in entry.models:
+                found.setdefault(model, []).append(entry)
+        return found
+
+
+@dataclass
+class Finding:
+    """A deprecation that affects the scanned code, and every place it does."""
+
+    deprecation: Deprecation
+    sites: list[CallSite] = field(default_factory=list)
+    ecosystems: set[str] = field(default_factory=set)
+
+
+@dataclass
+class CheckReport:
+    scan: ScanReport
+    as_of: date
+    checked: int  # knowledge-base entries checked
+    findings: list[Finding] = field(default_factory=list)

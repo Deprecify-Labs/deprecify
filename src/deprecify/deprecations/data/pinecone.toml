@@ -1,0 +1,40 @@
+# Pinecone SDK changes. Sources: Pinecone's release notes.
+provider = "pinecone"
+
+[[deprecation]]
+id = "pinecone-python-init-removed"
+title = "pinecone.init() was replaced by the Pinecone class in Pinecone's Python SDK v3"
+kind = "removal"
+sunset = 2024-01-16
+replacement = "from pinecone import Pinecone; pc = Pinecone(api_key=...); pc.Index(...)."
+source = "https://github.com/pinecone-io/pinecone-python-client/releases/tag/v3.0.0"
+notes = "pinecone-client 3.0.0 was published to PyPI on 16 January 2024. Since v6.0.0 the package is installed as `pinecone`, not `pinecone-client`."
+symbols.pypi = ["pinecone.init"]
+examples.pypi = '''
+import pinecone
+pinecone.init(api_key="key", environment="us-west1-gcp")
+'''
+safe.pypi = '''
+from pinecone import Pinecone
+pc = Pinecone(api_key="key")
+pc.Index("docs")
+'''
+
+[[deprecation]]
+id = "pinecone-node-legacy-client"
+title = "PineconeClient is the legacy Pinecone Node.js client"
+kind = "deprecation"
+announced = 2023-09-07
+replacement = "The Pinecone export: import { Pinecone } from \"@pinecone-database/pinecone\"."
+source = "https://github.com/pinecone-io/pinecone-ts-client/releases/tag/v1.0.0"
+notes = "Pinecone said PineconeClient \"will be removed in a future release\" when v1.0.0 shipped on 7 September 2023."
+symbols.npm = ["@pinecone-database/pinecone.PineconeClient"]
+examples.npm = '''
+import { PineconeClient } from "@pinecone-database/pinecone";
+const client = new PineconeClient();
+await client.init({ apiKey: "key", environment: "env" });
+'''
+safe.npm = '''
+import { Pinecone } from "@pinecone-database/pinecone";
+const pc = new Pinecone({ apiKey: "key" });
+'''

@@ -1,0 +1,40 @@
+# huggingface_hub 1.0 removals. Source: the huggingface_hub v1 migration guide.
+provider = "huggingface"
+
+[[deprecation]]
+id = "huggingface-hub-v1-removals"
+title = "huggingface_hub 1.0 removed Repository, the Keras 2 and TensorFlow helpers and other APIs"
+kind = "removal"
+sunset = 2025-10-27
+replacement = "HfApi methods (snapshot_download, upload_folder, create_commit) instead of Repository; update_repo_settings instead of update_repo_visibility; set_client_factory instead of configure_http_backend."
+source = "https://huggingface.co/docs/huggingface_hub/concepts/migration"
+notes = "huggingface_hub 1.0.0 was published to PyPI on 27 October 2025."
+symbols.pypi = [
+  "huggingface_hub.Repository", "huggingface_hub**.update_repo_visibility",
+  "huggingface_hub**.get_token_permission", "huggingface_hub**.configure_http_backend",
+  "huggingface_hub.KerasModelHubMixin", "huggingface_hub.save_pretrained_keras",
+  "huggingface_hub.from_pretrained_keras", "huggingface_hub.push_to_hub_keras",
+  "huggingface_hub**.split_tf_state_dict_into_shards", "huggingface_hub**.get_tf_storage_size",
+  "huggingface_hub.constants.hf_cache_home",
+]
+examples.pypi = '''
+from huggingface_hub import HfApi, Repository
+repo = Repository(local_dir="model", clone_from="user/model")
+HfApi().update_repo_visibility("user/model", private=True)
+'''
+safe.pypi = '''
+from huggingface_hub import HfApi
+HfApi().update_repo_settings("user/model", private=True)
+'''
+
+[[deprecation]]
+id = "huggingface-inference-api-class"
+title = "huggingface_hub's InferenceApi class is replaced by InferenceClient"
+kind = "deprecation"
+replacement = "huggingface_hub.InferenceClient."
+source = "https://huggingface.co/docs/huggingface_hub/concepts/migration"
+symbols.pypi = ["huggingface_hub.InferenceApi", "huggingface_hub.inference_api"]
+examples.pypi = '''
+from huggingface_hub import InferenceApi
+InferenceApi(repo_id="gpt2")
+'''

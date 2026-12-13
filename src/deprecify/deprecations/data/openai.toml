@@ -1,0 +1,282 @@
+# OpenAI: SDK removals and API shutdowns. Model retirements are in openai-models.toml.
+# Sources: https://developers.openai.com/api/docs/deprecations and the SDK migration guides.
+provider = "openai"
+
+[[deprecation]]
+id = "openai-python-v1-module-api"
+title = "Module-level API classes such as openai.ChatCompletion were removed in openai 1.0"
+kind = "removal"
+sunset = 2023-11-06
+replacement = "Create a client and call its resources: client = OpenAI(); client.chat.completions.create(...)."
+source = "https://github.com/openai/openai-python/discussions/742"
+notes = "openai 1.0.0 was published to PyPI on 6 November 2023. These names fail with openai 1.0 and later."
+symbols.pypi = [
+  "openai.ChatCompletion", "openai.Completion", "openai.Edit", "openai.Embedding",
+  "openai.File", "openai.FineTune", "openai.FineTuningJob", "openai.Image",
+  "openai.Moderation", "openai.Model", "openai.Audio", "openai.Customer",
+  "openai.Deployment", "openai.Engine", "openai.ErrorObject", "openai.InvalidRequestError",
+  "openai.api_base", "openai.api_key_path", "openai.api_resources", "openai.embeddings_utils",
+]
+examples.pypi = '''
+import openai
+openai.ChatCompletion.create(model="gpt-4o", messages=[])
+'''
+safe.pypi = '''
+from openai import OpenAI
+client = OpenAI()
+client.chat.completions.create(model="gpt-4o", messages=[])
+'''
+
+[[deprecation]]
+id = "openai-node-v4-configuration-api"
+title = "Configuration and OpenAIApi were removed in version 4 of the openai Node SDK"
+kind = "removal"
+sunset = 2023-08-16
+replacement = 'import OpenAI from "openai"; const client = new OpenAI(); client.chat.completions.create(...).'
+source = "https://github.com/openai/openai-node/discussions/217"
+notes = "openai 4.0.0 was published to npm on 16 August 2023."
+symbols.npm = ["openai.Configuration", "openai.OpenAIApi"]
+examples.npm = '''
+import { Configuration, OpenAIApi } from "openai";
+const api = new OpenAIApi(new Configuration({ apiKey: "key" }));
+api.createChatCompletion({ model: "gpt-4o", messages: [] });
+'''
+safe.npm = '''
+import OpenAI from "openai";
+const client = new OpenAI();
+client.chat.completions.create({ model: "gpt-4o", messages: [] });
+'''
+
+[[deprecation]]
+id = "openai-assistants-api"
+title = "The Assistants API shuts down"
+kind = "shutdown"
+announced = 2025-08-26
+sunset = 2026-08-26
+replacement = "The Responses API and the Conversations API."
+source = "https://developers.openai.com/api/docs/deprecations"
+symbols.pypi = ["openai.*.beta.assistants", "openai.*.beta.threads"]
+symbols.npm = ["openai**.beta.assistants", "openai**.beta.threads"]
+symbols.maven = ["com.openai**.beta().assistants", "com.openai**.beta().threads"]
+symbols.http = ["https://api.openai.com/v1/assistants", "https://api.openai.com/v1/threads"]
+examples.pypi = '''
+from openai import OpenAI
+client = OpenAI()
+client.beta.assistants.create(model="gpt-4o")
+'''
+examples.npm = '''
+import OpenAI from "openai";
+const client = new OpenAI();
+await client.beta.threads.create();
+'''
+examples.maven = '''
+import com.openai.client.OpenAIClient;
+
+class Example {
+    void run(OpenAIClient client) {
+        client.beta().assistants().list();
+    }
+}
+'''
+safe.pypi = '''
+from openai import OpenAI
+client = OpenAI()
+client.responses.create(model="gpt-4o", input="Hello")
+'''
+
+[[deprecation]]
+id = "openai-realtime-beta"
+title = "The Realtime API beta (OpenAI-Beta: realtime=v1) shuts down"
+kind = "shutdown"
+announced = 2025-09-15
+sunset = 2026-05-12
+replacement = "The generally available Realtime API (client.realtime). See OpenAI's beta-to-GA migration guide."
+source = "https://developers.openai.com/api/docs/deprecations"
+symbols.pypi = ["openai.*.beta.realtime"]
+symbols.npm = ["openai**.beta.realtime", "openai/beta/realtime"]
+examples.pypi = '''
+from openai import AsyncOpenAI
+client = AsyncOpenAI()
+client.beta.realtime.connect(model="gpt-realtime")
+'''
+examples.npm = '''
+import { OpenAIRealtimeWS } from "openai/beta/realtime/ws";
+const rt = new OpenAIRealtimeWS({ model: "gpt-realtime" });
+'''
+
+[[deprecation]]
+id = "openai-self-serve-fine-tuning"
+title = "The self-serve fine-tuning API moves to restricted access"
+kind = "shutdown"
+announced = 2026-05-07
+sunset = 2026-12-15
+replacement = "Existing fine-tuned models stay listed in GET /v1/models. See OpenAI's fine-tuning timeline."
+source = "https://developers.openai.com/api/docs/deprecations"
+notes = "Since 7 May 2026 organisations that never ran a job can't start one; since 2 July 2026 neither can organisations with no fine-tuned inference in 60 days."
+symbols.pypi = ["openai.*.fine_tuning"]
+symbols.npm = ["openai**.fineTuning"]
+symbols.maven = ["com.openai**.fineTuning()"]
+symbols.http = ["https://api.openai.com/v1/fine_tuning"]
+examples.pypi = '''
+from openai import OpenAI
+OpenAI().fine_tuning.jobs.create(model="gpt-4o-mini", training_file="file-1")
+'''
+examples.npm = '''
+import OpenAI from "openai";
+new OpenAI().fineTuning.jobs.list();
+'''
+examples.maven = '''
+import com.openai.client.OpenAIClient;
+
+class Example {
+    void run(OpenAIClient client) {
+        client.fineTuning().jobs().list();
+    }
+}
+'''
+
+[[deprecation]]
+id = "openai-audio-translations"
+title = "The audio translations endpoint (/v1/audio/translations) shuts down"
+kind = "shutdown"
+announced = 2026-08-26
+sunset = 2027-02-26
+replacement = "/v1/realtime/translations."
+source = "https://developers.openai.com/api/docs/deprecations"
+symbols.pypi = ["openai.*.audio.translations"]
+symbols.npm = ["openai**.audio.translations"]
+symbols.maven = ["com.openai**.audio().translations()"]
+symbols.http = ["https://api.openai.com/v1/audio/translations"]
+examples.pypi = '''
+from openai import OpenAI
+client = OpenAI()
+client.audio.translations.create(model="whisper-1", file=open("a.mp3", "rb"))
+'''
+examples.npm = '''
+import OpenAI from "openai";
+const client = new OpenAI();
+client.audio.translations.create({ model: "whisper-1", file: f });
+'''
+examples.maven = '''
+import com.openai.client.OpenAIClient;
+
+class Example {
+    void run(OpenAIClient client) {
+        client.audio().translations().create(null);
+    }
+}
+'''
+safe.pypi = '''
+from openai import OpenAI
+OpenAI().audio.transcriptions.create(model="gpt-transcribe", file=open("a.mp3", "rb"))
+'''
+
+[[deprecation]]
+id = "openai-videos-api-sora"
+title = "The Videos API and the Sora 2 models shut down"
+kind = "shutdown"
+announced = 2026-03-24
+sunset = 2026-09-24
+replacement = "None: OpenAI lists no one-to-one replacement."
+source = "https://developers.openai.com/api/docs/deprecations"
+symbols.pypi = ["openai.*.videos"]
+symbols.npm = ["openai**.videos"]
+symbols.http = ["https://api.openai.com/v1/videos"]
+models = ["sora-2", "sora-2-pro", "sora-2-2025-10-06", "sora-2-2025-12-08", "sora-2-pro-2025-10-06"]
+examples.pypi = '''
+from openai import OpenAI
+OpenAI().videos.create(model="sora-2", prompt="A cat")
+'''
+examples.npm = '''
+import OpenAI from "openai";
+new OpenAI().videos.create({ model: "sora-2", prompt: "A cat" });
+'''
+
+[[deprecation]]
+id = "openai-prompts-and-evals-api"
+title = "The Prompts API (/v1/prompts) and the Evals API shut down"
+kind = "shutdown"
+announced = 2026-06-03
+sunset = 2026-11-30
+replacement = "Keep prompts in code. For evals, OpenAI points to Promptfoo and fine-tuning."
+source = "https://developers.openai.com/api/docs/deprecations"
+symbols.pypi = ["openai.*.evals"]
+symbols.npm = ["openai**.evals"]
+symbols.http = ["https://api.openai.com/v1/prompts", "https://api.openai.com/v1/evals"]
+examples.pypi = '''
+from openai import OpenAI
+OpenAI().evals.list()
+'''
+examples.npm = '''
+import OpenAI from "openai";
+new OpenAI().evals.list();
+'''
+
+[[deprecation]]
+id = "openai-edits-endpoint"
+title = "The Edits endpoint (/v1/edits) shut down"
+kind = "shutdown"
+announced = 2023-07-06
+sunset = 2024-01-04
+replacement = "The Chat Completions API (/v1/chat/completions)."
+source = "https://developers.openai.com/api/docs/deprecations"
+symbols.pypi = ["openai.*.edits", "openai.Edit"]
+symbols.npm = ["openai**.edits", "openai.OpenAIApi().createEdit"]
+symbols.http = ["https://api.openai.com/v1/edits"]
+models = ["text-davinci-edit-001", "code-davinci-edit-001"]
+examples.pypi = '''
+from openai import OpenAI
+OpenAI().edits.create(model="text-davinci-edit-001", input="x", instruction="y")
+'''
+examples.npm = '''
+import OpenAI from "openai";
+new OpenAI().edits.create({ model: "text-davinci-edit-001", input: "x", instruction: "y" });
+'''
+
+[[deprecation]]
+id = "openai-fine-tunes-endpoint"
+title = "The legacy Fine-tunes endpoint (/v1/fine-tunes) shut down"
+kind = "shutdown"
+announced = 2023-08-22
+sunset = 2024-01-04
+replacement = "The fine-tuning jobs API (/v1/fine_tuning/jobs)."
+source = "https://developers.openai.com/api/docs/deprecations"
+symbols.pypi = ["openai.*.fine_tunes", "openai.FineTune"]
+symbols.npm = ["openai**.fineTunes", "openai.OpenAIApi().createFineTune"]
+symbols.http = ["https://api.openai.com/v1/fine-tunes"]
+examples.pypi = '''
+import openai
+openai.FineTune.create(training_file="file-1")
+'''
+examples.npm = '''
+import OpenAI from "openai";
+new OpenAI().fineTunes.list();
+'''
+
+[[deprecation]]
+id = "openai-engines-search-answers-classifications"
+title = "The Engines, Search, Answers and Classifications endpoints shut down"
+kind = "shutdown"
+announced = 2022-06-03
+sunset = 2022-12-03
+replacement = "/v1/models instead of /v1/engines. OpenAI's help-center guides cover Search, Answers and Classifications."
+source = "https://developers.openai.com/api/docs/deprecations"
+symbols.pypi = ["openai.Engine"]
+symbols.npm = [
+  "openai.OpenAIApi().listEngines", "openai.OpenAIApi().retrieveEngine",
+  "openai.OpenAIApi().createAnswer", "openai.OpenAIApi().createClassification",
+  "openai.OpenAIApi().createSearch",
+]
+symbols.http = [
+  "https://api.openai.com/v1/engines", "https://api.openai.com/v1/search",
+  "https://api.openai.com/v1/answers", "https://api.openai.com/v1/classifications",
+]
+examples.pypi = '''
+import requests
+requests.get("https://api.openai.com/v1/engines")
+'''
+examples.npm = '''
+import { Configuration, OpenAIApi } from "openai";
+const api = new OpenAIApi(new Configuration({ apiKey: "key" }));
+api.listEngines();
+'''
