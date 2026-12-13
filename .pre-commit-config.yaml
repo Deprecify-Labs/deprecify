@@ -55,7 +55,12 @@ repos:
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.30.1
     hooks:
-      - id: gitleaks
+      - id: gitleaks # what you're about to commit (staged changes only)
+      - id: gitleaks # every commit in the history; CI runs it with --hook-stage manual
+        alias: gitleaks-history
+        name: Detect hardcoded secrets in the git history
+        entry: gitleaks git --redact --verbose
+        stages: [manual]
 
   # ── Tests, before anything leaves your machine ───────────────────────────────
   - repo: local

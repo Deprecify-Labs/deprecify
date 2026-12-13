@@ -23,7 +23,7 @@ pre-commit install
 - **On commit:** whitespace and line-ending fixes; YAML, TOML and JSON checks; merge-conflict markers, large files and private keys; `uv.lock` in sync with `pyproject.toml`; Ruff lint and format; spelling (codespell); secret scanning (gitleaks).
 - **On push:** the test suite, which takes about a second.
 
-To run every hook on every file: `pre-commit run --all-files`.
+To run every hook on every file: `pre-commit run --all-files`. CI runs exactly that on every pull request, plus `pre-commit run gitleaks-history --hook-stage manual --all-files`, which scans the whole git history for secrets (the commit hook only sees what you're committing).
 
 ## Add a new API
 

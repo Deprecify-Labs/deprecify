@@ -4,23 +4,54 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+# A new push to a pull request cancels its older, still-running checks.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  UV_VERSION: "0.11.26" # same uv as the uv-lock hook in .pre-commit-config.yaml
+
 jobs:
+  # Every pre-commit hook, on every file: whitespace and line endings, YAML/TOML/JSON,
+  # uv.lock in sync, Ruff lint and format, spelling, and a secret scan of the history.
+  pre-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the secret scan reads every commit
+      - uses: astral-sh/setup-uv@v10
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: "3.12"
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit-${{ runner.os }}-${{ hashFiles('.pre-commit-config.yaml') }}
+      - name: Run every commit hook on every file
+        run: uvx pre-commit run --all-files --show-diff-on-failure --color always
+      - name: Scan the whole git history for secrets
+        run: uvx pre-commit run gitleaks-history --hook-stage manual --all-files --color always
+
+  # The test suite on every Python version Deprecify supports. The Python scanner
+  # parses code with the running interpreter's `ast`, so each version can differ.
   test:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.12", "3.13"]
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
         with:
+          version: ${{ env.UV_VERSION }}
           python-version: ${{ matrix.python-version }}
       - run: uv sync --locked
-      - run: uv run ruff check .
-      - run: uv run ruff format --check .
       - run: uv run pytest -q
