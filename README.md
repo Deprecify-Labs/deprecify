@@ -40,7 +40,7 @@ API changes ──► detect breaking change ──► find affected call sites 
 
 ## 🗺️ Roadmap
 
-- [ ] **v0.1** Scanner: find API and SDK calls in Python repos
+- [x] **v0.1** Scanner: find API and SDK calls in Python repos
 - [ ] **v0.2** Spec diff: detect breaking changes between two OpenAPI versions
 - [ ] **v0.3** First verified migration recipes and the `deprecify migrate` command
 - [ ] **v0.4** GitHub Action and AI coding assistant integration
@@ -49,12 +49,14 @@ API changes ──► detect breaking change ──► find affected call sites 
 
 ## 🚀 Quick start
 
-Coming with v0.1:
+Install from GitHub (a PyPI release is coming):
 
 ```bash
-uv tool install deprecify
+uv tool install git+https://github.com/Deprecify-Labs/deprecify
 deprecify scan .
 ```
+
+`deprecify scan` lists which API SDKs your Python code uses, the versions you declare, and every place you call them. Add `--json` for machine-readable output.
 
 ## 🤝 Contributing
 

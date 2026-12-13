@@ -1,0 +1,16 @@
+name: 🔌 Support a new API
+description: Ask Deprecify to recognise an API SDK, or report a breaking change that hit you
+labels: [api-request]
+body:
+  - type: input
+    id: api
+    attributes:
+      label: API / SDK
+      description: e.g. "stripe (PyPI: stripe)"
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Breaking change (optional)
+      description: What changed, a link to the changelog, and how it broke your code.
