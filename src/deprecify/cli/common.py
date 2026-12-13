@@ -22,6 +22,7 @@ class Format(StrEnum):
     json = "json"
     markdown = "markdown"
     sarif = "sarif"
+    html = "html"
 
 
 Output = Annotated[

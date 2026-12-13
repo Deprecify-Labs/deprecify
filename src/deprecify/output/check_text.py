@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from deprecify.deprecations import BUCKETS, CheckReport, bucket
-from deprecify.output.labels import ICON, deadline, files_line, plural
+from deprecify.output.labels import ICON, deadline, files_line, pinned_lines, plural
 
 
 def summary(report: CheckReport) -> str:
@@ -31,6 +31,7 @@ def render(report: CheckReport, show_sites: int = 5) -> str:
             entry = finding.deprecation
             lines.append(f"  {ICON[name]} {entry.title}")
             lines.append(f"    {entry.provider} · {deadline(entry, report.as_of)}")
+            lines += [f"    {line}" for line in pinned_lines(finding)]
             if entry.replacement:
                 lines.append(f"    Replace with: {entry.replacement}")
             lines.append(f"    Source: {entry.source}")

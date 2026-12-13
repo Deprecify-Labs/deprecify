@@ -34,7 +34,7 @@ It is *"which lines of **my** code will break, when, and what's the tested fix?"
 
 <br />
 
-**v0.2 in development** · Python, JavaScript/TypeScript and Java · 108 API providers · 151 tracked deprecations, every one sourced · 16 manifest and lockfile formats · raw HTTP detection · 99% precision on 38 open-source repos · 292 tests · Python 3.12+
+**v0.2 in development** · Python, JavaScript/TypeScript and Java · 108 API providers · 151 tracked deprecations, every one sourced · 16 manifest and lockfile formats · raw HTTP detection · 99% precision on 38 open-source repos · 307 tests · Python 3.12+
 
 </div>
 
@@ -84,7 +84,10 @@ anyone sees it.
 | 🧩 | Find SDK calls, raw HTTP calls, declared and locked versions | `deprecify scan` | ✅ **Built** (v0.1, improved in v0.2) |
 | 🌐 | Python, JavaScript/TypeScript and Java code, PyPI, npm and Maven/Gradle manifests | `deprecify scan` | ✅ **Built** (v0.2) |
 | 📚 | Match calls, endpoints and model IDs against 151 sourced deprecations | `deprecify check` | ✅ **Built** (v0.3 in development) |
-| 📄 | Text, JSON, Markdown and SARIF reports; `--fail-on` exit codes for CI | `deprecify check -f sarif` | ✅ **Built** (v0.3 in development) |
+| 📄 | Text, JSON, Markdown, SARIF and self-contained HTML reports; `--fail-on` exit codes for CI | `deprecify check -f html -o report.html` | ✅ **Built** (v0.3 in development) |
+| 🔢 | Say whether a removal breaks your pinned version now or on upgrade | `deprecify check` | ✅ **Built** (v0.3 in development) |
+| ⚙️ | Find retired model IDs in `.env`, YAML, TOML, INI and properties files | `deprecify check` | ✅ **Built** (v0.3 in development) |
+| 👀 | Watch providers' deprecation pages weekly and open a pull request with what's new | scheduled workflow | ✅ **Built** (v0.3 in development) |
 | 🗂️ | List the 108 supported providers, their SDKs, hosts and changelogs | `deprecify apis` | ✅ **Built** (v0.3 in development) |
 | 🔍 | Classify breaking changes between two OpenAPI specs | `deprecify diff` | 🔨 Planned (v0.4) |
 | 🛠️ | Rewrite affected calls: recipes first, LLM only as a fallback | `deprecify migrate` | 🔨 Planned (v0.5) |
@@ -530,6 +533,13 @@ How an entry finds code:
 | `symbols.http` | Raw HTTP calls whose URL starts with the endpoint, in any language | `"https://api.openai.com/v1/assistants"` |
 | `models` | Quoted model IDs in code, with or without the provider's own prefix (`"openai/gpt-4o"`, `"openai:gpt-4o"`, `"models/gemini-2.0-flash"`). Bedrock and Vertex IDs are left out: they retire on their own schedules. | `["gpt-4-32k", "gpt-4-32k-0613"]` |
 | `sdks` | Every use of the provider's SDK in that ecosystem, or the manifest line that declares it | `["npm"]` for `aws-sdk` (v2) |
+| `removed_in` | The SDK version that removed it. With the version your lockfile or an exact pin sets, the finding says whether your code fails now or when you upgrade | `removed_in.pypi = "1.0.0"` |
+| `versions` | The SDK versions the entry is about. When the pinned version is outside them, the entry is skipped | `versions.pypi = ">=0.27, <1.0"` |
+
+Model IDs are also looked for in configuration files: `.env`, YAML, TOML, INI,
+`.cfg`, `.conf` and `.properties`. Comment lines and trailing comments, lockfiles,
+recorded HTTP traffic (`cassettes`, `snapshots`), issue templates and files over
+256 KB are skipped. JSON is skipped too: in repositories it is mostly data.
 
 Deadlines are judged on `--as-of` (default: today) and grouped as **overdue**,
 **within 30 days**, **within 90 days**, **later** or **no date set**.
@@ -611,7 +621,7 @@ sequenceDiagram
 |---|---|---|
 | Language | Python 3.12+. Scans Python, JavaScript/TypeScript and Java | Kotlin, Go, C# and Ruby (after 31 January) |
 | CLI | [Typer](https://typer.tiangolo.com/): `scan`, `check`, `apis`, `deprecations` | `diff`, `migrate`, `mcp`, `agent-check` commands (3–9) |
-| Knowledge base | TOML read with the standard library's `tomllib`; 151 entries, each with a source and tested examples | Changelog watchers that propose updates (2), provider-submitted entries (9) |
+| Knowledge base | TOML read with the standard library's `tomllib`; 151 entries, each with a source and tested examples. A weekly workflow watches 45 providers' deprecation pages and opens a pull request with new dates, model IDs and API paths | Provider-submitted entries (9) |
 | Code analysis | Standard-library `ast` for Python; [tree-sitter](https://tree-sitter.github.io/) with the JavaScript, TypeScript and Java grammars | [LibCST](https://github.com/Instagram/LibCST) for Python rewrites (5), tree-sitter based rewrites for JS/TS and Java (8) |
 | Manifests | `tomllib`, `json`, `configparser`, `xml.etree`, `ast` and a PEP 508 parser: 16 formats across PyPI, npm and Maven/Gradle, including 7 lockfiles | More ecosystems after 31 January |
 | API specs | none | OpenAPI 3.0 / 3.1 parsing and diff (3) |
@@ -733,7 +743,7 @@ deprecify check . --fail-on soon --format sarif --output deprecify.sarif
 
 | Option | Commands | What it does |
 |---|---|---|
-| `--format`, `-f` | all | `text` (default), `json`, `markdown`; `sarif` for `check` |
+| `--format`, `-f` | all | `text` (default), `json`, `markdown`; `html` for `scan` and `check`; `sarif` for `check` |
 | `--json` | `scan`, `check` | Same as `--format json` |
 | `--output`, `-o FILE` | all | Write the report to a file instead of printing it |
 | `--all` | `scan`, `check` | Show every place instead of the first five |
@@ -863,11 +873,13 @@ intervals, every reviewed row and the per-repository results:
 `uv run python benchmarks/run.py --workdir ~/deprecify-bench`.
 
 `deprecify check` on the same 38 repositories (as of 13 December 2026) found
-**344 deprecations affecting 24 of them**, at 11,238 places, in 62 seconds in all.
+**347 deprecations affecting 24 of them**, at 11,255 places, in about a minute in all.
 In a random sample of 40 places, **39 were real uses** of a retired model or a
 deprecated API. The other was a model name inside a Python docstring. Three of the 39 are in
 Azure OpenAI configuration, where Azure's own retirement dates apply rather than
-OpenAI's. Details are in [benchmarks/RESULTS.md](benchmarks/RESULTS.md#deprecify-check-on-the-corpus).
+OpenAI's. In configuration files it found 17 places, all real settings, such as
+`langchain4j.open-ai.chat-model.model-name=gpt-4o-mini` and `MEM0_DEFAULT_LLM_MODEL=gpt-5-mini`.
+Details are in [benchmarks/RESULTS.md](benchmarks/RESULTS.md#deprecify-check-on-the-corpus).
 
 ---
 
@@ -890,8 +902,8 @@ and added JavaScript/TypeScript and Java. What's left:
 | **Newest Python syntax** | Python files are parsed by the Python running Deprecify, so Python 3.14 syntax (`except A, B:`) needs Deprecify on Python 3.14. Such files are listed as errors. |
 | **Generated and bundled code** | `.d.ts`, `*.min.js`, files over 2 MB and build folders (`dist`, `build`, `target`, `.next`, `node_modules`) are skipped. |
 | **Three languages** | Kotlin files aren't scanned (their Gradle manifests are read). Go, C# and Ruby come after 31 January. |
-| **`check` doesn't read versions yet** | An entry matches the code, not the version you've installed: `openai.ChatCompletion` is reported even if you pin `openai<1.0` on purpose. |
-| **Model IDs only as string literals in code** | IDs in `.env`, YAML or JSON config files, or built at runtime, aren't found. Text that merely mentions a model inside a string or docstring is. |
+| **Versions need a lockfile or an exact pin** | `check` reads the version from a lockfile or `==1.2.3`-style pin. A range such as `openai>=1.0` doesn't say which version runs, so the finding doesn't claim one. API versions (Stripe, Google Ads) aren't tracked yet. |
+| **Model IDs in code strings and settings files** | IDs built at runtime, or kept in JSON, aren't found. Text that merely mentions a model inside a string or docstring is. |
 | **One schedule per model ID** | A model ID is matched to its maker's API. Azure OpenAI deployments, and the same open model on another host, retire on their own dates. |
 | **`-latest` aliases are skipped** | Mistral's `-latest` aliases move to newer models, so only fixed IDs are reported. Cohere's bare `command` ID is skipped too, because the word is common in code. |
 | **The knowledge base is curated** | 151 entries from 19 providers, checked by hand on 13 December 2026. A provider notice that isn't in it isn't reported; `--kb` adds your own. |
@@ -956,11 +968,16 @@ tests/
   test_scan_and_cli.py        End-to-end scans (including a mixed-language repo), CLI, JSON
   test_knowledge_base.py      Every entry's examples, safe code and model IDs, run for real
   test_check.py               Matching rules, deadlines, entry validation, check CLI and SARIF
+  test_reports_versions_configs.py  HTML reports, pinned versions, model IDs in config files
+  test_changelog_watch.py     Facts from a page, what counts as news, a full offline run
   test_registry_and_layout.py Registry consistency and the 100-line rule
 .github/
   workflows/ci.yml       Every pre-commit hook, a history secret scan, tests on Python 3.12 and 3.14
   workflows/release.yml  Tag-triggered build and PyPI publish (trusted publishing)
+  workflows/watch-changelogs.yml  Weekly: compare providers' deprecation pages, open a PR
   ISSUE_TEMPLATE/        Bug report and API request forms
+tools/changelog_watch/   Read deprecation pages, keep their facts, report what's new
+watch/facts/             Dates, model IDs and API paths last seen on each page
 benchmarks/
   corpus.toml            38 repositories pinned to exact commits
   run.py, review.py      Fetch, scan and build review sheets (code is parsed, never run)
@@ -982,7 +999,7 @@ uv sync
 uv run pytest
 ```
 
-The suite has 292 tests: the scanners, the manifests, every knowledge-base entry
+The suite has 307 tests: the scanners, the manifests, every knowledge-base entry
 run against real code, the CLI and its formats, and a check that no Python module
 in `src/` grows past 100 lines.
 

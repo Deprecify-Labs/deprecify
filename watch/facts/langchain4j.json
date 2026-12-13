@@ -1,0 +1,10 @@
+{
+ "url": "https://github.com/langchain4j/langchain4j/releases",
+ "facts": [
+  "id:agentic-a2a",
+  "id:com.squareup.okhttp3",
+  "id:httpcore5-h2",
+  "id:langchain4j-test",
+  "id:org.apache.httpcomponents.core5"
+ ]
+}

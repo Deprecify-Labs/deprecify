@@ -8,6 +8,7 @@ kind = "removal"
 sunset = 2024-01-16
 replacement = "from pinecone import Pinecone; pc = Pinecone(api_key=...); pc.Index(...)."
 source = "https://github.com/pinecone-io/pinecone-python-client/releases/tag/v3.0.0"
+removed_in.pypi = "3.0.0"
 notes = "pinecone-client 3.0.0 was published to PyPI on 16 January 2024. Since v6.0.0 the package is installed as `pinecone`, not `pinecone-client`."
 symbols.pypi = ["pinecone.init"]
 examples.pypi = '''

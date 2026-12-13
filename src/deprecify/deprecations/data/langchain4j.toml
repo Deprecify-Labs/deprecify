@@ -8,6 +8,7 @@ kind = "removal"
 sunset = 2025-05-02
 replacement = "ChatModel and StreamingChatModel (dev.langchain4j.model.chat)."
 source = "https://github.com/langchain4j/langchain4j/releases/tag/1.0.0-rc1"
+removed_in.maven = "1.0.0-beta4"
 notes = "Renamed in 1.0.0-rc1 and 1.0.0-beta4, published to Maven Central on 2 May 2025."
 symbols.maven = [
   "dev.langchain4j.model.chat.ChatLanguageModel",

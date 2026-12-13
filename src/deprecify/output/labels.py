@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
-from deprecify.deprecations import Deprecation, when
+from deprecify.deprecations import Deprecation, Finding, when
 from deprecify.deprecations.deadlines import DAYS_30, DAYS_90, LATER, NO_DATE, OVERDUE
+from deprecify.deprecations.versions import status
 from deprecify.known_apis import MAVEN, NPM, PYPI
 from deprecify.models import Dependency
 
@@ -40,6 +41,16 @@ def deadline(entry: Deprecation, as_of) -> str:
     return f"{KIND[entry.kind]} {when(entry, as_of)}"
 
 
+def pinned_lines(finding: Finding) -> list[str]:
+    """ "Your version: openai 0.28.1 (uv.lock): works with the version you pin, and breaks..."."""
+    lines = []
+    for ecosystem, (package, version, source) in sorted(finding.pinned.items()):
+        text = f"Your version: {package} {version} ({source})"
+        removed = finding.deprecation.removed_in.get(ecosystem)
+        lines.append(f"{text}: {status(removed, version)}" if removed else text)
+    return lines
+
+
 def files_line(files: int, languages: dict[str, int]) -> str:
     text = plural(files, "file")
     if languages:
@@ -47,4 +58,7 @@ def files_line(files: int, languages: dict[str, int]) -> str:
     return text
 
 
-__all__ = ["EMOJI", "ICON", "KIND", "LANGUAGE", "deadline", "files_line", "plural", "requirement"]
+__all__ = [
+    "EMOJI", "ICON", "KIND", "LANGUAGE", "deadline", "files_line", "pinned_lines", "plural",
+    "requirement",
+]  # fmt: skip

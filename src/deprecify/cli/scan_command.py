@@ -21,13 +21,13 @@ from deprecify.cli.common import (
     fmt,
     keep,
 )
-from deprecify.output import scan_text
+from deprecify.output import scan_html, scan_text
 from deprecify.scanner import scan as run_scan
 
 
 def scan(
     path: Annotated[Path, typer.Argument(help="Repository to scan.")] = Path("."),
-    output_format: Annotated[Format, fmt("text, json or markdown")] = Format.text,
+    output_format: Annotated[Format, fmt("text, json, markdown or html")] = Format.text,
     as_json: Annotated[bool, typer.Option("--json", help="Same as --format json.")] = False,
     output: Output = None,
     show_all: ShowAll = False,
@@ -49,6 +49,8 @@ def scan(
         emit(json.dumps(report.to_dict(), indent=2) + "\n", output)
     elif chosen == Format.markdown:
         emit(scan_text.render_markdown(report), output)
+    elif chosen == Format.html:
+        emit(scan_html.render(report), output)
     else:
         emit(scan_text.render(report, show_sites=10**9 if show_all else 5), output)
     if report.errors and chosen == Format.text and output is None:

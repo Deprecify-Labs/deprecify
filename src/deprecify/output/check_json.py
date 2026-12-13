@@ -6,6 +6,7 @@ import json
 from dataclasses import asdict
 
 from deprecify.deprecations import BUCKETS, CheckReport, bucket, days_left
+from deprecify.deprecations.versions import status
 
 
 def to_dict(report: CheckReport) -> dict:
@@ -26,6 +27,18 @@ def to_dict(report: CheckReport) -> dict:
                 "source": entry.source,
                 "notes": entry.notes,
                 "ecosystems": sorted(finding.ecosystems),
+                "removed_in": entry.removed_in,
+                "pinned": {
+                    eco: {
+                        "package": package,
+                        "version": version,
+                        "source": source,
+                        "status": status(entry.removed_in[eco], version)
+                        if eco in entry.removed_in
+                        else None,
+                    }
+                    for eco, (package, version, source) in sorted(finding.pinned.items())
+                },
                 "sites": [asdict(site) for site in finding.sites],
             }
         )

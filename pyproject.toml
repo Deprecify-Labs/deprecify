@@ -54,5 +54,10 @@ target-version = "py312"
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM"]
 
+[tool.codespell]
+# "nd" as in 2nd: the ordinal suffixes in tools/changelog_watch/facts.py
+ignore-words-list = "nd"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."] # so tests can import tools/

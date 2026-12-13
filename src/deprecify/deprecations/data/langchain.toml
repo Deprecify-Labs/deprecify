@@ -9,6 +9,7 @@ kind = "removal"
 sunset = 2025-10-17
 replacement = "pip install langchain-classic and import from langchain_classic, or move to langchain.agents.create_agent and the provider packages (langchain-openai and others)."
 source = "https://docs.langchain.com/oss/python/migrate/langchain-v1"
+removed_in.pypi = "1.0.0"
 notes = "langchain 1.0.0 was published to PyPI on 17 October 2025. In 1.0, `langchain` keeps agents, messages, tools, chat_models (init_chat_model) and embeddings (init_embeddings)."
 symbols.pypi = [
   "langchain.chains", "langchain.retrievers", "langchain.indexes", "langchain.hub",
@@ -38,6 +39,7 @@ kind = "removal"
 sunset = 2025-10-18
 replacement = "npm install @langchain/classic and import from @langchain/classic/chains, or move to createAgent from langchain."
 source = "https://docs.langchain.com/oss/javascript/migrate/langchain-v1"
+removed_in.npm = "1.0.1"
 notes = "The first stable 1.x release, langchain 1.0.1, was published to npm on 18 October 2025. LangChain.js 1.0 also needs Node.js 22 or later."
 symbols.npm = ["langchain/chains", "langchain/indexes", "langchain/output_parsers.OutputFixingParser"]
 examples.npm = '''

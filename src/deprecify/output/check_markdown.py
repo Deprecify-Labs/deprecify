@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from deprecify.deprecations import CheckReport, bucket
 from deprecify.output.check_text import summary
-from deprecify.output.labels import EMOJI, deadline, files_line, plural
+from deprecify.output.labels import EMOJI, deadline, files_line, pinned_lines, plural
 
 
 def render(report: CheckReport, show_sites: int = 20) -> str:
@@ -30,6 +30,7 @@ def render(report: CheckReport, show_sites: int = 20) -> str:
         if entry.replacement:
             lines.append(f"**Replace with:** {entry.replacement}  ")
         lines.append(f"**Source:** <{entry.source}>")
+        lines += [f"  \n{line}" for line in pinned_lines(finding)]
         if entry.notes:
             lines += ["", entry.notes]
         lines.append("")
