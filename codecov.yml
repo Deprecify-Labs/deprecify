@@ -1,0 +1,14 @@
+# Codecov reads this file. Coverage is reported on every pull request, as a comment
+# and as status checks, but never blocks a merge: the required checks are CI's.
+coverage:
+  status:
+    project:
+      default:
+        informational: true
+    patch:
+      default:
+        informational: true
+
+comment:
+  layout: "condensed_header, diff, flags, files"
+  require_changes: false

@@ -44,6 +44,9 @@ jobs:
   # of the range are where parsing differences show up.
   test:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # lets Codecov verify the upload comes from this repository: no token
     strategy:
       fail-fast: false
       matrix:
@@ -54,5 +57,14 @@ jobs:
         with:
           version: ${{ env.UV_VERSION }}
           python-version: ${{ matrix.python-version }}
-      - run: uv sync --locked
-      - run: uv run pytest -q
+      - name: Install the locked dependencies
+        run: uv sync --locked
+      - name: Run the test suite, measuring coverage
+        run: uv run pytest -q --cov --cov-report=xml --cov-report=term
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v7
+        with:
+          use_oidc: true
+          files: coverage.xml
+          flags: python-${{ matrix.python-version }}
+          fail_ci_if_error: false # a Codecov outage shouldn't fail the tests

@@ -15,6 +15,7 @@ It is *"which lines of **my** code will break, when, and what's the tested fix?"
 <br />
 
 [![CI](https://img.shields.io/github/actions/workflow/status/Deprecify-Labs/deprecify/ci.yml?branch=main&label=CI&logo=githubactions&style=flat-square)](https://github.com/Deprecify-Labs/deprecify/actions/workflows/ci.yml)
+[![Coverage](https://codecov.io/gh/Deprecify-Labs/deprecify/graph/badge.svg)](https://codecov.io/gh/Deprecify-Labs/deprecify)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue?style=flat-square)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.12%20%7C%203.13%20%7C%203.14-3776AB?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
 [![Status](https://img.shields.io/badge/status-pre--alpha-orange?style=flat-square)](ROADMAP.md)
@@ -163,29 +164,14 @@ propose updates come later in Phase 2.
 
 ### The migration lifecycle
 
-How a breaking change becomes a merged fix once the pipeline is complete:
+Once the pipeline is complete, a breaking change becomes a merged fix in five steps:
 
-```mermaid
-flowchart TB
-    A["API ships a change<br/><small>SDK major, removed endpoint, retired model</small>"] --> B["Detect<br/><small>knowledge base or spec diff</small>"]
-    B --> C["Locate<br/><small>scanner finds affected call sites</small>"]
-    C --> D{"Recipe exists?"}
-    D -->|"yes"| E["Deterministic rewrite<br/><small>LibCST, keeps formatting</small>"]
-    D -->|"no, and LLM allowed"| F["LLM proposes a patch<br/><small>opt-in, your own key</small>"]
-    D -->|"no"| R["Report only<br/><small>file, line, deadline, docs link</small>"]
-    E --> G["Verify<br/><small>tests before and after, mock of new API</small>"]
-    F --> G
-    G -->|"pass"| H["Open pull request<br/><small>plain-English why + changelog link</small>"]
-    G -->|"fail"| R
-    H --> I["Human reviews and merges"]
-
-    classDef built fill:#d1fae5,stroke:#047857,stroke-width:2px,color:#064e3b
-    classDef planned fill:#f3f4f6,stroke:#9ca3af,stroke-dasharray:5 5,color:#374151
-    classDef human fill:#fde68a,stroke:#b45309,stroke-width:2px,color:#451a03
-    class B,C,R built
-    class A,D,E,F,G,H planned
-    class I human
-```
+1. **Detect** the change, from the knowledge base or a spec diff. *(Knowledge base: built.)*
+2. **Locate** every affected call site, endpoint and model ID in your code. *(Built.)*
+3. **Fix** it with a tested recipe, or an opt-in LLM patch using your own key. *(Planned.)*
+4. **Verify** the fix against your tests and a mock of the new API. *(Planned.)*
+5. **Open a pull request** that a person reviews and merges. Without a verified fix,
+   Deprecify reports the file, line, deadline and source instead. *(Reporting: built.)*
 
 ### Design principles
 
@@ -207,7 +193,10 @@ This section documents the code that exists today: about 5,600 lines in 96
 Python modules, plus about 2,000 lines of knowledge-base data. Every Python module is at most 100 lines,
 which a test enforces, so each file does one job.
 
-### Module map
+### Repo flow
+
+How the code in this repository fits together: a command reads the repository
+through the scanner, matches it against the knowledge base and renders a report.
 
 ```mermaid
 flowchart TB
@@ -257,53 +246,9 @@ Action and any hosted service all speak `ScanReport`.
 
 ### Data model
 
-```mermaid
-classDiagram
-    class ScanReport {
-        +str root
-        +int files_scanned
-        +dict languages
-        +list~ApiUsage~ apis
-        +list~str~ errors
-        +to_dict() dict
-    }
-    class ApiUsage {
-        +str provider
-        +str package
-        +str ecosystem
-        +Optional~Dependency~ declared
-        +Optional~Dependency~ locked
-        +list~CallSite~ call_sites
-    }
-    class Dependency {
-        <<frozen>>
-        +str name
-        +str specifier
-        +str source
-        +bool locked
-        +str ecosystem
-    }
-    class CallSite {
-        <<frozen>>
-        +str file
-        +int line
-        +str symbol
-        +str kind
-    }
-    class KnownApi {
-        <<frozen>>
-        +str provider
-        +str package
-        +str import_name
-        +str ecosystem
-        +tuple aliases
-    }
-    ScanReport "1" *-- "many" ApiUsage : apis
-    ApiUsage "1" o-- "0..1" Dependency : declared
-    ApiUsage "1" o-- "0..1" Dependency : locked
-    ApiUsage "1" *-- "many" CallSite : call_sites
-    ApiUsage ..> KnownApi : one per provider and ecosystem
-```
+`ScanReport` holds one `ApiUsage` per provider and ecosystem. Each `ApiUsage` has
+the `Dependency` a manifest declares, the one a lockfile pins, and its `CallSite`s
+(file, line, symbol, kind). `KnownApi` is the registry entry that matched it.
 
 `CallSite.kind` is `import`, `call`, `reference` (an SDK attribute, constant or
 exception, such as `openai.api_key = ...` or `ChatModel.GPT_4O`) or `http` (a raw
@@ -317,39 +262,15 @@ so raw HTTP calls are found in every language.
 
 ### `deprecify scan`, step by step
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Dev as Developer
-    participant CLI as cli.scan_command
-    participant S as scanner.core.scan
-    participant W as files.walk
-    participant SRC as python / javascript / java
-    participant MF as manifests.read_manifests
-    participant REG as known_apis
-
-    Dev->>CLI: deprecify scan . [--format json] [--all] [--exclude tests]
-    CLI->>S: scan(path, exclude=...)
-    S->>W: walk the tree, pruning SKIP_DIRS and --exclude globs
-    W-->>S: sorted source files and manifests
-    loop every .py, .js/.ts and .java file
-        S->>SRC: parse (ast for Python, tree-sitter otherwise), then visit
-        SRC->>REG: match_import / match_npm_import / match_java, match_url
-        REG-->>SRC: KnownApi or None
-        SRC-->>S: (KnownApi, CallSite) pairs
-    end
-    Note over S,SRC: Python syntax errors and unreadable files go to report.errors.<br/>tree-sitter recovers from errors, so broken JS/Java still gives results
-    S->>MF: read manifests and lockfiles
-    MF-->>S: Dependency list (with ecosystem) and errors
-    S->>REG: match_package(name, ecosystem)
-    Note over S,REG: Lockfile pins attach only to APIs the code uses<br/>or a manifest declares, never to unused transitive packages
-    S-->>CLI: ScanReport, APIs sorted by provider and ecosystem
-    alt --format json or markdown
-        CLI-->>Dev: full JSON report, or a Markdown table
-    else default
-        CLI-->>Dev: text grouped by API, 5 call sites each unless --all
-    end
-```
+1. Walk the repository, skipping `SKIP_DIRS` (`.git`, `node_modules`, `.venv`, build
+   folders) and any `--exclude` globs.
+2. Parse every `.py`, `.js`/`.ts` and `.java` file (Python's `ast`, tree-sitter for the
+   rest) and visit it, matching imports, Java names and URLs against the registry.
+   Unreadable files and Python syntax errors go to `report.errors`; tree-sitter recovers
+   from errors, so broken JavaScript or Java still gives results.
+3. Read manifests and lockfiles and attach declared and locked versions. Lockfile pins
+   attach only to APIs the code uses or a manifest declares.
+4. Print text (five places per API unless `--all`), JSON, Markdown or HTML.
 
 ### How a call site is resolved
 
@@ -365,29 +286,6 @@ they stand for. Function bodies are read after the code around them, the way
 Python looks names up when a function runs, so a client defined below a
 function is still found. A name rebound to something unknown stops counting
 as an SDK object; anything that can't be resolved is skipped, never guessed.
-
-```mermaid
-flowchart TB
-    N["AST node"] --> T{"Node type"}
-    T -->|"Import / ImportFrom"| I["match_import(module)"]
-    I -->|"known SDK"| B["Bind local name to qualified symbol<br/><small>oa to openai, Charge to stripe.Charge</small>"]
-    B --> R1["Record the import as a call site"]
-    I -->|"unknown"| X1["Ignore"]
-    T -->|"Assign, with, walrus,<br/>annotation, self.x ="| A["Resolve the value or type"]
-    A -->|"resolves"| C["Bind target to symbol()<br/><small>client to openai.OpenAI()</small>"]
-    A -->|"unknown"| X3["Hide the name<br/><small>it is no longer an SDK object</small>"]
-    T -->|"Call"| D["_dotted(func)<br/><small>client.chat.completions.create</small>"]
-    D --> E{"Head name bound?"}
-    E -->|"yes"| R2["Record CallSite<br/><small>openai.OpenAI().chat.completions.create</small>"]
-    E -->|"no"| H{"Known API URL<br/>in the arguments?"}
-    H -->|"yes"| R3["Record HTTP call<br/><small>POST https://api.stripe.com/v1/refunds</small>"]
-    H -->|"no"| X2["Skip, never guess"]
-
-    classDef rec fill:#d1fae5,stroke:#047857,stroke-width:2px,color:#064e3b
-    classDef skip fill:#f3f4f6,stroke:#9ca3af,color:#374151
-    class R1,R2,R3,C,B rec
-    class X1,X2,X3 skip
-```
 
 | Pattern | Example | Resolved symbol |
 |---|---|---|
@@ -499,31 +397,15 @@ on npm and Maven. Lockfile pins attach only to an SDK in the same ecosystem.
 
 ### `deprecify check`, step by step
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Dev as Developer or CI
-    participant CLI as cli.check_command
-    participant KB as deprecations.load
-    participant S as scanner.scan
-    participant LIT as LiteralFinder
-    participant M as deprecations.match
-    participant OUT as output
-
-    Dev->>CLI: deprecify check . [--fail-on soon] [-f sarif] [--kb extra.toml]
-    CLI->>KB: shipped TOML files plus any --kb files
-    KB-->>CLI: validated entries (a bad file stops with its name and entry)
-    CLI->>S: scan(path, on_source=LiteralFinder)
-    loop every source file, in the same single pass
-        S->>LIT: file text: collect quoted model IDs
-    end
-    S-->>CLI: ScanReport
-    CLI->>M: report, entries, model literals, as-of date
-    Note over M: SDK symbols, HTTP endpoints, whole SDKs past end of support,<br/>model IDs (only in repositories that use an AI API)
-    M-->>CLI: findings, most urgent first
-    CLI->>OUT: text, JSON, Markdown or SARIF
-    OUT-->>Dev: report, then exit 1 if --fail-on matched
-```
+1. Load the knowledge base: the TOML files shipped with Deprecify, plus any `--kb`
+   files. A malformed file stops the run, naming the file and the entry.
+2. Scan the repository as above, collecting quoted model IDs from every source file in
+   the same pass, then from `.env`, YAML, TOML, INI and properties files.
+3. Match SDK symbols, HTTP endpoints, whole SDKs past end of support, and model IDs
+   (only in repositories that use an AI API). With a lockfile or an exact pin, say
+   whether a removal breaks your version now or when you upgrade.
+4. Sort findings most urgent first, print text, JSON, Markdown, SARIF or HTML, and exit
+   with code 1 if `--fail-on` matches.
 
 How an entry finds code:
 
@@ -582,40 +464,45 @@ duplicate IDs and dates in the wrong order are rejected when the file loads.
 
 ### Planned: migration and verification (Phases 5–7)
 
-The sequence the next stages will follow. `deprecify check` exists; the rest is
-not built yet.
-
-```mermaid
-sequenceDiagram
-    autonumber
-    participant GHA as GitHub Action
-    participant CHK as deprecify check
-    participant KB as Knowledge base
-    participant MIG as deprecify migrate
-    participant SBX as Sandbox
-    participant GH as GitHub
-
-    GHA->>CHK: scheduled run or pull request
-    CHK->>KB: deprecations for the declared versions
-    KB-->>CHK: affected symbols, sunset dates, sources
-    CHK->>MIG: affected call sites
-    alt a recipe matches
-        MIG->>MIG: LibCST rewrite
-    else no recipe and --allow-llm
-        MIG->>MIG: LLM proposes a patch
-    end
-    MIG->>SBX: run tests before and after, against a mock of the new API
-    SBX-->>MIG: pass or fail
-    alt verified
-        MIG->>GH: open a pull request with the explanation and changelog link
-    else not verified
-        MIG-->>GHA: report only, no pull request
-    end
-```
+Not built yet. A GitHub Action will run `deprecify check` on a schedule or on each
+pull request. For each affected call site, `deprecify migrate` will apply a tested
+recipe (LibCST for Python) or, only with `--allow-llm`, an LLM-proposed patch. It will
+run the repository's tests before and after, in a sandbox, against a mock of the new
+API. Verified fixes become pull requests with an explanation and the changelog link;
+anything unverified is reported, not proposed.
 
 ---
 
 ## 🧰 Tech stack
+
+```mermaid
+flowchart LR
+    subgraph RUN["Runs on your machine: pip install deprecify"]
+        TY["Typer<br/><small>CLI: scan, check, apis</small>"]
+        AST["Python ast<br/><small>Python code</small>"]
+        TS["tree-sitter<br/><small>JavaScript, TypeScript, Java</small>"]
+        STD["tomllib, json, xml.etree, configparser<br/><small>16 manifest formats, knowledge base</small>"]
+        OUT["Reports<br/><small>text, JSON, Markdown, SARIF, HTML</small>"]
+    end
+    subgraph DEV["Builds and checks it"]
+        UV["uv + hatchling<br/><small>locked installs, builds</small>"]
+        QA["Ruff, pytest + coverage,<br/>codespell, gitleaks"]
+        CI["GitHub Actions<br/><small>pre-commit, tests on 3.12 and 3.14,<br/>Codecov, weekly watcher, PyPI release</small>"]
+    end
+    TY --> AST
+    TY --> TS
+    TY --> STD
+    AST --> OUT
+    TS --> OUT
+    STD --> OUT
+    UV --> QA --> CI
+
+    classDef run fill:#d1fae5,stroke:#047857,stroke-width:2px,color:#064e3b
+    classDef dev fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px,color:#172554
+    class TY,AST,TS,STD,OUT run
+    class UV,QA,CI dev
+```
+
 
 | Layer | Built today | Planned (phase) |
 |---|---|---|
@@ -629,7 +516,7 @@ sequenceDiagram
 | LLM fallback | none | Claude API, opt-in, bring your own key (6) |
 | Integrations | SARIF 2.1.0 for GitHub code scanning, Markdown for PR comments, `--fail-on` exit codes | GitHub Action, MCP server (7) |
 | Packaging | [hatchling](https://hatch.pypa.io/), [uv](https://docs.astral.sh/uv/), release workflow with PyPI trusted publishing | First PyPI release (1) |
-| Quality | [Ruff](https://docs.astral.sh/ruff/) lint + format, [pytest](https://pytest.org/), [codespell](https://github.com/codespell-project/codespell), [pre-commit](https://pre-commit.com/) hooks (tests on push), [accuracy benchmark](benchmarks/RESULTS.md) on 38 open-source repos | More independent applications in the benchmark (10) |
+| Quality | [Ruff](https://docs.astral.sh/ruff/) lint + format, [pytest](https://pytest.org/) with coverage on [Codecov](https://codecov.io/gh/Deprecify-Labs/deprecify), [codespell](https://github.com/codespell-project/codespell), [pre-commit](https://pre-commit.com/) hooks (tests on push), [accuracy benchmark](benchmarks/RESULTS.md) on 38 open-source repos | More independent applications in the benchmark (10) |
 | CI | GitHub Actions: every pre-commit hook plus a secret scan of the whole git history, tests on Python 3.12 and 3.14 (the oldest and newest supported), tag-triggered release | Marketplace listing (7) |
 | Security | [gitleaks](https://github.com/gitleaks/gitleaks) on every commit and over the whole history in CI, private vulnerability reporting | Sandboxed execution of user tests (6) |
 | Docs | Markdown | MkDocs site on deprecify.dev (9) |
@@ -1022,7 +909,7 @@ same pull request cancels the older run.
 |---|---|---|
 | `pre-commit` | Every commit hook on every file: whitespace and line endings; YAML/TOML/JSON; merge markers, large files and private keys; `uv.lock` in sync; Ruff lint (pycodestyle, pyflakes, isort, bugbear, pyupgrade, simplify) and format; spelling | `uvx pre-commit run --all-files` |
 | `pre-commit` | Secrets anywhere in the git history (the commit hook only sees staged changes) | `uvx pre-commit run gitleaks-history --hook-stage manual --all-files` |
-| `test (3.12)`, `test (3.14)` | Locked install, then the test suite on the oldest and newest supported Python | `uv sync --locked`, `uv run pytest -q` |
+| `test (3.12)`, `test (3.14)` | Locked install, then the test suite on the oldest and newest supported Python, with coverage uploaded to Codecov | `uv sync --locked`, `uv run pytest -q --cov` |
 
 Deprecify supports Python 3.12 and later. The tests run on the two ends of that
 range, 3.12 and 3.14, because the Python scanner parses code with the running
