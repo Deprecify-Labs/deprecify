@@ -8,7 +8,7 @@ from dataclasses import asdict
 from deprecify.openapi import LEVELS, DiffReport
 
 
-def render(report: DiffReport) -> str:
+def render(report: DiffReport, code: dict | None = None) -> str:
     changes = [
         {**asdict(change), "sunset": change.sunset.isoformat() if change.sunset else None}
         for change in report.changes
@@ -19,4 +19,6 @@ def render(report: DiffReport) -> str:
         "summary": {level: len(report.of(level)) for level in LEVELS},
         "changes": changes,
     }
+    if code is not None:
+        data["code"] = code
     return json.dumps(data, indent=2) + "\n"
