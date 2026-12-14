@@ -23,6 +23,9 @@ source = "https://console.groq.com/docs/deprecations"
 shared_ids = true
 models = ["qwen/qwen3.6-27b"]
 
+[deprecation.replacements]
+"qwen/qwen3.6-27b" = "qwen/qwen3.8-27b"
+
 [[deprecation]]
 id = "groq-2026-08-16-llama-3-1-8b-instant"
 title = "llama-3.1-8b-instant, llama-3.3-70b-versatile shut down on the Groq API"
@@ -32,6 +35,9 @@ sunset = 2026-08-16
 replacement = "openai/gpt-oss-20b for Llama 3.1 8B; openai/gpt-oss-120b or qwen/qwen3.6-27b for Llama 3.3 70B."
 source = "https://console.groq.com/docs/deprecations"
 models = ["llama-3.1-8b-instant", "llama-3.3-70b-versatile"]
+
+[deprecation.replacements]
+"llama-3.1-8b-instant" = "openai/gpt-oss-20b"
 
 [[deprecation]]
 id = "groq-2026-07-17-qwen-qwen3-32b"
@@ -44,6 +50,10 @@ source = "https://console.groq.com/docs/deprecations"
 shared_ids = true
 models = ["qwen/qwen3-32b", "meta-llama/llama-4-scout-17b-16e-instruct"]
 
+[deprecation.replacements]
+"qwen/qwen3-32b" = "openai/gpt-oss-120b"
+"meta-llama/llama-4-scout-17b-16e-instruct" = "qwen/qwen3.6-27b"
+
 [[deprecation]]
 id = "groq-2026-04-15-moonshotai-kimi-k2-instruct-0905"
 title = "moonshotai/kimi-k2-instruct-0905 shuts down on the Groq API"
@@ -54,6 +64,9 @@ replacement = "openai/gpt-oss-120b."
 source = "https://console.groq.com/docs/deprecations"
 shared_ids = true
 models = ["moonshotai/kimi-k2-instruct-0905"]
+
+[deprecation.replacements]
+"moonshotai/kimi-k2-instruct-0905" = "openai/gpt-oss-120b"
 
 [[deprecation]]
 id = "groq-2026-03-09-meta-llama-llama-4-maverick-17b-128e-instruct"
@@ -66,6 +79,9 @@ source = "https://console.groq.com/docs/deprecations"
 shared_ids = true
 models = ["meta-llama/llama-4-maverick-17b-128e-instruct"]
 
+[deprecation.replacements]
+"meta-llama/llama-4-maverick-17b-128e-instruct" = "openai/gpt-oss-120b"
+
 [[deprecation]]
 id = "groq-2026-03-05-meta-llama-llama-guard-4-12b"
 title = "meta-llama/llama-guard-4-12b shuts down on the Groq API"
@@ -76,6 +92,9 @@ replacement = "openai/gpt-oss-safeguard-20b."
 source = "https://console.groq.com/docs/deprecations"
 shared_ids = true
 models = ["meta-llama/llama-guard-4-12b"]
+
+[deprecation.replacements]
+"meta-llama/llama-guard-4-12b" = "openai/gpt-oss-safeguard-20b"
 
 [[deprecation]]
 id = "groq-2025-12-31-playai-tts"
@@ -108,6 +127,9 @@ replacement = "llama-3.1-8b-instant."
 source = "https://console.groq.com/docs/deprecations"
 models = ["gemma2-9b-it"]
 
+[deprecation.replacements]
+"gemma2-9b-it" = "llama-3.1-8b-instant"
+
 [[deprecation]]
 id = "groq-2025-10-02-deepseek-r1-distill-llama-70b"
 title = "deepseek-r1-distill-llama-70b shuts down on the Groq API"
@@ -137,6 +159,9 @@ replacement = "whisper-large-v3-turbo."
 source = "https://console.groq.com/docs/deprecations"
 models = ["distil-whisper-large-v3-en"]
 
+[deprecation.replacements]
+"distil-whisper-large-v3-en" = "whisper-large-v3-turbo"
+
 [[deprecation]]
 id = "groq-2025-07-30-mistral-saba-24b"
 title = "mistral-saba-24b shuts down on the Groq API"
@@ -145,6 +170,9 @@ sunset = 2025-07-30
 replacement = "qwen/qwen3-32b."
 source = "https://console.groq.com/docs/deprecations"
 models = ["mistral-saba-24b"]
+
+[deprecation.replacements]
+"mistral-saba-24b" = "qwen/qwen3-32b"
 
 [[deprecation]]
 id = "groq-2025-07-14-qwen-qwq-32b"
@@ -155,6 +183,9 @@ replacement = "qwen/qwen3-32b."
 source = "https://console.groq.com/docs/deprecations"
 models = ["qwen-qwq-32b"]
 
+[deprecation.replacements]
+"qwen-qwq-32b" = "qwen/qwen3-32b"
+
 [[deprecation]]
 id = "groq-2025-06-06-llama-guard-3-8b"
 title = "llama-guard-3-8b shuts down on the Groq API"
@@ -164,6 +195,9 @@ sunset = 2025-06-06
 replacement = "meta-llama/llama-guard-4-12b."
 source = "https://console.groq.com/docs/deprecations"
 models = ["llama-guard-3-8b"]
+
+[deprecation.replacements]
+"llama-guard-3-8b" = "meta-llama/llama-guard-4-12b"
 
 [[deprecation]]
 id = "groq-2025-04-14-llama-3-2-1b-preview"
@@ -232,6 +266,9 @@ sunset = 2024-12-18
 replacement = "gemma2-9b-it."
 source = "https://console.groq.com/docs/deprecations"
 models = ["gemma-7b-it"]
+
+[deprecation.replacements]
+"gemma-7b-it" = "gemma2-9b-it"
 
 [[deprecation]]
 id = "groq-2024-11-25-llama-3-2-90b-text-preview"

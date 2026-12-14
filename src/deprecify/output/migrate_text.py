@@ -1,0 +1,62 @@
+"""`deprecify migrate` as a unified diff with notes, and as JSON."""
+
+from __future__ import annotations
+
+import difflib
+import json
+from itertools import groupby
+
+from deprecify.migrate import MigrationReport
+from deprecify.output.labels import plural
+
+
+def unified(change) -> str:
+    lines = difflib.unified_diff(
+        change.before.splitlines(keepends=True),
+        change.after.splitlines(keepends=True),
+        f"a/{change.file}",
+        f"b/{change.file}",
+    )
+    text = "".join(lines)
+    return text if text.endswith("\n") else text + "\n\\ No newline at end of file\n"
+
+
+def summary(report: MigrationReport, applied: bool) -> str:
+    if not report.changes and not report.notes:
+        return "Nothing to migrate: no recipe applies to this code."
+    files = plural(len(report.changes), "file")
+    if not applied:
+        return f"{files} would change. Run again with --apply to write them."
+    text = f"Wrote {plural(len(report.written), 'file')}."
+    if report.skipped:
+        text += f" Skipped {', '.join(report.skipped)}: changed on disk since it was read."
+    return text
+
+
+def render(report: MigrationReport, applied: bool = False) -> str:
+    parts = [f"Migrating {report.root} with {', '.join(report.recipes)}\n"]
+    if not applied:
+        parts += ["\n" + unified(change) for change in report.changes]
+    else:
+        parts += [f"  changed {c.file} ({', '.join(c.recipes)})\n" for c in report.changes]
+    if report.notes:
+        parts.append(f"\nTO CHECK BY HAND ({len(report.notes)})\n")
+        ordered = sorted(report.notes, key=lambda n: (n.file, n.line))
+        for file, notes in groupby(ordered, key=lambda n: n.file):
+            parts.append(f"  {file}\n")
+            parts += [f"    {n.line}: {n.message} [{n.recipe}]\n" for n in notes]
+    return "".join(parts) + "\n" + summary(report, applied) + "\n"
+
+
+def render_json(report: MigrationReport) -> str:
+    data = {
+        "root": report.root,
+        "recipes": report.recipes,
+        "changes": [
+            {"file": c.file, "recipes": c.recipes, "diff": unified(c)} for c in report.changes
+        ],
+        "notes": [n.__dict__ for n in report.notes],
+        "written": report.written,
+        "skipped": report.skipped,
+    }
+    return json.dumps(data, indent=2) + "\n"

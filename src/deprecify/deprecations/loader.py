@@ -52,4 +52,22 @@ def load(extra: Iterable[str | Path] = ()) -> KnowledgeBase:
                 )
             seen[entry.id] = origin
             entries.append(entry)
-    return KnowledgeBase(entries)
+    kb = KnowledgeBase(entries)
+    _check_chains(kb)
+    return kb
+
+
+def _check_chains(kb: KnowledgeBase) -> None:
+    """A replacement that is retired too must lead on to one that isn't, without loops."""
+    retired, mapping = kb.models, kb.replacements
+    for start in mapping:
+        model, steps = start, set()
+        while model in retired:
+            if model not in mapping or model in steps:
+                entry = retired[model][0].id
+                raise KnowledgeBaseError(
+                    f"{entry}: {start} leads to {model}, which is retired with no single "
+                    "replacement (or loops back)"
+                )
+            steps.add(model)
+            model = mapping[model]

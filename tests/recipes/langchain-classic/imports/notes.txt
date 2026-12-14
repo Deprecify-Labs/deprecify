@@ -1,0 +1,2 @@
+chain.py:1: Add langchain-classic to your requirements
+chain.py:6: `import langchain.hub`: change uses of langchain.hub by hand

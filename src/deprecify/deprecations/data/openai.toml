@@ -17,6 +17,7 @@ symbols.pypi = [
   "openai.Moderation", "openai.Model", "openai.Audio", "openai.Customer",
   "openai.Deployment", "openai.Engine", "openai.ErrorObject", "openai.InvalidRequestError",
   "openai.api_base", "openai.api_key_path", "openai.api_resources", "openai.embeddings_utils",
+  "openai.error", "openai.openai_object", "openai.util",
 ]
 examples.pypi = '''
 import openai

@@ -42,3 +42,15 @@ def read_code(value: Any, where: str) -> dict[str, str]:
     if not all(isinstance(code, str) and code.strip() for code in table.values()):
         raise KnowledgeBaseError(f"{where}: every example must be source code")
     return dict(table)
+
+
+def read_replacements(value: Any, models: tuple[str, ...], text: str, where: str) -> dict:
+    """Model ID -> replacement ID. Each replacement must be named in the entry's own
+    `replacement` text, so a fix never uses an ID the source doesn't give."""
+    table = read_table(value, set(models), f"{where}: replacements")
+    for model, new in table.items():
+        if not isinstance(new, str) or not new.strip() or new in models:
+            raise KnowledgeBaseError(f"{where}: replacements.{model} must be another model ID")
+        if new not in text:
+            raise KnowledgeBaseError(f"{where}: replacements.{model}: {new!r} isn't in replacement")
+    return dict(table)

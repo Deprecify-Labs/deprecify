@@ -12,6 +12,10 @@ replacement = "gpt-realtime-2.1 and gpt-live-1.1."
 source = "https://developers.openai.com/api/docs/deprecations"
 models = ["gpt-realtime-2", "gpt-live-1"]
 
+[deprecation.replacements]
+"gpt-realtime-2" = "gpt-realtime-2.1"
+"gpt-live-1" = "gpt-live-1.1"
+
 [[deprecation]]
 id = "openai-models-2027-04-01"
 title = "GPT-5.1, GPT-5.3-Codex and GPT-5.4 nano shut down on the OpenAI API"
@@ -21,6 +25,13 @@ sunset = 2027-04-01
 replacement = "gpt-6.2-sol for GPT-5.1 and GPT-5.3-Codex; gpt-6-luna for GPT-5.4 nano."
 source = "https://developers.openai.com/api/docs/deprecations"
 models = ["gpt-5.1", "gpt-5.1-2025-11-13", "gpt-5.3-codex", "gpt-5.4-nano", "gpt-5.4-nano-2026-03-17"]
+
+[deprecation.replacements]
+"gpt-5.1" = "gpt-6.2-sol"
+"gpt-5.1-2025-11-13" = "gpt-6.2-sol"
+"gpt-5.3-codex" = "gpt-6.2-sol"
+"gpt-5.4-nano" = "gpt-6-luna"
+"gpt-5.4-nano-2026-03-17" = "gpt-6-luna"
 
 [[deprecation]]
 id = "openai-models-2027-02-26"
@@ -83,6 +94,17 @@ models = [
   "gpt-4.1", "gpt-4.1-2025-04-14", "gpt-4.1-mini", "gpt-4.1-mini-2025-04-14",
 ]
 
+[deprecation.replacements]
+"gpt-4o" = "gpt-6-luna"
+"gpt-4o-2024-08-06" = "gpt-6-luna"
+"gpt-4o-2024-11-20" = "gpt-6-luna"
+"gpt-4o-mini" = "gpt-6-luna"
+"gpt-4o-mini-2024-07-18" = "gpt-6-luna"
+"gpt-4.1" = "gpt-6-luna"
+"gpt-4.1-2025-04-14" = "gpt-6-luna"
+"gpt-4.1-mini" = "gpt-6-luna"
+"gpt-4.1-mini-2025-04-14" = "gpt-6-luna"
+
 [[deprecation]]
 id = "openai-models-2027-01-06"
 title = "The TTS models shut down on the OpenAI API"
@@ -108,6 +130,16 @@ models = [
   "o3-pro", "o3-pro-2025-06-10",
 ]
 
+[deprecation.replacements]
+"gpt-5" = "gpt-6.2-sol"
+"gpt-5-2025-08-07" = "gpt-6.2-sol"
+"o3" = "gpt-6.2-sol"
+"o3-2025-04-16" = "gpt-6.2-sol"
+"gpt-5-mini" = "gpt-6.1-terra"
+"gpt-5-mini-2025-08-07" = "gpt-6.1-terra"
+"gpt-5-nano" = "gpt-6-luna"
+"gpt-5-nano-2025-08-07" = "gpt-6-luna"
+
 [[deprecation]]
 id = "openai-models-2026-12-01"
 title = "gpt-image-1-mini and gpt-image-1.5 shut down on the OpenAI API"
@@ -132,6 +164,25 @@ models = [
   "gpt-4.1-nano-2025-04-14", "o1", "o1-2024-12-17", "o1-pro", "o1-pro-2025-03-19", "o3-mini",
   "o3-mini-2025-01-31", "o4-mini", "o4-mini-2025-04-16",
 ]
+
+[deprecation.replacements]
+"gpt-4" = "gpt-5.6-sol"
+"gpt-4-0613" = "gpt-5.6-sol"
+"gpt-4-turbo" = "gpt-5.6-sol"
+"gpt-4-turbo-2024-04-09" = "gpt-5.6-sol"
+"gpt-4o-2024-05-13" = "gpt-5.6-sol"
+"o1" = "gpt-5.6-sol"
+"o1-2024-12-17" = "gpt-5.6-sol"
+"o1-pro" = "gpt-5.6-sol"
+"o1-pro-2025-03-19" = "gpt-5.6-sol"
+"o3-mini" = "gpt-5.6-sol"
+"o3-mini-2025-01-31" = "gpt-5.6-sol"
+"gpt-3.5-turbo" = "gpt-5.6-terra"
+"gpt-3.5-turbo-0125" = "gpt-5.6-terra"
+"o4-mini" = "gpt-5.6-terra"
+"o4-mini-2025-04-16" = "gpt-5.6-terra"
+"gpt-4.1-nano" = "gpt-5.6-luna"
+"gpt-4.1-nano-2025-04-14" = "gpt-5.6-luna"
 
 [[deprecation]]
 id = "openai-gpt-image-1-2026-10-23"
@@ -162,6 +213,10 @@ sunset = 2026-08-10
 replacement = "gpt-5.6-sol."
 source = "https://developers.openai.com/api/docs/deprecations"
 models = ["gpt-5.2-chat-latest", "gpt-5.3-chat-latest"]
+
+[deprecation.replacements]
+"gpt-5.2-chat-latest" = "gpt-5.6-sol"
+"gpt-5.3-chat-latest" = "gpt-5.6-sol"
 
 [[deprecation]]
 id = "openai-models-2026-07-23"
@@ -233,6 +288,9 @@ replacement = "gpt-5-codex-mini."
 source = "https://developers.openai.com/api/docs/deprecations"
 models = ["codex-mini-latest"]
 
+[deprecation.replacements]
+"codex-mini-latest" = "gpt-5-codex-mini"
+
 [[deprecation]]
 id = "openai-models-2025-10-27"
 title = "The text-moderation models and o1-mini shut down on the OpenAI API"
@@ -242,6 +300,9 @@ sunset = 2025-10-27
 replacement = "omni-moderation for moderation; o4-mini for o1-mini."
 source = "https://developers.openai.com/api/docs/deprecations"
 models = ["text-moderation-007", "text-moderation-stable", "text-moderation-latest", "o1-mini"]
+
+[deprecation.replacements]
+"o1-mini" = "o4-mini"
 
 [[deprecation]]
 id = "openai-models-2025-10-10"
@@ -263,6 +324,9 @@ replacement = "o3."
 source = "https://developers.openai.com/api/docs/deprecations"
 models = ["o1-preview"]
 
+[deprecation.replacements]
+"o1-preview" = "o3"
+
 [[deprecation]]
 id = "openai-models-2025-07-14"
 title = "GPT-4.5 preview shuts down on the OpenAI API"
@@ -272,6 +336,9 @@ sunset = 2025-07-14
 replacement = "gpt-4.1."
 source = "https://developers.openai.com/api/docs/deprecations"
 models = ["gpt-4.5-preview"]
+
+[deprecation.replacements]
+"gpt-4.5-preview" = "gpt-4.1"
 
 [[deprecation]]
 id = "openai-models-2025-06-06"
@@ -283,6 +350,11 @@ replacement = "gpt-4o."
 source = "https://developers.openai.com/api/docs/deprecations"
 models = ["gpt-4-32k", "gpt-4-32k-0613", "gpt-4-32k-0314"]
 
+[deprecation.replacements]
+"gpt-4-32k" = "gpt-4o"
+"gpt-4-32k-0613" = "gpt-4o"
+"gpt-4-32k-0314" = "gpt-4o"
+
 [[deprecation]]
 id = "openai-models-2024-12-06"
 title = "GPT-4 Vision previews shut down on the OpenAI API"
@@ -293,6 +365,10 @@ replacement = "gpt-4o."
 source = "https://developers.openai.com/api/docs/deprecations"
 models = ["gpt-4-vision-preview", "gpt-4-1106-vision-preview"]
 
+[deprecation.replacements]
+"gpt-4-vision-preview" = "gpt-4o"
+"gpt-4-1106-vision-preview" = "gpt-4o"
+
 [[deprecation]]
 id = "openai-models-2024-09-13"
 title = "The June 2023 and March 2023 GPT-3.5 Turbo snapshots shut down on the OpenAI API"
@@ -302,6 +378,11 @@ sunset = 2024-09-13
 replacement = "gpt-3.5-turbo (itself shut down on 23 October 2026)."
 source = "https://developers.openai.com/api/docs/deprecations"
 models = ["gpt-3.5-turbo-0613", "gpt-3.5-turbo-16k-0613", "gpt-3.5-turbo-0301"]
+
+[deprecation.replacements]
+"gpt-3.5-turbo-0613" = "gpt-3.5-turbo"
+"gpt-3.5-turbo-16k-0613" = "gpt-3.5-turbo"
+"gpt-3.5-turbo-0301" = "gpt-3.5-turbo"
 
 [[deprecation]]
 id = "openai-models-2024-01-04"

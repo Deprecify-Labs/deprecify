@@ -38,11 +38,26 @@ class Deprecation:
     safe: dict[str, str] = field(default_factory=dict)  # code that must not be found
     # The model IDs are also used by other hosts: count them only in files using the provider.
     shared_ids: bool = False
+    # Retired model ID -> the one the provider names in `replacement`, where it names exactly one.
+    replacements: dict[str, str] = field(default_factory=dict)
 
 
 @dataclass
 class KnowledgeBase:
     entries: list[Deprecation]
+
+    @property
+    def replacements(self) -> dict[str, str]:
+        """Retired model ID -> the next model its provider names."""
+        return {old: new for entry in self.entries for old, new in entry.replacements.items()}
+
+    def final(self, model: str) -> str | None:
+        """The model to move to, following replacements that are retired too."""
+        mapping, seen = self.replacements, set()
+        while model in mapping and model not in seen:
+            seen.add(model)
+            model = mapping[model]
+        return model if seen and model not in self.models else None
 
     @property
     def models(self) -> dict[str, list[Deprecation]]:

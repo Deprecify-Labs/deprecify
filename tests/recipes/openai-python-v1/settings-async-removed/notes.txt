@@ -1,0 +1,3 @@
+azure.py:1: Not changed: this file configures Azure OpenAI (api_type or deployment_id). Move it to openai.AzureOpenAI by hand; see the migration guide's Azure section
+bot.py:14: openai.Edit was removed in 1.0 with no counterpart
+bot.py:18: openai.api_key is set here while the program runs, but 1.x clients are made when their module is imported. Pass it to openai.OpenAI(...) instead
