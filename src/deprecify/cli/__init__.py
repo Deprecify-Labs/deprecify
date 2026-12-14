@@ -1,4 +1,4 @@
-"""Command-line interface: `deprecify scan`, `check`, `apis` and `deprecations`."""
+"""Command-line interface: `deprecify scan`, `check`, `diff`, `apis` and `deprecations`."""
 
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ from deprecify import __version__
 from deprecify.cli.apis_command import apis
 from deprecify.cli.check_command import check
 from deprecify.cli.deprecations_command import deprecations
+from deprecify.cli.diff_command import diff
 from deprecify.cli.scan_command import scan
 
 app = typer.Typer(
@@ -37,6 +38,7 @@ def main(
 
 app.command()(scan)
 app.command()(check)
+app.command()(diff)
 app.command()(apis)
 app.command()(deprecations)
 

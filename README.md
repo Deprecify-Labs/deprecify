@@ -35,7 +35,7 @@ It is *"which lines of **my** code will break, when, and what's the tested fix?"
 
 <br />
 
-**v0.2 in development** · Python, JavaScript/TypeScript and Java · 108 API providers · 151 tracked deprecations, every one sourced · 16 manifest and lockfile formats · raw HTTP detection · 99% precision on 38 open-source repos · 307 tests · Python 3.12+
+**v0.2 in development** · Python, JavaScript/TypeScript and Java · 108 API providers · 151 tracked deprecations, every one sourced · 16 manifest and lockfile formats · raw HTTP detection · OpenAPI diff · 99% precision on 38 open-source repos · 319 tests · Python 3.12+
 
 </div>
 
@@ -90,7 +90,7 @@ anyone sees it.
 | ⚙️ | Find retired model IDs in `.env`, YAML, TOML, INI and properties files | `deprecify check` | ✅ **Built** (v0.3 in development) |
 | 👀 | Watch providers' deprecation pages weekly and open a pull request with what's new | scheduled workflow | ✅ **Built** (v0.3 in development) |
 | 🗂️ | List the 108 supported providers, their SDKs, hosts and changelogs | `deprecify apis` | ✅ **Built** (v0.3 in development) |
-| 🔍 | Classify breaking changes between two OpenAPI specs | `deprecify diff` | 🔨 Planned (v0.4) |
+| 🔍 | Classify every change between two OpenAPI specs as breaking, deprecation or safe, with removal dates | `deprecify diff` | ✅ **Built** (v0.4 in development) |
 | 🛠️ | Rewrite affected calls: recipes first, LLM only as a fallback | `deprecify migrate` | 🔨 Planned (v0.5) |
 | ✅ | Verify each fix against your tests and a mock of the new API | `deprecify migrate --verify` | 🔨 Planned (v0.5) |
 | 📬 | Open a pull request per migration, never auto-merged | GitHub Action | 🔨 Planned (v0.6) |
@@ -141,7 +141,7 @@ flowchart LR
 
     REPO --> SCAN --> CLI
     FEEDS -.-> KB
-    SPEC -.-> DIFF
+    SPEC --> DIFF
     SCAN --> MATCH
     KB --> MATCH
     MATCH --> CLI
@@ -153,8 +153,8 @@ flowchart LR
 
     classDef built fill:#d1fae5,stroke:#047857,stroke-width:2px,color:#064e3b
     classDef planned fill:#f3f4f6,stroke:#9ca3af,stroke-width:1px,stroke-dasharray:5 5,color:#374151
-    class REPO,SCAN,CLI,KB,MATCH built
-    class SPEC,FEEDS,DIFF,MIG,VER,PR,GHA,MCP,PROV planned
+    class REPO,SCAN,CLI,KB,MATCH,SPEC,DIFF built
+    class FEEDS,MIG,VER,PR,GHA,MCP,PROV planned
 ```
 
 **Green is built and tested. Grey dashed is planned.** The scanner is the
@@ -462,6 +462,29 @@ runs each `safe` snippet and requires it not to be, and checks that every listed
 model ID is found. Unknown keys, a missing `source`, a non-`https` link,
 duplicate IDs and dates in the wrong order are rejected when the file loads.
 
+### `deprecify diff`: what changed between two spec versions
+
+`deprecify diff old.yaml new.yaml` compares two OpenAPI 3.0 or 3.1 documents (JSON or
+YAML files, or https URLs) operation by operation, from a client's side:
+
+- **Requests break** when they stop accepting something they used to: a removed
+  property, parameter or enum value, a newly required field, a narrower type, a
+  removed `oneOf` variant, a body that is now required.
+- **Responses break** when they stop providing something: a removed property or
+  success status, a property that may now be missing or `null`.
+- **Deprecations** are operations, parameters or properties newly marked
+  `deprecated: true`. The removal date is read from an `x-sunset` extension, a
+  declared `Sunset` header, or a sentence in the description ("scheduled the
+  shutdown ... for November 30, 2026").
+- **Safe** changes are additions and relaxations. Renaming a path parameter or
+  spelling `enum: [x]` as `const: x` isn't a change.
+
+Checked against real history ([`benchmarks/openapi_history.py`](benchmarks/openapi_history.py)):
+diffing commits of OpenAI's published spec reports the Evals API deprecation as 12
+deprecated operations dated 30 November 2026 (the date on OpenAI's deprecations
+page), the Local Shell removal as 33 requests that no longer accept it, a rewrite of
+`enum` as `const` as no change, and the new Agents API as 49 safe additions.
+
 ### Planned: migration and verification (Phases 5–7)
 
 Not built yet. A GitHub Action will run `deprecify check` on a schedule or on each
@@ -511,7 +534,7 @@ flowchart LR
 | Knowledge base | TOML read with the standard library's `tomllib`; 151 entries, each with a source and tested examples. A weekly workflow watches 45 providers' deprecation pages and opens a pull request with new dates, model IDs and API paths | Provider-submitted entries (9) |
 | Code analysis | Standard-library `ast` for Python; [tree-sitter](https://tree-sitter.github.io/) with the JavaScript, TypeScript and Java grammars | [LibCST](https://github.com/Instagram/LibCST) for Python rewrites (5), tree-sitter based rewrites for JS/TS and Java (8) |
 | Manifests | `tomllib`, `json`, `configparser`, `xml.etree`, `ast` and a PEP 508 parser: 16 formats across PyPI, npm and Maven/Gradle, including 7 lockfiles | More ecosystems after 31 January |
-| API specs | none | OpenAPI 3.0 / 3.1 parsing and diff (3) |
+| API specs | OpenAPI 3.0 / 3.1 in JSON or YAML ([PyYAML](https://pyyaml.org/), C loader), `$ref` resolution, a client-side diff of operations, parameters, bodies, responses and authentication | Linking spec changes to call sites (4) |
 | Verification | none | Container sandbox, mock server generated from OpenAPI (6) |
 | LLM fallback | none | Claude API, opt-in, bring your own key (6) |
 | Integrations | SARIF 2.1.0 for GitHub code scanning, Markdown for PR comments, `--fail-on` exit codes | GitHub Action, MCP server (7) |
@@ -521,7 +544,7 @@ flowchart LR
 | Security | [gitleaks](https://github.com/gitleaks/gitleaks) on every commit and over the whole history in CI, private vulnerability reporting | Sandboxed execution of user tests (6) |
 | Docs | Markdown | MkDocs site on deprecify.dev (9) |
 
-Runtime dependencies: **Typer** and **tree-sitter** with its JavaScript,
+Runtime dependencies: **Typer**, **PyYAML** and **tree-sitter** with its JavaScript,
 TypeScript and Java grammars. All ship prebuilt wheels, so nothing is compiled
 on install.
 
@@ -625,6 +648,7 @@ deprecify check . --fail-on soon --format sarif --output deprecify.sarif
 | `deprecify scan [PATH]` | Which API SDKs a repository uses, and where (default: current directory) |
 | `deprecify check [PATH]` | Which deprecations affect it, how soon, what replaces them, and the source |
 | `deprecify apis [NAME]` | The 108 supported providers: SDK packages, API hosts, changelog pages |
+| `deprecify diff OLD NEW` | What changed between two versions of an OpenAPI spec (files or https URLs), for clients |
 | `deprecify deprecations` | Every deprecation in the knowledge base, most urgent first |
 | `deprecify --version` | Show the installed version |
 
@@ -638,6 +662,7 @@ deprecify check . --fail-on soon --format sarif --output deprecify.sarif
 | `--provider`, `-p` | `scan`, `check`, `deprecations` | Only this provider, such as `openai`. Repeatable |
 | `--exclude`, `-x GLOB` | `scan`, `check` | Skip matching folders or files, such as `tests` or `*.spec.ts`. Repeatable |
 | `--fail-on` | `check` | Exit with code 1 when anything is `overdue`, due within 90 days (`soon`), or at all (`any`) |
+| `--fail-on` | `diff` | Exit with code 1 on `breaking` changes, or on `deprecation`s too |
 | `--as-of DATE` | `check` | Judge deadlines on another day, such as your next release date |
 | `--kb PATH` | `check`, `deprecations` | Add your own knowledge-base TOML file or folder |
 | `--category`, `-c` | `apis` | Only categories containing this text, such as `payments` |
@@ -839,6 +864,8 @@ src/deprecify/                 Every Python module is at most 100 lines (a test 
   output/                      Text, Markdown, JSON and SARIF renderers
   known_apis/                  108 providers: model.py, one file per category, matching
   deprecations/                check(), loader, validation, matching, deadlines
+  openapi/                     diff(): load specs, resolve $ref, compare from a client's side
+  dates.py                     Dates written in prose, shared by diff and the watcher
     data/*.toml                151 knowledge-base entries, one file per provider
   scanner/
     core.py, files.py          scan(): walk the repo, read each file once, call hooks
@@ -857,6 +884,7 @@ tests/
   test_check.py               Matching rules, deadlines, entry validation, check CLI and SARIF
   test_reports_versions_configs.py  HTML reports, pinned versions, model IDs in config files
   test_changelog_watch.py     Facts from a page, what counts as news, a full offline run
+  test_openapi_diff.py        Every diff rule on small specs, loading, the diff command
   test_registry_and_layout.py Registry consistency and the 100-line rule
 .github/
   workflows/ci.yml       Every pre-commit hook, a history secret scan, tests on Python 3.12 and 3.14
@@ -886,7 +914,7 @@ uv sync
 uv run pytest
 ```
 
-The suite has 307 tests: the scanners, the manifests, every knowledge-base entry
+The suite has 319 tests: the scanners, the manifests, every knowledge-base entry
 run against real code, the CLI and its formats, and a check that no Python module
 in `src/` grows past 100 lines.
 
