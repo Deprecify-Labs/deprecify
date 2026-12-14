@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Recipe fixtures: a .env file is part of what the model-ids recipe rewrites (fake values only)
+!tests/recipes/**/.env
