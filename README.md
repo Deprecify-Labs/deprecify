@@ -35,7 +35,7 @@ It is *"which lines of **my** code will break, when, and what's the tested fix?"
 
 <br />
 
-**v0.2 in development** · Python, JavaScript/TypeScript and Java · 108 API providers · 151 tracked deprecations, every one sourced · 16 manifest and lockfile formats · raw HTTP detection · OpenAPI diff · 99% precision on 38 open-source repos · 319 tests · Python 3.12+
+**v0.2 in development** · Python, JavaScript/TypeScript and Java · 108 API providers · 151 tracked deprecations, every one sourced · 16 manifest and lockfile formats · raw HTTP detection · OpenAPI diff linked to your code · local dashboard · 99% precision on 38 open-source repos · 390 tests · Python 3.12+
 
 </div>
 
@@ -91,6 +91,8 @@ anyone sees it.
 | 👀 | Watch providers' deprecation pages weekly and open a pull request with what's new | scheduled workflow | ✅ **Built** (v0.3 in development) |
 | 🗂️ | List the 108 supported providers, their SDKs, hosts and changelogs | `deprecify apis` | ✅ **Built** (v0.3 in development) |
 | 🔍 | Classify every change between two OpenAPI specs as breaking, deprecation or safe, with removal dates | `deprecify diff` | ✅ **Built** (v0.4 in development) |
+| 🎯 | Point each breaking spec change at the lines it reaches: calls that send a removed field, or don't send a newly required one | `deprecify diff OLD NEW --code .` | ✅ **Built** (v0.4.1 in development) |
+| 🖥️ | A dashboard on your own machine: APIs by risk, a deadline timeline, the code at every place | `deprecify ui` | ✅ **Built** (v0.4.1 in development) |
 | 🛠️ | Rewrite affected calls: recipes first, LLM only as a fallback | `deprecify migrate` | 🔨 Planned (v0.5) |
 | ✅ | Verify each fix against your tests and a mock of the new API | `deprecify migrate --verify` | 🔨 Planned (v0.5) |
 | 📬 | Open a pull request per migration, never auto-merged | GitHub Action | 🔨 Planned (v0.6) |
@@ -133,6 +135,7 @@ flowchart LR
 
     subgraph OUT["📤 Surfaces"]
         CLI["CLI<br/><small>text, JSON, Markdown, SARIF</small>"]
+        UI["Dashboard<br/><small>deprecify ui, on 127.0.0.1</small>"]
         PR["Pull request<br/><small>never auto-merged</small>"]
         GHA["GitHub Action<br/><small>SARIF + PR comments</small>"]
         MCP["MCP server<br/><small>AI coding assistants</small>"]
@@ -145,7 +148,8 @@ flowchart LR
     SCAN --> MATCH
     KB --> MATCH
     MATCH --> CLI
-    DIFF -.-> MATCH
+    MATCH --> UI
+    DIFF --> MATCH
     MATCH -.-> MIG -.-> VER -.-> PR
     MATCH -.-> GHA
     SCAN -.-> MCP
@@ -153,7 +157,7 @@ flowchart LR
 
     classDef built fill:#d1fae5,stroke:#047857,stroke-width:2px,color:#064e3b
     classDef planned fill:#f3f4f6,stroke:#9ca3af,stroke-width:1px,stroke-dasharray:5 5,color:#374151
-    class REPO,SCAN,CLI,KB,MATCH,SPEC,DIFF built
+    class REPO,SCAN,CLI,UI,KB,MATCH,SPEC,DIFF built
     class FEEDS,MIG,VER,PR,GHA,MCP,PROV planned
 ```
 
@@ -485,6 +489,98 @@ deprecated operations dated 30 November 2026 (the date on OpenAI's deprecations
 page), the Local Shell removal as 33 requests that no longer accept it, a rewrite of
 `enum` as `const` as no change, and the new Agents API as 49 safe additions.
 
+### `deprecify diff --code`: which lines a spec change reaches
+
+`deprecify diff old.json new.json --code .` scans the repository too, and lists the
+places each breaking change or deprecation reaches. Given this `billing.py`:
+
+```python
+import stripe
+
+
+def sign_up(email):
+    return stripe.Customer.create(email=email, legacy_flag=True)
+
+
+def guest():
+    return stripe.Customer.create(description="guest")
+
+
+def everyone(**filters):
+    return stripe.Customer.list(**filters)
+```
+
+and a spec version that removes `legacy_flag`, makes `email` required and deprecates
+listing customers, the end of the report reads:
+
+```text
+YOUR CODE: 3 changes reach 3 places in your code
+  /home/you/shop
+  POST /v1/customers
+    ✖ request body: email: Now required.
+        billing.py:9  doesn't send it
+    ✖ request body: legacy_flag: Removed: requests that still send it may be rejected.
+        billing.py:5  sends it
+  GET /v1/customers
+    △ operation: Marked deprecated.
+        billing.py:13  calls it
+  Linked 3 of 3 calls (stripe SDK and HTTP calls) to operations in the specs.
+```
+
+- **Raw HTTP calls** are matched by method and URL to a path template, after taking
+  off the spec's server path (`https://api.openai.com/v1`).
+- **SDK calls** are matched by name, which generated SDKs share with their paths:
+  `client.chat.completions.create` is `POST /chat/completions`,
+  `stripe.Customer.retrieve` is `GET /v1/customers/{customer}`, and
+  `PaymentIntent.confirm` is `POST /v1/payment_intents/{intent}/confirm`. A call is
+  linked only when exactly one operation fits. Whose SDK to look at comes from the
+  spec's `servers`, or `--provider`.
+- **Fields** are read from what the call writes out: keyword arguments, `json={...}`,
+  object literals and `JSON.stringify({...})`. A removed field points at the calls
+  that send it; a newly required one at those that don't. When part of a request is
+  built elsewhere, the place is reported as "may send it" rather than skipped.
+
+Checked on real code ([`benchmarks/spec_links.py`](benchmarks/spec_links.py)): four
+pinned repositories, in Python, JavaScript and Java, against pinned versions of
+OpenAI's and Stripe's published specs. Each SDK method linked goes to the right
+operation; webhook helpers and endpoints Stripe has since removed stay unlinked.
+
+### `deprecify ui`: a dashboard on your machine
+
+`deprecify ui` starts a server on `127.0.0.1:8787` and opens your browser. The page
+appears at once and fills in when the scan finishes (a few seconds for a repository
+of 1,000 files). It has four screens:
+
+- **Overview:** deadline counts and every API, most urgent first.
+- **API detail:** the deprecations that affect one API, and every place your code
+  uses it, with the code around each place.
+- **Deadlines:** a timeline of every dated deprecation, with today marked.
+- **Settings:** folders to ignore, applied with a rescan.
+
+It is built to be safe to leave running:
+
+- It listens on `127.0.0.1` only. A new access token is printed each time, in
+  the part of the address after `#`, so browsers don't send it to servers or keep it
+  in logs. Every data request needs it in an `Authorization` header, never a cookie,
+  so other sites open in the same browser can't use it.
+- Requests for any other host name are refused, which stops DNS rebinding. A
+  strict Content Security Policy allows only the page's own script and styles,
+  and every value from your code is shown as text, never as HTML.
+- Code is only shown around the places the scan reported. In `.env` and other
+  settings files, only the matching line is shown, so a key on the next line stays
+  hidden.
+- Nothing is sent anywhere: no telemetry, no AI calls, no fonts or scripts from
+  the web.
+
+To share it with your team, run it with `--host 0.0.0.0` and a password of 12
+characters or more, behind HTTPS. The [`Dockerfile`](Dockerfile) does this for a
+mounted repository, as a non-root user with the locked dependencies:
+
+```bash
+docker build -t deprecify .
+docker run --rm -p 127.0.0.1:8787:8787 -e DEPRECIFY_UI_PASSWORD -v "$PWD:/repo:ro" deprecify
+```
+
 ### Planned: migration and verification (Phases 5–7)
 
 Not built yet. A GitHub Action will run `deprecify check` on a schedule or on each
@@ -530,11 +626,12 @@ flowchart LR
 | Layer | Built today | Planned (phase) |
 |---|---|---|
 | Language | Python 3.12+. Scans Python, JavaScript/TypeScript and Java | Kotlin, Go, C# and Ruby (after 31 January) |
-| CLI | [Typer](https://typer.tiangolo.com/): `scan`, `check`, `apis`, `deprecations` | `diff`, `migrate`, `mcp`, `agent-check` commands (3–9) |
+| CLI | [Typer](https://typer.tiangolo.com/): `scan`, `check`, `diff`, `ui`, `apis`, `deprecations` | `migrate`, `mcp`, `agent-check` commands (5–9) |
+| Dashboard | [Starlette](https://www.starlette.io/) and [uvicorn](https://www.uvicorn.org/), in the optional `ui` extra. The page is plain HTML, CSS and JavaScript: no build step, no Node, nothing loaded from the web | The landing page's branding (2); publishing the Docker image to a registry |
 | Knowledge base | TOML read with the standard library's `tomllib`; 151 entries, each with a source and tested examples. A weekly workflow watches 45 providers' deprecation pages and opens a pull request with new dates, model IDs and API paths | Provider-submitted entries (9) |
 | Code analysis | Standard-library `ast` for Python; [tree-sitter](https://tree-sitter.github.io/) with the JavaScript, TypeScript and Java grammars | [LibCST](https://github.com/Instagram/LibCST) for Python rewrites (5), tree-sitter based rewrites for JS/TS and Java (8) |
 | Manifests | `tomllib`, `json`, `configparser`, `xml.etree`, `ast` and a PEP 508 parser: 16 formats across PyPI, npm and Maven/Gradle, including 7 lockfiles | More ecosystems after 31 January |
-| API specs | OpenAPI 3.0 / 3.1 in JSON or YAML ([PyYAML](https://pyyaml.org/), C loader), `$ref` resolution, a client-side diff of operations, parameters, bodies, responses and authentication | Linking spec changes to call sites (4) |
+| API specs | OpenAPI 3.0 / 3.1 in JSON or YAML ([PyYAML](https://pyyaml.org/), C loader), `$ref` resolution, a client-side diff of operations, parameters, bodies, responses and authentication. Changes are linked to call sites: raw HTTP calls by URL, SDK calls by method name, and request fields written out in the call | External `$ref` files and Swagger 2.0 |
 | Verification | none | Container sandbox, mock server generated from OpenAPI (6) |
 | LLM fallback | none | Claude API, opt-in, bring your own key (6) |
 | Integrations | SARIF 2.1.0 for GitHub code scanning, Markdown for PR comments, `--fail-on` exit codes | GitHub Action, MCP server (7) |
@@ -546,7 +643,8 @@ flowchart LR
 
 Runtime dependencies: **Typer**, **PyYAML** and **tree-sitter** with its JavaScript,
 TypeScript and Java grammars. All ship prebuilt wheels, so nothing is compiled
-on install.
+on install. The dashboard's server, **Starlette** and **uvicorn**, comes only with the
+`ui` extra.
 
 ---
 
@@ -641,6 +739,16 @@ In CI, fail the build and upload the results to GitHub code scanning:
 deprecify check . --fail-on soon --format sarif --output deprecify.sarif
 ```
 
+The dashboard needs the `ui` extra:
+
+```bash
+uv tool install "deprecify[ui] @ git+https://github.com/Deprecify-Labs/deprecify"
+```
+
+```bash
+deprecify ui
+```
+
 ### CLI reference
 
 | Command | What it does |
@@ -648,7 +756,8 @@ deprecify check . --fail-on soon --format sarif --output deprecify.sarif
 | `deprecify scan [PATH]` | Which API SDKs a repository uses, and where (default: current directory) |
 | `deprecify check [PATH]` | Which deprecations affect it, how soon, what replaces them, and the source |
 | `deprecify apis [NAME]` | The 108 supported providers: SDK packages, API hosts, changelog pages |
-| `deprecify diff OLD NEW` | What changed between two versions of an OpenAPI spec (files or https URLs), for clients |
+| `deprecify diff OLD NEW` | What changed between two versions of an OpenAPI spec (files or https URLs), for clients. With `--code PATH`, the places each change reaches |
+| `deprecify ui [PATH]` | Open the dashboard in your browser, served from 127.0.0.1. Needs the `ui` extra |
 | `deprecify deprecations` | Every deprecation in the knowledge base, most urgent first |
 | `deprecify --version` | Show the installed version |
 
@@ -660,9 +769,15 @@ deprecify check . --fail-on soon --format sarif --output deprecify.sarif
 | `--all` | `scan`, `check` | Show every place instead of the first five |
 | `--ecosystem`, `-e` | `scan`, `check`, `apis` | Only `python`, `js` or `java`. Repeatable |
 | `--provider`, `-p` | `scan`, `check`, `deprecations` | Only this provider, such as `openai`. Repeatable |
-| `--exclude`, `-x GLOB` | `scan`, `check` | Skip matching folders or files, such as `tests` or `*.spec.ts`. Repeatable |
+| `--exclude`, `-x GLOB` | `scan`, `check`, `ui`, `diff --code` | Skip matching folders or files, such as `tests` or `*.spec.ts`. Repeatable |
+| `--code PATH` | `diff` | Scan this repository and list the places each breaking change or deprecation reaches |
+| `--provider`, `-p` | `diff` | Whose API the spec describes, such as `stripe`, when its `servers` don't say. Needed to link SDK calls |
+| `--port` | `ui` | Port to listen on (default 8787, or the next free one) |
+| `--host` | `ui` | Address to listen on (default `127.0.0.1`). Any other address needs `--password` |
+| `--password` | `ui` | Password for the page, 12 characters or more. Prefer the `DEPRECIFY_UI_PASSWORD` variable |
+| `--no-browser` | `ui` | Print the address instead of opening it |
 | `--fail-on` | `check` | Exit with code 1 when anything is `overdue`, due within 90 days (`soon`), or at all (`any`) |
-| `--fail-on` | `diff` | Exit with code 1 on `breaking` changes, or on `deprecation`s too |
+| `--fail-on` | `diff` | Exit with code 1 on `breaking` changes, or on `deprecation`s too. With `--code`, only changes that reach your code count |
 | `--as-of DATE` | `check` | Judge deadlines on another day, such as your next release date |
 | `--kb PATH` | `check`, `deprecations` | Add your own knowledge-base TOML file or folder |
 | `--category`, `-c` | `apis` | Only categories containing this text, such as `payments` |
@@ -670,7 +785,7 @@ deprecify check . --fail-on soon --format sarif --output deprecify.sarif
 | Exit code | Meaning |
 |---|---|
 | `0` | Completed (unreadable files are listed, not fatal) |
-| `1` | `check --fail-on` matched at least one finding |
+| `1` | `check --fail-on` or `diff --fail-on` matched at least one finding |
 | `2` | Bad input: the path is not a directory, an option is invalid, or a knowledge-base file is malformed |
 
 ### JSON output
@@ -818,6 +933,8 @@ and added JavaScript/TypeScript and Java. What's left:
 | **Model IDs in code strings and settings files** | IDs built at runtime, or kept in JSON, aren't found. Text that merely mentions a model inside a string or docstring is. |
 | **One schedule per model ID** | A model ID is matched to its maker's API. Azure OpenAI deployments, and the same open model on another host, retire on their own dates. |
 | **`-latest` aliases are skipped** | Mistral's `-latest` aliases move to newer models, so only fixed IDs are reported. Cohere's bare `command` ID is skipped too, because the word is common in code. |
+| **SDK calls are linked to spec operations by name** | `client.chat.completions.create` is linked to `POST /chat/completions` because the names match, as they do in generated SDKs (OpenAI, Anthropic, Stripe and most others). A method whose name differs from its path, such as `images.generate` for `/images/generations`, isn't linked; `--code` says how many calls it linked. |
+| **Request fields are read from literals** | `create(model=..., functions=[...])`, `json={...}` and `JSON.stringify({...})` say which fields a call sends. A request built elsewhere, `**kwargs` or a spread is reported as "may send it". Fields in Java calls aren't read yet. |
 | **The knowledge base is curated** | 151 entries from 19 providers, checked by hand on 13 December 2026. A provider notice that isn't in it isn't reported; `--kb` adds your own. |
 
 ---
@@ -839,8 +956,8 @@ gantt
     P2 Knowledge base and check, v0.3  :active, p2, 2026-12-13, 10d
 
     section Detection
-    P3 OpenAPI spec diff, v0.4         :p3, 2026-12-23, 5d
-    P4 Link spec changes to code       :p4, 2026-12-28, 5d
+    P3 OpenAPI spec diff, v0.4         :done, p3, 2026-12-14, 1d
+    P4 Dashboard, spec changes to code :done, p4, 2026-12-14, 1d
 
     section Migration
     P5 Migration engine and recipes    :p5, 2027-01-02, 5d
@@ -865,6 +982,8 @@ src/deprecify/                 Every Python module is at most 100 lines (a test 
   known_apis/                  108 providers: model.py, one file per category, matching
   deprecations/                check(), loader, validation, matching, deadlines
   openapi/                     diff(): load specs, resolve $ref, compare from a client's side
+  links/                       link(): which calls each spec change reaches, and the fields they send
+  ui/                          deprecify ui: the server, its token check, and the page in static/
   dates.py                     Dates written in prose, shared by diff and the watcher
     data/*.toml                151 knowledge-base entries, one file per provider
   scanner/
@@ -885,6 +1004,8 @@ tests/
   test_reports_versions_configs.py  HTML reports, pinned versions, model IDs in config files
   test_changelog_watch.py     Facts from a page, what counts as news, a full offline run
   test_openapi_diff.py        Every diff rule on small specs, loading, the diff command
+  test_spec_links.py          Linking calls to operations, fields sent, diff --code
+  test_dashboard.py           The dashboard's data, token, host and file checks, the real server
   test_registry_and_layout.py Registry consistency and the 100-line rule
 .github/
   workflows/ci.yml       Every pre-commit hook, a history secret scan, tests on Python 3.12 and 3.14
@@ -897,6 +1018,9 @@ benchmarks/
   corpus.toml            38 repositories pinned to exact commits
   run.py, review.py      Fetch, scan and build review sheets (code is parsed, never run)
   RESULTS.md, review/    Precision and recall, with every reviewed row
+  openapi_history.py     deprecify diff on four pinned changes to OpenAI's published spec
+  spec_links.py          Calls in four pinned repos linked to OpenAI's and Stripe's specs
+Dockerfile               The dashboard for a team server (password required)
 ROADMAP.md               Ten-phase plan to 31 January 2027
 CONTRIBUTING.md          Setup, adding an API, pre-PR checks
 SECURITY.md              Private vulnerability reporting
@@ -914,9 +1038,10 @@ uv sync
 uv run pytest
 ```
 
-The suite has 319 tests: the scanners, the manifests, every knowledge-base entry
-run against real code, the CLI and its formats, and a check that no Python module
-in `src/` grows past 100 lines.
+The suite has 390 tests: the scanners, the manifests, every knowledge-base entry
+run against real code, the spec diff and its links to code, the dashboard (including
+a real server started and timed), the CLI and its formats, and a check that no Python
+module in `src/` grows past 100 lines.
 
 Optional pre-commit hooks. On commit: file hygiene, YAML/TOML/JSON checks, `uv.lock`
 in sync with `pyproject.toml`, Ruff lint and format, spelling (codespell) and secret

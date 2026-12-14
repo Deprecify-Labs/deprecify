@@ -32,7 +32,9 @@ def _versions(report: DiffReport) -> str:
     return "two versions"
 
 
-def render(report: DiffReport, show_safe: int = 10, today: date | None = None) -> str:
+def render(
+    report: DiffReport, show_safe: int = 10, today: date | None = None, extra: list[str] = ()
+) -> str:
     today = today or date.today()
     lines = [f"Compared {_versions(report)}", f"  old: {report.old}", f"  new: {report.new}"]
     for level in (BREAKING, DEPRECATION, SAFE):
@@ -46,11 +48,11 @@ def render(report: DiffReport, show_safe: int = 10, today: date | None = None) -
             lines += [f"    {c.where}: {c.message}{_sunset(c, today)}" for c in group]
         if len(shown) < len(changes):
             lines.append(f"  … and {len(changes) - len(shown)} more (use --all to show)")
-    lines += ["", summary(report)]
+    lines += [*extra, "", summary(report)]
     return "\n".join(lines) + "\n"
 
 
-def render_markdown(report: DiffReport, today: date | None = None) -> str:
+def render_markdown(report: DiffReport, today: date | None = None, extra: list[str] = ()) -> str:
     today = today or date.today()
     lines = [f"## API changes: {_versions(report)}", "", summary(report)]
     for level in (BREAKING, DEPRECATION, SAFE):
@@ -65,4 +67,4 @@ def render_markdown(report: DiffReport, today: date | None = None) -> str:
             lines += [f"  - `{c.where}`: {c.message}{_sunset(c, today)}" for c in group]
         if level == SAFE:
             lines += ["", "</details>"]
-    return "\n".join(lines) + "\n"
+    return "\n".join([*lines, *extra]) + "\n"

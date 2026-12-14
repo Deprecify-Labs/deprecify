@@ -32,9 +32,9 @@ Ten phases of about five days each. The goal for 31 January: **Deprecify finds d
 | Scanner (`deprecify scan`) | ✅ Works for **Python, JavaScript/TypeScript and Java**. Follows imports, aliases, client variables, `self.` / `this.` attributes, type annotations, declared Java types and scopes. 108 API providers (241 SDK packages), raw HTTP calls in all three languages, 16 manifest and lockfile formats (PyPI, npm, Maven/Gradle). `--exclude`, `--ecosystem`, `--provider` filters; text, JSON and Markdown output |
 | Tests and CI | ✅ 292 tests passing, including every knowledge-base entry run against real code and a 100-line limit per Python module. Accuracy benchmark on 38 open-source repositories: 99.2% precision, estimated recall 93% (Python) to 99% (JS/TS). CI runs every pre-commit hook (Ruff, codespell, uv lock, file checks), a gitleaks scan of the whole history, and the tests on Python 3.12 and 3.14 (Deprecify supports 3.12+); a tag-triggered PyPI release workflow |
 | Repo hygiene | ✅ Apache 2.0, NOTICE, CONTRIBUTING, SECURITY, issue templates, pre-commit with gitleaks |
-| Breaking-change detection | ✅ `deprecify check` with 151 sourced deprecations from 19 providers (328 retired model IDs), text/JSON/Markdown/SARIF output and `--fail-on`. ❌ No spec diff yet |
+| Breaking-change detection | ✅ `deprecify check` with 151 sourced deprecations from 19 providers (328 retired model IDs), text/JSON/Markdown/SARIF output and `--fail-on`. ✅ `deprecify diff` for OpenAPI specs, with `--code` to find the lines each change reaches |
 | Migrations, verification, PRs | ❌ Not started |
-| Distribution | ❌ Not on PyPI. No GitHub Action, landing page, local dashboard or docs |
+| Distribution | ✅ Local dashboard (`deprecify ui`). ❌ Not on PyPI. No GitHub Action, landing page or docs |
 | Users and traction | ❌ None yet |
 
 **Phase 2 started early (13 December):** the knowledge base and `deprecify check` are built and tested; the landing page, HTML report and changelog watchers are next. The code was also restructured: the scanner, registry and CLI are packages with one job per file and no Python module over 100 lines, verified to give byte-identical scan results on all 38 benchmark repositories.
@@ -127,27 +127,28 @@ Ten phases of about five days each. The goal for 31 January: **Deprecify finds d
 
 ---
 
-## Phase 4: Local dashboard and spec-to-code links (28 Dec to 1 Jan) → v0.4.1
+## Phase 4: Local dashboard and spec-to-code links (28 Dec to 1 Jan) → v0.4.1 · ✅ built
 
 **Goal:** give users a page to look at on their own machine, and answer "does this spec change break *my* code?"
 
 **Local dashboard (core, do first):**
 
-- [ ] `deprecify ui [PATH]`: scans the folder, starts a server on `http://127.0.0.1:8787` and opens the browser. Installing never starts a server; only this command does
-- [ ] Shipped as an optional extra, `pip install "deprecify[ui]"`: FastAPI serving the same JSON as `--json`, plus a prebuilt frontend bundled in the package, so users never need Node
-- [ ] Screens: Overview (counts, APIs by risk), API detail (call sites with code), Deadlines (sunset timeline), Settings (folders to ignore, optional AI key)
-- [ ] Same look and branding as the landing page, so the website and the app feel like one product
-- [ ] Security: listens on `127.0.0.1` only, a random token in the URL (as Jupyter does), no telemetry. `--host` for team servers requires `--password`
-- [ ] Docker image for running the dashboard on a team server
+- [x] `deprecify ui [PATH]`: starts a server on `http://127.0.0.1:8787` (or the next free port), opens the browser, and scans in the background so the page appears at once. Installing never starts a server; only this command does
+- [x] Shipped as an optional extra, `pip install "deprecify[ui]"`: the server returns the same JSON as `scan --json` and `check --json`, and the page is plain HTML, CSS and JavaScript bundled in the package, with no build step, so neither users nor contributors need Node. Built on Starlette and uvicorn rather than FastAPI: FastAPI now pulls in an OpenTelemetry library, and "no telemetry" is easier to show with none installed
+- [x] Screens: Overview (counts, APIs by risk), API detail (each deprecation and every place, with the code around it), Deadlines (a timeline with today marked), Settings (folders to ignore, applied with a rescan)
+- [ ] Settings: the optional AI key. Deferred to Phase 6, where something uses it; the page says so
+- [ ] Same look and branding as the landing page. The dashboard uses the HTML reports' palette until the landing page exists
+- [x] Security: listens on `127.0.0.1` only; a new random token each run, in the URL's `#` part and sent as an `Authorization` header (never a cookie); other host names refused (DNS rebinding); a strict Content Security Policy; code shown only around reported places, and only the matching line of settings files; no telemetry. `--host` for team servers requires a password of 12+ characters (`DEPRECIFY_UI_PASSWORD`)
+- [x] Docker image for running the dashboard on a team server: the `Dockerfile` (locked dependencies, non-root user, read-only repository mount, password required) builds and serves a mounted repository. Publishing it to a registry is left for the first release
 
 **Spec-to-code links (can shrink):**
 
-- [ ] Map SDK methods to HTTP operations (e.g. `stripe.Customer.create` → `POST /v1/customers`) for the top providers
-- [ ] Map raw HTTP calls (from Phase 1) to OpenAPI operations by method and path template
-- [ ] `deprecify check --spec new.yaml`: report the call sites hit by each breaking change
-- [ ] Field-level detection for request bodies built as literals (`json={...}`, keyword arguments)
+- [x] Map SDK methods to HTTP operations (e.g. `stripe.Customer.create` → `POST /v1/customers`) by the names generated SDKs share with their paths, for every provider rather than a hand-made table. Checked on four pinned repositories against OpenAI's and Stripe's published specs (`benchmarks/spec_links.py`)
+- [x] Map raw HTTP calls (from Phase 1) to OpenAPI operations by method and path template, after the spec's server path
+- [x] Report the call sites hit by each breaking change, as `deprecify diff old new --code .` rather than `check --spec`: a diff already knows what changed, so the code is one more input to it. `--fail-on` then counts only changes that reach your code
+- [x] Field-level detection for request bodies built as literals (`json={...}`, keyword arguments, object literals, `JSON.stringify({...})`), in Python and JavaScript/TypeScript: a removed field points at the calls that send it, a newly required one at those that don't. Java calls are linked but their fields aren't read
 
-**Done when:** `deprecify ui` opens a working dashboard on macOS and Linux in under 10 seconds, and, given a spec diff that removes a field, Deprecify points to the exact line that sends it.
+**Done when:** `deprecify ui` opens a working dashboard on macOS and Linux in under 10 seconds, and, given a spec diff that removes a field, Deprecify points to the exact line that sends it. (Met: a test starts the real server and needs its data within 10 seconds, and runs in CI on Linux; on macOS the page is up at once and a 1,100-file repository's scan takes 3.5 to 5 seconds. A removed field points to the lines that send it in Python and JavaScript, in `tests/test_spec_links.py`.)
 
 ---
 

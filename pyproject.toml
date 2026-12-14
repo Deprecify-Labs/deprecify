@@ -35,8 +35,16 @@ Issues = "https://github.com/Deprecify-Labs/deprecify/issues"
 [project.scripts]
 deprecify = "deprecify.cli:app"
 
+[project.optional-dependencies]
+ui = [
+    "starlette>=1.10.0",
+    "uvicorn>=0.57.0",
+]
+
 [dependency-groups]
 dev = [
+    "deprecify[ui]", # the dashboard's tests need its server
+    "httpx2>=2.18.1", # Starlette's test client, for the dashboard's tests
     "pytest>=8",
     "pytest-cov>=7.1.0",
     "ruff>=0.6",
