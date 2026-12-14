@@ -13,6 +13,8 @@ from deprecify.deprecations.fields import (
     read_table,
 )
 from deprecify.deprecations.model import KINDS, Deprecation
+from deprecify.deprecations.versions import key as version_key
+from deprecify.deprecations.versions import valid_spec
 from deprecify.known_apis import ECOSYSTEMS, PROVIDER_INFO
 
 __all__ = ["KnowledgeBaseError", "parse_entry"]
@@ -20,6 +22,7 @@ __all__ = ["KnowledgeBaseError", "parse_entry"]
 _ID = re.compile(r"^[a-z0-9]+(?:[-.][a-z0-9]+)*$")
 _REQUIRED = {"id", "title", "kind", "source"}
 _OPTIONAL = {"provider", "replacement", "announced", "sunset", "notes", "shared_ids"}
+_VERSIONED = {"removed_in", "versions"}
 _MATCHERS = {"symbols", "models", "sdks", "examples", "safe"}
 _TEXT = ("title", "replacement", "notes")
 
@@ -27,7 +30,7 @@ _TEXT = ("title", "replacement", "notes")
 def parse_entry(raw: dict[str, Any], provider: str, origin: str) -> Deprecation:
     """Validate one `[[deprecation]]` table. Raises KnowledgeBaseError."""
     where = f"{origin}: {raw.get('id', '<entry without an id>')}"
-    read_table(raw, _REQUIRED | _OPTIONAL | _MATCHERS, where)
+    read_table(raw, _REQUIRED | _OPTIONAL | _MATCHERS | _VERSIONED, where)
     missing = _REQUIRED - set(raw)
     if missing:
         raise KnowledgeBaseError(f"{where}: missing {sorted(missing)}")
@@ -53,6 +56,12 @@ def parse_entry(raw: dict[str, Any], provider: str, origin: str) -> Deprecation:
         raise KnowledgeBaseError(f"{where}: needs symbols, models or sdks to match code")
     if not isinstance(raw.get("shared_ids", False), bool) or (raw.get("shared_ids") and not models):
         raise KnowledgeBaseError(f"{where}: shared_ids is true or false, and needs models")
+    removed_in = read_table(raw.get("removed_in", {}), set(ECOSYSTEMS), f"{where}: removed_in")
+    versions = read_table(raw.get("versions", {}), set(ECOSYSTEMS), f"{where}: versions")
+    if not all(isinstance(v, str) and version_key(v) for v in removed_in.values()):
+        raise KnowledgeBaseError(f'{where}: removed_in values are versions such as "1.0.0"')
+    if not all(isinstance(v, str) and valid_spec(v) for v in versions.values()):
+        raise KnowledgeBaseError(f'{where}: versions values look like ">=0.27, <1.0"')
     announced = read_date(raw.get("announced"), f"{where}: announced")
     sunset = read_date(raw.get("sunset"), f"{where}: sunset")
     if announced and sunset and announced > sunset:
@@ -75,5 +84,7 @@ def parse_entry(raw: dict[str, Any], provider: str, origin: str) -> Deprecation:
         sdks=sdks,
         examples=read_code(raw.get("examples", {}), f"{where}: examples"),
         shared_ids=raw.get("shared_ids", False),
+        removed_in=dict(removed_in),
+        versions=dict(versions),
         safe=read_code(raw.get("safe", {}), f"{where}: safe"),
     )

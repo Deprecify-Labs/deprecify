@@ -7,6 +7,7 @@ from collections.abc import Iterable
 from datetime import date
 from pathlib import Path
 
+from deprecify.deprecations.configs import scan_configs
 from deprecify.deprecations.literals import LiteralFinder
 from deprecify.deprecations.loader import load
 from deprecify.deprecations.match import find
@@ -28,6 +29,8 @@ def check(
     """
     kb = knowledge_base if knowledge_base is not None else load(extra)
     literals = LiteralFinder(kb.models)
-    report = scan(root, exclude=exclude, on_source=literals)
+    skip = tuple(exclude)
+    report = scan(root, exclude=skip, on_source=literals)
+    scan_configs(Path(report.root), skip, literals)  # model IDs in .env, YAML, JSON...
     day = as_of or date.today()
     return CheckReport(report, day, len(kb.entries), find(report, kb, literals.sites, day))

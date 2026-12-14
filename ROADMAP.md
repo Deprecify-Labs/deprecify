@@ -92,7 +92,7 @@ Ten phases of about five days each. The goal for 31 January: **Deprecify finds d
 **Goal:** tell a developer *which of their calls will break, when, and what to do*, and give people a place to find Deprecify.
 
 - [ ] **Landing page at deprecify.dev** (Astro + Starlight on Cloudflare Pages or Vercel, free tier, its own repo `Deprecify-Labs/website`): headline, install command with a copy button, demo GIF, how it works, supported APIs, "free, open source, runs on your machine, bring your own key", docs link and a **waitlist for hosted plans**
-- [ ] `deprecify scan --html report.html` and `deprecify check --html`: one self-contained HTML report, no server. Its design becomes the local dashboard's design
+- [x] `deprecify scan -f html` and `deprecify check -f html -o report.html`: one self-contained HTML report (inline styles, no scripts, light and dark), no server. Its design becomes the local dashboard's design
 
 - [x] Data format: `src/deprecify/deprecations/data/<provider>.toml` (TOML instead of YAML: no extra dependency, real dates). Each entry holds symbol patterns per language, HTTP endpoints, model IDs or whole SDKs, announced and sunset dates, replacement, kind and a **required source URL**, plus `examples` and `safe` code that the tests run through the real scanner
 - [x] First providers' data: **151 entries from 19 providers**, checked against each provider's own pages on 13 December 2026. OpenAI SDK 0.x → 1.x and Node v3 → v4, the Assistants API, 328 retired model IDs (OpenAI, Anthropic, Google, Mistral, Groq, Cohere), AWS SDK end of support, Slack `files.upload`, LangChain 1.0, HubSpot OAuth v1 and others. Stripe API *versions* aren't in yet: they need version-aware matching
@@ -100,9 +100,10 @@ Ten phases of about five days each. The goal for 31 January: **Deprecify finds d
 - [x] Output formats: text, JSON, SARIF 2.1.0 (for GitHub code scanning) and Markdown
 - [x] Exit codes for CI: `--fail-on overdue|soon|any`
 - [x] Benchmark: `check` on the 38-repository corpus found 344 deprecations in 24 repositories; 39 of 40 sampled places were real uses
-- [ ] Version-aware matching: skip entries the installed version isn't affected by, and track API versions (Stripe, Google Ads)
-- [ ] Model IDs in `.env`, YAML and JSON config files
-- [ ] Scraper scripts that watch changelogs and model-deprecation pages and open a PR to the knowledge base when something changes (human-reviewed, never auto-merged)
+- [x] Version-aware matching: entries carry `removed_in` and `versions`; with a lockfile or exact pin, a finding says whether the code fails now or on upgrade, and entries for other versions are skipped
+- [ ] Track API versions (Stripe, Google Ads), which code selects at runtime rather than through the SDK version
+- [x] Model IDs in `.env`, YAML, TOML, INI and properties files (JSON left out: in repositories it is mostly data). On the benchmark: 17 places, all real settings
+- [x] Changelog watcher (`tools/changelog_watch`, weekly workflow): reads 45 providers' deprecation pages, keeps only facts (dates, model IDs, API paths) in `watch/facts/`, and opens a pull request when there are new IDs, paths or dates to come. Human-reviewed, never auto-merged. 8 pages load with JavaScript and are listed for a manual check
 - [x] Contribution guide for adding deprecation data
 
 **Done when:** `deprecify check` on a real repo using an old OpenAI SDK lists every affected call with its sunset date and a source link. (Met on 13 December for the check itself; the landing page and HTML report remain.)

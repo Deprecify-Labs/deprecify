@@ -1,0 +1,16 @@
+{
+ "url": "https://github.com/huggingface/huggingface_hub/releases",
+ "facts": [
+  "date:2026-12-01",
+  "id:aws-us-east-1-nvidia-l4-x1",
+  "id:baked-orange-m863gx7d",
+  "id:huzaifakazi1991-byte",
+  "id:nvidia-l4-x1",
+  "id:sizzling-biryani-g4xsi1ac",
+  "id:t4-small",
+  "id:us-east-1",
+  "id:vector15-05",
+  "id:zeenat28-ui",
+  "path:/v1/chat/completions"
+ ]
+}

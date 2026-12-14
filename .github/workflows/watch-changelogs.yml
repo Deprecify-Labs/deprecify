@@ -1,0 +1,56 @@
+name: Watch deprecation pages
+
+# Every Monday, read each provider's deprecation or changelog page and compare the
+# facts on it (dates, model IDs, API paths) with watch/facts. When there are new model
+# IDs, API paths or dates still to come, open a pull request with the report, for a
+# person to turn into knowledge-base entries. It never edits the knowledge base and
+# never merges anything.
+#
+# Needs "Allow GitHub Actions to create and approve pull requests" (Settings, Actions,
+# General). Pull requests opened with GITHUB_TOKEN don't start CI by themselves: CI
+# runs once a person pushes the knowledge-base changes to the branch.
+
+on:
+  schedule:
+    - cron: "17 6 * * 1" # Mondays, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write # push the branch with updated facts
+  pull-requests: write # open the pull request
+
+concurrency:
+  group: watch-changelogs
+  cancel-in-progress: false
+
+env:
+  UV_VERSION: "0.11.26" # same uv as CI and the uv-lock hook
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2 # no moving major tag: pin a release (immutable)
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: "3.12"
+      - run: uv sync --locked
+      - id: watch
+        run: uv run python -m tools.changelog_watch.watch --report "$RUNNER_TEMP/watch-report.md"
+      - name: Open a pull request for review
+        if: steps.watch.outputs.changed != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: watch/deprecation-pages-${{ github.run_id }}
+        run: |
+          git switch -c "$BRANCH"
+          git add watch/facts
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Update facts from providers' deprecation pages"
+          git push origin "$BRANCH"
+          head -c 60000 "$RUNNER_TEMP/watch-report.md" > "$RUNNER_TEMP/body.md"
+          gh pr create --base main --head "$BRANCH" \
+            --title "New facts on providers' deprecation pages, $(date -u +'%d %b %Y')" \
+            --body-file "$RUNNER_TEMP/body.md"

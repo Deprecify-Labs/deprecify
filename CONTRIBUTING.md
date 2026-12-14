@@ -65,8 +65,23 @@ section "Knowledge-base entry format" shows a full entry. The rules:
 - Model IDs that other hosts also serve (`qwen/...`, `meta-llama/...`) need
   `shared_ids = true`, so they only count in files that use the provider.
 
+- When a provider says which SDK release removed something, add
+  `removed_in.pypi = "1.0.0"` (or `.npm`, `.maven`): findings then tell users with a
+  lockfile whether their code fails now or when they upgrade. `versions.pypi =
+  ">=0.27, <1.0"` limits an entry to the SDK versions it's about.
+
 Run `uv run pytest tests/test_knowledge_base.py` to check your entries, and
 `deprecify deprecations --provider NAME` to see them.
+
+### Reviewing a changelog-watch pull request
+
+Every Monday a workflow reads each provider's deprecation page and, when it finds
+new model IDs, API paths or dates still to come, opens a pull request that updates
+`watch/facts/` and lists what's new. Open the page, decide whether the news is a
+deprecation, and add or update knowledge-base entries on that branch (with
+examples, as above). Pushing your changes starts CI. If nothing needs an entry,
+merge the facts update on its own so the next run compares against it. To run it by
+hand: `uv run python -m tools.changelog_watch.watch --report watch-report.md`.
 
 To try entries without changing Deprecify, put them in your own TOML file and
 pass it with `deprecify check --kb my-deprecations.toml`.

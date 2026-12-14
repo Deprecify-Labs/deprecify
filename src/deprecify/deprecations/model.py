@@ -32,6 +32,8 @@ class Deprecation:
     symbols: dict[str, tuple[str, ...]] = field(default_factory=dict)  # ecosystem|"http"
     models: tuple[str, ...] = ()  # model IDs, found as string literals in code
     sdks: tuple[str, ...] = ()  # ecosystems where every use of the provider's SDK counts
+    removed_in: dict[str, str] = field(default_factory=dict)  # ecosystem -> SDK version
+    versions: dict[str, str] = field(default_factory=dict)  # ecosystem -> ">=1.0, <2"
     examples: dict[str, str] = field(default_factory=dict)  # code that must be found
     safe: dict[str, str] = field(default_factory=dict)  # code that must not be found
     # The model IDs are also used by other hosts: count them only in files using the provider.
@@ -59,6 +61,9 @@ class Finding:
     deprecation: Deprecation
     sites: list[CallSite] = field(default_factory=list)
     ecosystems: set[str] = field(default_factory=set)
+    pinned: dict[str, tuple[str, str, str]] = field(
+        default_factory=dict
+    )  # (package, version, file)
 
 
 @dataclass

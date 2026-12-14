@@ -6,37 +6,22 @@ from datetime import date
 from pathlib import Path
 
 from deprecify.deprecations.deadlines import BUCKETS, bucket
+from deprecify.deprecations.hits import hits, manifest_site
 from deprecify.deprecations.literals import prefix_allowed
 from deprecify.deprecations.model import Deprecation, Finding, KnowledgeBase
-from deprecify.deprecations.patterns import matches_symbol, matches_url, site_symbol
+from deprecify.deprecations.versions import pinned, satisfies
 from deprecify.known_apis import MAVEN, NPM, PROVIDER_INFO, PYPI
 from deprecify.known_apis.model import AI_MEDIA, AI_MODELS, AI_TOOLS
-from deprecify.models import ApiUsage, CallSite, ScanReport
+from deprecify.models import CallSite, ScanReport
 
-ECOSYSTEM_OF = {"Python": PYPI, "JavaScript": NPM, "TypeScript": NPM, "Java": MAVEN}
+ECOSYSTEM_OF = {
+    "Python": PYPI,
+    "JavaScript": NPM,
+    "TypeScript": NPM,
+    "Java": MAVEN,
+    "Config": "config",
+}
 _AI = {AI_MODELS, AI_MEDIA, AI_TOOLS}
-
-
-def _hits(entry: Deprecation, ecosystem: str, site: CallSite) -> bool:
-    if site.kind == "http":
-        url = site.symbol.split(" ", 1)[-1]
-        return any(matches_url(pattern, url) for pattern in entry.symbols.get("http", ()))
-    symbol = site_symbol(site)
-    return any(matches_symbol(pattern, symbol) for pattern in entry.symbols.get(ecosystem, ()))
-
-
-def _manifest_site(root: Path, usage: ApiUsage) -> list[CallSite]:
-    """Where a dependency is declared, for an SDK the code never calls."""
-    dep = usage.declared or usage.locked
-    if dep is None:
-        return []
-    line = 1
-    try:
-        lines = (root / dep.source).read_text(encoding="utf-8", errors="replace").splitlines()
-        line = next((n for n, text in enumerate(lines, 1) if dep.name in text), 1)
-    except OSError:
-        pass
-    return [CallSite(dep.source, line, dep.name, "dependency")]
 
 
 def find(
@@ -48,24 +33,30 @@ def find(
     """Findings, most urgent first. Model IDs count only in repositories that use AI APIs."""
     findings: dict[str, Finding] = {}
 
-    def add(entry: Deprecation, ecosystem: str, sites: list[CallSite]) -> None:
+    def add(entry: Deprecation, ecosystem: str, sites: list[CallSite], pin=None) -> None:
         finding = findings.setdefault(entry.id, Finding(entry))
         finding.ecosystems.add(ecosystem)
         finding.sites.extend(sites)
+        if pin is not None:
+            finding.pinned[ecosystem] = pin
 
     by_provider: dict[str, list[Deprecation]] = {}
     for entry in knowledge_base.entries:
         by_provider.setdefault(entry.provider, []).append(entry)
 
     for usage in report.apis:
+        pin = pinned(usage)
         for entry in by_provider.get(usage.provider, ()):
+            spec = entry.versions.get(usage.ecosystem)
+            if spec and pin and not satisfies(pin[1], spec):
+                continue  # the pinned version isn't one this entry is about
             if usage.ecosystem in entry.sdks:  # the whole SDK is affected
-                sites = usage.call_sites or _manifest_site(Path(report.root), usage)
-                add(entry, usage.ecosystem, sites)
+                sites = usage.call_sites or manifest_site(Path(report.root), usage)
+                add(entry, usage.ecosystem, sites, pin)
                 continue
-            hits = [site for site in usage.call_sites if _hits(entry, usage.ecosystem, site)]
-            if hits:
-                add(entry, usage.ecosystem, hits)
+            found = [s for s in usage.call_sites if hits(entry, usage.ecosystem, s)]
+            if found:
+                add(entry, usage.ecosystem, found, pin)
 
     uses_ai = any(PROVIDER_INFO[u.provider].category in _AI for u in report.apis)
     files: dict[str, set[str]] = {}  # provider -> files that use it

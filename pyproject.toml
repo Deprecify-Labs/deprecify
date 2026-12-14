@@ -37,6 +37,7 @@ deprecify = "deprecify.cli:app"
 [dependency-groups]
 dev = [
     "pytest>=8",
+    "pytest-cov>=7.1.0",
     "ruff>=0.6",
 ]
 
@@ -54,5 +55,18 @@ target-version = "py312"
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM"]
 
+[tool.coverage.run]
+source = ["deprecify", "tools"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.codespell]
+# "nd" as in 2nd: the ordinal suffixes in tools/changelog_watch/facts.py
+ignore-words-list = "nd"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."] # so tests can import tools/

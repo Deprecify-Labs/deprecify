@@ -1,0 +1,33 @@
+{
+ "url": "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/model-retirements",
+ "facts": [
+  "date:2024-05-13",
+  "date:2024-07-18",
+  "date:2024-08-06",
+  "date:2024-10-01",
+  "date:2024-11-20",
+  "date:2025-04-14",
+  "date:2025-04-16",
+  "date:2025-11-13",
+  "date:2026-03-31",
+  "date:2026-07-24",
+  "date:2027-01-14",
+  "date:2027-04-01",
+  "date:2027-04-14",
+  "date:2027-04-16",
+  "date:2027-10-01",
+  "date:2027-10-14",
+  "date:2027-10-16",
+  "date:2028-04-13",
+  "id:gpt-4.1",
+  "id:gpt-4.1-mini",
+  "id:gpt-4.1-nano",
+  "id:gpt-4o",
+  "id:gpt-4o-mini",
+  "id:gpt-5.1",
+  "id:o4-mini",
+  "id:text-embedding-3-large",
+  "id:text-embedding-3-small",
+  "id:text-embedding-ada-002"
+ ]
+}

@@ -67,7 +67,7 @@ def language_of(name: str) -> tuple[str, Scanner] | None:
     return None
 
 
-def _excluded(rel: str, name: str, patterns: tuple[str, ...]) -> bool:
+def excluded(rel: str, name: str, patterns: tuple[str, ...]) -> bool:
     return any(fnmatch(name, p) or fnmatch(rel, p) for p in patterns)
 
 
@@ -78,10 +78,10 @@ def walk(root: Path, exclude: tuple[str, ...] = ()) -> tuple[list[Path], list[Pa
         here = Path(dirpath).relative_to(root).as_posix()
         prefix = "" if here == "." else here + "/"
         dirnames[:] = sorted(
-            d for d in dirnames if d not in SKIP_DIRS and not _excluded(prefix + d, d, exclude)
+            d for d in dirnames if d not in SKIP_DIRS and not excluded(prefix + d, d, exclude)
         )
         for name in sorted(filenames):
-            if exclude and _excluded(prefix + name, name, exclude):
+            if exclude and excluded(prefix + name, name, exclude):
                 continue
             path = Path(dirpath) / name
             if language_of(name) is not None:

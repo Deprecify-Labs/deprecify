@@ -1,0 +1,9 @@
+{
+ "url": "https://docs.langchain.com/oss/python/releases/langchain-v1",
+ "facts": [
+  "id:claude-sonnet-4-6",
+  "id:gpt-5-nano",
+  "id:gpt-5.4-mini",
+  "id:gpt-6.1-sol"
+ ]
+}

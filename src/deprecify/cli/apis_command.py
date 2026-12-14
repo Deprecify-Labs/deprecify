@@ -48,8 +48,8 @@ def apis(
     output: Output = None,
 ) -> None:
     """List the API providers Deprecify recognises, their SDKs, API hosts and changelogs."""
-    if output_format == Format.sarif:
-        fail("SARIF is for `deprecify check`")
+    if output_format in (Format.sarif, Format.html):
+        fail("apis supports --format text, json or markdown")
     wanted = ecosystems(ecosystem)
     providers = [
         p

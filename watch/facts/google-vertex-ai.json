@@ -1,0 +1,20 @@
+{
+ "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/deprecations",
+ "facts": [
+  "date:2025-05-14",
+  "date:2025-06-24",
+  "date:2025-09-29",
+  "date:2026-03-24",
+  "date:2026-06-24",
+  "date:2026-06-30",
+  "date:2026-12-09",
+  "id:imagen-3.0-capability-001",
+  "id:imagen-3.0-capability-002",
+  "id:imagen-3.0-fast-generate-001",
+  "id:imagen-3.0-generate-001",
+  "id:imagen-3.0-generate-002",
+  "id:imagen-4.0-fast-generate-001",
+  "id:imagen-4.0-generate-001",
+  "id:imagen-4.0-ultra-generate-001"
+ ]
+}

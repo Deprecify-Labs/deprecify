@@ -171,6 +171,15 @@ model ID inside a docstring. Three of the 39 are in Azure OpenAI configuration,
 where Azure's own retirement dates apply rather than OpenAI's: the model ID is
 right, the date may not be.
 
+**Pinned versions and settings files** (added later on 13 December). The same run
+with model IDs read from `.env`, YAML, TOML, INI and properties files found 347
+deprecations in 24 repositories at 11,255 places. Of those, 17 places are in settings
+files, and all 17 are real settings: the LangChain4j samples' `application.properties`
+(`gpt-4o-mini`), mem0's `.env.example` (`gpt-4-turbo-preview`, `gpt-5-mini`) and
+browser-use's Claude workflow (`claude-3-5-sonnet-20241022`); one is an Azure
+deployment name. Before skipping JSON, recorded HTTP traffic and issue templates, the
+same search found 3,497 places, almost all in pydantic-ai's test recordings.
+
 **The restructure changed nothing.** Splitting the scanners, registry and CLI
 into packages (no Python module over 100 lines) was checked by scanning all 38
 repositories before and after: the reports were byte-for-byte identical. Growing

@@ -38,7 +38,7 @@ class LiteralFinder:
         self._ids = frozenset(models)
         self.sites: list[tuple[str, str, CallSite]] = []  # (language, prefix, site)
 
-    def _split(self, value: str) -> tuple[str, str] | None:
+    def split(self, value: str) -> tuple[str, str] | None:
         """("openai/", "gpt-4o") for "openai/gpt-4o" or ("openai:", ...); None if no ID."""
         if value in self._ids:
             return "", value
@@ -58,7 +58,7 @@ class LiteralFinder:
         line, last = 1, 0
         quoted = _QUOTED_JS if language in ("JavaScript", "TypeScript") else _QUOTED
         for match in quoted.finditer(text):
-            found = self._split(match.group(2))
+            found = self.split(match.group(2))
             if found is None:
                 continue
             line += text.count("\n", last, match.start())

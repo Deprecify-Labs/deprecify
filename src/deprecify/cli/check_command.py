@@ -24,9 +24,13 @@ from deprecify.cli.common import (
 )
 from deprecify.deprecations import FAIL_ON, KnowledgeBaseError, bucket
 from deprecify.deprecations import check as run_check
-from deprecify.output import check_json, check_markdown, check_text, sarif
+from deprecify.output import check_html, check_json, check_markdown, check_text, sarif
 
-RENDER = {Format.json: check_json.render, Format.sarif: sarif.render}
+RENDER = {
+    Format.json: check_json.render,
+    Format.sarif: sarif.render,
+    Format.html: check_html.render,
+}
 FailOn = typer.Option(
     "--fail-on",
     help="Exit with code 1 when anything is overdue, due within 90 days (soon), or any.",
@@ -36,7 +40,7 @@ AsOf = typer.Option("--as-of", help="Judge deadlines on this date (YYYY-MM-DD)."
 
 def check(
     path: Annotated[Path, typer.Argument(help="Repository to check.")] = Path("."),
-    output_format: Annotated[Format, fmt("text, json, markdown or sarif")] = Format.text,
+    output_format: Annotated[Format, fmt("text, json, markdown, sarif or html")] = Format.text,
     as_json: Annotated[bool, typer.Option("--json", help="Same as --format json.")] = False,
     output: Output = None,
     fail_on: Annotated[str | None, FailOn] = None,

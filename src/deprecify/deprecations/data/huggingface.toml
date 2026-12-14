@@ -8,6 +8,7 @@ kind = "removal"
 sunset = 2025-10-27
 replacement = "HfApi methods (snapshot_download, upload_folder, create_commit) instead of Repository; update_repo_settings instead of update_repo_visibility; set_client_factory instead of configure_http_backend."
 source = "https://huggingface.co/docs/huggingface_hub/concepts/migration"
+removed_in.pypi = "1.0.0"
 notes = "huggingface_hub 1.0.0 was published to PyPI on 27 October 2025."
 symbols.pypi = [
   "huggingface_hub.Repository", "huggingface_hub**.update_repo_visibility",
