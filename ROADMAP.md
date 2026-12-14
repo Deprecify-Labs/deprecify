@@ -111,17 +111,18 @@ Ten phases of about five days each. The goal for 31 January: **Deprecify finds d
 
 ---
 
-## Phase 3: OpenAPI spec diff (23 to 27 Dec) → v0.4
+## Phase 3: OpenAPI spec diff (14 to 27 Dec) → v0.4 · ✅ built
 
 **Goal:** detect breaking changes straight from an API's spec, not only from curated data.
 
-- [ ] `deprecify diff old.yaml new.yaml` for OpenAPI 3.0 / 3.1 (local files or URLs), with `$ref` resolution
-- [ ] Classify changes as **breaking**, **deprecation** or **safe**: removed path or method, removed or renamed field, type change, new required parameter, narrowed enum, changed auth, response code removed
-- [ ] Read `deprecated: true`, `Sunset` and `Deprecation` headers where specs declare them
-- [ ] Test suite built from real spec histories of public APIs
-- [ ] Text, JSON and Markdown changelog output
+- [x] `deprecify diff old.yaml new.yaml` for OpenAPI 3.0 / 3.1 (local files or https URLs, JSON or YAML), with local `$ref` resolution and cycle protection
+- [x] Classify changes as **breaking**, **deprecation** or **safe**, from a client's side: removed path or method, removed property (request or response), type change, new required parameter or property, narrowed enum, removed `oneOf`/`anyOf` variant, changed auth or removed security scheme, success response or media type removed. Path-parameter renames and `enum`→`const` rewrites aren't changes
+- [x] Read `deprecated: true` and the removal date from `x-sunset`-style extensions, declared `Sunset` headers or the description's prose
+- [x] Checked against real spec history (`benchmarks/openapi_history.py`): four pinned commits of OpenAI's published spec, including the Evals deprecation and the Local Shell removal
+- [x] Text, JSON and Markdown changelog output; `--fail-on breaking|deprecation` for CI
+- [ ] External `$ref` files (`other.yaml#/...`), Swagger 2.0, and webhooks/callbacks are not compared yet
 
-**Done when:** a diff of two real versions of a public API spec matches its published changelog.
+**Done when:** a diff of two real versions of a public API spec matches its published changelog. (Met: the Evals deprecation diff gives 12 operations dated 30 November 2026, as OpenAI's deprecations page says.)
 **Business (holiday week, lighter):** make a list of 50 API-first companies that have announced deprecations in the past year. Draft cold outreach.
 
 ---
