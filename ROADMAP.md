@@ -33,7 +33,7 @@ Ten phases of about five days each. The goal for 31 January: **Deprecify finds d
 | Tests and CI | ✅ 292 tests passing, including every knowledge-base entry run against real code and a 100-line limit per Python module. Accuracy benchmark on 38 open-source repositories: 99.2% precision, estimated recall 93% (Python) to 99% (JS/TS). CI runs every pre-commit hook (Ruff, codespell, uv lock, file checks), a gitleaks scan of the whole history, and the tests on Python 3.12 and 3.14 (Deprecify supports 3.12+); a tag-triggered PyPI release workflow |
 | Repo hygiene | ✅ Apache 2.0, NOTICE, CONTRIBUTING, SECURITY, issue templates, pre-commit with gitleaks |
 | Breaking-change detection | ✅ `deprecify check` with 151 sourced deprecations from 19 providers (328 retired model IDs), text/JSON/Markdown/SARIF output and `--fail-on`. ✅ `deprecify diff` for OpenAPI specs, with `--code` to find the lines each change reaches |
-| Migrations, verification, PRs | ❌ Not started |
+| Migrations, verification, PRs | ✅ `deprecify migrate` with six tested recipes (OpenAI 0.x to 1.x, retired model IDs and four SDK changes). ❌ Verification and PRs not started |
 | Distribution | ✅ Local dashboard (`deprecify ui`). ❌ Not on PyPI. No GitHub Action, landing page or docs |
 | Users and traction | ❌ None yet |
 
@@ -152,20 +152,21 @@ Ten phases of about five days each. The goal for 31 January: **Deprecify finds d
 
 ---
 
-## Phase 5: Migration engine and first recipes (2 to 6 Jan) → v0.5
+## Phase 5: Migration engine and first recipes (2 to 6 Jan) → v0.5 · ✅ built
 
 **Goal:** fix the code, not just flag it.
 
-- [ ] Codemod engine on **LibCST** so rewrites keep formatting and comments
-- [ ] Recipe format: matcher, transform, tests (before/after fixtures) and a link to its knowledge-base entry
-- [ ] `deprecify migrate --dry-run` shows a unified diff; `--apply` writes the changes
-- [ ] 10 recipes, including:
-  - OpenAI SDK 0.x → 1.x (module calls → client calls, response access)
-  - Retired AI model names → their documented replacements
-  - Stripe and Twilio deprecations from the knowledge base
-- [ ] Every recipe ships with fixture tests, and CI runs all of them
+- [x] Codemod engine on **LibCST** so rewrites keep formatting and comments. Imports and aliases are followed through LibCST's qualified names
+- [x] Recipe format: the knowledge-base entries it fixes (which, through `check`, say which files to look at), LibCST transformers, and fixtures: a small repository before and after, plus the notes it should leave (`tests/recipes/`)
+- [x] `deprecify migrate` shows a unified diff by default; `--apply` writes the changes, skipping any file edited since it was read; `--recipe` and `--list`
+- [ ] 10 recipes. Six are built, each fixing what its knowledge-base entry's source says:
+  - [x] OpenAI SDK 0.x → 1.x (module calls → client calls, response access, errors, test mocks and fake responses, the requirement)
+  - [x] Retired AI model names → their documented replacements, only where the provider names exactly one. The knowledge base gained `replacements` tables (125 mappings, each checked against the notice's own text, chains followed). Embedding, image, audio and video models, and completions-only models, are left out on purpose
+  - [x] LangChain 1.0 imports → `langchain_classic`; Pinecone v3 client; Slack `files_upload_v2`; huggingface_hub `update_repo_settings`
+  - [ ] Stripe and Twilio: the knowledge base has one Stripe entry (the Sources API, which needs a data migration rather than a code change) and no Twilio entries. Recipes wait for sourced entries
+- [x] Every recipe ships with fixture tests, and CI runs all of them. The migrated OpenAI fixture's own tests run against the real openai 1.x SDK, with no API key
 
-**Done when:** `deprecify migrate` upgrades a real open-source project from OpenAI SDK 0.x to 1.x and its tests pass.
+**Done when:** `deprecify migrate` upgrades a real open-source project from OpenAI SDK 0.x to 1.x and its tests pass. (Met: jamesturk/scrapeghost at its last commit on 0.x. All 37 of its tests pass on openai 0.27.10 before, and all 37 on openai 1.109.1 after, with no edits by hand and no API key. Its maintainer had migrated it by hand and needed six commits of fixes. Reproduce with `benchmarks/migrate_real.py`.)
 **Business:** send the first 20 outreach emails to API companies (pitch: "see which customers will break, and ship them the fix").
 
 ---

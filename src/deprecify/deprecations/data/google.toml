@@ -82,6 +82,9 @@ replacement = "gemini-3.5-flash-lite."
 source = "https://aistudio.google.com/docs/deprecations"
 models = ["gemini-3.1-flash-lite"]
 
+[deprecation.replacements]
+"gemini-3.1-flash-lite" = "gemini-3.5-flash-lite"
+
 [[deprecation]]
 id = "gemini-2027-03-31-gemini-2-5-flash-native-audio-preview-12-2025"
 title = "gemini-2.5-flash-native-audio-preview-12-2025 shuts down on the Gemini API"
@@ -91,6 +94,9 @@ replacement = "gemini-4-live."
 source = "https://aistudio.google.com/docs/deprecations"
 models = ["gemini-2.5-flash-native-audio-preview-12-2025"]
 
+[deprecation.replacements]
+"gemini-2.5-flash-native-audio-preview-12-2025" = "gemini-4-live"
+
 [[deprecation]]
 id = "gemini-2027-03-15-gemini-2-5-flash-image"
 title = "gemini-2.5-flash-image shuts down on the Gemini API"
@@ -99,6 +105,9 @@ sunset = 2027-03-15
 replacement = "gemini-3.1-flash-lite-image."
 source = "https://aistudio.google.com/docs/deprecations"
 models = ["gemini-2.5-flash-image"]
+
+[deprecation.replacements]
+"gemini-2.5-flash-image" = "gemini-3.1-flash-lite-image"
 
 [[deprecation]]
 id = "gemini-2026-12-18-gemini-3-1-flash-tts-preview"
@@ -122,6 +131,9 @@ replacement = "gemini-4-carbon (requests route there automatically)."
 source = "https://aistudio.google.com/docs/deprecations"
 models = ["gemini-4-argon"]
 
+[deprecation.replacements]
+"gemini-4-argon" = "gemini-4-carbon"
+
 [[deprecation]]
 id = "gemini-2026-12-15-lyria-realtime-exp"
 title = "lyria-realtime-exp shuts down on the Gemini API"
@@ -140,6 +152,9 @@ replacement = "gemini-omni-1.2-flash (requests route there automatically)."
 source = "https://aistudio.google.com/docs/deprecations"
 models = ["gemini-omni-1.1-flash"]
 
+[deprecation.replacements]
+"gemini-omni-1.1-flash" = "gemini-omni-1.2-flash"
+
 [[deprecation]]
 id = "gemini-2026-12-01-gemini-2-5-pro"
 title = "gemini-2.5-pro, gemini-2.5-flash shut down on the Gemini API"
@@ -148,6 +163,10 @@ sunset = 2026-12-01
 replacement = "gemini-3.8-flash for 2.5 Pro and gemini-3.5-flash-lite for 2.5 Flash (requests route there automatically)."
 source = "https://aistudio.google.com/docs/deprecations"
 models = ["gemini-2.5-pro", "gemini-2.5-flash"]
+
+[deprecation.replacements]
+"gemini-2.5-pro" = "gemini-3.8-flash"
+"gemini-2.5-flash" = "gemini-3.5-flash-lite"
 
 [[deprecation]]
 id = "gemini-2026-11-06-gemini-embedding-2-preview"
@@ -166,6 +185,9 @@ sunset = 2026-10-23
 replacement = "deep-research-preview-04-2026."
 source = "https://aistudio.google.com/docs/deprecations"
 models = ["deep-research-pro-preview-12-2025"]
+
+[deprecation.replacements]
+"deep-research-pro-preview-12-2025" = "deep-research-preview-04-2026"
 
 [[deprecation]]
 id = "gemini-2026-10-22-veo-3-1-generate-preview"
@@ -190,6 +212,9 @@ replacement = "antigravity-preview-09-2026."
 source = "https://aistudio.google.com/docs/deprecations"
 models = ["antigravity-preview-05-2026"]
 
+[deprecation.replacements]
+"antigravity-preview-05-2026" = "antigravity-preview-09-2026"
+
 [[deprecation]]
 id = "gemini-2026-08-31-gemini-robotics-er-1-6-preview"
 title = "gemini-robotics-er-1.6-preview shuts down on the Gemini API"
@@ -198,6 +223,9 @@ sunset = 2026-08-31
 replacement = "gemini-robotics-er-2-preview."
 source = "https://aistudio.google.com/docs/deprecations"
 models = ["gemini-robotics-er-1.6-preview"]
+
+[deprecation.replacements]
+"gemini-robotics-er-1.6-preview" = "gemini-robotics-er-2-preview"
 
 [[deprecation]]
 id = "gemini-2026-08-17-imagen-4-0-generate-001"
@@ -221,6 +249,9 @@ replacement = "gemini-3.8-flash."
 source = "https://aistudio.google.com/docs/deprecations"
 models = ["gemini-2.5-computer-use-preview-10-2025"]
 
+[deprecation.replacements]
+"gemini-2.5-computer-use-preview-10-2025" = "gemini-3.8-flash"
+
 [[deprecation]]
 id = "gemini-2026-06-30-veo-3-0-generate-001"
 title = "veo-3.0-generate-001, veo-3.0-fast-generate-001, veo-2.0-generate-001 shut down on the Gemini API"
@@ -239,6 +270,10 @@ replacement = "gemini-nano-banana-3 for 3.1 Flash Image; gemini-3-pro-image for 
 source = "https://aistudio.google.com/docs/deprecations"
 models = ["gemini-3.1-flash-image-preview", "gemini-3-pro-image-preview"]
 
+[deprecation.replacements]
+"gemini-3.1-flash-image-preview" = "gemini-nano-banana-3"
+"gemini-3-pro-image-preview" = "gemini-3-pro-image"
+
 [[deprecation]]
 id = "gemini-2026-06-01-gemini-2-0-flash"
 title = "gemini-2.0-flash, gemini-2.0-flash-001, gemini-2.0-flash-lite and others shut down on the Gemini API"
@@ -253,6 +288,12 @@ models = [
   "gemini-2.0-flash-lite-001",
 ]
 
+[deprecation.replacements]
+"gemini-2.0-flash" = "gemini-3.6-flash"
+"gemini-2.0-flash-001" = "gemini-3.6-flash"
+"gemini-2.0-flash-lite" = "gemini-3.1-flash-lite"
+"gemini-2.0-flash-lite-001" = "gemini-3.1-flash-lite"
+
 [[deprecation]]
 id = "gemini-2026-05-25-gemini-3-1-flash-lite-preview"
 title = "gemini-3.1-flash-lite-preview shuts down on the Gemini API"
@@ -261,6 +302,9 @@ sunset = 2026-05-25
 replacement = "gemini-3.1-flash-lite."
 source = "https://aistudio.google.com/docs/deprecations"
 models = ["gemini-3.1-flash-lite-preview"]
+
+[deprecation.replacements]
+"gemini-3.1-flash-lite-preview" = "gemini-3.1-flash-lite"
 
 [[deprecation]]
 id = "gemini-2026-04-30-gemini-robotics-er-1-5-preview"
@@ -271,6 +315,9 @@ replacement = "gemini-robotics-er-2-preview."
 source = "https://aistudio.google.com/docs/deprecations"
 models = ["gemini-robotics-er-1.5-preview"]
 
+[deprecation.replacements]
+"gemini-robotics-er-1.5-preview" = "gemini-robotics-er-2-preview"
+
 [[deprecation]]
 id = "gemini-2026-03-31-gemini-2-5-flash-lite-preview-09-2025"
 title = "gemini-2.5-flash-lite-preview-09-2025 shuts down on the Gemini API"
@@ -280,6 +327,9 @@ replacement = "gemini-3.1-flash-lite."
 source = "https://aistudio.google.com/docs/deprecations"
 models = ["gemini-2.5-flash-lite-preview-09-2025"]
 
+[deprecation.replacements]
+"gemini-2.5-flash-lite-preview-09-2025" = "gemini-3.1-flash-lite"
+
 [[deprecation]]
 id = "gemini-2026-03-09-gemini-3-pro-preview"
 title = "gemini-3-pro-preview shuts down on the Gemini API"
@@ -288,6 +338,9 @@ sunset = 2026-03-09
 replacement = "gemini-3.1-pro-preview."
 source = "https://aistudio.google.com/docs/deprecations"
 models = ["gemini-3-pro-preview"]
+
+[deprecation.replacements]
+"gemini-3-pro-preview" = "gemini-3.1-pro-preview"
 
 [[deprecation]]
 id = "gemini-2026-02-17-gemini-2-5-flash-preview-09-2025"
@@ -302,6 +355,9 @@ models = [
   "imagen-4.0-ultra-generate-preview-06-06",
 ]
 
+[deprecation.replacements]
+"gemini-2.5-flash-preview-09-2025" = "gemini-3.5-flash-lite"
+
 [[deprecation]]
 id = "gemini-2026-01-15-gemini-2-5-flash-image-preview"
 title = "gemini-2.5-flash-image-preview shuts down on the Gemini API"
@@ -310,6 +366,9 @@ sunset = 2026-01-15
 replacement = "gemini-nano-banana-3."
 source = "https://aistudio.google.com/docs/deprecations"
 models = ["gemini-2.5-flash-image-preview"]
+
+[deprecation.replacements]
+"gemini-2.5-flash-image-preview" = "gemini-nano-banana-3"
 
 [[deprecation]]
 id = "gemini-2026-01-14-text-embedding-004"
@@ -334,6 +393,12 @@ models = [
   "gemini-2.0-flash-live-001",
 ]
 
+[deprecation.replacements]
+"gemini-2.0-flash-lite-preview" = "gemini-3.1-flash-lite"
+"gemini-2.0-flash-lite-preview-02-05" = "gemini-3.1-flash-lite"
+"gemini-live-2.5-flash-preview" = "gemini-4-live"
+"gemini-2.0-flash-live-001" = "gemini-4-live"
+
 [[deprecation]]
 id = "gemini-2025-12-02-gemini-2-5-pro-preview-03-25"
 title = "gemini-2.5-pro-preview-03-25, gemini-2.5-pro-preview-05-06, gemini-2.5-pro-preview-06-05 shut down on the Gemini API"
@@ -347,6 +412,11 @@ models = [
   "gemini-2.5-pro-preview-06-05",
 ]
 
+[deprecation.replacements]
+"gemini-2.5-pro-preview-03-25" = "gemini-3.8-flash"
+"gemini-2.5-pro-preview-05-06" = "gemini-3.8-flash"
+"gemini-2.5-pro-preview-06-05" = "gemini-3.8-flash"
+
 [[deprecation]]
 id = "gemini-2025-11-18-gemini-2-5-flash-preview-05-20"
 title = "gemini-2.5-flash-preview-05-20 shuts down on the Gemini API"
@@ -356,6 +426,9 @@ replacement = "gemini-3.6-flash."
 source = "https://aistudio.google.com/docs/deprecations"
 models = ["gemini-2.5-flash-preview-05-20"]
 
+[deprecation.replacements]
+"gemini-2.5-flash-preview-05-20" = "gemini-3.6-flash"
+
 [[deprecation]]
 id = "gemini-2025-11-14-gemini-2-0-flash-preview-image-generation"
 title = "gemini-2.0-flash-preview-image-generation shuts down on the Gemini API"
@@ -364,6 +437,9 @@ sunset = 2025-11-14
 replacement = "gemini-nano-banana-3."
 source = "https://aistudio.google.com/docs/deprecations"
 models = ["gemini-2.0-flash-preview-image-generation"]
+
+[deprecation.replacements]
+"gemini-2.0-flash-preview-image-generation" = "gemini-nano-banana-3"
 
 [[deprecation]]
 id = "gemini-2025-11-12-veo-3-0-generate-preview"

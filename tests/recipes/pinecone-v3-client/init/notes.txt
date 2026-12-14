@@ -1,0 +1,2 @@
+later.py:5: Not changed: pinecone.init() runs inside a function; make one Pinecone client where its users can reach it
+store.py:5: Install pinecone-client 3 or later (since v6 the package is `pinecone`). create_index now needs a spec: ServerlessSpec or PodSpec

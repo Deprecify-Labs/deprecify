@@ -1,0 +1,2 @@
+post.py:5: Not changed: files_upload_v2 takes one channel; pass it as channel=
+post.py:6: Not changed: files_upload_v2 has no filetype option

@@ -13,6 +13,10 @@ replacement = "claude-opus-5-5."
 source = "https://platform.claude.com/docs/en/about-claude/model-deprecations"
 models = ["claude-opus-4-5-20251101", "claude-opus-4-5"]
 
+[deprecation.replacements]
+"claude-opus-4-5-20251101" = "claude-opus-5-5"
+"claude-opus-4-5" = "claude-opus-5-5"
+
 [[deprecation]]
 id = "anthropic-claude-sonnet-4-5"
 title = "Claude Sonnet 4.5 retires on the Claude API"
@@ -22,6 +26,10 @@ sunset = 2026-11-30
 replacement = "claude-sonnet-5-5."
 source = "https://platform.claude.com/docs/en/about-claude/model-deprecations"
 models = ["claude-sonnet-4-5-20250929", "claude-sonnet-4-5"]
+
+[deprecation.replacements]
+"claude-sonnet-4-5-20250929" = "claude-sonnet-5-5"
+"claude-sonnet-4-5" = "claude-sonnet-5-5"
 
 [[deprecation]]
 id = "anthropic-claude-opus-4-1"
@@ -33,6 +41,9 @@ replacement = "claude-opus-4-8."
 source = "https://platform.claude.com/docs/en/about-claude/model-deprecations"
 models = ["claude-opus-4-1-20250805"]
 
+[deprecation.replacements]
+"claude-opus-4-1-20250805" = "claude-opus-4-8"
+
 [[deprecation]]
 id = "anthropic-claude-4-2025-05-14"
 title = "Claude Opus 4 and Claude Sonnet 4 retire on the Claude API"
@@ -42,6 +53,10 @@ sunset = 2026-06-15
 replacement = "claude-opus-4-8 for Opus 4; claude-sonnet-5-5 for Sonnet 4."
 source = "https://platform.claude.com/docs/en/about-claude/model-deprecations"
 models = ["claude-opus-4-20250514", "claude-sonnet-4-20250514"]
+
+[deprecation.replacements]
+"claude-opus-4-20250514" = "claude-opus-4-8"
+"claude-sonnet-4-20250514" = "claude-sonnet-5-5"
 
 [[deprecation]]
 id = "anthropic-claude-3-haiku"
@@ -53,6 +68,9 @@ replacement = "claude-haiku-4-5-20251001."
 source = "https://platform.claude.com/docs/en/about-claude/model-deprecations"
 models = ["claude-3-haiku-20240307"]
 
+[deprecation.replacements]
+"claude-3-haiku-20240307" = "claude-haiku-4-5-20251001"
+
 [[deprecation]]
 id = "anthropic-claude-3-7-sonnet"
 title = "Claude Sonnet 3.7 retires on the Claude API"
@@ -62,6 +80,9 @@ sunset = 2026-02-19
 replacement = "claude-sonnet-5-5."
 source = "https://platform.claude.com/docs/en/about-claude/model-deprecations"
 models = ["claude-3-7-sonnet-20250219"]
+
+[deprecation.replacements]
+"claude-3-7-sonnet-20250219" = "claude-sonnet-5-5"
 
 [[deprecation]]
 id = "anthropic-claude-3-5-haiku"
@@ -73,6 +94,9 @@ replacement = "claude-haiku-4-5-20251001."
 source = "https://platform.claude.com/docs/en/about-claude/model-deprecations"
 models = ["claude-3-5-haiku-20241022"]
 
+[deprecation.replacements]
+"claude-3-5-haiku-20241022" = "claude-haiku-4-5-20251001"
+
 [[deprecation]]
 id = "anthropic-claude-3-opus"
 title = "Claude Opus 3 retires on the Claude API"
@@ -82,6 +106,9 @@ sunset = 2026-01-05
 replacement = "claude-opus-4-8."
 source = "https://platform.claude.com/docs/en/about-claude/model-deprecations"
 models = ["claude-3-opus-20240229"]
+
+[deprecation.replacements]
+"claude-3-opus-20240229" = "claude-opus-4-8"
 
 [[deprecation]]
 id = "anthropic-claude-3-5-sonnet"
@@ -93,6 +120,10 @@ replacement = "claude-sonnet-5-5."
 source = "https://platform.claude.com/docs/en/about-claude/model-deprecations"
 models = ["claude-3-5-sonnet-20240620", "claude-3-5-sonnet-20241022"]
 
+[deprecation.replacements]
+"claude-3-5-sonnet-20240620" = "claude-sonnet-5-5"
+"claude-3-5-sonnet-20241022" = "claude-sonnet-5-5"
+
 [[deprecation]]
 id = "anthropic-claude-2-and-3-sonnet"
 title = "Claude 2.0, Claude 2.1 and Claude Sonnet 3 retire on the Claude API"
@@ -102,6 +133,11 @@ sunset = 2025-07-21
 replacement = "claude-opus-4-8 for Claude 2; claude-sonnet-5-5 for Sonnet 3."
 source = "https://platform.claude.com/docs/en/about-claude/model-deprecations"
 models = ["claude-2.0", "claude-2.1", "claude-3-sonnet-20240229"]
+
+[deprecation.replacements]
+"claude-2.0" = "claude-opus-4-8"
+"claude-2.1" = "claude-opus-4-8"
+"claude-3-sonnet-20240229" = "claude-sonnet-5-5"
 
 [[deprecation]]
 id = "anthropic-claude-1-and-instant"
@@ -115,3 +151,12 @@ models = [
   "claude-1.0", "claude-1.1", "claude-1.2", "claude-1.3",
   "claude-instant-1.0", "claude-instant-1.1", "claude-instant-1.2",
 ]
+
+[deprecation.replacements]
+"claude-1.0" = "claude-haiku-4-5-20251001"
+"claude-1.1" = "claude-haiku-4-5-20251001"
+"claude-1.2" = "claude-haiku-4-5-20251001"
+"claude-1.3" = "claude-haiku-4-5-20251001"
+"claude-instant-1.0" = "claude-haiku-4-5-20251001"
+"claude-instant-1.1" = "claude-haiku-4-5-20251001"
+"claude-instant-1.2" = "claude-haiku-4-5-20251001"

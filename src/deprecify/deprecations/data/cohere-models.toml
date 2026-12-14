@@ -25,3 +25,7 @@ sunset = 2025-04-30
 replacement = "rerank-v3.5."
 source = "https://docs.cohere.com/docs/deprecations"
 models = ["rerank-english-v2.0", "rerank-multilingual-v2.0"]
+
+[deprecation.replacements]
+"rerank-english-v2.0" = "rerank-v3.5"
+"rerank-multilingual-v2.0" = "rerank-v3.5"

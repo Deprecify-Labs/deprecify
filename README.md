@@ -35,7 +35,7 @@ It is *"which lines of **my** code will break, when, and what's the tested fix?"
 
 <br />
 
-**v0.2 in development** · Python, JavaScript/TypeScript and Java · 108 API providers · 151 tracked deprecations, every one sourced · 16 manifest and lockfile formats · raw HTTP detection · OpenAPI diff linked to your code · local dashboard · 99% precision on 38 open-source repos · 390 tests · Python 3.12+
+**v0.2 in development** · Python, JavaScript/TypeScript and Java · 108 API providers · 151 tracked deprecations, every one sourced · 16 manifest and lockfile formats · raw HTTP detection · OpenAPI diff linked to your code · tested migration recipes · local dashboard · 99% precision on 38 open-source repos · 411 tests · Python 3.12+
 
 </div>
 
@@ -93,8 +93,9 @@ anyone sees it.
 | 🔍 | Classify every change between two OpenAPI specs as breaking, deprecation or safe, with removal dates | `deprecify diff` | ✅ **Built** (v0.4 in development) |
 | 🎯 | Point each breaking spec change at the lines it reaches: calls that send a removed field, or don't send a newly required one | `deprecify diff OLD NEW --code .` | ✅ **Built** (v0.4.1 in development) |
 | 🖥️ | A dashboard on your own machine: APIs by risk, a deadline timeline, the code at every place | `deprecify ui` | ✅ **Built** (v0.4.1 in development) |
-| 🛠️ | Rewrite affected calls: recipes first, LLM only as a fallback | `deprecify migrate` | 🔨 Planned (v0.5) |
-| ✅ | Verify each fix against your tests and a mock of the new API | `deprecify migrate --verify` | 🔨 Planned (v0.5) |
+| 🛠️ | Rewrite affected Python code with tested recipes: OpenAI 0.x to 1.x, retired model IDs, LangChain 1.0 imports, Pinecone v3, Slack and huggingface_hub | `deprecify migrate` | ✅ **Built** (v0.5 in development) |
+| 🤖 | Fall back to an LLM for calls no recipe covers: opt-in, bring your own key | `deprecify migrate --allow-llm` | 🔨 Planned (v0.5.1) |
+| ✅ | Verify each fix against your tests and a mock of the new API | `deprecify migrate --verify` | 🔨 Planned (v0.5.1) |
 | 📬 | Open a pull request per migration, never auto-merged | GitHub Action | 🔨 Planned (v0.6) |
 | 🔌 | Expose all of the above to AI coding assistants | `deprecify mcp` | 🔨 Planned (v0.6) |
 | 🟦 | Migrations for JavaScript/TypeScript and Java (checks already work in all three) | `migrate` | 🔨 Planned (v0.7) |
@@ -129,7 +130,7 @@ flowchart LR
         KB[("Deprecation<br/>knowledge base")]
         DIFF["Spec diff<br/><small>breaking-change classifier</small>"]
         MATCH["Impact matcher<br/><small>change to call site</small>"]
-        MIG["Migration engine<br/><small>recipes first, LLM fallback</small>"]
+        MIG["Migration engine<br/><small>tested LibCST recipes</small>"]
         VER["Verifier<br/><small>tests + mock API, sandboxed</small>"]
     end
 
@@ -150,15 +151,16 @@ flowchart LR
     MATCH --> CLI
     MATCH --> UI
     DIFF --> MATCH
-    MATCH -.-> MIG -.-> VER -.-> PR
+    MATCH --> MIG -.-> VER -.-> PR
+    MIG --> CLI
     MATCH -.-> GHA
     SCAN -.-> MCP
     DIFF -.-> PROV
 
     classDef built fill:#d1fae5,stroke:#047857,stroke-width:2px,color:#064e3b
     classDef planned fill:#f3f4f6,stroke:#9ca3af,stroke-width:1px,stroke-dasharray:5 5,color:#374151
-    class REPO,SCAN,CLI,UI,KB,MATCH,SPEC,DIFF built
-    class FEEDS,MIG,VER,PR,GHA,MCP,PROV planned
+    class REPO,SCAN,CLI,UI,KB,MATCH,SPEC,DIFF,MIG built
+    class FEEDS,VER,PR,GHA,MCP,PROV planned
 ```
 
 **Green is built and tested. Grey dashed is planned.** The scanner is the
@@ -581,14 +583,40 @@ docker build -t deprecify .
 docker run --rm -p 127.0.0.1:8787:8787 -e DEPRECIFY_UI_PASSWORD -v "$PWD:/repo:ro" deprecify
 ```
 
-### Planned: migration and verification (Phases 5–7)
+### `deprecify migrate`: fix it, with tested recipes
 
-Not built yet. A GitHub Action will run `deprecify check` on a schedule or on each
-pull request. For each affected call site, `deprecify migrate` will apply a tested
-recipe (LibCST for Python) or, only with `--allow-llm`, an LLM-proposed patch. It will
-run the repository's tests before and after, in a sandbox, against a mock of the new
-API. Verified fixes become pull requests with an explanation and the changelog link;
-anything unverified is reported, not proposed.
+`deprecify migrate .` shows, as a unified diff, what each recipe would change in the code
+that `check` flags, and lists what it left for a person to decide. `--apply` writes the
+changes. Rewrites go through [LibCST](https://github.com/Instagram/LibCST), so formatting
+and comments stay as they were.
+
+| Recipe | What it changes |
+|---|---|
+| `openai-python-v1` | openai 0.x to 1.x. `openai.ChatCompletion.create(...)` becomes `client.chat.completions.create(...)`, with one client per file made from the module settings 0.x used. `resp["choices"][0]["message"]` becomes `resp.choices[0].message` for names that hold a response, streams included. `openai.error.*` moves to the top level under its new names (`Timeout` is `APITimeoutError`), keeping local aliases. Per-call `api_key=` becomes `client.with_options(...)`, and `request_timeout` becomes `timeout`. Tests follow: `patch("app.openai.ChatCompletion.create")` patches the 1.x resource class, and fake responses are built with `openai.types` classes. The requirement moves to `openai>=1,<2`. Azure configurations, `acreate` with runtime settings and removed endpoints are reported, not guessed |
+| `model-ids` | A retired model ID becomes the one its provider names, wherever code or settings choose a model (`model="gpt-4o"`, `"model": ...`, `OPENAI_MODEL=` in `.env`). Only where the provider's notice names exactly one replacement (125 mappings, each checked against the notice's own text). Price tables and test expectations that merely mention a model are left alone |
+| `langchain-classic` | LangChain 1.0: imports from the modules that moved (chains, retrievers, the hub and others) come from `langchain_classic` |
+| `pinecone-v3-client` | `pinecone.init(...)` becomes a `Pinecone` client, and `pinecone.Index(...)` uses it |
+| `slack-files-upload-v2` | `files_upload` becomes `files_upload_v2`, where it posts to one channel |
+| `huggingface-repo-settings` | `update_repo_visibility` becomes `update_repo_settings` |
+
+Each recipe names the knowledge-base entries it fixes and ships with fixtures in
+[`tests/recipes/`](tests/recipes): a small repository before and after, and the notes
+it should leave. The OpenAI fixture's own tests are then run against the real openai
+1.x SDK, with no API key.
+
+Checked on a real project ([`benchmarks/migrate_real.py`](benchmarks/migrate_real.py)):
+scrapeghost, an open-source scraper whose maintainer moved it to openai 1.x by hand in
+November 2023 and then needed six commits of fixes. At its last commit on 0.x, all 37 of
+its own tests pass on openai 0.27.10; after `deprecify migrate`, with no edits by hand, all
+37 pass on openai 1.109.1, with no API key set.
+
+### Planned: verification and pull requests (Phases 6–7)
+
+`deprecify migrate --verify` will run the repository's tests before and after, in a
+sandbox, against a mock of the new API. For calls no recipe covers, `--allow-llm` will
+ask a model for a patch, and keep it only if the tests pass. A GitHub Action will turn
+verified fixes into pull requests with an explanation and the changelog link; anything
+unverified is reported, not proposed.
 
 ---
 
@@ -626,10 +654,10 @@ flowchart LR
 | Layer | Built today | Planned (phase) |
 |---|---|---|
 | Language | Python 3.12+. Scans Python, JavaScript/TypeScript and Java | Kotlin, Go, C# and Ruby (after 31 January) |
-| CLI | [Typer](https://typer.tiangolo.com/): `scan`, `check`, `diff`, `ui`, `apis`, `deprecations` | `migrate`, `mcp`, `agent-check` commands (5–9) |
+| CLI | [Typer](https://typer.tiangolo.com/): `scan`, `check`, `diff`, `migrate`, `ui`, `apis`, `deprecations` | `mcp`, `agent-check` commands (7–9) |
 | Dashboard | [Starlette](https://www.starlette.io/) and [uvicorn](https://www.uvicorn.org/), in the optional `ui` extra. The page is plain HTML, CSS and JavaScript: no build step, no Node, nothing loaded from the web | The landing page's branding (2); publishing the Docker image to a registry |
 | Knowledge base | TOML read with the standard library's `tomllib`; 151 entries, each with a source and tested examples. A weekly workflow watches 45 providers' deprecation pages and opens a pull request with new dates, model IDs and API paths | Provider-submitted entries (9) |
-| Code analysis | Standard-library `ast` for Python; [tree-sitter](https://tree-sitter.github.io/) with the JavaScript, TypeScript and Java grammars | [LibCST](https://github.com/Instagram/LibCST) for Python rewrites (5), tree-sitter based rewrites for JS/TS and Java (8) |
+| Code analysis | Standard-library `ast` for Python; [tree-sitter](https://tree-sitter.github.io/) with the JavaScript, TypeScript and Java grammars; [LibCST](https://github.com/Instagram/LibCST) for Python rewrites that keep formatting and comments | Rewrites for JS/TS and Java code (8) |
 | Manifests | `tomllib`, `json`, `configparser`, `xml.etree`, `ast` and a PEP 508 parser: 16 formats across PyPI, npm and Maven/Gradle, including 7 lockfiles | More ecosystems after 31 January |
 | API specs | OpenAPI 3.0 / 3.1 in JSON or YAML ([PyYAML](https://pyyaml.org/), C loader), `$ref` resolution, a client-side diff of operations, parameters, bodies, responses and authentication. Changes are linked to call sites: raw HTTP calls by URL, SDK calls by method name, and request fields written out in the call | External `$ref` files and Swagger 2.0 |
 | Verification | none | Container sandbox, mock server generated from OpenAPI (6) |
@@ -641,7 +669,7 @@ flowchart LR
 | Security | [gitleaks](https://github.com/gitleaks/gitleaks) on every commit and over the whole history in CI, private vulnerability reporting | Sandboxed execution of user tests (6) |
 | Docs | Markdown | MkDocs site on deprecify.dev (9) |
 
-Runtime dependencies: **Typer**, **PyYAML** and **tree-sitter** with its JavaScript,
+Runtime dependencies: **Typer**, **PyYAML**, **LibCST** and **tree-sitter** with its JavaScript,
 TypeScript and Java grammars. All ship prebuilt wheels, so nothing is compiled
 on install. The dashboard's server, **Starlette** and **uvicorn**, comes only with the
 `ui` extra.
@@ -757,19 +785,22 @@ deprecify ui
 | `deprecify check [PATH]` | Which deprecations affect it, how soon, what replaces them, and the source |
 | `deprecify apis [NAME]` | The 108 supported providers: SDK packages, API hosts, changelog pages |
 | `deprecify diff OLD NEW` | What changed between two versions of an OpenAPI spec (files or https URLs), for clients. With `--code PATH`, the places each change reaches |
+| `deprecify migrate [PATH]` | Show the fixes the recipes would make, as a diff; `--apply` writes them |
 | `deprecify ui [PATH]` | Open the dashboard in your browser, served from 127.0.0.1. Needs the `ui` extra |
 | `deprecify deprecations` | Every deprecation in the knowledge base, most urgent first |
 | `deprecify --version` | Show the installed version |
 
 | Option | Commands | What it does |
 |---|---|---|
-| `--format`, `-f` | all | `text` (default), `json`, `markdown`; `html` for `scan` and `check`; `sarif` for `check` |
-| `--json` | `scan`, `check` | Same as `--format json` |
+| `--format`, `-f` | all | `text` (default), `json`, `markdown`; `html` for `scan` and `check`; `sarif` for `check`; `migrate` takes `text` or `json` |
+| `--json` | `scan`, `check`, `diff`, `migrate` | Same as `--format json` |
+| `--apply` | `migrate` | Write the changes. A file edited since the scan read it is skipped |
+| `--recipe`, `-r` | `migrate` | Run only this recipe. Repeatable. `--list` shows them all |
 | `--output`, `-o FILE` | all | Write the report to a file instead of printing it |
 | `--all` | `scan`, `check` | Show every place instead of the first five |
 | `--ecosystem`, `-e` | `scan`, `check`, `apis` | Only `python`, `js` or `java`. Repeatable |
 | `--provider`, `-p` | `scan`, `check`, `deprecations` | Only this provider, such as `openai`. Repeatable |
-| `--exclude`, `-x GLOB` | `scan`, `check`, `ui`, `diff --code` | Skip matching folders or files, such as `tests` or `*.spec.ts`. Repeatable |
+| `--exclude`, `-x GLOB` | `scan`, `check`, `migrate`, `ui`, `diff --code` | Skip matching folders or files, such as `tests` or `*.spec.ts`. Repeatable |
 | `--code PATH` | `diff` | Scan this repository and list the places each breaking change or deprecation reaches |
 | `--provider`, `-p` | `diff` | Whose API the spec describes, such as `stripe`, when its `servers` don't say. Needed to link SDK calls |
 | `--port` | `ui` | Port to listen on (default 8787, or the next free one) |
@@ -935,6 +966,8 @@ and added JavaScript/TypeScript and Java. What's left:
 | **`-latest` aliases are skipped** | Mistral's `-latest` aliases move to newer models, so only fixed IDs are reported. Cohere's bare `command` ID is skipped too, because the word is common in code. |
 | **SDK calls are linked to spec operations by name** | `client.chat.completions.create` is linked to `POST /chat/completions` because the names match, as they do in generated SDKs (OpenAI, Anthropic, Stripe and most others). A method whose name differs from its path, such as `images.generate` for `/images/generations`, isn't linked; `--code` says how many calls it linked. |
 | **Request fields are read from literals** | `create(model=..., functions=[...])`, `json={...}` and `JSON.stringify({...})` say which fields a call sends. A request built elsewhere, `**kwargs` or a spread is reported as "may send it". Fields in Java calls aren't read yet. |
+| **Six recipes, Python only** | `migrate` fixes OpenAI 0.x to 1.x, retired model IDs, LangChain 1.0 imports, Pinecone v3, Slack's file upload and huggingface_hub's repo settings. JavaScript/TypeScript and Java rewrites come in Phase 8. Anything a recipe can't decide safely is listed under "To check by hand" |
+| **Migrations aren't verified yet** | Recipes are tested against fixtures, but `migrate` doesn't run your tests. Run them after `--apply`; `--verify` comes in Phase 6 |
 | **The knowledge base is curated** | 151 entries from 19 providers, checked by hand on 13 December 2026. A provider notice that isn't in it isn't reported; `--kb` adds your own. |
 
 ---
@@ -960,7 +993,7 @@ gantt
     P4 Dashboard, spec changes to code :done, p4, 2026-12-14, 1d
 
     section Migration
-    P5 Migration engine and recipes    :p5, 2027-01-02, 5d
+    P5 Migration engine and recipes    :done, p5, 2026-12-14, 1d
     P6 Verification and LLM fallback   :p6, 2027-01-07, 5d
     P7 GitHub Action, PRs, MCP, v0.6   :p7, 2027-01-12, 5d
 
@@ -983,6 +1016,7 @@ src/deprecify/                 Every Python module is at most 100 lines (a test 
   deprecations/                check(), loader, validation, matching, deadlines
   openapi/                     diff(): load specs, resolve $ref, compare from a client's side
   links/                       link(): which calls each spec change reaches, and the fields they send
+  migrate/                     migrate(): the engine, manifests, and recipes/ (one module each)
   ui/                          deprecify ui: the server, its token check, and the page in static/
   dates.py                     Dates written in prose, shared by diff and the watcher
     data/*.toml                151 knowledge-base entries, one file per provider
@@ -1005,6 +1039,9 @@ tests/
   test_changelog_watch.py     Facts from a page, what counts as news, a full offline run
   test_openapi_diff.py        Every diff rule on small specs, loading, the diff command
   test_spec_links.py          Linking calls to operations, fields sent, diff --code
+  test_recipes.py             Every recipe against its fixtures, and a migrated app run on openai 1.x
+  test_migrate.py             The engine, manifests, model replacements and the migrate command
+  recipes/                    Fixtures: a small repository before and after each recipe
   test_dashboard.py           The dashboard's data, token, host and file checks, the real server
   test_registry_and_layout.py Registry consistency and the 100-line rule
 .github/
@@ -1020,6 +1057,7 @@ benchmarks/
   RESULTS.md, review/    Precision and recall, with every reviewed row
   openapi_history.py     deprecify diff on four pinned changes to OpenAI's published spec
   spec_links.py          Calls in four pinned repos linked to OpenAI's and Stripe's specs
+  migrate_real.py        scrapeghost migrated from openai 0.x to 1.x, its tests run before and after
 Dockerfile               The dashboard for a team server (password required)
 ROADMAP.md               Ten-phase plan to 31 January 2027
 CONTRIBUTING.md          Setup, adding an API, pre-PR checks
@@ -1038,7 +1076,7 @@ uv sync
 uv run pytest
 ```
 
-The suite has 390 tests: the scanners, the manifests, every knowledge-base entry
+The suite has 411 tests: the scanners, the manifests, every knowledge-base entry
 run against real code, the spec diff and its links to code, the dashboard (including
 a real server started and timed), the CLI and its formats, and a check that no Python
 module in `src/` grows past 100 lines.

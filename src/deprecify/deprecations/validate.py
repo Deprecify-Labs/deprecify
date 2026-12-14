@@ -9,6 +9,7 @@ from deprecify.deprecations.fields import (
     KnowledgeBaseError,
     read_code,
     read_date,
+    read_replacements,
     read_strings,
     read_table,
 )
@@ -23,7 +24,7 @@ _ID = re.compile(r"^[a-z0-9]+(?:[-.][a-z0-9]+)*$")
 _REQUIRED = {"id", "title", "kind", "source"}
 _OPTIONAL = {"provider", "replacement", "announced", "sunset", "notes", "shared_ids"}
 _VERSIONED = {"removed_in", "versions"}
-_MATCHERS = {"symbols", "models", "sdks", "examples", "safe"}
+_MATCHERS = {"symbols", "models", "sdks", "examples", "safe", "replacements"}
 _TEXT = ("title", "replacement", "notes")
 
 
@@ -87,4 +88,7 @@ def parse_entry(raw: dict[str, Any], provider: str, origin: str) -> Deprecation:
         removed_in=dict(removed_in),
         versions=dict(versions),
         safe=read_code(raw.get("safe", {}), f"{where}: safe"),
+        replacements=read_replacements(
+            raw.get("replacements", {}), models, raw.get("replacement", ""), where
+        ),
     )
