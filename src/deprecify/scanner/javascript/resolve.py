@@ -79,6 +79,10 @@ class Resolver(Base):
         stack = [node] if node is not None else []
         while stack:
             current = stack.pop()
+            module = self._module_call(current)  # import("openai").OpenAI, in a type
+            if module is not None:
+                self._add(module.api, current, f'import("{module.symbol}")', "import")
+                continue
             if current.type == "nested_type_identifier":
                 head, *rest = node_text(current).split(".")
                 binding = self._lookup(head)

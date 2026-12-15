@@ -22,8 +22,15 @@ class Text:
     value: str
 
 
+@dataclass(frozen=True)
+class Module:
+    """A name bound to one of the project's own modules: `require("./openai")`."""
+
+    exports: tuple[tuple[str, Sdk], ...]
+
+
 # None means "known, but not an SDK": it hides outer bindings.
-Binding = Sdk | Text | None
+Binding = Sdk | Text | Module | None
 
 
 @dataclass
@@ -35,6 +42,8 @@ class Scope:
 
 
 def member_of(binding: Binding, name: str) -> Binding:
+    if isinstance(binding, Module):  # const { client } = require("./openai")
+        return dict(binding.exports).get(name)
     if not isinstance(binding, Sdk):
         return None
     if name == "default":  # require("x").default and { default: X } are the package

@@ -7,7 +7,7 @@ from collections.abc import Callable, Iterable
 from pathlib import Path
 
 from deprecify.migrate import FileChange, MigrationReport, migrate
-from deprecify.verify import ai_step, mocks, project
+from deprecify.verify import ai_step, mocks, plans
 from deprecify.verify.model import REVIEW, Label, Verification, label, newly_failed
 from deprecify.verify.runner import copy, run
 
@@ -37,9 +37,13 @@ def verify(
     provider ("openai") to an OpenAPI document its mock answers from, during the tests."""
     root, exclude = Path(report.root), tuple(exclude)
     result = Verification(sandbox.name, report)
-    plan = project.plan(root)
+    cache = getattr(sandbox, "cache", Path.home() / ".cache" / "deprecify")
+    files = [c.file for c in report.changes]
+    plan = plans.choose(root, files, cache)
+    if plan is not None and mock and plan.kind != "python":
+        plan, result.error = None, "--mock runs with Python projects' tests only, so far"
     if plan is None or (not report.changes and propose is None):
-        reason = "the project has no pytest tests to run" if plan is None else "nothing changed"
+        reason = result.error or (plans.NONE if plan is None else "nothing changed")
         result.labels = [Label(c.file, c.recipes, REVIEW, reason) for c in report.changes]
         result.ai_notes = [NO_AI.format(why="this project has none")] if propose else []
         return result
@@ -50,7 +54,9 @@ def verify(
             say(message or STEPS.get(name, f"Testing {name.removeprefix('only-')} on its own"))
             tree = copy(root, work / name, {c.file: c.after for c in changed.changes})
             prefix = mocks.place(tree, mock) if mock else ""
-            return run(tree, project.plan(tree) or plan, sandbox, timeout, prefix)
+            return run(
+                tree, plans.choose(tree, files, cache, plan.kind) or plan, sandbox, timeout, prefix
+            )
 
         result.before = test("before", MigrationReport(str(root), []))
         if result.before.error:
@@ -61,7 +67,7 @@ def verify(
         result.after = test("after", report) if report.changes else result.before
         if newly_failed(result.before, result.after):
             _leave_out_breakers(result, root, exclude, remigrate, test)
-        result.labels = [label(c, result.after) for c in result.kept.changes]
+        result.labels = [label(c, result.after, plan.files) for c in result.kept.changes]
         if propose is not None:
             fixes, result.ai_notes = propose(result.kept)
             ai_step.check(result, fixes, test)

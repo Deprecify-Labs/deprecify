@@ -1,0 +1,8 @@
+plugins {
+    id 'java'
+}
+
+dependencies {
+    implementation 'com.amazonaws:aws-java-sdk-s3:1.12.797'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+}

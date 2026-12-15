@@ -236,3 +236,160 @@ commit = "69196d6e008905ee5e7dadee0cdf30eddf463d64"
 [[repo]]
 name = "killbill/killbill-stripe-plugin"
 commit = "4568926b88be46c7a7ed0475a2c3d4f28225d6dc"
+
+# ── Added for Phase 8 (pinned 15 December 2026): 25 TypeScript/JavaScript and 15 Java ──
+# ── repositories in all. Large ones are limited to the folders that use SDKs. ──────────
+
+# TypeScript and JavaScript
+
+[[repo]]
+name = "lobehub/lobe-chat"
+commit = "7a8635b0784fe632e00d993571102ad03905b27b"
+paths = [
+    "packages/model-runtime",
+]
+
+[[repo]]
+name = "langchain-ai/langchainjs"
+commit = "a24bdae1b050587e40f74037bc4cae7159c3b989"
+paths = [
+    "libs/providers/langchain-openai/src",
+    "libs/providers/langchain-anthropic/src",
+]
+
+[[repo]]
+name = "calcom/cal.com"
+commit = "ae027bb70e694e2d2c44569f398d6cbcee0389b1"
+paths = [
+    "packages/app-store/stripepayment",
+    "packages/app-store/_utils/stripe.ts",
+]
+
+[[repo]]
+name = "medusajs/medusa"
+commit = "2c7279253e67fedc4f3a31eac2c360e492b44f1c"
+paths = [
+    "packages/modules/providers/payment-stripe/src",
+]
+
+[[repo]]
+name = "dubinc/dub"
+commit = "d491d094ff6d0285916338ce9df27a21690df4e8"
+paths = [
+    "apps/web/lib/stripe",
+    "apps/web/app/(ee)/api/stripe",
+]
+
+[[repo]]
+name = "supabase/supabase"
+commit = "5e33e8710fd67aa57dcde6c22bc6cc945092237a"
+paths = [
+    "examples/ai",
+    "examples/edge-functions/supabase/functions",
+]
+
+[[repo]]
+name = "n8n-io/n8n"
+commit = "7022ce67b1076463ecb9dce606200170563276fb"
+paths = [
+    "packages/@n8n/nodes-langchain/nodes/vendors",
+    "packages/@n8n/nodes-langchain/nodes/llms",
+]
+
+[[repo]]
+name = "vercel/ai"
+commit = "a3cec8f379e8f74ef80a609957276250027aad11"
+paths = [
+    "examples/node-http-server",
+]
+
+[[repo]]
+name = "vercel/ai-chatbot"
+commit = "a8989b522fa3672a2ae52f053105e40993b36ca1"
+paths = [
+    "lib/ai",
+    "app/(chat)/api",
+]
+
+[[repo]]
+name = "twentyhq/twenty"
+commit = "fe895a9faa8ffae24142ddb863c3a7d367c4a5f9"
+paths = [
+    "packages/twenty-server/src/engine/core-modules/billing",
+    "packages/twenty-server/src/engine/core-modules/billing/stripe",
+]
+
+[[repo]]
+name = "mendableai/firecrawl"
+commit = "182a014c39a5d240762404e0072726900a31ba31"
+paths = [
+    "apps/api/src/lib",
+    "apps/api/src/scraper",
+]
+
+[[repo]]
+name = "openai/openai-agents-js"
+commit = "3b9207ff5d9fb8fd1d6dbe4e2fc70aa48289d04b"
+paths = [
+    "examples",
+    "packages/agents-openai/src",
+]
+
+[[repo]]
+name = "Nutlope/llamacoder"
+commit = "5d57b706208d1de6718853e3b18c66e97cda420c"
+paths = [
+    "app",
+    "lib",
+]
+
+# Java
+
+[[repo]]
+name = "spring-projects/spring-ai"
+commit = "c63573860c4d3037d5aee531af98da07ff6c7af0"
+paths = [
+    "models/spring-ai-openai/src/main",
+    "models/spring-ai-bedrock-converse/src/main",
+    "models/spring-ai-anthropic/src/main",
+]
+
+[[repo]]
+name = "apache/camel"
+commit = "4bb17ede911b443bfeee2efe0cd43b54fdb36a74"
+paths = [
+    "components/camel-aws/camel-aws2-s3/src/main",
+    "components/camel-aws/camel-aws2-sqs/src/main",
+    "components/camel-twilio/src/main",
+]
+
+[[repo]]
+name = "Azure-Samples/azure-search-openai-demo-java"
+commit = "c803990ba638447e7630b26f19a9d7a74cd0b423"
+paths = [
+    "app/backend/src/main",
+]
+
+[[repo]]
+name = "langchain4j/langchain4j"
+commit = "c3e4fbecc6886db50949595b900993aca0637e7e"
+paths = [
+    "langchain4j-bedrock/src/main",
+    "langchain4j-azure-open-ai/src/main",
+    "langchain4j-vertex-ai-gemini/src/main",
+    "langchain4j-google-ai-gemini/src/main",
+]
+
+[[repo]]
+name = "apache/druid"
+commit = "1a769182c5de9a9853d37c2f16355f9bec475774"
+paths = [
+    "extensions-core/s3-extensions/src/main",
+]
+
+[[repo]]
+name = "trinodb/trino"
+commit = "15a00f191890c057a951bcba133eabf194b51b0d"
+paths = [
+    "lib/trino-filesystem-s3/src/main",
+]

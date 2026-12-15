@@ -19,6 +19,15 @@ URL_KEYS = {"url", "baseURL", "baseUrl", "prefixUrl", "uri"}
 PROMISE_METHODS = {"then", "catch", "finally"}
 # Properties every JavaScript error or object has: not part of an SDK's API.
 BUILTIN_MEMBERS = {"name", "message", "stack", "cause", "constructor"}
+# Array and string methods: plain JavaScript on a field an SDK object holds (`choices.map`).
+# Not on a call's result, where an SDK can name its own methods so (`query.filter()`).
+VALUE_METHODS = {
+    "map", "filter", "forEach", "reduce", "find", "findIndex", "findLast", "some", "every",
+    "includes", "indexOf", "join", "slice", "flat", "flatMap", "concat", "sort", "at", "push",
+    "split", "trim", "toLowerCase", "toUpperCase", "startsWith", "endsWith", "replace",
+}  # fmt: skip
+# fetch's Response and web streams, anywhere. Not text() or json(): SDKs have those too.
+BODY_METHODS = {"arrayBuffer", "blob", "formData", "pipeThrough", "pipeTo", "getReader"}
 # Expressions that wrap another without changing what it refers to.
 WRAPPERS = {
     "parenthesized_expression",

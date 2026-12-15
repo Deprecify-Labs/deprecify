@@ -17,6 +17,47 @@ pinned to exact commits in [`corpus.toml`](corpus.toml). The whole corpus scans 
 Precision before the fixes this benchmark led to was 95.8% (Java: 90%). See
 [what the benchmark found](#what-the-benchmark-found-and-fixed).
 
+### TypeScript and Java at scale (15 December 2026)
+
+19 repositories were added so that 25 are mainly TypeScript or JavaScript and 15 mainly
+Java (with 17 mainly Python): LobeChat, LangChain.js, Cal.com, Medusa, Dub, Supabase, n8n,
+the Vercel AI SDK's examples and its chatbot, Twenty, Firecrawl, OpenAI Agents JS and
+LlamaCoder; Spring AI, Apache Camel (AWS and Twilio components), Azure's OpenAI search demo
+for Java, LangChain4j's Bedrock, Azure and Vertex modules, Apache Druid's S3 extension
+(AWS SDK v1) and Trino's S3 file system. The corpus is now 57 repositories, 23,800 files
+and 46,560 uses, and scans in about 100 seconds.
+
+| On the 19 new repositories | JavaScript / TypeScript | Java |
+|---|---|---|
+| **Precision**, first sample | 35 / 40 | 40 / 40 |
+| **Precision**, fresh sample after the fix below | **39 / 40** | |
+| **Import recall** (independent regular expressions) | 1 file missed, fixed below | no misses |
+
+Samples leave out a framework's references to itself inside its own repository
+(`@langchain/*` in LangChain.js, `dev.langchain4j` in LangChain4j,
+`org.springframework.ai` in Spring AI), as the corpus does for SDK repositories; their
+uses of other SDKs (Bedrock, openai-java, anthropic-java, Vertex) are in. The import check's
+other disagreements are the same thing: those projects importing their own packages, which
+the scanner rightly doesn't count. Recall of uses wasn't sampled for the new repositories.
+
+What the samples found, and what changed:
+
+- **JavaScript built-ins on SDK data were counted as SDK uses** (all 5 errors in the first
+  sample): `choices.map(...)`, `output.generations.flat()`, `response.arrayBuffer()`,
+  `stream.pipeThrough(...)`. Array and string methods on a *field* of an SDK object, and
+  `fetch` body and web-stream methods anywhere, are now plain JavaScript. Calls on a call's
+  result keep counting, so Supabase's `.select().filter()`, the Gemini SDK's
+  `response.text()` and an SDK stream's own `.tee()` still do. Across the corpus this
+  removed 157 uses and added none; a sample of 40 of them were all plain JavaScript
+  ([sheet 15](review/15_removed_javascript_builtins.csv)).
+- **TypeScript's `import("openai").OpenAI` in a type** wasn't read as an import. It is now.
+- The one error left in the fresh sample is an assignment to a field of a typed request
+  object (`compactRequest.input = ...`).
+
+Sheets: [14](review/14_precision_phase8_new_repos.csv) (first sample),
+[15](review/15_removed_javascript_builtins.csv) (removals),
+[16](review/16_precision_javascript_after_fix.csv) (fresh sample).
+
 ## What counts as a use
 
 A **use** is a place where code depends on an SDK's API surface:
@@ -123,6 +164,26 @@ and a fresh sample of 40 was all correct: 97 of 100 overall
 ([sheets 9 and 10](review/)). Estimated Java recall rose from 96.7% to 97.3%
 ([sheet 11](review/11_recall_java_after_lambdas.csv)).
 
+### Clients from other modules and factory methods
+
+Added on 15 December 2026, from the "what it still misses" list below:
+
+- **JavaScript across files.** What a module exports that is bound to an SDK object
+  (`export const client = new OpenAI()`, `export default client`, `module.exports =
+  { client }`, `exports.client = ...`) is read first, and relative imports and requires
+  (`import { client } from "./openai"`, `./openai.js` naming `openai.ts`, an `index` file,
+  `const { client } = require("./openai")`) resolve to it. A re-export is followed once.
+- **Java's own factory methods.** A method of the project's own classes whose declared
+  return type is an SDK class (`static S3AsyncClient getAsyncClient()`) makes
+  `getAsyncClient().putObject(...)` resolve, whether the class is imported, in the same
+  package (wildcard imports included), made with `new`, or the call is unqualified or on
+  `this`. The call to the project's own method isn't counted as an SDK use itself.
+
+Result on the corpus, against the same code without these changes: 106 uses added, none
+removed. All 106 were reviewed: 105 are correct, and 1 is `objects.map(...)` on an array
+an SDK response holds, an existing JavaScript gap that the newly resolved client exposed
+([sheet 13](review/13_precision_added_by_phase8.csv)).
+
 ## What it still misses
 
 From the final recall sample, by cause:
@@ -132,7 +193,7 @@ From the final recall sample, by cause:
 | Receivers that can't be resolved | Azure samples in `com.azure.cosmos` that also import `com.azure.cosmos.models.*`, so `cosmosContainer` isn't typed; lambdas on such receivers then go unbound too | Java (8 of 18 in the latest Java sample) |
 | Elements after `.map` or Reactor's `.then` | `choices.stream().map(c -> c.message()).flatMap(m -> m.toolCalls()…)` | Java |
 | Untyped parameters and fixtures | `def read_items(container): container.query_items(...)` | Python |
-| Clients from factory functions, other modules or other classes | `getStripe().webhooks.constructEvent(...)`, `getEc2AsyncClient().createVpc(...)`, `S3ClientFactory.s3Client.putObject(...)` | all |
+| Clients from factory functions and static fields (other modules and Java's own factory methods are followed since 15 December) | `getStripe().webhooks.constructEvent(...)`, `S3ClientFactory.s3Client.putObject(...)` | all |
 | Dynamic imports | `pytest.importorskip("google.genai.types")`, a lazy `import("groq-sdk")` helper | Python, JavaScript |
 | Clients rewrapped by another library | `client = instructor.from_openai(client)` | Python |
 | Loop variables over SDK results | `for bucket in client.list_buckets(): bucket.delete()` | Python, JavaScript |

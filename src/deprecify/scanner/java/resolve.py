@@ -9,6 +9,7 @@ from deprecify.scanner.java.containers import (
     ELEMENT_ACCESSORS,
     SAME_ELEMENTS,
 )
+from deprecify.scanner.java.own import own_return
 from deprecify.scanner.java.syntax import named, node_text
 from deprecify.scanner.java.types import Types
 
@@ -77,6 +78,9 @@ class Resolver(Types):
         if kind == "method_invocation":
             obj = node.child_by_field_name("object")
             name = node_text(node.child_by_field_name("name"))
+            owned = own_return(self, obj, name)  # one of the project's own methods
+            if owned is not None and (api := self._match(owned)) is not None:
+                return Sdk(api, owned + "()")
             if obj is None:  # a statically imported method
                 return instance(self.static_imports.get(name))
             container = self._container(obj)

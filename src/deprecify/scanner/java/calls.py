@@ -10,6 +10,7 @@ from deprecify.scanner.java.containers import (
     JDK_VALUE_METHODS,
 )
 from deprecify.scanner.java.jdk import JDK_METHODS
+from deprecify.scanner.java.own import own_return
 from deprecify.scanner.java.statements import Statements
 from deprecify.scanner.java.syntax import named, node_text
 
@@ -51,6 +52,7 @@ class Calls(Statements):
                 name in JDK_METHODS
                 or (name in JDK_VALUE_METHODS and receiver is not None and receiver.derived)
                 or self._container(obj) is not None  # future.join() returns an SDK object
+                or own_return(self, obj, name) is not None  # the project's own s3() factory
             )
             if not plain_java and not self._chained(node):
                 self._add(resolved.api, node, resolved.symbol.removesuffix("()"), "call")

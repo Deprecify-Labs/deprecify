@@ -1,5 +1,6 @@
 """Retired model IDs -> the model their provider names, where the code or a settings file
-chooses the model: `model="gpt-4"`, `"model": "gpt-4"`, `model: gpt-4`, `OPENAI_MODEL=gpt-4`.
+chooses the model: `model="gpt-4"`, `"model": "gpt-4"`, `model: gpt-4`, `OPENAI_MODEL=gpt-4`,
+and in Java, Kotlin and JS builders, `.model("gpt-4")`.
 
 Only where the provider's notice names exactly one replacement (the knowledge base's
 `replacements`), following chains to a model that isn't retired. Other mentions, such as a
@@ -14,10 +15,12 @@ import re
 from deprecify.migrate.model import Note
 from deprecify.migrate.recipe import Recipe
 
-# A model setting, up to where the ID starts: model=, "model": ", model_name: ', FOO_MODEL=
+# A model setting, up to where the ID starts: model=, "model": ", modelId: ', FOO_MODEL=,
+# and builder calls in Java, Kotlin and JS SDKs: .model("gpt-4o"), .modelId("...")
 SETTING = (
-    r"((?:\b(?:model|model_name|model_id|engine)\b|\b[A-Z0-9_]*MODEL[A-Z0-9_]*\b)"
-    r"""["']?\s*[:=]\s*["'`]?(?:[\w.-]+[/:])?)"""
+    r"((?:(?:\b(?:model|model_name|model_id|modelId|modelName|engine)\b"
+    r"""|\b[A-Z0-9_]*MODEL[A-Z0-9_]*\b)["']?\s*[:=]\s*["'`]?"""
+    r"""|\.(?:model|modelId|modelName)\s*\(\s*["'`])(?:[\w.-]+[/:])?)"""
 )
 
 
@@ -48,6 +51,7 @@ class ModelIds(Recipe):
                 notes.append(Note(file, site.line, self.id, f"{message}: {entry.source}"))
         if left:
             message = (f"{len(left)} more mention(s) of retired models weren't changed, because "
-                       "they don't set a model (model=, \"model\":, *_MODEL=)")  # fmt: skip
+                       "they don't set a model (model=, \"model\":, .model(...), "
+                       "*_MODEL=)")  # fmt: skip
             notes.append(Note(file, min(left), self.id, message))
         return "".join(lines), notes

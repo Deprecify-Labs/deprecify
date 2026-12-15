@@ -23,9 +23,10 @@ from deprecify.scanner.javascript.syntax import (
 
 
 class Base:
-    def __init__(self, file: str) -> None:
-        self.file = file
+    def __init__(self, file: str, modules: dict | None = None) -> None:
+        self.file, self.modules = file, modules or {}  # the project's modules' SDK exports
         self.scopes: list[Scope] = [Scope("module")]
+        self.module = self.scopes[0]
         self.sites: list[tuple[KnownApi, CallSite]] = []
         self._deferred: list[tuple[Node, list[Scope]]] = []
 

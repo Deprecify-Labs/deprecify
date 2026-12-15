@@ -7,22 +7,21 @@ from collections.abc import Callable
 import libcst as cst
 from libcst.metadata import MetadataWrapper, PositionProvider
 
+from deprecify.migrate.manifests import LOCKFILES, set_requirement
 from deprecify.migrate.model import Note
 from deprecify.models import CallSite
 
 
 class Recipe:
-    """Fixes the code that its knowledge-base `entries` flag.
-
-    `requirement` is (package, version range) to set in the manifests that declare the
-    package, once the recipe has changed code, such as ("openai", ">=1,<2").
-    """
+    """Fixes the code that its knowledge-base `entries` flag. Once it has changed code,
+    `requirement`, such as ("openai", ">=1,<2"), is set in the manifests that declare it."""
 
     id = ""
     title = ""
     entries: tuple[str, ...] = ()
     suffixes: tuple[str, ...] = (".py",)  # the files it can rewrite
     requirement: tuple[str, str] | None = None
+    requirement_note = ""  # said on each manifest the requirement changes
 
     def matches(self, entry) -> bool:
         """Whether this recipe fixes what a knowledge-base entry flags."""
@@ -34,6 +33,22 @@ class Recipe:
 
     def rewrite(self, text: str, file: str, sites: list[CallSite], kb) -> tuple[str, list[Note]]:
         raise NotImplementedError
+
+    def manifest_edit(self, text: str, file: str, used) -> tuple[str, list[Note]]:
+        """A manifest, with `requirement` set. `used(text)`: is `text` still in some source?"""
+        if self.requirement is None or self.requirement[0] not in text:
+            return text, []
+        package, spec = self.requirement
+        if file.endswith(LOCKFILES):
+            return text, [Note(file, 1, self.id, f"Update the lockfile for {package}{spec}")]
+        after = set_requirement(text, file, package, spec)
+        if after != text:
+            return after, [Note(file, 1, self.id, self.requirement_note)] * bool(
+                self.requirement_note
+            )
+        if file.endswith(("setup.py", "setup.cfg")):
+            return text, [Note(file, 1, self.id, f"Change {package} here to {package}{spec}")]
+        return text, []
 
 
 class Context:

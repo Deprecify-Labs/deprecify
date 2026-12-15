@@ -35,7 +35,7 @@ It is *"which lines of **my** code will break, when, and what's the tested fix?"
 
 <br />
 
-**v0.2 in development** · Python, JavaScript/TypeScript and Java · 108 API providers · 151 tracked deprecations, every one sourced · 16 manifest and lockfile formats · raw HTTP detection · OpenAPI diff linked to your code · tested migration recipes, verified by your own tests · local dashboard · 99% precision on 38 open-source repos · 457 tests · Python 3.12+
+**v0.2 in development** · Python, JavaScript/TypeScript and Java · 108 API providers · 151 tracked deprecations, every one sourced · 16 manifest and lockfile formats · raw HTTP detection · OpenAPI diff linked to your code · tested migration recipes, verified by your own tests · local dashboard · 99% precision on 57 open-source repos · 479 tests · Python 3.12+
 
 </div>
 
@@ -64,9 +64,9 @@ anyone sees it.
 > - `deprecify scan` finds which of 108 API providers a **Python,
 >   JavaScript/TypeScript or Java** repository uses: every SDK call, every raw HTTP
 >   call to a known API, the version declared in your manifests and the version
->   pinned in your lockfile. It is [benchmarked on 38 open-source
->   repositories](benchmarks/RESULTS.md): 99.2% precision, and an estimated 93–99%
->   recall depending on the language.
+>   pinned in your lockfile. It is [benchmarked on 57 open-source
+>   repositories](benchmarks/RESULTS.md): 99.1% precision (337 of 340 sampled uses), and
+>   an estimated 93–99% recall depending on the language.
 > - `deprecify check` matches that against a knowledge base of **151 deprecations
 >   from 19 providers**: removed SDK APIs, shut-down endpoints, 328 retired AI model
 >   IDs and SDKs past end of support. Every entry links to the provider's own
@@ -94,11 +94,11 @@ anyone sees it.
 | 🎯 | Point each breaking spec change at the lines it reaches: calls that send a removed field, or don't send a newly required one | `deprecify diff OLD NEW --code .` | ✅ **Built** (v0.4.1 in development) |
 | 🖥️ | A dashboard on your own machine: APIs by risk, a deadline timeline, the code at every place | `deprecify ui` | ✅ **Built** (v0.4.1 in development) |
 | 🛠️ | Rewrite affected Python code with tested recipes: OpenAI 0.x to 1.x, retired model IDs, LangChain 1.0 imports, Pinecone v3, Slack and huggingface_hub | `deprecify migrate` | ✅ **Built** (v0.5 in development) |
-| ✅ | Run your tests before and after, in a container with no network, and label each change verified, needs review or breaks tests; a mock of the API from its OpenAPI spec | `deprecify migrate --verify` | ✅ **Built** (v0.5.1 in development) |
+| ✅ | Run your tests before and after, in a container with no network, and label each change verified, needs review or breaks tests (pytest, Jest, Vitest, Mocha, `node --test`, Maven, Gradle); a mock of the API from its OpenAPI spec | `deprecify migrate --verify` | ✅ **Built** (v0.5.1; JavaScript and Java in v0.7) |
 | 🤖 | Ask Claude to fix what no recipe covers: opt-in, your own key, priced before it's sent, kept only when your tests pass and ran it | `deprecify migrate --verify --allow-llm` | ✅ **Built** (v0.5.1 in development) |
 | 📬 | Open a pull request per migration, never auto-merged | GitHub Action (`mode: migrate`) | ✅ **Built** (v0.6 in development) |
 | 🔌 | Use Deprecify from Claude Code, Codex, Cursor and Antigravity: is this model or SDK call retired, and what replaces it? | `deprecify mcp`, `deprecify assistants` | ✅ **Built** (v0.6 in development) |
-| 🟦 | Migrations for JavaScript/TypeScript and Java (checks already work in all three) | `migrate` | 🔨 Planned (v0.7) |
+| 🟦 | Migrations for JavaScript/TypeScript and Java: OpenAI Node v3 to the current client, retired model IDs, and AWS SDK for Java 1.x to 2.x for S3 | `deprecify migrate` | ✅ **Built** (v0.7 in development) |
 | 🤖 | Score whether AI agents can still integrate an API correctly | `deprecify agent-check` | 🔨 Planned (v0.8) |
 
 ---
@@ -587,13 +587,17 @@ docker run --rm -p 127.0.0.1:8787:8787 -e DEPRECIFY_UI_PASSWORD -v "$PWD:/repo:r
 
 `deprecify migrate .` shows, as a unified diff, what each recipe would change in the code
 that `check` flags, and lists what it left for a person to decide. `--apply` writes the
-changes. Rewrites go through [LibCST](https://github.com/Instagram/LibCST), so formatting
-and comments stay as they were.
+changes. Python rewrites go through [LibCST](https://github.com/Instagram/LibCST), and
+JavaScript, TypeScript and Java ones edit tree-sitter's tree in place, so formatting and
+comments stay as they were. A JavaScript or Java file is moved as a whole or not at all: if
+something in it has no rewrite, it stays as it was, and the notes say what.
 
 | Recipe | What it changes |
 |---|---|
 | `openai-python-v1` | openai 0.x to 1.x. `openai.ChatCompletion.create(...)` becomes `client.chat.completions.create(...)`, with one client per file made from the module settings 0.x used. `resp["choices"][0]["message"]` becomes `resp.choices[0].message` for names that hold a response, streams included. `openai.error.*` moves to the top level under its new names (`Timeout` is `APITimeoutError`), keeping local aliases. Per-call `api_key=` becomes `client.with_options(...)`, and `request_timeout` becomes `timeout`. Tests follow: `patch("app.openai.ChatCompletion.create")` patches the 1.x resource class, and fake responses are built with `openai.types` classes. The requirement moves to `openai>=1,<2.34`: from 2.34 on, a client can't be made without a key, and the recipe makes one when the module is imported (so tests that mock the calls run without a key). Azure configurations, `acreate` with runtime settings and removed endpoints are reported, not guessed |
-| `model-ids` | A retired model ID becomes the one its provider names, wherever code or settings choose a model (`model="gpt-4o"`, `"model": ...`, `OPENAI_MODEL=` in `.env`). Only where the provider's notice names exactly one replacement (125 mappings, each checked against the notice's own text). Price tables and test expectations that merely mention a model are left alone |
+| `openai-node-v4` | openai (Node) v3 to the current client. `new OpenAIApi(new Configuration({ apiKey }))` becomes `new OpenAI({ apiKey })` (`basePath` is `baseURL`), in ESM and CommonJS; `openai.createChatCompletion(req)` becomes `openai.chat.completions.create(req)`, and the positional methods (`createTranscription(file, model)`) get one request object. v3 returned axios responses: `res.data.choices` becomes `res.choices` and `const { data } = await ...` becomes `const data = await ...`. In the `catch` around them, `error.response.status` becomes `error.status` and `if (error.response)` becomes `error instanceof OpenAI.APIError`. v3's types (`ChatCompletionRequestMessage`) become `OpenAI.Chat.*`. The requirement moves to `openai@^6.0.0` (7 needs Node.js 22). Removed endpoints, axios options, mocks of v3's classes and the client's new need for a key at construction are noted |
+| `aws-java-sdk-s3-v2` | AWS SDK for Java 1.x to 2.x, for S3: the client (`AmazonS3ClientBuilder` chains, `defaultClient()`, and the `new AmazonS3Client(...)` constructors AWS's own tool leaves, kept on us-east-1 as in 1.x), credentials providers, `putObject`, `getObjectAsString`, deletes, copies, listings and their getters, and the S3 and service exception types and getters. The dependency moves to `software.amazon.awssdk:s3` in `pom.xml` or Gradle, and 1.x stays alongside while any file still uses it |
+| `model-ids` | A retired model ID becomes the one its provider names, wherever code or settings choose a model (`model="gpt-4o"`, `"model": ...`, `.model("gpt-4o")` in Java builders, `OPENAI_MODEL=` in `.env`), in any language. Only where the provider's notice names exactly one replacement (125 mappings, each checked against the notice's own text). Price tables and test expectations that merely mention a model are left alone |
 | `langchain-classic` | LangChain 1.0: imports from the modules that moved (chains, retrievers, the hub and others) come from `langchain_classic` |
 | `pinecone-v3-client` | `pinecone.init(...)` becomes a `Pinecone` client, and `pinecone.Index(...)` uses it |
 | `slack-files-upload-v2` | `files_upload` becomes `files_upload_v2`, where it posts to one channel |
@@ -602,7 +606,9 @@ and comments stay as they were.
 Each recipe names the knowledge-base entries it fixes and ships with fixtures in
 [`tests/recipes/`](tests/recipes): a small repository before and after, and the notes
 it should leave. The OpenAI fixture's own tests are then run against the real openai
-1.x SDK, with no API key.
+1.x SDK, with no API key. The Node fixture runs on openai 6 and 7 against a mock of
+OpenAI's published API and type-checks with `tsc --strict`, and the AWS fixtures compile
+against SDK 2.x and run against an S3 mock (opt-in tests).
 
 Checked on a real project ([`benchmarks/migrate_real.py`](benchmarks/migrate_real.py)):
 scrapeghost, an open-source scraper whose maintainer moved it to openai 1.x by hand in
@@ -618,9 +624,12 @@ and writes the changes that broke nothing:
 1. It copies the repository twice to a temporary folder, without `.git`, virtual
    environments or secrets files (`.env`, `.netrc`, `.pypirc`), and migrates one copy.
 2. It installs each copy in a Docker container, with network access, so dependencies
-   can download.
-3. It runs pytest under coverage in a container with **no network**, no host environment
-   variables, a read-only system and a non-root user.
+   can download: uv for Python; npm, Yarn or pnpm from the lockfile for JavaScript; Maven
+   or Gradle for Java, which also fetch their test runners without running any test.
+3. It runs the tests in a container with **no network**, no host environment variables,
+   a read-only system and a non-root user: pytest under coverage.py; Jest, Vitest, Mocha
+   or `node --test` with their own reports and coverage; JUnit under Maven or Gradle with
+   JaCoCo's agent. The toolchain is the one most changed files are written in.
 4. It compares the tests one by one. A test that passed before and fails after is new;
    tests that already failed don't count against the change.
 5. If anything fails that passed before, it tests each recipe on its own, leaves out the
@@ -630,11 +639,12 @@ Every change it keeps gets a label:
 
 | Label | Meaning |
 |---|---|
-| ✔ verified | nothing newly fails, and passing tests ran every changed function (coverage records which test ran each line) |
+| ✔ verified | nothing newly fails, and passing tests ran every changed function (coverage records which test ran each line). For JavaScript and Java, the tests ran every changed line that is code (coverage for the whole run) |
 | ? needs review | nothing newly fails, but no passing test ran some of the change, no test passes at all, or the project has no tests |
 | ✖ breaks tests | tests that passed before fail with it: not shown, not written, and the command exits with code 1 |
 
-Tests that call the real API can run with `--mock openai=openapi.yaml`: a mock server
+Tests that call the real API can run with `--mock openai=openapi.yaml` (Python projects, so
+far): a mock server
 built from the spec answers inside the container, and the OpenAI or Anthropic SDK is
 pointed at it, so no key or network is needed. The real `openai` 1.x SDK parses its
 answers to OpenAI's published spec into proper response objects. Run in Docker against
@@ -781,14 +791,14 @@ flowchart LR
 | CLI | [Typer](https://typer.tiangolo.com/): `scan`, `check`, `diff`, `migrate`, `ui`, `apis`, `deprecations`, `mcp`, `assistants` | `agent-check` command (9) |
 | Dashboard | [Starlette](https://www.starlette.io/) and [uvicorn](https://www.uvicorn.org/), in the optional `ui` extra. The page is plain HTML, CSS and JavaScript: no build step, no Node, nothing loaded from the web | The landing page's branding (2); publishing the Docker image to a registry |
 | Knowledge base | TOML read with the standard library's `tomllib`; 151 entries, each with a source and tested examples. A weekly workflow watches 45 providers' deprecation pages and opens a pull request with new dates, model IDs and API paths | Provider-submitted entries (9) |
-| Code analysis | Standard-library `ast` for Python; [tree-sitter](https://tree-sitter.github.io/) with the JavaScript, TypeScript and Java grammars; [LibCST](https://github.com/Instagram/LibCST) for Python rewrites that keep formatting and comments | Rewrites for JS/TS and Java code (8) |
+| Code analysis | Standard-library `ast` for Python; [tree-sitter](https://tree-sitter.github.io/) with the JavaScript, TypeScript and Java grammars, across files for JavaScript modules and Java's own factory methods; [LibCST](https://github.com/Instagram/LibCST) for Python rewrites, and edits to tree-sitter's tree for JavaScript, TypeScript and Java, both keeping formatting and comments | More recipes per language |
 | Manifests | `tomllib`, `json`, `configparser`, `xml.etree`, `ast` and a PEP 508 parser: 16 formats across PyPI, npm and Maven/Gradle, including 7 lockfiles | More ecosystems after 31 January |
 | API specs | OpenAPI 3.0 / 3.1 in JSON or YAML ([PyYAML](https://pyyaml.org/), C loader), `$ref` resolution, a client-side diff of operations, parameters, bodies, responses and authentication. Changes are linked to call sites: raw HTTP calls by URL, SDK calls by method name, and request fields written out in the call | External `$ref` files and Swagger 2.0 |
-| Verification | [Docker](https://www.docker.com/) with the pinned [uv](https://docs.astral.sh/uv/) images: a read-only container, no added privileges, a non-root user, no host environment, and no network for the tests. [pytest](https://pytest.org/) under [coverage.py](https://coverage.readthedocs.io/) with per-test contexts. A mock API server built from an OpenAPI spec, standard library only | Test runners for JavaScript/TypeScript and Java (8) |
+| Verification | [Docker](https://www.docker.com/) with the pinned [uv](https://docs.astral.sh/uv/) images: a read-only container, no added privileges, a non-root user, no host environment, and no network for the tests. [pytest](https://pytest.org/) under [coverage.py](https://coverage.readthedocs.io/) with per-test contexts. Node (`node:*-bookworm-slim`), Maven and Gradle images for JavaScript and Java, with Jest/Vitest/Istanbul, lcov and [JaCoCo](https://www.jacoco.org/) coverage. A mock API server built from an OpenAPI spec, standard library only | Mocks for JavaScript and Java projects |
 | LLM fallback | Claude (`claude-opus-5-5`) through the [Anthropic SDK](https://github.com/anthropics/anthropic-sdk-python), in the optional `ai` extra; your own key or `ant auth login`; [keyring](https://github.com/jaraco/keyring) for a saved key | Fixes for JavaScript/TypeScript and Java code (8) |
 | Integrations | SARIF 2.1.0 for GitHub code scanning, Markdown for PR comments and descriptions, `--fail-on` exit codes. A composite GitHub Action (`action.yml`). An MCP server on the official [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk), in the optional `mcp` extra | GitHub Marketplace and MCP directory listings (7) |
 | Packaging | [hatchling](https://hatch.pypa.io/), [uv](https://docs.astral.sh/uv/), release workflow with PyPI trusted publishing | First PyPI release (1) |
-| Quality | [Ruff](https://docs.astral.sh/ruff/) lint + format, [pytest](https://pytest.org/) with coverage on [Codecov](https://codecov.io/gh/Deprecify-Labs/deprecify), [codespell](https://github.com/codespell-project/codespell), [pre-commit](https://pre-commit.com/) hooks (tests on push), [accuracy benchmark](benchmarks/RESULTS.md) on 38 open-source repos | More independent applications in the benchmark (10) |
+| Quality | [Ruff](https://docs.astral.sh/ruff/) lint + format, [pytest](https://pytest.org/) with coverage on [Codecov](https://codecov.io/gh/Deprecify-Labs/deprecify), [codespell](https://github.com/codespell-project/codespell), [pre-commit](https://pre-commit.com/) hooks (tests on push), [accuracy benchmark](benchmarks/RESULTS.md) on 57 open-source repos | More independent applications in the benchmark (10) |
 | CI | GitHub Actions: every pre-commit hook plus a secret scan of the whole git history, tests on Python 3.12 and 3.14 (the oldest and newest supported), tag-triggered release | Marketplace listing (7) |
 | Security | [gitleaks](https://github.com/gitleaks/gitleaks) on every commit and over the whole history in CI, private vulnerability reporting; a project's tests run in a sandbox, without its secrets files | Signed releases (10) |
 | Docs | Markdown | MkDocs site on deprecify.dev (9) |
@@ -1051,7 +1061,10 @@ their customers the same way.
 Measured on 38 open-source repositories (20,810 files) pinned to exact commits:
 LibreChat, AnythingLLM, pydantic-ai, the OpenAI Agents SDK, Netflix Dispatch, Saleor,
 Home Assistant, and the official AWS, Google Cloud, Azure, Stripe, Twilio, OpenAI,
-Anthropic and LangChain4j samples.
+Anthropic and LangChain4j samples. On 15 December, 19 more were added, so 25 are mainly
+TypeScript or JavaScript and 15 mainly Java (57 in all, 23,800 files): precision on them
+was 40 of 40 for Java and, after a fix the sample led to, 39 of 40 for JavaScript and
+TypeScript ([details](benchmarks/RESULTS.md#typescript-and-java-at-scale-15-december-2026)).
 
 | | Python | JavaScript / TypeScript | Java |
 |---|---|---|---|
@@ -1152,8 +1165,10 @@ src/deprecify/                 Every Python module is at most 100 lines (a test 
   deprecations/                check(), loader, validation, matching, deadlines
   openapi/                     diff(): load specs, resolve $ref, compare from a client's side
   links/                       link(): which calls each spec change reaches, and the fields they send
-  migrate/                     migrate(): the engine, manifests, and recipes/ (one module each)
-  verify/                      verify(): copy, install, run the tests before and after, label each change
+  migrate/                     migrate(): the engine, manifests, and recipes/ (Python with LibCST;
+                               openai_node/ and aws_s3/ edit tree-sitter's tree: treeedits.py)
+  verify/                      verify(): copy, install, run the tests before and after, label each change;
+                               one toolchain each for Python, Node and Java (Maven, Gradle)
   ai/                          AI fixes: the model, limits, keys, the prompt, splicing the reply in
   mock/                        A mock API from an OpenAPI spec, standard library only
   assistants/                  The MCP server, its tools, and setup for each AI assistant
@@ -1198,7 +1213,7 @@ tests/
 tools/changelog_watch/   Read deprecation pages, keep their facts, report what's new
 watch/facts/             Dates, model IDs and API paths last seen on each page
 benchmarks/
-  corpus.toml            38 repositories pinned to exact commits
+  corpus.toml            57 repositories pinned to exact commits
   run.py, review.py      Fetch, scan and build review sheets (code is parsed, never run)
   RESULTS.md, review/    Precision and recall, with every reviewed row
   openapi_history.py     deprecify diff on four pinned changes to OpenAI's published spec
@@ -1223,7 +1238,7 @@ uv sync
 uv run pytest
 ```
 
-The suite has 457 tests (and 2 Docker ones you opt into): the scanners, the manifests, every knowledge-base entry
+The suite has 479 tests (and 8 you opt into, with Docker or Node.js): the scanners, the manifests, every knowledge-base entry
 run against real code, the spec diff and its links to code, the dashboard (including
 a real server started and timed), the CLI and its formats, and a check that no Python
 module in `src/` grows past 100 lines.

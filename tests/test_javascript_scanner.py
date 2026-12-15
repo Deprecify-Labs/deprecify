@@ -299,3 +299,30 @@ def test_typescript_qualified_types_are_references():
         ("anthropic", 3, "@anthropic-ai/sdk.Messages.Message"),
         ("anthropic", 3, "@anthropic-ai/sdk.Usage"),
     ]
+
+
+def test_javascript_builtins_on_sdk_values_are_not_sdk_uses():
+    """Found in the Phase 8 benchmark: `choices.map(...)` and `response.arrayBuffer()`."""
+    found = {symbol for _, _, symbol in calls(
+        'import OpenAI from "openai";\nimport { createClient } from "@supabase/supabase-js";\n'
+        'import { GoogleGenerativeAI } from "@google/generative-ai";\n'
+        "const client = new OpenAI();\nconst supabase = createClient('u', 'k');\n"
+        "const r = await client.chat.completions.create({});\nr.choices.map((c) => c.message);\n"
+        "const s = await client.audio.speech.create({});\nawait s.arrayBuffer();\n"
+        "const stream = client.chat.completions.stream({});\nconst [a, b] = stream.tee();\n"
+        "stream.toReadableStream().pipeThrough(t);\n"
+        "supabase.from('t').select().filter('id', 'eq', 1);\n"
+        "const g = new GoogleGenerativeAI('k').getGenerativeModel({ model: 'm' });\n"
+        "const out = await g.generateContent('hi');\nout.response.text();\n"
+    )}  # fmt: skip
+    assert not any(symbol.endswith((".map", ".arrayBuffer", ".pipeThrough")) for symbol in found)
+    assert "openai().chat.completions.stream().tee" in found  # the SDK's own stream method
+    assert "@supabase/supabase-js.createClient().from().select().filter" in found
+    assert any(symbol.endswith("generateContent().response.text") for symbol in found)
+
+
+def test_typescript_import_types_count_as_imports():
+    found = sites("type C = import('openai').OpenAI;\nlet x: import('stripe').Stripe;\n", "a.ts")
+    assert {(line, symbol) for _, line, symbol, kind in found if kind == "import"} >= {
+        (1, 'import("openai")')
+    }

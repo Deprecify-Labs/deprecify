@@ -28,16 +28,24 @@ from tree_sitter import Parser
 from deprecify.known_apis import KnownApi
 from deprecify.models import CallSite
 from deprecify.scanner.javascript.grammar import TS, grammar_for
+from deprecify.scanner.javascript.modules import project_exports
 from deprecify.scanner.javascript.uses import Visitor
 
-__all__ = ["scan_source"]
+__all__ = ["project_modules", "scan_source"]
 
 
-def scan_source(source: str, file: str) -> list[tuple[KnownApi, CallSite]]:
+def scan_source(
+    source: str, file: str, modules: dict | None = None
+) -> list[tuple[KnownApi, CallSite]]:
     """Return (api, call site) pairs for one JavaScript or TypeScript file, in line order.
 
     tree-sitter recovers from syntax errors, so a broken file still gives what can be read.
     """
     language = grammar_for(file) or TS
     tree = Parser(language).parse(source.encode("utf-8"))
-    return Visitor(file).run(tree.root_node)
+    return Visitor(file, modules).run(tree.root_node)
+
+
+def project_modules(sources, root) -> dict:
+    """The SDK objects each of the project's modules exports, for imports across files."""
+    return project_exports(list(sources), root, Visitor)

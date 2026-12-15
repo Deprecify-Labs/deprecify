@@ -5,7 +5,9 @@ from __future__ import annotations
 from tree_sitter import Node
 
 from deprecify.scanner.javascript.constants import (
+    BODY_METHODS,
     PROMISE_METHODS,
+    VALUE_METHODS,
 )
 from deprecify.scanner.javascript.http import Http
 from deprecify.scanner.javascript.syntax import (
@@ -27,6 +29,18 @@ class Calls(Http):
         grand = parent.parent
         return grand is not None and grand.type in ("call_expression", "member_expression")
 
+    def _plain(self, function: Node | None) -> bool:
+        """A JavaScript built-in on a value an SDK gave: `choices.map(...)`, `r.arrayBuffer()`."""
+        if function is None or function.type != "member_expression":
+            return False
+        method = property_name(function)
+        if method in BODY_METHODS:
+            return True
+        receiver = self._resolve(function.child_by_field_name("object"))
+        if receiver is None or method not in VALUE_METHODS:
+            return False
+        return "()" in receiver.symbol and not receiver.symbol.endswith(")")  # a field
+
     def _visit_call_expression(self, node: Node) -> None:
         function = node.child_by_field_name("function")
         args = node.child_by_field_name("arguments")
@@ -38,7 +52,7 @@ class Calls(Http):
         resolved = self._resolve(function)
         if resolved is not None:
             promise = function is not None and property_name(function) in PROMISE_METHODS
-            if not promise and not self._chained(node):
+            if not promise and not self._plain(function) and not self._chained(node):
                 self._add(resolved.api, node, resolved.symbol, "call")
         else:
             self._record_http(node, function, args)

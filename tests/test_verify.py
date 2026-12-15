@@ -16,8 +16,11 @@ from deprecify.migrate import FileChange, MigrationReport, migrate
 from deprecify.verify import BROKEN, REVIEW, VERIFIED, Docker, Local, project, results, verify
 from deprecify.verify.lines import MODULE, changed_functions
 from deprecify.verify.model import label, newly_failed
+from deprecify.verify.python_tools import PythonTools
 from deprecify.verify.runner import Run, copy, run
 from deprecify.verify.sandbox import Result
+
+PY312 = "ghcr.io/astral-sh/uv:0.11.26-python3.12-trixie-slim"
 
 APP = """import openai
 
@@ -64,7 +67,7 @@ class Fake:
     def __init__(self, judge=judge, install=0):
         self.judge, self.install, self.calls = judge, install, []
 
-    def run(self, work, script, *, network, timeout, python):
+    def run(self, work, script, *, network, timeout, image):
         self.calls.append((work.name, network, script))
         if network:
             return Result(self.install, "installed" if self.install == 0 else "no such package")
@@ -228,11 +231,11 @@ def test_the_copy_leaves_out_secrets_and_environments(tmp_path):
 
 def test_a_run_reports_why_it_has_no_results(tmp_path):
     tree = _repo(tmp_path)
-    plan = project.plan(tree)
+    plan = PythonTools(project.plan(tree))
     assert run(tree, plan, Fake(install=1), 60).error.startswith("installing the project failed")
 
     class NoReport(Fake):
-        def run(self, work, script, *, network, timeout, python):
+        def run(self, work, script, *, network, timeout, image):
             return Result(0, "") if network else Result(2, "ImportError: boom")
 
     assert "pytest didn't run" in run(tree, plan, NoReport(), 60).error
@@ -247,18 +250,17 @@ def test_the_docker_sandbox_isolates_the_tests(tmp_path, monkeypatch):
 
     monkeypatch.setattr(subprocess, "run", fake)
     docker = Docker(tmp_path / "cache")
-    docker.run(tmp_path, "pytest", network=False, timeout=5, python="3.12")
-    docker.run(tmp_path, "install", network=True, timeout=5, python="3.11")
+    docker.run(tmp_path, "pytest", network=False, timeout=5, image=PY312)
+    docker.run(tmp_path, "install", network=True, timeout=5, image=PY312)
     tests, install = seen
     for flag in ("--read-only", "--cap-drop", "no-new-privileges", "--rm"):
         assert flag in tests
     assert "none" in tests and "--network" in tests and "--network" not in install
-    assert tests[-4:] == [
-        "ghcr.io/astral-sh/uv:0.11.26-python3.12-trixie-slim",
-        "sh",
-        "-c",
-        "pytest",
-    ]
+    assert tests[-4:] == [PY312, "sh", "-c", "pytest"]
+    assert (
+        "npm_config_cache=/cache/npm" in tests
+        and "MAVEN_OPTS=-Dmaven.repo.local=/cache/m2" in tests
+    )
     assert not any(part.startswith("OPENAI") or part.startswith("AWS") for part in tests)
 
 
@@ -272,10 +274,10 @@ def test_timeouts_and_a_missing_docker(tmp_path, monkeypatch):
         raise subprocess.TimeoutExpired(command, 5)
 
     monkeypatch.setattr(subprocess, "run", slow)
-    assert Docker(tmp_path).run(tmp_path, "x", network=False, timeout=5, python="3.12").timed_out
+    assert Docker(tmp_path).run(tmp_path, "x", network=False, timeout=5, image=PY312).timed_out
     assert (
         killed
-        and Local(tmp_path).run(tmp_path, "x", network=False, timeout=5, python="3.12").code == 124
+        and Local(tmp_path).run(tmp_path, "x", network=False, timeout=5, image=PY312).code == 124
     )
     monkeypatch.setattr("shutil.which", lambda name: None)
     assert Docker.available() is False
@@ -291,7 +293,7 @@ def test_the_local_sandbox_passes_on_no_secrets(tmp_path, monkeypatch):
     monkeypatch.setenv("OPENAI_API_KEY", "sk-not-a-real-key")
     monkeypatch.setenv("PATH", "/usr/bin")
     monkeypatch.setattr(subprocess, "run", fake)
-    Local(tmp_path / "cache").run(tmp_path, "pytest", network=False, timeout=5, python="3.12")
+    Local(tmp_path / "cache").run(tmp_path, "pytest", network=False, timeout=5, image=PY312)
     assert seen["PATH"] == "/usr/bin" and "OPENAI_API_KEY" not in seen
     assert seen["UV_CACHE_DIR"] == str(tmp_path / "cache")
 

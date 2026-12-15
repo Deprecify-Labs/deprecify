@@ -7,7 +7,7 @@ from collections.abc import Callable, Iterable
 from pathlib import Path
 
 from deprecify.models import ScanReport
-from deprecify.scanner import java
+from deprecify.scanner import java, javascript
 from deprecify.scanner.dependencies import Usages, attach_dependencies, usage_for
 from deprecify.scanner.files import MAX_FILE_BYTES, language_of, walk
 
@@ -34,6 +34,8 @@ def scan(
     sources, manifests = walk(root_path, tuple(exclude))
     report = ScanReport(root=str(root_path), files_scanned=0)
     java_classes, java_types = java.project_classes(sources)
+    js_modules = javascript.project_modules(sources, root_path)
+    java_methods = java.project_methods(sources, root_path)
     usages: Usages = {}
 
     for path in sources:
@@ -49,7 +51,9 @@ def scan(
             if on_source is not None:
                 on_source(text, rel, language)
             if language == "Java":
-                pairs = java.scan_source(text, rel, java_classes, java_types)
+                pairs = java.scan_source(text, rel, java_classes, java_types, java_methods)
+            elif language in ("JavaScript", "TypeScript"):
+                pairs = scan_source(text, rel, js_modules)
             else:
                 pairs = scan_source(text, rel)
         except (SyntaxError, UnicodeDecodeError, OSError, RecursionError) as exc:
