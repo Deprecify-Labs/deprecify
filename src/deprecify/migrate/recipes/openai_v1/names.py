@@ -73,3 +73,12 @@ RUNTIME_NOTE = (
     "openai.{setting} is set here while the program runs, but 1.x clients are made when "
     "their module is imported. Pass it to openai.OpenAI(...) instead"
 )
+INSTRUCTOR_NOTE = (
+    "instructor.patch() patched the 0.x module API; the client is wrapped with "
+    "instructor.from_openai(...) instead, which needs instructor 1.0 or later"
+)
+RESPONSE_KEYS = {"choices", "message", "delta", "usage", "embedding", "finish_reason"}
+DICT_NOTE = (
+    "{code} reads a value Deprecify can't trace to a response here. If it holds one, 1.x "
+    "responses are objects, not dicts: use .{key}"
+)

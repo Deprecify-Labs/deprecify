@@ -1,2 +1,2 @@
-openai[datalib]>=1,<2 ; python_version >= '3.8'
+openai[datalib]>=1,<2.34 ; python_version >= '3.8'
 pytest

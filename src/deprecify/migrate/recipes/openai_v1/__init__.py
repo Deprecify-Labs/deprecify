@@ -14,7 +14,7 @@ class OpenAIv1(PythonRecipe):
     id = "openai-python-v1"
     title = "openai 0.x to 1.x: client calls, response objects, errors and test mocks"
     entries = ("openai-python-v1-module-api", "openai-engines-search-answers-classifications")
-    requirement = ("openai", ">=1,<2")
+    requirement = ("openai", ">=1,<2.34")  # 2.34 rejects the empty key a client is made with
 
     def wants(self, text: str) -> bool:
         return "openai" in text

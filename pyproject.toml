@@ -41,10 +41,17 @@ ui = [
     "starlette>=1.10.0",
     "uvicorn>=0.57.0",
 ]
+ai = [
+    "anthropic>=2.21.0",
+    "keyring>=25.7.0",
+]
+mcp = [
+    "mcp>=2.3.0",
+]
 
 [dependency-groups]
 dev = [
-    "deprecify[ui]", # the dashboard's tests need its server
+    "deprecify[ui,ai,mcp]", # the dashboard's and AI fixes' tests need their extras
     "httpx2>=2.18.1", # Starlette's test client, for the dashboard's tests
     "openai>=1,<2", # runs migrated recipe fixtures against the real 1.x SDK
     "pytest>=8",

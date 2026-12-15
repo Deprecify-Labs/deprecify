@@ -1,7 +1,7 @@
 [project]
 name = "bot"
 version = "1.0"
-dependencies = ["openai>=1,<2", "httpx"]
+dependencies = ["openai>=1,<2.34", "httpx"]
 
 [tool.poetry.dependencies]
-openai = ">=1,<2"
+openai = ">=1,<2.34"

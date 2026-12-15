@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from deprecify import textfile
 from deprecify.migrate.model import MigrationReport
 
 
@@ -11,10 +12,10 @@ def apply(report: MigrationReport) -> MigrationReport:
     """Write each change, unless its file changed on disk since it was read."""
     for change in report.changes:
         path = Path(report.root) / change.file
-        bom = path.read_bytes().startswith(b"\xef\xbb\xbf")
-        if path.read_bytes().decode("utf-8-sig", errors="replace") != change.before:
+        raw = path.read_bytes()
+        if textfile.decode(raw) != change.before:
             report.skipped.append(change.file)
             continue
-        path.write_bytes(("\ufeff" if bom else "").encode() + change.after.encode("utf-8"))
+        textfile.write(path, change.after, like=raw)  # same encoding and byte-order mark
         report.written.append(change.file)
     return report

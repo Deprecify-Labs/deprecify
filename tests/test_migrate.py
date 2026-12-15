@@ -90,7 +90,7 @@ def test_apply_keeps_line_endings_and_skips_files_edited_since(tmp_path):
     assert report.skipped == ["c.py"] and "c.py" not in report.written
     assert b"client.models.list()\r\n" in (repo / "a.py").read_bytes()
     assert (repo / "b.py").read_bytes().startswith(b"\xef\xbb\xbf")
-    assert (repo / "requirements.txt").read_text() == "openai>=1,<2\n"
+    assert (repo / "requirements.txt").read_text() == "openai>=1,<2.34\n"
 
 
 def test_nothing_happens_where_no_recipe_applies(tmp_path):
@@ -128,6 +128,55 @@ def test_openai_error_imports_and_raises(tmp_path):
     assert any("TryAgain" in note.message for note in report.notes)
 
 
+def test_slices_of_a_response_are_left_alone(tmp_path):
+    """Found in real repositories: `r["choices"][:2]` crashed the recipe."""
+    source = (
+        "import openai\nr = openai.ChatCompletion.create(model='m', messages=[])\n"
+        "first = r['choices'][:2]\nprint(r['choices'][0]['message']['content'][1:])\n"
+    )
+    after = migrate(_repo(tmp_path, {"a.py": source}), ["openai-python-v1"]).changes[0].after
+    assert "first = r.choices[:2]" in after
+    assert "print(r.choices[0].message.content[1:])" in after
+
+
+def test_a_name_that_starts_as_none_still_holds_a_response(tmp_path):
+    """Found in a real repository: `result = None`, then `result = response` in a loop."""
+    source = (
+        "import openai\n\ndef many(n):\n    result = None\n    for _ in range(n):\n"
+        "        r = openai.Completion.create(model='m', prompt='p')\n"
+        "        if result is None:\n            result = r\n"
+        "        else:\n            result['choices'] += r['choices']\n    return result\n"
+        "\ndef texts():\n    return [c['text'] for c in many(2)['choices']]\n"
+    )
+    report = migrate(_repo(tmp_path, {"a.py": source}), ["openai-python-v1"])
+    after = report.changes[0].after
+    assert "result.choices += r.choices" in after
+    # many(2) returns a response, which this recipe can't follow: it says so instead
+    assert [(n.line, n.message.split(" reads")[0]) for n in report.notes] == [
+        (16, "many(2)['choices']")
+    ]
+    assert after.splitlines()[15] == "    return [c['text'] for c in many(2)['choices']]"
+
+
+def test_instructor_patching_moves_to_the_client(tmp_path):
+    """Found in a real repository: instructor 0.x's bare patch() patched the 0.x module API."""
+    source = (
+        "import instructor\nimport openai\n\ninstructor.patch()\n\n"
+        "def graph(text):\n"
+        "    return openai.ChatCompletion.create(model='m', messages=[], response_model=G)\n"
+    )
+    report = migrate(_repo(tmp_path, {"a.py": source}), ["openai-python-v1"])
+    after = report.changes[0].after
+    assert "instructor.patch()" not in after
+    assert after.index("client = openai.OpenAI(") < after.index(
+        "client = instructor.from_openai(client)"
+    )
+    assert (
+        "return client.chat.completions.create(model='m', messages=[], response_model=G)" in after
+    )
+    assert any("instructor 1.0" in note.message for note in report.notes)
+
+
 def test_the_command(tmp_path):
     repo = _repo(tmp_path, {"a.py": OLD, "requirements.txt": "openai==0.28.1\n"})
     listed = runner.invoke(app, ["migrate", "--list"])
@@ -144,9 +193,21 @@ def test_the_command(tmp_path):
     )
     again = runner.invoke(app, ["migrate", str(repo)])
     assert "Nothing to migrate" in again.output
-    for args, error in [(["-r", "nope"], "no recipe"), (["-f", "sarif"], "text or json"),
+    for args, error in [(["-r", "nope"], "no recipe"), (["-f", "sarif"], "text, json or markdown"),
                         ([str(tmp_path / "missing")], "not a directory")]:  # fmt: skip
         result = runner.invoke(
             app, ["migrate", *(args if "missing" in str(args) else [str(repo), *args])]
         )
         assert result.exit_code == 2 and error in result.output
+
+
+def test_utf16_requirements_and_pipfiles_move_too(tmp_path):
+    """Found in real repositories: PowerShell's UTF-16 `pip freeze`, and Pipfiles."""
+    repo = _repo(tmp_path, {"a.py": OLD, "Pipfile": '[packages]\nopenai = "~=0.27"\n'})
+    (repo / "requirements.txt").write_bytes("openai==0.28.1\r\nflask\r\n".encode("utf-16"))
+    report = apply(migrate(repo, ["openai-python-v1"]))
+    assert {"a.py", "Pipfile", "requirements.txt"} <= set(report.written)
+    assert (repo / "Pipfile").read_text() == '[packages]\nopenai = ">=1,<2.34"\n'
+    raw = (repo / "requirements.txt").read_bytes()
+    assert raw.startswith(b"\xff\xfe")  # still UTF-16, little-endian, as it was
+    assert raw.decode("utf-16") == "openai>=1,<2.34\r\nflask\r\n"

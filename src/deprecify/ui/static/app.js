@@ -318,10 +318,40 @@ function settings() {
       rescan(box.value.split("\n").map((p) => p.trim()).filter(Boolean)) }, "Save and rescan")),
     h("label", {}, "Privacy"),
     h("p", { class: "help" }, "This page and its data come from the server on your machine, which only answers ",
-      "requests that carry the access token. Deprecify sends nothing anywhere: no telemetry, and no AI calls."),
-    h("label", {}, "AI key"),
-    h("p", { class: "help" }, "Not needed yet. Migrations with an AI fallback come in a later version; ",
-      "you'll bring your own key, and it will stay on your machine."),
+      "requests that carry the access token. Deprecify sends nothing anywhere: no telemetry, and no AI calls ",
+      "unless you ask for AI fixes."),
+    h("label", { for: "ai-key" }, "Anthropic API key, for AI fixes"), aiKeyForm(),
+  ];
+}
+
+// The key goes to this machine's keychain and never comes back to the page.
+function aiKeyForm() {
+  const state = h("p", { class: "help", role: "status" }, "Checking…");
+  const input = h("input", { type: "password", id: "ai-key", autocomplete: "off", spellcheck: "false" });
+  const send = async (method, body) => {
+    try {
+      const response = await api("/api/ai-key", body === undefined ? { method } : {
+        method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+      });
+      const result = await response.json();
+      input.value = "";
+      state.textContent = response.ok
+        ? (result.saved ? "A key is saved in this machine's keychain." : `No key saved. AI fixes will use ${result.source}.`)
+        : result.error;
+    } catch (error) {
+      if (error instanceof NeedToken) login();
+    }
+  };
+  send("GET");
+  return [
+    input,
+    h("div", { class: "row" },
+      h("button", { class: "primary", type: "button", onclick: () => send("POST", { key: input.value }) }, "Save key"),
+      h("button", { type: "button", onclick: () => send("DELETE") }, "Forget key")),
+    state,
+    h("p", { class: "help" }, "Only needed for ", h("code", {}, "deprecify migrate --verify --allow-llm"),
+      ". Signing in with ", h("code", {}, "ant auth login"), " works too, with no key to keep, as does ",
+      h("code", {}, "ANTHROPIC_API_KEY"), ". The key is sent only to Anthropic's API, never to Deprecify."),
   ];
 }
 

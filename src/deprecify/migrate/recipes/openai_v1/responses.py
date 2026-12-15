@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import libcst as cst
 
+from deprecify.migrate.recipes.openai_v1 import names as n
 from deprecify.migrate.recipes.openai_v1.tracking import Tracker, root_of
 from deprecify.migrate.recipes.pytools import expr, identifier, string
 
@@ -23,6 +24,8 @@ class Responses(cst.CSTTransformer):
         tracker = Tracker(self.context.state.get("clients", set()))
         node.visit(tracker)
         self.tracked, self.clients = tracker.tracked, tracker.clients
+        self.migrated = any(f"{c} = " in node.code for c in self.clients)  # Calls made one
+        self.noted: set[int] = set()
 
     def visit_FunctionDef(self, node) -> None:
         self.stack.append(node)
@@ -39,9 +42,15 @@ class Responses(cst.CSTTransformer):
         )
 
     def leave_Subscript(self, original: cst.Subscript, updated: cst.Subscript):
-        key = string(updated.slice[0].slice.value) if len(updated.slice) == 1 else None
+        index = updated.slice[0].slice if len(updated.slice) == 1 else None
+        key = string(index.value) if isinstance(index, cst.Index) else None  # not a[1:2]
         if identifier(key) and self._response(original.value):
             return cst.Attribute(updated.value, cst.Name(key))
+        line = self.context.line(original)
+        if self.migrated and key in n.RESPONSE_KEYS and line not in self.noted:  # from elsewhere?
+            self.noted.add(line)
+            code = cst.Module([]).code_for_node(original)
+            self.context.note_line(line, n.DICT_NOTE.format(code=code, key=key))
         return updated
 
     def leave_Call(self, original: cst.Call, updated: cst.Call):

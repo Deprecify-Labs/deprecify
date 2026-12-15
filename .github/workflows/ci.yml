@@ -68,3 +68,17 @@ jobs:
           files: coverage.xml
           flags: python-${{ matrix.python-version }}
           fail_ci_if_error: false # a Codecov outage shouldn't fail the tests
+
+  # The GitHub Action itself (action.yml), in check mode on a recipe fixture.
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - id: deprecify
+        uses: ./
+        with:
+          path: tests/recipes/openai-python-v1/chat-app/before
+          sarif: "false" # this repository's own code scanning shouldn't hold fixture findings
+          comment: "false"
+      - name: The fixture's deprecations were found
+        run: test "${{ steps.deprecify.outputs.findings }}" -ge 1

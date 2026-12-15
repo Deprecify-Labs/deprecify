@@ -35,7 +35,7 @@ It is *"which lines of **my** code will break, when, and what's the tested fix?"
 
 <br />
 
-**v0.2 in development** · Python, JavaScript/TypeScript and Java · 108 API providers · 151 tracked deprecations, every one sourced · 16 manifest and lockfile formats · raw HTTP detection · OpenAPI diff linked to your code · tested migration recipes · local dashboard · 99% precision on 38 open-source repos · 411 tests · Python 3.12+
+**v0.2 in development** · Python, JavaScript/TypeScript and Java · 108 API providers · 151 tracked deprecations, every one sourced · 16 manifest and lockfile formats · raw HTTP detection · OpenAPI diff linked to your code · tested migration recipes, verified by your own tests · local dashboard · 99% precision on 38 open-source repos · 457 tests · Python 3.12+
 
 </div>
 
@@ -94,10 +94,10 @@ anyone sees it.
 | 🎯 | Point each breaking spec change at the lines it reaches: calls that send a removed field, or don't send a newly required one | `deprecify diff OLD NEW --code .` | ✅ **Built** (v0.4.1 in development) |
 | 🖥️ | A dashboard on your own machine: APIs by risk, a deadline timeline, the code at every place | `deprecify ui` | ✅ **Built** (v0.4.1 in development) |
 | 🛠️ | Rewrite affected Python code with tested recipes: OpenAI 0.x to 1.x, retired model IDs, LangChain 1.0 imports, Pinecone v3, Slack and huggingface_hub | `deprecify migrate` | ✅ **Built** (v0.5 in development) |
-| 🤖 | Fall back to an LLM for calls no recipe covers: opt-in, bring your own key | `deprecify migrate --allow-llm` | 🔨 Planned (v0.5.1) |
-| ✅ | Verify each fix against your tests and a mock of the new API | `deprecify migrate --verify` | 🔨 Planned (v0.5.1) |
-| 📬 | Open a pull request per migration, never auto-merged | GitHub Action | 🔨 Planned (v0.6) |
-| 🔌 | Expose all of the above to AI coding assistants | `deprecify mcp` | 🔨 Planned (v0.6) |
+| ✅ | Run your tests before and after, in a container with no network, and label each change verified, needs review or breaks tests; a mock of the API from its OpenAPI spec | `deprecify migrate --verify` | ✅ **Built** (v0.5.1 in development) |
+| 🤖 | Ask Claude to fix what no recipe covers: opt-in, your own key, priced before it's sent, kept only when your tests pass and ran it | `deprecify migrate --verify --allow-llm` | ✅ **Built** (v0.5.1 in development) |
+| 📬 | Open a pull request per migration, never auto-merged | GitHub Action (`mode: migrate`) | ✅ **Built** (v0.6 in development) |
+| 🔌 | Use Deprecify from Claude Code, Codex, Cursor and Antigravity: is this model or SDK call retired, and what replaces it? | `deprecify mcp`, `deprecify assistants` | ✅ **Built** (v0.6 in development) |
 | 🟦 | Migrations for JavaScript/TypeScript and Java (checks already work in all three) | `migrate` | 🔨 Planned (v0.7) |
 | 🤖 | Score whether AI agents can still integrate an API correctly | `deprecify agent-check` | 🔨 Planned (v0.8) |
 
@@ -592,7 +592,7 @@ and comments stay as they were.
 
 | Recipe | What it changes |
 |---|---|
-| `openai-python-v1` | openai 0.x to 1.x. `openai.ChatCompletion.create(...)` becomes `client.chat.completions.create(...)`, with one client per file made from the module settings 0.x used. `resp["choices"][0]["message"]` becomes `resp.choices[0].message` for names that hold a response, streams included. `openai.error.*` moves to the top level under its new names (`Timeout` is `APITimeoutError`), keeping local aliases. Per-call `api_key=` becomes `client.with_options(...)`, and `request_timeout` becomes `timeout`. Tests follow: `patch("app.openai.ChatCompletion.create")` patches the 1.x resource class, and fake responses are built with `openai.types` classes. The requirement moves to `openai>=1,<2`. Azure configurations, `acreate` with runtime settings and removed endpoints are reported, not guessed |
+| `openai-python-v1` | openai 0.x to 1.x. `openai.ChatCompletion.create(...)` becomes `client.chat.completions.create(...)`, with one client per file made from the module settings 0.x used. `resp["choices"][0]["message"]` becomes `resp.choices[0].message` for names that hold a response, streams included. `openai.error.*` moves to the top level under its new names (`Timeout` is `APITimeoutError`), keeping local aliases. Per-call `api_key=` becomes `client.with_options(...)`, and `request_timeout` becomes `timeout`. Tests follow: `patch("app.openai.ChatCompletion.create")` patches the 1.x resource class, and fake responses are built with `openai.types` classes. The requirement moves to `openai>=1,<2.34`: from 2.34 on, a client can't be made without a key, and the recipe makes one when the module is imported (so tests that mock the calls run without a key). Azure configurations, `acreate` with runtime settings and removed endpoints are reported, not guessed |
 | `model-ids` | A retired model ID becomes the one its provider names, wherever code or settings choose a model (`model="gpt-4o"`, `"model": ...`, `OPENAI_MODEL=` in `.env`). Only where the provider's notice names exactly one replacement (125 mappings, each checked against the notice's own text). Price tables and test expectations that merely mention a model are left alone |
 | `langchain-classic` | LangChain 1.0: imports from the modules that moved (chains, retrievers, the hub and others) come from `langchain_classic` |
 | `pinecone-v3-client` | `pinecone.init(...)` becomes a `Pinecone` client, and `pinecone.Index(...)` uses it |
@@ -610,13 +610,137 @@ November 2023 and then needed six commits of fixes. At its last commit on 0.x, a
 its own tests pass on openai 0.27.10; after `deprecify migrate`, with no edits by hand, all
 37 pass on openai 1.109.1, with no API key set.
 
-### Planned: verification and pull requests (Phases 6–7)
+### `deprecify migrate --verify`: does it still work?
 
-`deprecify migrate --verify` will run the repository's tests before and after, in a
-sandbox, against a mock of the new API. For calls no recipe covers, `--allow-llm` will
-ask a model for a patch, and keep it only if the tests pass. A GitHub Action will turn
-verified fixes into pull requests with an explanation and the changelog link; anything
-unverified is reported, not proposed.
+`--verify` runs the project's own tests before and after the migration, and only shows
+and writes the changes that broke nothing:
+
+1. It copies the repository twice to a temporary folder, without `.git`, virtual
+   environments or secrets files (`.env`, `.netrc`, `.pypirc`), and migrates one copy.
+2. It installs each copy in a Docker container, with network access, so dependencies
+   can download.
+3. It runs pytest under coverage in a container with **no network**, no host environment
+   variables, a read-only system and a non-root user.
+4. It compares the tests one by one. A test that passed before and fails after is new;
+   tests that already failed don't count against the change.
+5. If anything fails that passed before, it tests each recipe on its own, leaves out the
+   ones that broke tests, and runs the tests again without them.
+
+Every change it keeps gets a label:
+
+| Label | Meaning |
+|---|---|
+| ✔ verified | nothing newly fails, and passing tests ran every changed function (coverage records which test ran each line) |
+| ? needs review | nothing newly fails, but no passing test ran some of the change, no test passes at all, or the project has no tests |
+| ✖ breaks tests | tests that passed before fail with it: not shown, not written, and the command exits with code 1 |
+
+Tests that call the real API can run with `--mock openai=openapi.yaml`: a mock server
+built from the spec answers inside the container, and the OpenAI or Anthropic SDK is
+pointed at it, so no key or network is needed. The real `openai` 1.x SDK parses its
+answers to OpenAI's published spec into proper response objects. Run in Docker against
+that spec, on projects whose tests call the API with nothing mocked in the test, a
+migration that reads the response where it calls the API is *verified*, and one that
+passes the response to a helper reading it as a dict is *breaks tests*.
+
+Checked in Docker on small projects built for it: a migration that turns a test's fake
+response into a 1.x object, which a helper then reads as a dict, is labelled *breaks
+tests* and nothing is kept; with two recipes, only the one that broke a test is left out;
+and a change no test calls is *needs review*, not *verified*.
+
+### `--allow-llm`: AI fixes for what no recipe covers
+
+With `--verify --allow-llm`, Deprecify asks Claude to rewrite the function around each
+finding that no recipe handles, such as a call to the retired Assistants API. Each fix is
+then tested like a recipe, on top of the recipe changes already kept, and applied only
+when nothing newly fails *and* passing tests ran it. Everything else is reported with the
+reason, never applied.
+
+- **Your key, your bill.** Sign in with `ant auth login`, or set `ANTHROPIC_API_KEY`, or
+  save a key in this machine's keychain with `deprecify key set` (or the dashboard's
+  Settings page). The request goes from your machine to Anthropic's API, never through
+  Deprecify, and the key is never printed or written to a file.
+- **Priced first.** Each fix is priced at its most before it is sent, from a free token
+  count: "up to $0.41" for a typical function, which assumes the longest possible reply at
+  the dearest rates. What it actually cost is recorded. Limits: $2 per run and $20 per
+  month by default (`--max-cost`, `--monthly-cap`).
+- **Narrow.** One function per file per run, Python only, and never a model retirement:
+  which model to move to is your choice.
+- **Nothing without it.** Scanning, checking, recipe fixes and verification all work with
+  no key.
+
+### Your AI assistant asks first (MCP)
+
+Coding assistants learned APIs from old code, so they still write `openai.ChatCompletion.create`
+and retired model IDs. `deprecify mcp` is an MCP server they can ask before they write:
+
+| Tool | What it answers | Writes? |
+|---|---|---|
+| `is_retired` | Is this model ID, SDK call or endpoint deprecated or retired? When, what replaces it, and the provider's notice | No |
+| `check_code` | What in this repository (or one file) is affected, and where | No |
+| `list_recipes` | Which migrations Deprecify can make | No |
+| `plan_migration` | The diff a recipe would make, and what to check by hand | No |
+| `apply_migration` | Make it. With `verify`, the project's tests run before and after in Docker, and only changes that broke no test are written | Yes |
+
+It runs on your machine over stdio: no account, no key, nothing sent anywhere. Set it up:
+
+```bash
+pip install "deprecify[mcp]"
+deprecify assistants                    # prints the setup for Claude Code, Codex, Cursor and Antigravity
+deprecify assistants cursor --write     # or add it to this project: .cursor/mcp.json and a rule
+```
+
+`--write` adds the server to the client's project config (`.mcp.json`, `.codex/config.toml`,
+`.cursor/mcp.json`, `.agents/mcp_config.json`), keeps what is already there, leaves a file it
+can't parse alone, and adds one rule to `CLAUDE.md`, `AGENTS.md` or the client's rules folder:
+ask `is_retired` before adding or changing a model ID or SDK call. Running it twice changes nothing.
+For Claude Code alone:
+
+```bash
+claude mcp add --scope project deprecify -- uvx --from "deprecify[mcp]" deprecify mcp
+```
+
+Tested with the MCP SDK's own client in the test suite, and in Claude Code (`claude mcp list`:
+connected). Codex, Cursor and Antigravity read the same server; their setup follows each
+client's documented format but hasn't been run in those clients yet.
+
+### Pull requests from CI (GitHub Action)
+
+```yaml
+# .github/workflows/deprecify.yml
+on:
+  pull_request:
+  schedule: [{cron: "0 6 * * 1"}]     # Mondays: open migration pull requests
+permissions: {contents: write, pull-requests: write, security-events: write}
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: Deprecify-Labs/deprecify@main   # a release tag once there is one
+        with: {fail-on: overdue}
+  migrate:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: Deprecify-Labs/deprecify@main
+        with: {mode: migrate}
+```
+
+- **`mode: check`** (default) uploads SARIF to code scanning, writes a job summary, and keeps one
+  comment on the pull request up to date. `fail-on` (`overdue`, `soon`, `any`) fails the job.
+- **`mode: migrate`** opens one pull request per recipe, on a `deprecify/<recipe>` branch, and
+  updates it on the next run. The description comes from `deprecify migrate --format markdown`:
+  what changed, the provider's notice, the test results before and after, and what to check by
+  hand. With `verify: true` (the default) a change that breaks a test is left out. **It never
+  merges anything.** Repositories must allow Actions to create pull requests (Settings → Actions).
+
+The same description is available anywhere: `deprecify migrate --verify -f markdown -o pr.md`.
+
+On the GitHub Marketplace the Action is `Deprecify-Labs/deprecify-action`, which installs a PyPI
+release of Deprecify; this repository's `action.yml` installs from its own checkout. The two share
+the same inputs and the same scripts in `action/`.
 
 ---
 
@@ -654,25 +778,27 @@ flowchart LR
 | Layer | Built today | Planned (phase) |
 |---|---|---|
 | Language | Python 3.12+. Scans Python, JavaScript/TypeScript and Java | Kotlin, Go, C# and Ruby (after 31 January) |
-| CLI | [Typer](https://typer.tiangolo.com/): `scan`, `check`, `diff`, `migrate`, `ui`, `apis`, `deprecations` | `mcp`, `agent-check` commands (7–9) |
+| CLI | [Typer](https://typer.tiangolo.com/): `scan`, `check`, `diff`, `migrate`, `ui`, `apis`, `deprecations`, `mcp`, `assistants` | `agent-check` command (9) |
 | Dashboard | [Starlette](https://www.starlette.io/) and [uvicorn](https://www.uvicorn.org/), in the optional `ui` extra. The page is plain HTML, CSS and JavaScript: no build step, no Node, nothing loaded from the web | The landing page's branding (2); publishing the Docker image to a registry |
 | Knowledge base | TOML read with the standard library's `tomllib`; 151 entries, each with a source and tested examples. A weekly workflow watches 45 providers' deprecation pages and opens a pull request with new dates, model IDs and API paths | Provider-submitted entries (9) |
 | Code analysis | Standard-library `ast` for Python; [tree-sitter](https://tree-sitter.github.io/) with the JavaScript, TypeScript and Java grammars; [LibCST](https://github.com/Instagram/LibCST) for Python rewrites that keep formatting and comments | Rewrites for JS/TS and Java code (8) |
 | Manifests | `tomllib`, `json`, `configparser`, `xml.etree`, `ast` and a PEP 508 parser: 16 formats across PyPI, npm and Maven/Gradle, including 7 lockfiles | More ecosystems after 31 January |
 | API specs | OpenAPI 3.0 / 3.1 in JSON or YAML ([PyYAML](https://pyyaml.org/), C loader), `$ref` resolution, a client-side diff of operations, parameters, bodies, responses and authentication. Changes are linked to call sites: raw HTTP calls by URL, SDK calls by method name, and request fields written out in the call | External `$ref` files and Swagger 2.0 |
-| Verification | none | Container sandbox, mock server generated from OpenAPI (6) |
-| LLM fallback | none | Claude API, opt-in, bring your own key (6) |
-| Integrations | SARIF 2.1.0 for GitHub code scanning, Markdown for PR comments, `--fail-on` exit codes | GitHub Action, MCP server (7) |
+| Verification | [Docker](https://www.docker.com/) with the pinned [uv](https://docs.astral.sh/uv/) images: a read-only container, no added privileges, a non-root user, no host environment, and no network for the tests. [pytest](https://pytest.org/) under [coverage.py](https://coverage.readthedocs.io/) with per-test contexts. A mock API server built from an OpenAPI spec, standard library only | Test runners for JavaScript/TypeScript and Java (8) |
+| LLM fallback | Claude (`claude-opus-5-5`) through the [Anthropic SDK](https://github.com/anthropics/anthropic-sdk-python), in the optional `ai` extra; your own key or `ant auth login`; [keyring](https://github.com/jaraco/keyring) for a saved key | Fixes for JavaScript/TypeScript and Java code (8) |
+| Integrations | SARIF 2.1.0 for GitHub code scanning, Markdown for PR comments and descriptions, `--fail-on` exit codes. A composite GitHub Action (`action.yml`). An MCP server on the official [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk), in the optional `mcp` extra | GitHub Marketplace and MCP directory listings (7) |
 | Packaging | [hatchling](https://hatch.pypa.io/), [uv](https://docs.astral.sh/uv/), release workflow with PyPI trusted publishing | First PyPI release (1) |
 | Quality | [Ruff](https://docs.astral.sh/ruff/) lint + format, [pytest](https://pytest.org/) with coverage on [Codecov](https://codecov.io/gh/Deprecify-Labs/deprecify), [codespell](https://github.com/codespell-project/codespell), [pre-commit](https://pre-commit.com/) hooks (tests on push), [accuracy benchmark](benchmarks/RESULTS.md) on 38 open-source repos | More independent applications in the benchmark (10) |
 | CI | GitHub Actions: every pre-commit hook plus a secret scan of the whole git history, tests on Python 3.12 and 3.14 (the oldest and newest supported), tag-triggered release | Marketplace listing (7) |
-| Security | [gitleaks](https://github.com/gitleaks/gitleaks) on every commit and over the whole history in CI, private vulnerability reporting | Sandboxed execution of user tests (6) |
+| Security | [gitleaks](https://github.com/gitleaks/gitleaks) on every commit and over the whole history in CI, private vulnerability reporting; a project's tests run in a sandbox, without its secrets files | Signed releases (10) |
 | Docs | Markdown | MkDocs site on deprecify.dev (9) |
 
 Runtime dependencies: **Typer**, **PyYAML**, **LibCST** and **tree-sitter** with its JavaScript,
 TypeScript and Java grammars. All ship prebuilt wheels, so nothing is compiled
 on install. The dashboard's server, **Starlette** and **uvicorn**, comes only with the
-`ui` extra.
+`ui` extra. AI fixes need the `ai` extra: the **Anthropic SDK** and **keyring**. The
+Anthropic SDK depends on the OpenTelemetry API package, which records and sends nothing
+unless a program sets up tracing; Deprecify doesn't.
 
 ---
 
@@ -787,15 +913,24 @@ deprecify ui
 | `deprecify diff OLD NEW` | What changed between two versions of an OpenAPI spec (files or https URLs), for clients. With `--code PATH`, the places each change reaches |
 | `deprecify migrate [PATH]` | Show the fixes the recipes would make, as a diff; `--apply` writes them |
 | `deprecify ui [PATH]` | Open the dashboard in your browser, served from 127.0.0.1. Needs the `ui` extra |
+| `deprecify mcp` | Run the MCP server over stdio, for AI assistants. Needs the `mcp` extra |
+| `deprecify assistants [CLIENT...]` | Print the MCP setup for Claude Code, Codex, Cursor and Antigravity; `--write` adds it to the project at `--path` |
+| `deprecify key set\|status\|forget` | Keep an Anthropic API key in this machine's keychain, for AI fixes. Never printed |
 | `deprecify deprecations` | Every deprecation in the knowledge base, most urgent first |
 | `deprecify --version` | Show the installed version |
 
 | Option | Commands | What it does |
 |---|---|---|
-| `--format`, `-f` | all | `text` (default), `json`, `markdown`; `html` for `scan` and `check`; `sarif` for `check`; `migrate` takes `text` or `json` |
+| `--format`, `-f` | all | `text` (default), `json`, `markdown`; `html` for `scan` and `check`; `sarif` for `check`; `migrate` takes `text`, `json` or `markdown` (a pull request's description) |
 | `--json` | `scan`, `check`, `diff`, `migrate` | Same as `--format json` |
 | `--apply` | `migrate` | Write the changes. A file edited since the scan read it is skipped |
 | `--recipe`, `-r` | `migrate` | Run only this recipe. Repeatable. `--list` shows them all |
+| `--verify` | `migrate` | Run the project's tests before and after, and label each change. Only changes that broke no test are shown and written |
+| `--sandbox` | `migrate` | Where `--verify` runs the tests: `docker` (default), or `local`, on this machine, with network and no container |
+| `--mock PROVIDER=SPEC` | `migrate` | During `--verify`, answer `openai` or `anthropic` requests from an OpenAPI spec. Repeatable |
+| `--allow-llm` | `migrate` | With `--verify`: ask Claude to fix what no recipe covers, and keep a fix only when the tests pass and ran it |
+| `--max-cost`, `--monthly-cap`, `--max-fixes` | `migrate` | Limits for AI fixes: dollars this run (default 2), dollars this month (default 20, or `DEPRECIFY_MONTHLY_CAP`), and how many fixes (default 5) |
+| `--timeout` | `migrate` | Seconds each install and test run may take (default 900) |
 | `--output`, `-o FILE` | all | Write the report to a file instead of printing it |
 | `--all` | `scan`, `check` | Show every place instead of the first five |
 | `--ecosystem`, `-e` | `scan`, `check`, `apis` | Only `python`, `js` or `java`. Repeatable |
@@ -816,7 +951,7 @@ deprecify ui
 | Exit code | Meaning |
 |---|---|
 | `0` | Completed (unreadable files are listed, not fatal) |
-| `1` | `check --fail-on` or `diff --fail-on` matched at least one finding |
+| `1` | `check --fail-on` or `diff --fail-on` matched at least one finding, or `migrate --verify` found a recipe that breaks tests |
 | `2` | Bad input: the path is not a directory, an option is invalid, or a knowledge-base file is malformed |
 
 ### JSON output
@@ -967,7 +1102,8 @@ and added JavaScript/TypeScript and Java. What's left:
 | **SDK calls are linked to spec operations by name** | `client.chat.completions.create` is linked to `POST /chat/completions` because the names match, as they do in generated SDKs (OpenAI, Anthropic, Stripe and most others). A method whose name differs from its path, such as `images.generate` for `/images/generations`, isn't linked; `--code` says how many calls it linked. |
 | **Request fields are read from literals** | `create(model=..., functions=[...])`, `json={...}` and `JSON.stringify({...})` say which fields a call sends. A request built elsewhere, `**kwargs` or a spread is reported as "may send it". Fields in Java calls aren't read yet. |
 | **Six recipes, Python only** | `migrate` fixes OpenAI 0.x to 1.x, retired model IDs, LangChain 1.0 imports, Pinecone v3, Slack's file upload and huggingface_hub's repo settings. JavaScript/TypeScript and Java rewrites come in Phase 8. Anything a recipe can't decide safely is listed under "To check by hand" |
-| **Migrations aren't verified yet** | Recipes are tested against fixtures, but `migrate` doesn't run your tests. Run them after `--apply`; `--verify` comes in Phase 6 |
+| **Verification runs pytest, in Docker** | `--verify` needs pytest tests and Docker; `--sandbox local` runs them on this machine instead, where they can reach the network. A change is only as checked as the tests that run it: a test that mocks the API with a plain dict can pass even when real 1.x responses wouldn't, which is what `--mock` is for |
+| **AI fixes are narrow on purpose** | One function per file per run, Python only, never for model retirements (choosing the next model is yours), and only kept when passing tests ran the change |
 | **The knowledge base is curated** | 151 entries from 19 providers, checked by hand on 13 December 2026. A provider notice that isn't in it isn't reported; `--kb` adds your own. |
 
 ---
@@ -994,8 +1130,8 @@ gantt
 
     section Migration
     P5 Migration engine and recipes    :done, p5, 2026-12-14, 1d
-    P6 Verification and LLM fallback   :p6, 2027-01-07, 5d
-    P7 GitHub Action, PRs, MCP, v0.6   :p7, 2027-01-12, 5d
+    P6 Verification and LLM fallback   :done, p6, 2026-12-15, 1d
+    P7 AI assistants, Action, PRs, v0.6 :p7, 2027-01-12, 5d
 
     section Reach
     P8 JS/TS and Java checks, v0.7     :p8, 2027-01-17, 5d
@@ -1017,6 +1153,11 @@ src/deprecify/                 Every Python module is at most 100 lines (a test 
   openapi/                     diff(): load specs, resolve $ref, compare from a client's side
   links/                       link(): which calls each spec change reaches, and the fields they send
   migrate/                     migrate(): the engine, manifests, and recipes/ (one module each)
+  verify/                      verify(): copy, install, run the tests before and after, label each change
+  ai/                          AI fixes: the model, limits, keys, the prompt, splicing the reply in
+  mock/                        A mock API from an OpenAPI spec, standard library only
+  assistants/                  The MCP server, its tools, and setup for each AI assistant
+  textfile.py                  Read and write files in their own encoding (UTF-8, UTF-16)
   ui/                          deprecify ui: the server, its token check, and the page in static/
   dates.py                     Dates written in prose, shared by diff and the watcher
     data/*.toml                151 knowledge-base entries, one file per provider
@@ -1041,11 +1182,16 @@ tests/
   test_spec_links.py          Linking calls to operations, fields sent, diff --code
   test_recipes.py             Every recipe against its fixtures, and a migrated app run on openai 1.x
   test_migrate.py             The engine, manifests, model replacements and the migrate command
+  test_verify.py              Verification with a fake sandbox: labels, blame, coverage, the sandboxes
+  test_ai.py                  The prompt, splicing, limits, the model wrapper, keys and the proposer
+  test_mock_and_options.py    The mock server, --mock, --allow-llm, the dashboard's key setting
+  test_verify_docker.py       --verify for real in Docker (opt in: DEPRECIFY_DOCKER_TESTS=1)
   recipes/                    Fixtures: a small repository before and after each recipe
   test_dashboard.py           The dashboard's data, token, host and file checks, the real server
   test_registry_and_layout.py Registry consistency and the 100-line rule
+  test_assistants.py          The MCP server over stdio, its tools, setup files, PR text, the Action's scripts
 .github/
-  workflows/ci.yml       Every pre-commit hook, a history secret scan, tests on Python 3.12 and 3.14
+  workflows/ci.yml       Every pre-commit hook, a history secret scan, tests on 3.12 and 3.14, the Action on a fixture
   workflows/release.yml  Tag-triggered build and PyPI publish (trusted publishing)
   workflows/watch-changelogs.yml  Weekly: compare providers' deprecation pages, open a PR
   ISSUE_TEMPLATE/        Bug report and API request forms
@@ -1058,6 +1204,7 @@ benchmarks/
   openapi_history.py     deprecify diff on four pinned changes to OpenAI's published spec
   spec_links.py          Calls in four pinned repos linked to OpenAI's and Stripe's specs
   migrate_real.py        scrapeghost migrated from openai 0.x to 1.x, its tests run before and after
+action.yml, action/        The GitHub Action: check (SARIF, summary, comment) and migrate (pull requests)
 Dockerfile               The dashboard for a team server (password required)
 ROADMAP.md               Ten-phase plan to 31 January 2027
 CONTRIBUTING.md          Setup, adding an API, pre-PR checks
@@ -1076,7 +1223,7 @@ uv sync
 uv run pytest
 ```
 
-The suite has 411 tests: the scanners, the manifests, every knowledge-base entry
+The suite has 457 tests (and 2 Docker ones you opt into): the scanners, the manifests, every knowledge-base entry
 run against real code, the spec diff and its links to code, the dashboard (including
 a real server started and timed), the CLI and its formats, and a check that no Python
 module in `src/` grows past 100 lines.

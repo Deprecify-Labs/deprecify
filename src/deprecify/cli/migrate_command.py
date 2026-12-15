@@ -7,10 +7,13 @@ from typing import Annotated
 
 import typer
 
+from deprecify.cli.ai_options import AllowLlm, MaxCost, MaxFixes, MonthlyCap, proposer
 from deprecify.cli.common import Exclude, Format, Output, emit, fail, fmt
+from deprecify.cli.verify_options import Mock, Sandbox, Timeout, Verify, Where, mock_specs, sandbox
 from deprecify.deprecations import KnowledgeBaseError
 from deprecify.migrate import RECIPES, apply, migrate
-from deprecify.output import migrate_text
+from deprecify.output import migrate_text, pr_text, verify_text
+from deprecify.verify import verify
 
 Apply = typer.Option("--apply", help="Write the changes. Without it, show them as a diff.")
 Recipes = typer.Option("--recipe", "-r", help="Run only this recipe (see --list). Repeatable.")
@@ -22,10 +25,18 @@ def migrate_(
     write: Annotated[bool, Apply] = False,
     recipe: Annotated[list[str] | None, Recipes] = None,
     show: Annotated[bool, ListRecipes] = False,
-    output_format: Annotated[Format, fmt("text or json")] = Format.text,
+    output_format: Annotated[Format, fmt("text, json or markdown")] = Format.text,
     as_json: Annotated[bool, typer.Option("--json", help="Same as --format json.")] = False,
     output: Output = None,
     exclude: Exclude = None,
+    check: Annotated[bool, Verify] = False,
+    where: Annotated[Where, Sandbox] = Where.docker,
+    timeout: Annotated[int, Timeout] = 900,
+    allow_llm: Annotated[bool, AllowLlm] = False,
+    max_cost: Annotated[float, MaxCost] = 2.00,
+    monthly_cap: Annotated[float | None, MonthlyCap] = None,
+    max_fixes: Annotated[int, MaxFixes] = 5,
+    mock: Annotated[list[str] | None, Mock] = None,
 ) -> None:
     """Fix deprecated API calls and retired model IDs with tested recipes."""
     if show:
@@ -35,15 +46,32 @@ def migrate_(
                 typer.echo(f"    fixes: {', '.join(item.entries)}")
         return
     chosen = Format.json if as_json else output_format
-    if chosen not in (Format.text, Format.json):
-        fail("migrate supports --format text or json")
+    if chosen not in (Format.text, Format.json, Format.markdown):
+        fail("migrate supports --format text, json or markdown (a pull request's description)")
     try:
         report = migrate(path, recipe or (), exclude=exclude or ())
     except (NotADirectoryError, KnowledgeBaseError, ValueError) as exc:
         fail(str(exc))
-    if write:
+    checked = None
+    say = lambda text: typer.echo(text + "...", err=True)  # noqa: E731
+    propose, specs = None, mock_specs(mock)  # check the options before starting anything
+    if allow_llm:
+        propose = proposer(path, check, max_cost, monthly_cap, max_fixes, exclude or [], say)
+    if check:
+        checked = verify(report, sandbox(where), exclude=exclude or (), timeout=timeout,
+                         say=say, propose=propose, mock=specs)  # fmt: skip
+    if checked:
+        report = checked.kept  # show and write only what broke no test
+    body = pr_text.render_pr(report, checked) if chosen == Format.markdown else ""  # before
+    if write:  # applying, which changes what the code uses that the description explains
         apply(report)
+    extra = verify_text.render(checked) if checked else []
     if chosen == Format.json:
-        emit(migrate_text.render_json(report), output)
+        emit(migrate_text.render_json(report, checked and verify_text.to_dict(checked)), output)
+    elif chosen == Format.markdown:
+        emit(body, output)
     else:
-        emit(migrate_text.render(report, applied=write), output)
+        after = verify_text.summary(checked) if checked else ""
+        emit(migrate_text.render(report, applied=write, extra=extra, after=after), output)
+    if checked and checked.broken:
+        raise typer.Exit(code=1)

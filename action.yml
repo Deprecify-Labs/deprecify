@@ -1,0 +1,79 @@
+# Deprecify as a GitHub Action. Docs: README, "GitHub Action".
+name: Deprecify
+description: Find deprecated APIs and retired AI models in your code, and open pull requests that fix them, checked by your tests.
+author: Deprecify Labs
+branding:
+  icon: refresh-cw
+  color: blue
+
+inputs:
+  mode:
+    description: "check: report what is affected (code scanning, a job summary, a pull request comment). migrate: open one pull request per recipe with the fix."
+    default: check
+  path:
+    description: Folder to check or migrate.
+    default: "."
+  fail-on:
+    description: "check: fail when something is overdue, due within 90 days (soon), or at all (any). Empty: never fail."
+    default: ""
+  sarif:
+    description: "check: upload results to code scanning (needs security-events: write)."
+    default: "true"
+  comment:
+    description: "check: on pull requests, keep one comment with the summary up to date (needs pull-requests: write)."
+    default: "true"
+  recipes:
+    description: "migrate: recipes to run, separated by spaces. Empty: every recipe with something to change."
+    default: ""
+  verify:
+    description: "migrate: run the project's tests before and after in Docker, and leave out changes that break a test."
+    default: "true"
+  base:
+    description: "migrate: branch to open pull requests against. Empty: the repository's default branch."
+    default: ""
+  token:
+    description: Token for comments and pull requests.
+    default: ${{ github.token }}
+
+outputs:
+  findings:
+    description: "check: how many deprecations affect the code."
+    value: ${{ steps.check.outputs.findings }}
+  pull-requests:
+    description: "migrate: the pull requests opened or updated, separated by spaces."
+    value: ${{ steps.migrate.outputs.pull-requests }}
+
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@v10.4.2 # no moving major tag: pin a release (immutable)
+      with:
+        version: "0.11.26"
+    - id: check
+      if: inputs.mode == 'check'
+      shell: bash
+      run: '"$GITHUB_ACTION_PATH/action/check.sh"'
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_COMMENT: ${{ inputs.comment }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+        GH_TOKEN: ${{ inputs.token }}
+    - if: inputs.mode == 'check' && inputs.sarif == 'true'
+      uses: github/codeql-action/upload-sarif@v4
+      with:
+        sarif_file: ${{ runner.temp }}/deprecify.sarif
+        category: deprecify
+    - if: inputs.mode == 'check' && inputs.fail-on != ''
+      shell: bash
+      run: exit "$(cat "$RUNNER_TEMP/deprecify-exit")"
+    - id: migrate
+      if: inputs.mode == 'migrate'
+      shell: bash
+      run: '"$GITHUB_ACTION_PATH/action/migrate.sh"'
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_RECIPES: ${{ inputs.recipes }}
+        INPUT_VERIFY: ${{ inputs.verify }}
+        INPUT_BASE: ${{ inputs.base }}
+        GH_TOKEN: ${{ inputs.token }}

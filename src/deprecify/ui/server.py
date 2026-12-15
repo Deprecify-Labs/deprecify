@@ -17,6 +17,7 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse, PlainTextResponse, Response
 from starlette.routing import Route
 
+from deprecify.ui.ai_key import ai_key
 from deprecify.ui.state import State
 
 ASSETS = {
@@ -56,9 +57,6 @@ def create_app(state: State, token: str, hosts: set[str] | None) -> Starlette:
         response.headers.update(HEADERS)
         return response
 
-    async def page(request: Request) -> Response:
-        return _asset("index.html")
-
     async def asset(request: Request) -> Response:
         name = request.path_params["name"]
         return _asset(name) if name in ASSETS else PlainTextResponse("Not found", 404)
@@ -88,12 +86,13 @@ def create_app(state: State, token: str, hosts: set[str] | None) -> Starlette:
         return JSONResponse(found) if found else JSONResponse({"error": "not found"}, 404)
 
     routes = [
-        Route("/", page),
+        Route("/", lambda request: _asset("index.html")),
         Route("/assets/{name}", asset),
         Route("/api/status", status),
         Route("/api/report", report),
         Route("/api/rescan", rescan, methods=["POST"]),
         Route("/api/code", code),
+        Route("/api/ai-key", ai_key, methods=["GET", "POST", "DELETE"]),
     ]
     middleware = [Middleware(BaseHTTPMiddleware, dispatch=guard)]
     return Starlette(routes=routes, middleware=middleware)

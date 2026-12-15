@@ -33,7 +33,7 @@ Ten phases of about five days each. The goal for 31 January: **Deprecify finds d
 | Tests and CI | ✅ 292 tests passing, including every knowledge-base entry run against real code and a 100-line limit per Python module. Accuracy benchmark on 38 open-source repositories: 99.2% precision, estimated recall 93% (Python) to 99% (JS/TS). CI runs every pre-commit hook (Ruff, codespell, uv lock, file checks), a gitleaks scan of the whole history, and the tests on Python 3.12 and 3.14 (Deprecify supports 3.12+); a tag-triggered PyPI release workflow |
 | Repo hygiene | ✅ Apache 2.0, NOTICE, CONTRIBUTING, SECURITY, issue templates, pre-commit with gitleaks |
 | Breaking-change detection | ✅ `deprecify check` with 151 sourced deprecations from 19 providers (328 retired model IDs), text/JSON/Markdown/SARIF output and `--fail-on`. ✅ `deprecify diff` for OpenAPI specs, with `--code` to find the lines each change reaches |
-| Migrations, verification, PRs | ✅ `deprecify migrate` with six tested recipes (OpenAI 0.x to 1.x, retired model IDs and four SDK changes). ❌ Verification and PRs not started |
+| Migrations, verification, PRs | ✅ `deprecify migrate` with six tested recipes (OpenAI 0.x to 1.x, retired model IDs and four SDK changes), `--verify` with the project's own tests in a container, and opt-in AI fixes. ❌ PRs not started |
 | Distribution | ✅ Local dashboard (`deprecify ui`). ❌ Not on PyPI. No GitHub Action, landing page or docs |
 | Users and traction | ❌ None yet |
 
@@ -171,34 +171,42 @@ Ten phases of about five days each. The goal for 31 January: **Deprecify finds d
 
 ---
 
-## Phase 6: Verification and LLM fallback (7 to 11 Jan) → v0.5.1
+## Phase 6: Verification and LLM fallback (7 to 11 Jan) → v0.5.1 · ✅ built
 
 **Goal:** never suggest a change we haven't checked.
 
-- [ ] Detect and run the repo's tests (pytest first) before and after a migration, inside a sandbox (container, no network, no secrets)
-- [ ] Mock server generated from the new OpenAPI spec, so verification doesn't need real API keys
-- [ ] LLM fallback for calls no recipe covers: a Claude model proposes a patch, and **only patches that pass verification are kept**. Off by default (`--allow-llm`)
-- [ ] **Bring your own key:** read `ANTHROPIC_API_KEY`, or save the key from the dashboard's Settings page in the operating system's keychain (`keyring`). Never written to the repo, never sent to Deprecify
-- [ ] Show the estimated cost before each AI fix (about $0.15 to $0.30) and support a monthly spending cap
-- [ ] The free version stays fully useful without a key: scan, check, recipe fixes and verification need no AI
-- [ ] Confidence label on every change: *recipe + tests pass*, *LLM + tests pass*, or *needs review*
-- [ ] Clear report of what was changed, verified, skipped and why
+- [x] Detect and run the repo's tests (pytest first) before and after a migration, inside a sandbox: a Docker container with the pinned uv image, read-only, no added privileges, a non-root user, no host environment, and no network for the tests. Secrets files aren't copied in. `--sandbox local` runs on this machine instead, and says the tests can reach the network
+- [x] Mock server generated from an OpenAPI spec, so verification doesn't need real API keys: `--mock openai=spec.yaml` (OpenAI and Anthropic). The real openai 1.x SDK parses its answers to OpenAI's published spec. Standard library only, so it runs in the container as it is. Checked with `deprecify migrate --verify --mock` against OpenAI's published spec, in Docker, on two projects whose tests call the API with nothing mocked in the test: one that reads the response where it calls the API is *verified*; one that passes it to a helper reading it as a dict is *breaks tests*, nothing is kept, and the command exits 1
+- [x] LLM fallback for calls no recipe covers: Claude (`claude-opus-5-5`) rewrites the function around a finding, and **only fixes that pass verification are kept**. Off by default (`--verify --allow-llm`). Model retirements are left out: the next model is the user's choice
+- [x] **Bring your own key:** `ant auth login`, `ANTHROPIC_API_KEY`, or a key saved in the operating system's keychain (`deprecify key set`, or the dashboard's Settings page). Never written to the repo, never sent to Deprecify, never printed
+- [x] Show the cost before each AI fix and support spending caps. The figure shown is the most it can cost (about $0.41 for a typical function: the longest possible reply at the dearest fallback rates); the actual cost is recorded. $2 per run and $20 per month by default
+- [x] The free version stays fully useful without a key: scan, check, recipe fixes and verification need no AI
+- [x] Confidence label on every change: *verified* (nothing newly fails, and passing tests ran every changed function), *needs review*, or *breaks tests* (not applied). AI fixes are labelled on their own line
+- [x] Clear report of what was changed, verified, skipped and why
+- [ ] A real AI fix, end to end. The path is tested with a fake model (a good fix applied, one that broke a test not applied); no call to Anthropic's API has been made yet, by choice, until a key or `ant auth login` is set up
 
-**Done when:** a migration on a repo with tests reports pass/fail truthfully, and a broken patch is never presented as verified.
-
+**Done when:** a migration on a repo with tests reports pass/fail truthfully, and a broken patch is never presented as verified. (Met, in Docker on small projects built for it: a migration whose 1.x response breaks a helper that reads it as a dict is labelled *breaks tests* and nothing is kept; with two recipes, only the one that broke a test is left out; a change no test runs is *needs review*. A change that only failing tests ran counts as not run, and when no test passes nothing is verified. `tests/test_verify_docker.py` repeats the first, plus a good migration; set DEPRECIFY_DOCKER_TESTS=1 to run it.)
 ---
 
-## Phase 7: GitHub Action, migration PRs and AI assistant integration (12 to 16 Jan) → v0.6
+## Phase 7: AI assistants, GitHub Action and migration PRs (12 to 16 Jan) → v0.6
 
-**Goal:** Deprecify runs itself, where developers already work.
+**Goal:** Deprecify works where developers and their AI assistants already work.
 
-- [ ] `deprecify-labs/deprecify-action`: runs `check` on pull requests and on a schedule, uploads SARIF and comments a summary
-- [ ] Scheduled migration mode: opens one PR per migration with a plain-English explanation, the changelog link and the verification result. **Never auto-merges**
-- [ ] Publish to the GitHub Marketplace
-- [ ] MCP server (`deprecify mcp`) exposing `scan`, `check`, `diff` and `migrate`, so Claude Code, Cursor and other assistants can use Deprecify
-- [ ] Open 20 real migration PRs against popular open-source repos using deprecated APIs (with a respectful note, no spam)
+**AI assistants (core, do first): how developers find Deprecify**
 
-**Done when:** the Action runs green on 5 external repos and at least 5 migration PRs are merged upstream.
+- [x] MCP server (`deprecify mcp`, over stdio, the `deprecify[mcp]` extra on the official MCP Python SDK). Tested with the SDK's own client in the test suite, and in Claude Code 2.1.345: `claude mcp list` reports it connected
+- [x] Tools shaped for agents: `is_retired` (a model ID, SDK call or endpoint: the deadline, the replacement and the provider's notice), `check_code` (the repository or one file), `list_recipes`, `plan_migration` (diffs, nothing written) and `apply_migration` (writes; with `verify`, runs the project's tests before and after in Docker and applies only what broke none). Read-only tools say so in their MCP annotations
+- [ ] One-line setup for each client, tested in each. `deprecify assistants` prints the setup for Claude Code (`claude mcp add`), Codex (`codex mcp add` or a `config.toml` table), Cursor (an "Add to Cursor" link) and Antigravity (`mcp_config.json`), and `--write` adds it to the project, merging with what is there. Tested in Claude Code only: Codex and Cursor aren't installed here, and Antigravity is a GUI. Directory listing text is ready in the launch materials; the listings need the PyPI release first
+- [x] Instruction snippets for CLAUDE.md, AGENTS.md, Cursor rules and Antigravity rules, written by `deprecify assistants --write`: "before adding or changing a model ID or SDK call, ask `is_retired`"
+
+**GitHub (then):**
+
+- [x] The Action, in this repository (`action.yml` at the root): `mode: check` uploads SARIF, writes a job summary and keeps one pull request comment up to date; `fail-on` fails the job. Run it on a schedule with the workflow's own `on: schedule`. Its scripts run end to end in the test suite with a stand-in `gh`, and CI runs the Action on a fixture
+- [x] Migration mode: `mode: migrate` opens one pull request per recipe, its description from `deprecify migrate --format markdown`: what changed, the provider's notice, the verification result and what to check by hand. **Never merges**
+- [ ] Publish to the GitHub Marketplace. The Marketplace lists only repositories without workflow files, and this one has three, so the listing is a small repository, `Deprecify-Labs/deprecify-action`: the same inputs and scripts, installing Deprecify from PyPI. It's prepared and tested end to end (both modes, with Docker); it goes up after the first PyPI release
+- [ ] Open 20 real migration PRs. 17 are prepared as patches with descriptions (each applies cleanly and parses; the projects' own tests not run), and 10 more need hand edits first. Not opened yet. Doing this found six recipe bugs, all fixed: slices of a response crashed the openai recipe; `instructor.patch()` users got an unpatched client; `result = None`, then `result = response`, wasn't followed; response reads it can't trace now become notes; the pin moved from `openai>=1,<2` to `>=1,<2.34`: openai is at 3.x, but from 2.34 on a client can't be made with an empty key, which the recipe's import-time client relies on (found by the Docker test; going past 2.34 needs the recipe to stop making the client at import); and Pipfiles and UTF-16 requirements files (PowerShell's `pip freeze >`) are now updated
+
+**Done when:** Deprecify installs in one line in Claude Code, Codex, Cursor and Antigravity and answers "is this retired, and what replaces it?" in each; the Action runs green on 5 external repos; and at least 5 migration PRs are merged upstream. Adoption is measured from public numbers only (PyPI downloads, directory listings, GitHub stars), with no telemetry.
 **Business:** post a launch-preview thread on X / LinkedIn with a demo GIF. Follow up with design-partner leads.
 
 ---

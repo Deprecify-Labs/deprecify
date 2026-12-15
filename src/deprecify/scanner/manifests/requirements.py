@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+from deprecify import textfile
 from deprecify.models import Dependency
 
 # name, optional extras, then the version specifier (if any)
@@ -32,7 +33,7 @@ def from_requirements(lines: list[str], source: str) -> list[Dependency]:
 
 
 def read_requirements(path: Path, root: Path) -> list[Dependency]:
-    text = path.read_text(encoding="utf-8-sig", errors="replace")
+    text = textfile.read(path)  # UTF-16 too
     return from_requirements(text.splitlines(), str(path.relative_to(root)))
 
 
