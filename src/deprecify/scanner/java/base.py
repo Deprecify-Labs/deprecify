@@ -12,6 +12,7 @@ from deprecify.known_apis import KnownApi, match_java
 from deprecify.models import CallSite
 from deprecify.scanner.java.bindings import Binding, Scope, Sdk
 from deprecify.scanner.java.constants import CLASS_LIKE
+from deprecify.scanner.java.own import Methods
 from deprecify.scanner.java.syntax import named
 
 
@@ -21,8 +22,9 @@ class Base:
         file: str,
         own_classes: frozenset[str] = frozenset(),
         own_types: frozenset[str] = frozenset(),
+        methods=None,
     ) -> None:
-        self.file = file
+        self.file, self.methods = file, methods or Methods()  # the project's own methods
         self.own_classes = own_classes  # full names of classes the repository declares
         self.own_types = own_types  # their simple names
         self.imported: set[str] = set()  # every simple name imported, SDK or not

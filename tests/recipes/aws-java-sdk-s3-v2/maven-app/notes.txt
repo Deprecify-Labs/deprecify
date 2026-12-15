@@ -1,0 +1,4 @@
+pom.xml:1: aws-java-sdk-s3 stays alongside: some files still use 1.x S3. Remove it once none do
+src/main/java/app/Downloads.java:5: Not changed: import com.amazonaws.services.s3.model.S3Object has no rewrite here yet
+src/main/java/app/Downloads.java:5: Not changed: this file stays on 1.x as a whole until the part above is moved by hand, so it isn't left half migrated. AWS's migration tool and guide cover more of S3: https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/migration-tool.html
+src/main/java/app/Downloads.java:12: Not changed: s3.getObject(bucket, key) has no rewrite here yet

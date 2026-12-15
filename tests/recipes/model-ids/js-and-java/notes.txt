@@ -1,0 +1,5 @@
+app.ts:4: gpt-4o -> gpt-6-luna. Check that requests using it still work: https://developers.openai.com/api/docs/deprecations
+app.ts:7: gpt-4o -> gpt-6-luna. Check that requests using it still work: https://developers.openai.com/api/docs/deprecations
+app.ts:12: 1 more mention(s) of retired models weren't changed, because they don't set a model (model=, "model":, .model(...), *_MODEL=)
+src/main/java/app/Ask.java:8: gpt-4o -> gpt-6-luna. Check that requests using it still work: https://developers.openai.com/api/docs/deprecations
+src/main/java/app/Ask.java:13: gpt-4o -> gpt-6-luna. Check that requests using it still work: https://developers.openai.com/api/docs/deprecations

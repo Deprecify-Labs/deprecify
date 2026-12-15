@@ -217,12 +217,13 @@ Ten phases of about five days each. The goal for 31 January: **Deprecify finds d
 
 - [x] ~~tree-sitter scanners for JavaScript/TypeScript and Java, npm and Maven/Gradle manifests~~ (done in Phase 1)
 - [x] ~~`deprecify check` for JavaScript/TypeScript and Java: knowledge-base entries gain `npm` and `maven` sections~~ (done in Phase 2: entries have `symbols.npm` and `symbols.maven`)
-- [ ] 3 TypeScript migration recipes (OpenAI Node SDK v3 → v4 first), as tree-sitter based rewrites
-- [ ] 2 Java migration recipes (AWS SDK for Java 1.x → 2.x first: it reached end of support on 31 December 2025)
-- [ ] Cross-file tracking for JavaScript modules (`export const client = new OpenAI()` used elsewhere)
+- [ ] 3 TypeScript migration recipes (OpenAI Node SDK v3 → v4 first), as tree-sitter based rewrites. **2 built**: `openai-node-v4` (imports in ESM and CommonJS, the client, method paths, positional arguments, axios responses and errors, v3 types; pinned to `openai@^6`, run on openai 6 and 7 against a mock of OpenAI's published API and type-checked with `tsc --strict`) and `model-ids` for JavaScript/TypeScript and Java builders. A third was left for later, by choice
+- [x] 2 Java migration recipes: `aws-java-sdk-s3-v2` (AWS SDK for Java 1.x → 2.x for S3, including the parameterised client constructors AWS's own tool leaves; compiles against SDK 2.61.0 and runs against an S3 mock) and `model-ids`. Verification caught one behaviour bug before release: `new AmazonS3Client()` defaulted to us-east-1, where `S3Client.create()` throws without a region set; it now keeps us-east-1
+- [x] Verification for JavaScript/TypeScript and Java: Jest, Vitest, Mocha and `node --test` in Node images; Maven and Gradle in JDK images with JaCoCo's agent; installs online, tests offline; labels by the changed lines the tests ran. `--mock` stays Python-only for now
+- [x] Cross-file tracking for JavaScript modules (`export const client = new OpenAI()` used elsewhere, `module.exports`, re-exports, `.js` imports of `.ts` files)
 - [x] ~~Follow Java lambda parameters from SDK calls~~ (done early, 13 Dec: typed containers, values from SDK calls and SDK callbacks; Java recall 96.7% → 97.3%)
-- [ ] Resolve Java receivers from factory methods and same-package classes behind wildcard imports: now the biggest Java recall gap
-- [ ] Benchmark on 25 popular TypeScript and 15 Java repos
+- [x] Resolve Java receivers from the project's own factory methods (`getS3Client().putObject(...)`), including same-package classes behind wildcard imports. Static fields (`S3ClientFactory.s3Client`) still aren't followed
+- [x] Benchmark on 25 TypeScript and 15 Java repos: 19 added (57 in all). Precision on them 40 / 40 Java; 35 / 40 JS/TS at first, all 5 errors from one cause (built-in array and stream methods on SDK data), fixed, then 39 / 40 on a fresh sample. Recall of uses wasn't sampled for them
 
 **Done when:** `deprecify scan` and `check` give the same quality of results on TypeScript and Java repos as on Python.
 

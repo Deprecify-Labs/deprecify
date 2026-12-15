@@ -8,14 +8,11 @@ from pathlib import Path
 
 from deprecify import textfile
 from deprecify.deprecations import KnowledgeBase, check, load
-from deprecify.migrate.manifests import set_requirement
-from deprecify.migrate.model import FileChange, MigrationReport, Note
+from deprecify.migrate.model import FileChange, MigrationReport
 from deprecify.migrate.recipe import Recipe
 from deprecify.migrate.recipes import RECIPES, recipe
 from deprecify.models import CallSite
 from deprecify.scanner.files import walk
-
-LOCKFILES = ("poetry.lock", "uv.lock", "Pipfile.lock", "pdm.lock", "requirements.lock")
 
 
 def _files(chosen: Recipe, report, sources: list[str], read) -> dict[str, list[CallSite]]:
@@ -74,26 +71,15 @@ def migrate(
             if after != before:
                 change(file, after, current.id)
                 touched = True
-        if touched and current.requirement:
-            for file, after in _requirement(current, manifest_files, read, out.notes):
+
+        def used(needle: str, kinds=current.suffixes) -> bool:  # still in a source file?
+            return any(needle in read(f) for f in source_files if f.endswith(kinds))
+
+        for file in manifest_files if touched else ():
+            after, notes = current.manifest_edit(read(file), file, used)
+            out.notes += notes
+            if after != read(file):
                 change(file, after, current.id)
     for file, before in originals.items():
         out.changes.append(FileChange(file, before, texts[file], changed_by[file]))
     return out
-
-
-def _requirement(current: Recipe, manifests: list[str], read, notes: list[Note]):
-    """(file, new text) for each manifest that declares the recipe's package."""
-    package, spec = current.requirement  # type: ignore[misc]
-    for file in manifests:
-        text = read(file)
-        if package not in text:
-            continue
-        if file.endswith(LOCKFILES):
-            notes.append(Note(file, 1, current.id, f"Update the lockfile for {package}{spec}"))
-            continue
-        after = set_requirement(text, file, package, spec)
-        if after != text:
-            yield file, after
-        elif file.endswith(("setup.py", "setup.cfg")):
-            notes.append(Note(file, 1, current.id, f"Change {package} here to {package}{spec}"))

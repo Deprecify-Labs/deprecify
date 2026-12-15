@@ -1,0 +1,8 @@
+{
+  "name": "chat-app",
+  "type": "module",
+  "scripts": { "test": "node --test" },
+  "dependencies": {
+    "openai": "^3.3.0"
+  }
+}
