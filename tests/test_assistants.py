@@ -204,3 +204,12 @@ def test_the_actions_scripts_end_to_end(tmp_path):
     assert (temp / "deprecify-exit").read_text().strip() == "1"  # something is overdue
     assert "findings=" in (tmp_path / "out").read_text() and "pr comment 5" in log.read_text()
     assert json.loads((temp / "deprecify.sarif").read_text())["runs"][0]["results"]
+
+
+def test_the_actions_pipes_read_all_their_input():
+    """The scripts run with `set -o pipefail`: a reader that stops early (`head`, awk's
+    `exit`) ends the writer with SIGPIPE, failing the step at random. Found in CI."""
+    for script in ("check.sh", "migrate.sh"):
+        text = (ROOT / "action" / script).read_text()
+        assert "set -euo pipefail" in text
+        assert "| head" not in text and "; exit }" not in text, script

@@ -21,7 +21,7 @@ if [[ "$INPUT_COMMENT" == "true" && -n "${PR_NUMBER:-}" ]]; then
   marker="<!-- deprecify -->"
   { echo "$marker"; cat "$out/deprecify.md"; } > "$out/comment.md"
   existing=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" --paginate \
-    --jq ".[] | select(.body | startswith(\"$marker\")) | .id" | head -n 1) || existing=""
+    --jq ".[] | select(.body | startswith(\"$marker\")) | .id" | awk 'NR == 1') || existing=""
   if [[ -n "$existing" ]]; then
     gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$existing" -F "body=@$out/comment.md" \
       > /dev/null || echo "::warning::Deprecify couldn't update its comment (pull-requests: write?)"
