@@ -28,7 +28,8 @@ for recipe in $recipes; do
     echo "::notice::$recipe: nothing to change, or every change broke a test"
     continue
   fi
-  title="Deprecify: $(deprecify migrate --list | awk -v id="$recipe" '$0 == id { getline; sub(/^ +/, ""); print; exit }')"
+  # awk reads the whole list: stopping early would end deprecify with SIGPIPE under pipefail
+  title="Deprecify: $(deprecify migrate --list | awk -v id="$recipe" '$0 == id && !done { getline; sub(/^ +/, ""); print; done = 1 }')"
   git add -A
   git commit --quiet -m "$title"
   git push --quiet --force origin "$branch"
