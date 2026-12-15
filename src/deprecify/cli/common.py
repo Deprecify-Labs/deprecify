@@ -45,6 +45,10 @@ KbPaths = Annotated[
     list[Path] | None,
     typer.Option("--kb", help="Extra knowledge-base TOML file or folder. Repeatable."),
 ]
+KitPaths = Annotated[
+    list[Path] | None,
+    typer.Option("--kit", help="A provider's migration kit (TOML): its deprecations and fixes."),
+]
 
 
 def fmt(choices: str) -> typer.models.OptionInfo:

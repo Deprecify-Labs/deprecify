@@ -35,7 +35,7 @@ It is *"which lines of **my** code will break, when, and what's the tested fix?"
 
 <br />
 
-**v0.2 in development** · Python, JavaScript/TypeScript and Java · 108 API providers · 151 tracked deprecations, every one sourced · 16 manifest and lockfile formats · raw HTTP detection · OpenAPI diff linked to your code · tested migration recipes, verified by your own tests · local dashboard · 99% precision on 57 open-source repos · 479 tests · Python 3.12+
+**v0.2 in development** · Python, JavaScript/TypeScript and Java · 108 API providers · 151 tracked deprecations, every one sourced · 16 manifest and lockfile formats · raw HTTP detection · OpenAPI diff linked to your code · tested migration recipes, verified by your own tests · local dashboard · 99% precision on 57 open-source repos · 510 tests · Python 3.12+
 
 </div>
 
@@ -99,7 +99,8 @@ anyone sees it.
 | 📬 | Open a pull request per migration, never auto-merged | GitHub Action (`mode: migrate`) | ✅ **Built** (v0.6 in development) |
 | 🔌 | Use Deprecify from Claude Code, Codex, Cursor and Antigravity: is this model or SDK call retired, and what replaces it? | `deprecify mcp`, `deprecify assistants` | ✅ **Built** (v0.6 in development) |
 | 🟦 | Migrations for JavaScript/TypeScript and Java: OpenAI Node v3 to the current client, retired model IDs, and AWS SDK for Java 1.x to 2.x for S3 | `deprecify migrate` | ✅ **Built** (v0.7 in development) |
-| 🤖 | Score whether AI agents can still integrate an API correctly | `deprecify agent-check` | 🔨 Planned (v0.8) |
+| 🤖 | Score whether AI agents can still integrate an API from its docs: run what they write against a mock of the API, and list the deprecated calls they still make | `deprecify agent-check SPEC` | ✅ **Built** (v0.8 in development; tested with recorded runs, no paid Claude run yet) |
+| 📦 | Migration kits for API providers: draft one from two versions of your spec, and give customers a workflow that opens the fix as a pull request | `deprecify kit`, `--kit` | 🧪 **Prototype** (v0.8 in development) |
 
 ---
 
@@ -754,6 +755,80 @@ the same inputs and the same scripts in `action/`.
 
 ---
 
+### Can AI agents still integrate your API? (`deprecify agent-check`)
+
+More and more integrations are written by AI coding agents. If your docs still show a
+retired endpoint, or don't make a required field obvious, agents will keep writing code
+that breaks. `agent-check` measures it:
+
+```bash
+deprecify agent-check openapi.json --docs docs/ --agent claude -f html -o agent-check.html
+```
+
+1. **Tasks.** One per operation in the spec (`--limit`, default 5), or your own in a TOML
+   file (`--tasks`): a prompt and the operations a correct program calls.
+2. **The agent** gets only your docs and the spec, through two tools (list the files, read
+   one a page at a time), and submits one program per attempt (`--attempts`, default 3).
+3. **Each program runs in Docker against a mock of your API**, built from the spec, with no
+   network. The mock answers like your API, records every request, and returns 400 when a
+   required parameter or body field is missing.
+4. **The score**: an attempt works when it calls what the task expects, with nothing
+   missing, and exits cleanly. The report lists the deprecated operations attempts still
+   called, the deprecated SDK calls and retired model IDs in their code (from
+   `deprecify check`), and the endpoints they invented.
+
+Three recorded attempts at one task, run against OpenAI's published spec:
+
+```text
+1 of 3 attempts worked (33%) · cost $0.00
+
+chat: 1 of 3 worked
+  ✔ attempt 1
+  ✖ attempt 2: never called POST /chat/completions; the program exited with 1
+      deprecated in its code: Module-level API classes such as openai.ChatCompletion were removed in openai 1.0 (line 5, 6)
+      deprecated in its code: GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini shut down on the OpenAI API (line 6)
+  ✖ attempt 3: called POST /chat/completions, but it lacked body field 'messages'; the program exited with 1
+```
+
+- **Agents.** `--agent claude` uses your own Anthropic key (as for `--allow-llm`), with the
+  same per-run and monthly limits; each turn's cost is estimated at its most before it is sent.
+  `--agent recorded --recorded runs.json` replays attempts saved with `--record`, for free:
+  to rerun the scoring after you change your docs' examples, or to compare agents.
+- **Docker only.** The programs are written by an AI, so they never run on your machine.
+- **Reports** in text, JSON and a self-contained HTML page to share.
+
+### Migration kits for API providers
+
+A provider that deprecates an endpoint can give its customers' Deprecify the knowledge to
+find and fix it. A kit is one TOML file: knowledge-base entries in the usual format, plus
+**renames** that fix the code.
+
+```bash
+deprecify kit init old-openapi.json new-openapi.json -p stripe \
+  --source https://stripe.com/docs/upgrades -o kit.toml   # a first draft, to complete
+deprecify kit check kit.toml                              # does it load?
+deprecify check . --kit kit.toml                          # customers: what's affected
+deprecify migrate . --kit kit.toml --verify               # customers: fix it, tested
+deprecify kit action https://example.com/kit.toml -p Stripe -o deprecify-stripe.yml
+```
+
+- **`kit init`** compares two versions of the spec. Removed and newly deprecated operations
+  become entries; an operation that kept its `operationId` but moved path becomes a URL
+  rename. What a spec can't say, such as the SDK calls that reach an endpoint or what
+  replaces a removal, is left as comments to fill in.
+- **Renames** are `url = ["/v1/charges/{charge}/capture", "/v2/payments/{charge}/capture"]`
+  (whatever the code puts where `{charge}` is moves along) or `call = ["old_name",
+  "new_name"]`, in any language, only on lines the scan tied to one of the kit's entries.
+  A flagged line no rename fits is left and listed to check by hand.
+- **`kit action`** writes the workflow customers copy into `.github/workflows/`. It runs
+  the Action with `kit:` set to where you publish the kit (https only), and opens a pull
+  request with the fix, checked by their tests. It never merges anything.
+
+This is a prototype: kits fix renames only, and a kit's entries match code like any other
+entry, so `--kit` changes nothing for code that doesn't use your API.
+
+---
+
 ## 🧰 Tech stack
 
 ```mermaid
@@ -925,6 +1000,8 @@ deprecify ui
 | `deprecify ui [PATH]` | Open the dashboard in your browser, served from 127.0.0.1. Needs the `ui` extra |
 | `deprecify mcp` | Run the MCP server over stdio, for AI assistants. Needs the `mcp` extra |
 | `deprecify assistants [CLIENT...]` | Print the MCP setup for Claude Code, Codex, Cursor and Antigravity; `--write` adds it to the project at `--path` |
+| `deprecify agent-check SPEC` | Ask an AI agent to integrate the API from its docs, run the programs against a mock in Docker, and score them |
+| `deprecify kit init\|check\|action` | Migration kits for API providers: draft one from two specs, check it, write the workflow for customers |
 | `deprecify key set\|status\|forget` | Keep an Anthropic API key in this machine's keychain, for AI fixes. Never printed |
 | `deprecify deprecations` | Every deprecation in the knowledge base, most urgent first |
 | `deprecify --version` | Show the installed version |
@@ -939,8 +1016,8 @@ deprecify ui
 | `--sandbox` | `migrate` | Where `--verify` runs the tests: `docker` (default), or `local`, on this machine, with network and no container |
 | `--mock PROVIDER=SPEC` | `migrate` | During `--verify`, answer `openai` or `anthropic` requests from an OpenAPI spec. Repeatable |
 | `--allow-llm` | `migrate` | With `--verify`: ask Claude to fix what no recipe covers, and keep a fix only when the tests pass and ran it |
-| `--max-cost`, `--monthly-cap`, `--max-fixes` | `migrate` | Limits for AI fixes: dollars this run (default 2), dollars this month (default 20, or `DEPRECIFY_MONTHLY_CAP`), and how many fixes (default 5) |
-| `--timeout` | `migrate` | Seconds each install and test run may take (default 900) |
+| `--max-cost`, `--monthly-cap`, `--max-fixes` | `migrate` (the first two also `agent-check`) | Limits for AI fixes: dollars this run (default 2), dollars this month (default 20, or `DEPRECIFY_MONTHLY_CAP`), and how many fixes (default 5) |
+| `--timeout` | `migrate`, `agent-check` | Seconds each install and test run may take (default 900) |
 | `--output`, `-o FILE` | all | Write the report to a file instead of printing it |
 | `--all` | `scan`, `check` | Show every place instead of the first five |
 | `--ecosystem`, `-e` | `scan`, `check`, `apis` | Only `python`, `js` or `java`. Repeatable |
@@ -956,6 +1033,10 @@ deprecify ui
 | `--fail-on` | `diff` | Exit with code 1 on `breaking` changes, or on `deprecation`s too. With `--code`, only changes that reach your code count |
 | `--as-of DATE` | `check` | Judge deadlines on another day, such as your next release date |
 | `--kb PATH` | `check`, `deprecations` | Add your own knowledge-base TOML file or folder |
+| `--kit PATH` | `check`, `migrate` | Add a provider's migration kit: its deprecations, and for `migrate` the `provider-kit` recipe |
+| `--docs`, `--tasks`, `--limit` | `agent-check` | The API's docs folder; your own tasks (TOML), or how many to derive from the spec (default 5) |
+| `--agent`, `--recorded`, `--record` | `agent-check` | `claude` (your key) or `recorded` (replay a saved file); save attempts to replay later |
+| `--attempts` | `agent-check` | Attempts per task (default 3) |
 | `--category`, `-c` | `apis` | Only categories containing this text, such as `payments` |
 
 | Exit code | Meaning |
@@ -1051,8 +1132,8 @@ deprecations` lists them all.
 | Stripe | 1 | The Sources API |
 
 Your own deprecations, such as an internal API's sunset or a provider notice not
-covered yet, go in a TOML file passed with `--kb`. API providers can ship one to
-their customers the same way.
+covered yet, go in a TOML file passed with `--kb`. API providers can ship theirs, with
+the fixes, as a [migration kit](#migration-kits-for-api-providers) (`--kit`).
 
 ---
 
@@ -1144,11 +1225,11 @@ gantt
     section Migration
     P5 Migration engine and recipes    :done, p5, 2026-12-14, 1d
     P6 Verification and LLM fallback   :done, p6, 2026-12-15, 1d
-    P7 AI assistants, Action, PRs, v0.6 :p7, 2027-01-12, 5d
+    P7 AI assistants, Action, PRs, v0.6 :done, p7, 2026-12-15, 1d
 
     section Reach
-    P8 JS/TS and Java checks, v0.7     :p8, 2027-01-17, 5d
-    P9 Provider side and agent checks  :p9, 2027-01-22, 5d
+    P8 JS/TS and Java checks, v0.7     :done, p8, 2026-12-15, 1d
+    P9 Provider side and agent checks  :active, p9, 2026-12-15, 1d
     P10 Launch                         :p10, 2027-01-27, 5d
 ```
 
@@ -1170,7 +1251,10 @@ src/deprecify/                 Every Python module is at most 100 lines (a test 
   verify/                      verify(): copy, install, run the tests before and after, label each change;
                                one toolchain each for Python, Node and Java (Maven, Gradle)
   ai/                          AI fixes: the model, limits, keys, the prompt, splicing the reply in
-  mock/                        A mock API from an OpenAPI spec, standard library only
+  mock/                        A mock API from an OpenAPI spec, standard library only: answers, checks
+                               required fields, logs requests
+  agentcheck/                  agent-check: tasks, docs, agents (Claude, recorded), runs, scoring
+  kit/                         Migration kits: loading, the rename recipe, drafts from two specs, the workflow
   assistants/                  The MCP server, its tools, and setup for each AI assistant
   textfile.py                  Read and write files in their own encoding (UTF-8, UTF-16)
   ui/                          deprecify ui: the server, its token check, and the page in static/
@@ -1205,6 +1289,9 @@ tests/
   test_dashboard.py           The dashboard's data, token, host and file checks, the real server
   test_registry_and_layout.py Registry consistency and the 100-line rule
   test_assistants.py          The MCP server over stdio, its tools, setup files, PR text, the Action's scripts
+  test_agentcheck.py          Tasks, docs, Claude's loop (fake client), the mock's checks, scoring, reports;
+                              recorded programs in Docker (opt in)
+  test_kit.py                 Drafting, loading and checking kits, renames, check and migrate with --kit
 .github/
   workflows/ci.yml       Every pre-commit hook, a history secret scan, tests on 3.12 and 3.14, the Action on a fixture
   workflows/release.yml  Tag-triggered build and PyPI publish (trusted publishing)

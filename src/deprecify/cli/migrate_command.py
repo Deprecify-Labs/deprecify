@@ -2,15 +2,18 @@
 
 from __future__ import annotations
 
+from functools import partial
 from pathlib import Path
 from typing import Annotated
 
 import typer
 
 from deprecify.cli.ai_options import AllowLlm, MaxCost, MaxFixes, MonthlyCap, proposer
-from deprecify.cli.common import Exclude, Format, Output, emit, fail, fmt
+from deprecify.cli.common import Exclude, Format, KitPaths, Output, emit, fail, fmt
 from deprecify.cli.verify_options import Mock, Sandbox, Timeout, Verify, Where, mock_specs, sandbox
 from deprecify.deprecations import KnowledgeBaseError
+from deprecify.kit.load import knowledge_base, load_kit
+from deprecify.kit.recipe import KitRecipe
 from deprecify.migrate import RECIPES, apply, migrate
 from deprecify.output import migrate_text, pr_text, verify_text
 from deprecify.verify import verify
@@ -37,10 +40,16 @@ def migrate_(
     monthly_cap: Annotated[float | None, MonthlyCap] = None,
     max_fixes: Annotated[int, MaxFixes] = 5,
     mock: Annotated[list[str] | None, Mock] = None,
+    kit: KitPaths = None,
 ) -> None:
     """Fix deprecated API calls and retired model IDs with tested recipes."""
+    try:
+        kits = [load_kit(k) for k in kit or ()]
+        known, extra = (knowledge_base(kits), [KitRecipe(kits)]) if kits else (None, [])
+    except KnowledgeBaseError as exc:
+        fail(str(exc))
     if show:
-        for item in RECIPES:
+        for item in (*RECIPES, *extra):
             typer.echo(f"{item.id}\n    {item.title}")
             if item.entries:
                 typer.echo(f"    fixes: {', '.join(item.entries)}")
@@ -49,7 +58,8 @@ def migrate_(
     if chosen not in (Format.text, Format.json, Format.markdown):
         fail("migrate supports --format text, json or markdown (a pull request's description)")
     try:
-        report = migrate(path, recipe or (), exclude=exclude or ())
+        remigrate = partial(migrate, knowledge_base=known, extra=extra)
+        report = remigrate(path, recipe or (), exclude=exclude or ())
     except (NotADirectoryError, KnowledgeBaseError, ValueError) as exc:
         fail(str(exc))
     checked = None
@@ -59,7 +69,7 @@ def migrate_(
         propose = proposer(path, check, max_cost, monthly_cap, max_fixes, exclude or [], say)
     if check:
         checked = verify(report, sandbox(where), exclude=exclude or (), timeout=timeout,
-                         say=say, propose=propose, mock=specs)  # fmt: skip
+                         say=say, propose=propose, mock=specs, remigrate=remigrate)  # fmt: skip
     if checked:
         report = checked.kept  # show and write only what broke no test
     body = pr_text.render_pr(report, checked) if chosen == Format.markdown else ""  # before

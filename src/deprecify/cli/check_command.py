@@ -13,6 +13,7 @@ from deprecify.cli.common import (
     Exclude,
     Format,
     KbPaths,
+    KitPaths,
     Output,
     Providers,
     ShowAll,
@@ -24,6 +25,7 @@ from deprecify.cli.common import (
 )
 from deprecify.deprecations import FAIL_ON, KnowledgeBaseError, bucket
 from deprecify.deprecations import check as run_check
+from deprecify.kit.load import knowledge_base, load_kit
 from deprecify.output import check_html, check_json, check_markdown, check_text, sarif
 
 RENDER = {
@@ -46,6 +48,7 @@ def check(
     fail_on: Annotated[str | None, FailOn] = None,
     as_of: Annotated[str | None, AsOf] = None,
     kb: KbPaths = None,
+    kit: KitPaths = None,
     show_all: ShowAll = False,
     ecosystem: Ecosystems = None,
     provider: Providers = None,
@@ -60,7 +63,10 @@ def check(
         fail(f"--as-of needs a date like 2027-01-31, not {as_of!r}")
     wanted = ecosystems(ecosystem)
     try:
-        report = run_check(path, as_of=day, extra=kb or (), exclude=exclude or ())
+        known = knowledge_base([load_kit(k) for k in kit], kb or ()) if kit else None
+        report = run_check(
+            path, as_of=day, extra=kb or (), exclude=exclude or (), knowledge_base=known
+        )
     except (NotADirectoryError, KnowledgeBaseError) as exc:
         fail(str(exc))
     report.findings = [

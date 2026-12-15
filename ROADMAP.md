@@ -91,7 +91,7 @@ Ten phases of about five days each. The goal for 31 January: **Deprecify finds d
 
 **Goal:** tell a developer *which of their calls will break, when, and what to do*, and give people a place to find Deprecify.
 
-- [ ] **Landing page at deprecify.dev** (Astro + Starlight on Cloudflare Pages or Vercel, free tier, its own repo `Deprecify-Labs/website`): headline, install command with a copy button, demo GIF, how it works, supported APIs, "free, open source, runs on your machine, bring your own key", docs link and a **waitlist for hosted plans**
+- [ ] **Landing page at deprecify.dev** (static HTML on GitHub Pages, no build step, its own repo `Deprecify-Labs/deprecify.dev`; built in Phase 9, not yet published): headline, install command with a copy button, demo GIF, how it works, supported APIs, "free, open source, runs on your machine, bring your own key", docs link and a **waitlist for hosted plans**
 - [x] `deprecify scan -f html` and `deprecify check -f html -o report.html`: one self-contained HTML report (inline styles, no scripts, light and dark), no server. Its design becomes the local dashboard's design
 
 - [x] Data format: `src/deprecify/deprecations/data/<provider>.toml` (TOML instead of YAML: no extra dependency, real dates). Each entry holds symbol patterns per language, HTTP endpoints, model IDs or whole SDKs, announced and sunset dates, replacement, kind and a **required source URL**, plus `examples` and `safe` code that the tests run through the real scanner
@@ -229,15 +229,15 @@ Ten phases of about five days each. The goal for 31 January: **Deprecify finds d
 
 ---
 
-## Phase 9: Provider side and agent integration checks (22 to 26 Jan) → v0.8
+## Phase 9: Provider side and agent integration checks (22 to 26 Jan) → v0.8 · 🔨 in progress
 
 **Goal:** build the paid wedge, which serves API companies that need their customers to migrate.
 
-- [ ] **Agent integration check:** give AI coding agents only an API's docs and spec, ask them to build standard integrations, run the results against the mock server, and score how often they succeed (and which deprecated patterns they still produce)
-- [ ] `deprecify agent-check <spec>` CLI and a shareable report
-- [ ] **Provider migration kit (prototype):** a provider publishes a deprecation, and Deprecify generates the recipe, the knowledge-base entry and a one-click "fix my repo" Action for their customers
-- [ ] Agent checks run locally with the provider's own key, like everything else before 31 January
-- [ ] deprecify.dev: full docs and a pricing page showing the three hosted plans as "coming soon", linked to the waitlist
+- [x] **Agent integration check:** give AI coding agents only an API's docs and spec, ask them to build standard integrations, run the results against the mock server, and score how often they succeed (and which deprecated patterns they still produce). Tasks come from the spec (one per operation) or a TOML file; Claude reads the docs through two tools and submits a program; every program runs in Docker, offline, against the mock, which now returns 400 for a missing required parameter or body field (including `required` inside `allOf`) and logs each request. Scored on the operations called, missing fields, exit code, invented endpoints, deprecated operations, and `deprecify check` on the code. **Tested with recorded attempts and a fake Claude client only**, by choice (mocked first): recorded programs ran against OpenAI's published spec and were scored correctly. No paid Claude run yet
+- [x] `deprecify agent-check <spec>` CLI and a shareable report: text, JSON and a self-contained HTML page. `--record` saves attempts and `--agent recorded` replays them for free
+- [x] **Provider migration kit (prototype):** a provider publishes a deprecation, and Deprecify generates the recipe, the knowledge-base entry and a one-click "fix my repo" Action for their customers. A kit is one TOML file: entries plus URL and method renames. `deprecify kit init OLD NEW` drafts it from two spec versions (removed and deprecated operations, moved paths as renames), `kit check` validates it, `--kit` adds it to `check` and `migrate` (the `provider-kit` recipe), and `kit action` writes the customers' workflow; the Action gained a `kit` input (https only). Prototype limits: fixes are renames only, and the SDK calls that reach an endpoint are left for the provider to fill in
+- [x] Agent checks run locally with the provider's own key, like everything else before 31 January: `--agent claude` takes the key from `ant auth login`, `ANTHROPIC_API_KEY` or the keychain, estimates every turn's cost at its most before sending it, and stops at `--max-cost` (default $2) and the monthly cap. Not yet run with a real key
+- [ ] deprecify.dev: full docs and a pricing page showing the three hosted plans as "coming soon", linked to the waitlist. **Built, not yet published**: static pages (home, docs, pricing, 404) in their own repo `Deprecify-Labs/deprecify.dev` for GitHub Pages. Still to do: create the repo, point the DNS, and set the waitlist form's address
 
 **Done when:** at least 2 design-partner API companies have seen their own agent-check report, and one has agreed to a pilot.
 **Business:** pricing hypothesis (free CLI and Action for developers; paid for API providers, priced per deprecation campaign or per seat). Get 1+ letter of intent.

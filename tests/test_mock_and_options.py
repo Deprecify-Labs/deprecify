@@ -87,7 +87,7 @@ def test_the_server_answers_over_http(tmp_path):
 def test_mocks_are_placed_in_the_copy(tmp_path):
     script = place(tmp_path, {"openai": SPEC, "anthropic": {"servers": []}})
     files = sorted(p.name for p in (tmp_path / ".deprecify" / "mock").iterdir())
-    assert files == ["anthropic.json", "openai.json", "server.py", "synth.py"]
+    assert files == ["anthropic.json", "checks.py", "openai.json", "server.py", "synth.py"]
     lines = script.splitlines()
     assert lines[0].endswith("anthropic.json 4010 &") and "4011 &" in lines[3]
     assert "export OPENAI_BASE_URL=http://127.0.0.1:4011/v1" in lines

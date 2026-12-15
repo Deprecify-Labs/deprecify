@@ -3,7 +3,14 @@
 set -euo pipefail
 # From this checkout, or what DEPRECIFY_SOURCE names: the Marketplace listing repository
 # (Deprecify-Labs/deprecify-action) sets it to a PyPI release and ships these same scripts.
-deprecify() { uvx --quiet --from "${DEPRECIFY_SOURCE:-$GITHUB_ACTION_PATH}" deprecify "$@"; }
+kit=()  # a provider's migration kit: TOML data, read by Deprecify, never run
+if [[ -n "${INPUT_KIT:-}" ]]; then
+  curl --fail --silent --show-error --location --proto '=https' "$INPUT_KIT" -o "$RUNNER_TEMP/kit.toml"
+  kit=(--kit "$RUNNER_TEMP/kit.toml")
+fi
+deprecify() {
+  uvx --quiet --from "${DEPRECIFY_SOURCE:-$GITHUB_ACTION_PATH}" deprecify "$@" ${kit[@]+"${kit[@]}"}
+}
 cd "$GITHUB_WORKSPACE"
 
 base="${INPUT_BASE:-$(gh repo view --json defaultBranchRef --jq .defaultBranchRef.name)}"
