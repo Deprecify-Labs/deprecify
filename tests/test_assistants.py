@@ -213,3 +213,4 @@ def test_the_actions_pipes_read_all_their_input():
         text = (ROOT / "action" / script).read_text()
         assert "set -euo pipefail" in text
         assert "| head" not in text and "; exit }" not in text, script
+        assert "--proto '=https'" in text, script  # a kit comes over https only

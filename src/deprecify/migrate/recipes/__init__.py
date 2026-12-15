@@ -25,8 +25,10 @@ RECIPES: tuple[Recipe, ...] = (
 )
 
 
-def recipe(name: str) -> Recipe:
-    for item in RECIPES:
+def recipe(name: str, extra=()) -> Recipe:
+    for item in (*RECIPES, *extra):
         if item.id == name:
             return item
-    raise ValueError(f"no recipe {name!r}: choose from {', '.join(r.id for r in RECIPES)}")
+    raise ValueError(
+        f"no recipe {name!r}: choose from {', '.join(r.id for r in (*RECIPES, *extra))}"
+    )

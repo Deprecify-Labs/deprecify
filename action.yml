@@ -31,6 +31,9 @@ inputs:
   base:
     description: "migrate: branch to open pull requests against. Empty: the repository's default branch."
     default: ""
+  kit:
+    description: "An API provider's migration kit (an https:// URL): check and migrate with its deprecations and fixes too."
+    default: ""
   token:
     description: Token for comments and pull requests.
     default: ${{ github.token }}
@@ -57,6 +60,7 @@ runs:
         INPUT_PATH: ${{ inputs.path }}
         INPUT_FAIL_ON: ${{ inputs.fail-on }}
         INPUT_COMMENT: ${{ inputs.comment }}
+        INPUT_KIT: ${{ inputs.kit }}
         PR_NUMBER: ${{ github.event.pull_request.number }}
         GH_TOKEN: ${{ inputs.token }}
     - if: inputs.mode == 'check' && inputs.sarif == 'true'
@@ -76,4 +80,5 @@ runs:
         INPUT_RECIPES: ${{ inputs.recipes }}
         INPUT_VERIFY: ${{ inputs.verify }}
         INPUT_BASE: ${{ inputs.base }}
+        INPUT_KIT: ${{ inputs.kit }}
         GH_TOKEN: ${{ inputs.token }}

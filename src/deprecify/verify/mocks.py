@@ -29,7 +29,7 @@ def place(tree: Path, mocks: dict[str, dict]) -> str:
     start them and set the SDKs' environment variables."""
     folder = tree / OUT / "mock"
     folder.mkdir(parents=True, exist_ok=True)
-    for name in ("server.py", "synth.py"):
+    for name in ("server.py", "synth.py", "checks.py"):
         (folder / name).write_text((resources.files("deprecify.mock") / name).read_text())
     lines = []
     for index, (provider, document) in enumerate(sorted(mocks.items())):

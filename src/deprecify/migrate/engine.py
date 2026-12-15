@@ -37,10 +37,12 @@ def migrate(
     *,
     exclude: Iterable[str] = (),
     knowledge_base: KnowledgeBase | None = None,
+    extra: Iterable[Recipe] = (),
 ) -> MigrationReport:
-    """What every recipe (or the ones named) would change. Writes nothing."""
+    """What every recipe (or the ones named) would change. Writes nothing. `extra` adds
+    recipes not built in, such as a provider kit's (--kit)."""
     kb = knowledge_base if knowledge_base is not None else load()
-    chosen = [recipe(name) for name in recipes] or list(RECIPES)
+    chosen = [recipe(name, extra) for name in recipes] or [*RECIPES, *extra]
     report = check(root, exclude=exclude, knowledge_base=kb)
     base = Path(report.scan.root)
     sources, manifests = walk(base, tuple(exclude))

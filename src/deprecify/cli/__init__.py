@@ -7,12 +7,14 @@ from typing import Annotated
 import typer
 
 from deprecify import __version__
+from deprecify.cli.agent_check_command import agent_check
 from deprecify.cli.apis_command import apis
 from deprecify.cli.assistants_command import assistants, mcp
 from deprecify.cli.check_command import check
 from deprecify.cli.deprecations_command import deprecations
 from deprecify.cli.diff_command import diff
 from deprecify.cli.key_command import app as key_app
+from deprecify.cli.kit_command import app as kit_app
 from deprecify.cli.migrate_command import migrate_
 from deprecify.cli.scan_command import scan
 from deprecify.cli.ui_command import ui
@@ -46,10 +48,12 @@ app.command()(diff)
 app.command(name="migrate")(migrate_)
 app.command()(ui)
 app.add_typer(key_app, name="key")
+app.add_typer(kit_app, name="kit")
 app.command()(apis)
 app.command()(mcp)
 app.command()(assistants)
 app.command()(deprecations)
+app.command(name="agent-check")(agent_check)
 
 __all__ = ["app"]
 
