@@ -74,3 +74,20 @@ def client_line(name: str, cls: str, options: list[str]) -> str:
     if len(line) <= 88:
         return line
     return f"{name} = {cls}(\n" + "".join(f"    {option},\n" for option in options) + ")"
+
+
+def bare_patch(statement: cst.CSTNode) -> bool:
+    """`instructor.patch()`: instructor 0.x patching the 0.x module API in place."""
+    match statement:
+        case cst.SimpleStatementLine(body=[cst.Expr(value=cst.Call(func=func, args=[]))]):
+            return dotted(func) == "instructor.patch"
+    return False
+
+
+def instructed(module: cst.Module, made: list[str], clients: list[str], context):
+    """With a bare instructor.patch(), drop it and wrap each new client instead."""
+    if not any(bare_patch(s) for s in module.body):
+        return module, made
+    context.note_line(1, n.INSTRUCTOR_NOTE)
+    module = module.with_changes(body=[s for s in module.body if not bare_patch(s)])
+    return module, made + [f"{c} = instructor.from_openai({c})" for c in clients]

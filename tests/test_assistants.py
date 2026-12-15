@@ -1,0 +1,206 @@
+"""Phase 7: the MCP server's tools, setup for each assistant, PR descriptions, the Action."""
+
+import base64
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tomllib
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
+
+import anyio
+import pytest
+from typer.testing import CliRunner
+
+from deprecify.assistants import migrations, setup, tools
+from deprecify.assistants.setup_files import write
+from deprecify.cli import app
+from deprecify.migrate import migrate
+from deprecify.output.pr_text import render_pr
+
+runner = CliRunner()
+ROOT = Path(__file__).parent.parent
+APP = """import openai
+
+
+def ask(prompt):
+    resp = openai.ChatCompletion.create(model="gpt-4o", messages=[])
+    return resp["choices"][0]["message"]["content"]
+"""
+
+
+def _repo(path: Path) -> Path:
+    (path / "tests").mkdir(parents=True)
+    (path / "app.py").write_text(APP)
+    (path / "tests" / "test_app.py").write_text("import app\n\n\ndef test_ask():\n    app.ask\n")
+    (path / "requirements.txt").write_text("openai==0.28.1\npytest\n")
+    return path
+
+
+def test_is_retired_answers_for_models_symbols_and_urls():
+    model = tools.is_retired("openai/gpt-4o")
+    assert model["retired"] and model["model"] == "gpt-4o"
+    assert model["found"][0]["replace_with"] == "gpt-6-luna" and model["found"][0]["source"]
+    assert tools.is_retired("openai.ChatCompletion.create")["found"][0]["id"] == (
+        "openai-python-v1-module-api"
+    )
+    assert tools.is_retired("https://api.openai.com/v1/assistants")["retired"]
+    assert tools.is_retired("gpt-6-luna") == {"name": "gpt-6-luna", "retired": False, "found": []}
+
+
+def test_check_code_lists_places_for_the_repo_or_one_file(tmp_path, monkeypatch):
+    repo = _repo(tmp_path)
+    (repo / "other.py").write_text("import openai\n" + "openai.Model.list()\n" * 30)
+    found = {f["id"]: f for f in tools.check_code(str(repo))["findings"]}
+    module_api = found["openai-python-v1-module-api"]
+    assert len(module_api["places"]) == tools.MAX_PLACES and module_api["more_places"] > 0
+    only = tools.check_code(str(repo), "app.py")["findings"]
+    assert all(place.startswith("app.py:") for f in only for place in f["places"])
+
+
+def test_plan_writes_nothing_and_run_writes(tmp_path):
+    repo = _repo(tmp_path)
+    plan = migrations.plan(str(repo), ["openai-python-v1"])
+    assert [c["file"] for c in plan["changes"]] == ["app.py", "requirements.txt"]
+    assert plan["changes"][0]["diff"].startswith("--- a/app.py")
+    assert (repo / "app.py").read_text() == APP
+    done = migrations.run(str(repo), ["openai-python-v1"])
+    assert done["written"] == ["app.py", "requirements.txt"]
+    assert "client.chat.completions.create" in (repo / "app.py").read_text()
+    assert {r["id"] for r in migrations.recipes()} >= {"openai-python-v1", "model-ids"}
+
+
+def test_the_mcp_server_over_stdio(tmp_path):
+    """The server as an assistant starts it: a subprocess, spoken to with the MCP client."""
+    from mcp.client.session import ClientSession
+    from mcp.client.stdio import StdioServerParameters, stdio_client
+
+    repo = _repo(tmp_path)
+    command = [sys.executable, "-c", "from deprecify.cli import app; app()", "mcp"]
+
+    async def talk():
+        params = StdioServerParameters(command=command[0], args=command[1:], cwd=str(repo))
+        async with (
+            stdio_client(params) as (read, write_stream),
+            ClientSession(read, write_stream) as session,
+        ):
+            init = await session.initialize()
+            listed = (await session.list_tools()).tools
+            answer = await session.call_tool("is_retired", {"name": "gpt-4o"})
+            found = await session.call_tool("check_code", {})
+            return init, listed, answer, found
+
+    init, listed, answer, found = anyio.run(talk)
+    assert init.server_info.name == "deprecify" and "is_retired" in init.instructions
+    hints = {t.name: t.annotations.read_only_hint for t in listed}
+    assert hints == {"is_retired": True, "check_code": True, "list_recipes": True,
+                     "plan_migration": True, "apply_migration": False}  # fmt: skip
+    assert answer.structured_content["found"][0]["replace_with"] == "gpt-6-luna"
+    assert found.structured_content["findings"]
+
+
+def test_setup_for_each_assistant():
+    text = {client: setup.instructions(client) for client in setup.CLIENTS}
+    assert "claude mcp add --scope project deprecify -- uvx --from" in text["claude"]
+    assert "codex mcp add deprecify -- uvx" in text["codex"]
+    assert ".agents/mcp_config.json" in text["antigravity"]
+    link = setup.cursor_link()
+    query = parse_qs(urlsplit(link).query)
+    assert link.startswith("cursor://anysphere.cursor-deeplink/mcp/install?name=deprecify")
+    assert json.loads(base64.b64decode(query["config"][0])) == setup.SERVER
+    table = tomllib.loads(setup.codex_table())["mcp_servers"]["deprecify"]
+    assert table == setup.SERVER
+
+
+def test_writing_setup_merges_and_never_breaks_files(tmp_path):
+    (tmp_path / ".cursor").mkdir()
+    (tmp_path / ".cursor" / "mcp.json").write_text('{"mcpServers": {"other": {"command": "x"}}}')
+    (tmp_path / "AGENTS.md").write_text("# Rules\n\nBe kind.\n")
+    (tmp_path / ".mcp.json").write_text("{broken")
+    assert write("cursor", tmp_path) == ([".cursor/mcp.json", ".cursor/rules/deprecify.mdc"], [])
+    servers = json.loads((tmp_path / ".cursor" / "mcp.json").read_text())["mcpServers"]
+    assert set(servers) == {"other", "deprecify"}
+    assert (tmp_path / ".cursor/rules/deprecify.mdc").read_text().startswith("---\ndescription")
+    assert write("codex", tmp_path) == ([".codex/config.toml", "AGENTS.md"], [])
+    assert "Be kind." in (tmp_path / "AGENTS.md").read_text()
+    assert write("codex", tmp_path) == ([], [])  # twice: nothing new
+    assert write("claude", tmp_path) == (
+        ["CLAUDE.md"],
+        [".mcp.json: not valid JSON, so it was left alone"],
+    )
+    assert (tmp_path / ".mcp.json").read_text() == "{broken"
+    result = runner.invoke(app, ["assistants", "antigravity", "--write", "--path", str(tmp_path)])
+    assert "wrote .agents/mcp_config.json" in result.output
+    assert runner.invoke(app, ["assistants", "vim"]).exit_code == 2
+    assert "Cursor" in runner.invoke(app, ["assistants"]).output
+
+
+def test_mcp_without_its_extra_says_how_to_install(monkeypatch):
+    monkeypatch.setitem(sys.modules, "deprecify.assistants.server", None)
+    result = runner.invoke(app, ["mcp"])
+    assert result.exit_code == 2 and "deprecify[mcp]" in result.output
+
+
+def test_pull_request_descriptions(tmp_path):
+    from deprecify.verify import VERIFIED, Label, Verification
+
+    report = migrate(_repo(tmp_path), ["openai-python-v1"])
+    plain = render_pr(report)
+    assert plain.startswith("## openai 0.x to 1.x")
+    assert "| Module-level API classes" in plain and "Engines" not in plain  # only what's used
+    assert "Not verified here" in plain and "never merges" in plain
+    label = Label("app.py", ["openai-python-v1"], VERIFIED, "passing tests ran it")
+    checked = Verification("a container", report, [label])
+    assert "✔ **verified** `app.py`" in render_pr(report, checked)
+    checked.error = "the tests don't run"
+    assert "Couldn't run the tests: the tests don't run" in render_pr(report, checked)
+
+
+@pytest.mark.skipif(shutil.which("git") is None or shutil.which("uvx") is None,
+                    reason="needs git and uv")  # fmt: skip
+def test_the_actions_scripts_end_to_end(tmp_path):
+    """migrate.sh and check.sh, as the Action runs them, with a stand-in `gh`."""
+    remote, work, temp, bin_dir = (
+        tmp_path / name for name in ("remote.git", "work", "temp", "bin")
+    )
+    temp.mkdir()
+    bin_dir.mkdir()
+    subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(remote)], check=True)
+    _repo(work)
+    git = ["git", "-C", str(work), "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
+    steps = [
+        ["init", "-q", "-b", "main"],
+        ["add", "-A"],
+        ["commit", "-qm", "init"],
+        ["remote", "add", "origin", str(remote)],
+        ["push", "-q", "origin", "main"],
+    ]
+    for args in steps:
+        subprocess.run([*git, *args], check=True)
+    log = tmp_path / "gh.log"
+    (bin_dir / "gh").write_text(
+        f'#!/bin/sh\necho "$*" >> {log}\ncase "$1 $2" in\n"repo view") echo main;;\n'
+        '"pr create") echo https://github.com/example/app/pull/7;;\nesac\n'
+    )
+    (bin_dir / "gh").chmod(0o755)
+    env = {**os.environ, "PATH": f"{bin_dir}{os.pathsep}{os.environ['PATH']}",
+           "UV_CACHE_DIR": str(tmp_path / "uv"),  # build this checkout, not a cached one
+           "GITHUB_ACTION_PATH": str(ROOT), "GITHUB_WORKSPACE": str(work), "RUNNER_TEMP": str(temp),
+           "GITHUB_OUTPUT": str(tmp_path / "out"), "GITHUB_STEP_SUMMARY": str(tmp_path / "summary"),
+           "GITHUB_REPOSITORY": "example/app", "INPUT_PATH": ".",
+           "INPUT_RECIPES": "openai-python-v1",
+           "INPUT_VERIFY": "false", "INPUT_BASE": "", "INPUT_FAIL_ON": "overdue",
+           "INPUT_COMMENT": "true", "PR_NUMBER": "5"}  # fmt: skip
+    subprocess.run(["bash", str(ROOT / "action" / "migrate.sh")], cwd=work, env=env, check=True)
+    branches = subprocess.run(["git", "-C", str(remote), "branch"], capture_output=True, text=True)
+    assert "deprecify/openai-python-v1" in branches.stdout
+    calls = log.read_text()
+    assert "pr create --base main --head deprecify/openai-python-v1" in calls
+    assert "pull-requests=https://github.com/example/app/pull/7" in (tmp_path / "out").read_text()
+    assert "### Why" in (temp / "pr-openai-python-v1.md").read_text()
+    subprocess.run(["bash", str(ROOT / "action" / "check.sh")], cwd=work, env=env, check=True)
+    assert (temp / "deprecify-exit").read_text().strip() == "1"  # something is overdue
+    assert "findings=" in (tmp_path / "out").read_text() and "pr comment 5" in log.read_text()
+    assert json.loads((temp / "deprecify.sarif").read_text())["runs"][0]["results"]

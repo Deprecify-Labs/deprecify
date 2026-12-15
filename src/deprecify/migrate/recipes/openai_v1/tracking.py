@@ -53,15 +53,16 @@ class Tracker(cst.CSTVisitor):
         for scope, assigned in self.values.items():
             tracked: set[str] = set()
             while True:
-                more = {
-                    n
-                    for n, values in assigned.items()
-                    if all(self.holds(v, tracked) for v in values)
-                }
+                more = {n for n, values in assigned.items() if self._holds_all(values, tracked)}
                 if more <= tracked:
                     break
                 tracked |= more
             self.tracked[scope] = tracked
+
+    def _holds_all(self, values: list, tracked: set[str]) -> bool:
+        """Every value is a response, or None: `result = None`, then `result = response`."""
+        real = [v for v in values if not (isinstance(v, cst.Name) and v.value == "None")]
+        return bool(real) and all(self.holds(v, tracked) for v in real)
 
     def holds(self, value, tracked: set[str]) -> bool:
         root = root_of(value) if value is not None else None

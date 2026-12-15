@@ -6,6 +6,7 @@ import os
 from collections.abc import Iterable
 from pathlib import Path
 
+from deprecify import textfile
 from deprecify.deprecations import KnowledgeBase, check, load
 from deprecify.migrate.manifests import set_requirement
 from deprecify.migrate.model import FileChange, MigrationReport, Note
@@ -50,7 +51,7 @@ def migrate(
 
     def read(file: str) -> str:
         if file not in texts:
-            texts[file] = (base / file).read_bytes().decode("utf-8-sig", errors="replace")
+            texts[file] = textfile.read(base / file)
         return texts[file]
 
     out = MigrationReport(str(base), [r.id for r in chosen])

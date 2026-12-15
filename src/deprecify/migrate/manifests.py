@@ -17,6 +17,8 @@ def set_requirement(text: str, file: str, package: str, spec: str) -> str:
     name = re.escape(package).replace(r"\-", "[-_.]").replace("_", "[-_.]")
     if file.endswith(".txt") or file.endswith(".in"):
         return re.sub(_REQUIREMENT.format(name=name), lambda m: m.group(1) + spec, text)
+    if file.endswith("Pipfile"):  # the same table as Poetry's: openai = "~=0.27"
+        return re.sub(_POETRY.format(name=name), lambda m: m.group(1) + spec + m.group(2), text)
     if file.endswith("pyproject.toml"):
         text = re.sub(_PEP621.format(name=name), lambda m: m.group(1) + spec, text)
         return re.sub(_POETRY.format(name=name), lambda m: m.group(1) + spec + m.group(2), text)

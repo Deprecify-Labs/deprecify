@@ -33,7 +33,7 @@ def summary(report: MigrationReport, applied: bool) -> str:
     return text
 
 
-def render(report: MigrationReport, applied: bool = False) -> str:
+def render(report: MigrationReport, applied: bool = False, extra=(), after: str = "") -> str:
     parts = [f"Migrating {report.root} with {', '.join(report.recipes)}\n"]
     if not applied:
         parts += ["\n" + unified(change) for change in report.changes]
@@ -45,10 +45,15 @@ def render(report: MigrationReport, applied: bool = False) -> str:
         for file, notes in groupby(ordered, key=lambda n: n.file):
             parts.append(f"  {file}\n")
             parts += [f"    {n.line}: {n.message} [{n.recipe}]\n" for n in notes]
-    return "".join(parts) + "\n" + summary(report, applied) + "\n"
+    parts += [line + "\n" for line in extra]
+    closing = summary(report, applied)
+    if after:  # verified: an empty report means every change broke a test
+        left = "Nothing is left to apply." if not report.changes and not report.notes else closing
+        closing = f"{after} {left}"
+    return "".join(parts) + "\n" + closing + "\n"
 
 
-def render_json(report: MigrationReport) -> str:
+def render_json(report: MigrationReport, verification: dict | None = None) -> str:
     data = {
         "root": report.root,
         "recipes": report.recipes,
@@ -59,4 +64,6 @@ def render_json(report: MigrationReport) -> str:
         "written": report.written,
         "skipped": report.skipped,
     }
+    if verification is not None:
+        data["verification"] = verification
     return json.dumps(data, indent=2) + "\n"

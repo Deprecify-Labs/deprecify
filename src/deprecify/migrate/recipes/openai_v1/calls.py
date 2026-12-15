@@ -16,6 +16,7 @@ from deprecify.migrate.recipes.openai_v1.arguments import (
     arguments,
     client_line,
     free_name,
+    instructed,
     old_call,
     sets_client,
 )
@@ -91,7 +92,8 @@ class Calls(cst.CSTTransformer):
         options = [f"api_key={openai}.api_key or {KEY}"]
         options += [f"{n.MODULE_SETTINGS[s]}={openai}.{s}" for s in ("organization", "api_base")
                     if s in self.settings]  # fmt: skip
-        made = [client_line(self.names[a], f"{openai}.{'Async' if a else ''}OpenAI", options)
-                for a in sorted(self.used)]  # fmt: skip
+        clients = {self.names[a]: f"{openai}.{'Async' * a}OpenAI" for a in sorted(self.used)}
+        made = [client_line(name, cls, options) for name, cls in clients.items()]
+        module, made = instructed(module, made, list(clients), self.context)
         settings = [i + 1 for i, s in enumerate(module.body) if sets_client(s, openai)]
         return add_statements(module, made, max([import_end(module), *settings]))
