@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router';
 import { Check, Hash, ArrowRight } from 'lucide-react';
-import { INSTALL_COMMAND, INSTALL_EXTRAS_COMMAND, ISSUES_URL, STATS } from '../config';
+import { INSTALL_COMMAND, INSTALL_EXTRAS_COMMAND, ISSUES_URL, REPO_URL, STATS } from '../config';
 import { usePageMeta } from '../hooks/usePageMeta';
 import {
   COMMAND_REFERENCE,
@@ -132,8 +132,12 @@ export default function Docs() {
               <code className="inline-code">migrate</code> when you&apos;re ready.
             </p>
             <Callout tone="info" className="mt-6">
-              Deprecify isn&apos;t on PyPI yet. Install from GitHub with{' '}
-              <code className="inline-code">uv</code> for now.
+              Deprecify is a public beta, on PyPI as{' '}
+              <code className="inline-code">deprecify</code>. Every release is listed on{' '}
+              <a href={`${REPO_URL}/releases`} className="underline underline-offset-2">
+                GitHub
+              </a>
+              .
             </Callout>
           </header>
 
@@ -142,7 +146,10 @@ export default function Docs() {
             <section aria-labelledby="install" className="space-y-5">
               <DocHeading id="install">Install</DocHeading>
               <CopyCommand command={INSTALL_COMMAND} />
-              <p>Requires Python 3.12+ and uv.</p>
+              <p>
+                Requires Python 3.12 or newer. With uv instead of pipx:{' '}
+                <code className="inline-code">uv tool install deprecify</code>.
+              </p>
 
               <h3 id="install-extras" className="type-h3 scroll-mt-24 pt-2 text-[var(--text)]">
                 Optional extras

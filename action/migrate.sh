@@ -8,6 +8,11 @@ if [[ -n "${INPUT_KIT:-}" ]]; then
   curl --fail --silent --show-error --location --proto '=https' "$INPUT_KIT" -o "$RUNNER_TEMP/kit.toml"
   kit=(--kit "$RUNNER_TEMP/kit.toml")
 fi
+# Pinned to a release tag (@v0.9.1), the Action's own copy has no git history to read its
+# version from, so the tag gives it.
+if [[ "${ACTION_REF:-}" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+  export SETUPTOOLS_SCM_PRETEND_VERSION="${BASH_REMATCH[1]}"
+fi
 deprecify() {
   uvx --quiet --from "${DEPRECIFY_SOURCE:-$GITHUB_ACTION_PATH}" deprecify "$@" ${kit[@]+"${kit[@]}"}
 }

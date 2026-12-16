@@ -45,7 +45,7 @@ This dated status supersedes the older snapshot and website tasks below where th
 | Repo hygiene | ✅ Apache 2.0, NOTICE, CONTRIBUTING, SECURITY, issue templates, pre-commit with gitleaks |
 | Breaking-change detection | ✅ `deprecify check` with 151 sourced deprecations from 19 providers (328 retired model IDs), text/JSON/Markdown/SARIF output and `--fail-on`. ✅ `deprecify diff` for OpenAPI specs, with `--code` to find the lines each change reaches |
 | Migrations, verification, PRs | ✅ `deprecify migrate` with eight recipes, `--verify` with the project's own tests in a container, opt-in AI fixes, and a GitHub Action that opens reviewable pull requests. |
-| Distribution | ✅ Local dashboard, GitHub Action, docs and website. ❌ Package not yet published to PyPI. |
+| Distribution | ✅ On PyPI as `deprecify` (0.9.0, a public beta, 16 December 2026), local dashboard, GitHub Action (`@v0.9.0`), docs and website. ❌ Not yet on the GitHub Marketplace. |
 | Users and traction | ❌ None yet |
 
 **Phase 2 started early (13 December):** the knowledge base, `deprecify check`, HTML report and website are built; the website is now live on Cloudflare Pages. PyPI release and changelog automation remain separate work. The scanner, registry and CLI are packages with one job per file and no Python module over 100 lines, verified to give byte-identical scan results on the original 38-repository benchmark.
@@ -91,7 +91,7 @@ This dated status supersedes the older snapshot and website tasks below where th
 - [x] Release workflow with PyPI trusted publishing (`.github/workflows/release.yml`)
 - [x] Registry grown from 38 to **108 providers** (241 SDK packages) in nine category files, each provider with its API hosts and, for 45, the page where it announces deprecations; `deprecify apis` lists them
 - [x] Code restructured into packages (`scanner/python`, `scanner/javascript`, `scanner/java`, `scanner/manifests`, `known_apis`, `cli`, `output`), no module over 100 lines, with identical results on the benchmark
-- [ ] Publish to PyPI: one-time trusted-publisher setup on pypi.org, then push the tag. The first release will be **v0.9.0** (a public beta), not v0.2.0; see [V1_CHECKLIST.md](V1_CHECKLIST.md)
+- [x] Published to PyPI with trusted publishing: **0.9.0**, a public beta, on 16 December 2026 (`pipx install deprecify`). The version skipped 0.2–0.8: see [V1_CHECKLIST.md](V1_CHECKLIST.md)
 
 **Done when:** `pipx install deprecify` works, and precision is ≥ 95% in each language on the benchmark (met: 99%, 100% and 98.8%).
 **Business:** set up a simple CRM (a spreadsheet is fine). Book 10 developer interviews about the last API change that broke their code.

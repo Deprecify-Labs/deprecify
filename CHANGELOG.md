@@ -3,6 +3,10 @@
 All notable changes to Deprecify. Versions follow [Semantic Versioning](https://semver.org/);
 until 1.0, a minor version may change command options and output formats.
 
+From 0.9.1, every merge to `main` that changes the package is released automatically, and
+each release's notes are on the [GitHub Releases](https://github.com/Deprecify-Labs/deprecify/releases)
+page. This file keeps the highlights.
+
 ## 0.9.0 (public beta)
 
 The first release on PyPI. Everything below runs on your own machine or in your own CI; nothing

@@ -1,7 +1,7 @@
 """One-line setup for each assistant, and the rule that tells it to check with Deprecify.
 
 All four start the same server the same way: `uvx` runs `deprecify mcp` with the `mcp` extra,
-so nothing is installed into the project. Until the first PyPI release it comes from GitHub.
+so nothing is installed into the project. It comes from PyPI.
 """
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ import json
 import shlex
 from urllib.parse import quote
 
-SOURCE = "deprecify[mcp] @ git+https://github.com/Deprecify-Labs/deprecify"
+SOURCE = "deprecify[mcp]"
 SERVER = {"command": "uvx", "args": ["--from", SOURCE, "deprecify", "mcp"]}
 CLIENTS = ("claude", "codex", "cursor", "antigravity")
 NAMES = {

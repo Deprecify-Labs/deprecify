@@ -52,7 +52,7 @@ Deprecify detects deprecated API and SDK usage across Python, JavaScript/TypeScr
 - [x] Published at `https://deprecify.pages.dev`; direct routes for `/docs`, `/providers`, `/pricing` and `/security` work. `/docs` also passed a direct reload, and the browser console showed no errors.
 - [x] Updated `SITE_URL`, social metadata, sitemap and robots to `https://deprecify.pages.dev`; removed `website/public/CNAME` pending domain setup.
 - [x] Removed disabled waitlist CTAs. Feedback links now go to GitHub issues.
-- [ ] `INSTALL_COMMAND` and `INSTALL_EXTRAS_COMMAND` install from GitHub (the docs now show how to add the `ui`, `ai` and `mcp` extras). After publishing the package, test and switch them to `pipx install deprecify` and `pipx install "deprecify[ui,ai,mcp]"`, and switch `SOURCE` in `src/deprecify/assistants/setup.py` and the README's install lines the same way.
+- [x] Install commands use PyPI: `INSTALL_COMMAND` (`pipx install deprecify`) and `INSTALL_EXTRAS_COMMAND` on the site, the README, and `SOURCE` in `src/deprecify/assistants/setup.py` (the MCP setup). Action examples and generated kit workflows pin `@v0.9.0`.
 - [x] Audited on 16 December 2026 against the code: 151 deprecations, 19 knowledge-base providers, 328 retired model IDs and 8 recipes match `deprecify deprecations` and `migrate --list`; 337/340 is the sum of the three precision samples in `benchmarks/RESULTS.md` (258/260, 40/40 Java, 39/40 JS/TS); all 42 `deprecify` commands on the site exist with the flags shown. The 37/37 claim now says the live API tests are left out.
 - [ ] Date the figures on the site, say what precision measures (sampled uses that are real SDK uses), and link the methodology from each.
 - [x] The `check` and `migrate` demo transcripts are now real CLI output captured on 16 December 2026 (see the comment in `website/src/content/home.ts`). Capturing them found and fixed a grammar bug: "1 deprecation affect".
@@ -61,45 +61,57 @@ Deprecify detects deprecated API and SDK usage across Python, JavaScript/TypeScr
 - [x] Added a current Cloudflare deployment status to `ROADMAP.md` and removed the stale unpublished/GitHub Pages website claims. The detailed phase plan still needs a full review before v1.
 - [ ] Check the live responsive UI, keyboard navigation, reduced motion, contrast, metadata/social preview, broken links, spelling and install commands after the Cloudflare deployment.
 
-## Releasing 0.9.0 (the first PyPI release, a public beta)
+## Releases
 
-The repository side is ready on `release/v0.9.0-prep`: version `0.9.0`, classifier Beta,
-`CHANGELOG.md`, PyPI links to `deprecify.pages.dev`, absolute links in the README (PyPI can't
-follow relative ones). Then, in order:
-
-1. Merge `release/v0.9.0-prep` into `main`.
-2. On pypi.org, add a **pending trusted publisher**: project `deprecify`, owner
-   `Deprecify-Labs`, repository `deprecify`, workflow `release.yml`, environment `pypi`. A
-   pending publisher does **not** reserve the name: it is claimed only when the first upload
-   succeeds, so do steps 2 and 3 together.
-3. Push the tag from an up-to-date `main`: `git tag v0.9.0 && git push origin v0.9.0`. The
-   release workflow checks the tag matches `pyproject.toml`, runs lint and tests, builds and
-   publishes.
-4. In a fresh shell: `pipx install deprecify==0.9.0`, then `deprecify --version` and
-   `deprecify check` on a sample project.
-5. Switch the install commands to PyPI (see the website item above), and pin the Action in the
-   docs to `@v0.9.0` instead of `@main`.
-6. Create a GitHub Release for `v0.9.0` with the `CHANGELOG.md` entry.
-7. Update the repository's homepage field on GitHub to `https://deprecify.pages.dev`.
-8. Create `Deprecify-Labs/deprecify-action` from the local folder (its default version is now
-   `0.9.0`) and list it on the Marketplace when ready.
+- [x] **0.9.0**, the first PyPI release, published on 16 December 2026 by tagging by hand, with
+  a GitHub Release.
+- [x] **Automatic releases from 0.9.1:** every merge to `main` that changes the package is
+  tested, built, published to PyPI, tagged and given a GitHub Release by
+  `.github/workflows/release.yml`. The version comes from the newest tag (hatch-vcs), so nothing
+  is committed to `main`. `[minor]` / `[major]` / `[skip release]` in a pull request's title
+  choose the step; see CONTRIBUTING.md. The PyPI trusted publisher is unchanged
+  (`release.yml`, environment `pypi`).
+- [x] The website deploys from `main` through Cloudflare Pages' Git integration.
+- [ ] Merging `release/automate-0.9.1` publishes **0.9.1**, the final 0.9 release: check that its
+  Release run passes, that `pipx install deprecify==0.9.1` works, and that the Action pinned to
+  `@v0.9.1` reports 0.9.1.
+- [ ] Optional: in Cloudflare Pages, set **build watch paths** to `website/*`, so merges that
+  don't touch the website don't rebuild it.
+- [ ] Create `Deprecify-Labs/deprecify-action` from the local folder for the Marketplace. Its
+  `deprecify-version` default must be raised by hand for each release it should ship.
 
 ## Version 1 scope and acceptance gates
 
 Keep v1 focused on the self-hosted developer tool. A static website on Cloudflare Pages is part of launch; a hosted multi-tenant SaaS, paid billing, organisation accounts and enterprise assurance are **not** prerequisites for this v1.
 
+**Left for 1.0, in short** (16 December 2026; the boxes below have the detail):
+
+1. **Real users:** a private beta, with feedback on false positives and time to a first result.
+2. **Platforms:** install and run on Windows and Linux from PyPI; decide the support matrix.
+3. **A real AI run:** `--allow-llm` and `agent-check --agent claude` with a real key and a cap.
+4. **Proof on real repositories:** scan, check, migrate and verify on representative repos in
+   all three languages, with a reproducible report; open some of the 17 prepared migration PRs.
+5. **Safety review of migrations:** failure cases, concurrent edits, unsupported transforms.
+6. **The dashboard and the Action, end to end** from a fresh install and in disposable repos.
+7. **A written v1 contract:** which commands, options and outputs are stable from 1.0.
+8. **Website:** one primary user and job, a real screenshot or demo video, dated figures with
+   methods, and the dashboard illustration labelled.
+9. **Known limitations** published in the docs.
+
+Then release 1.0 with `[major]` in the pull request's title.
+
 ### Product and package
 
 - [ ] Write down the supported v1 command and behavior contract: `scan`, `check`, `migrate`, `--verify`, local UI, GitHub Action and any MCP/provider features included.
 - [ ] Decide the tested support matrix: Python runtime, OSes, JavaScript/TypeScript runtimes, Java/JDK, package managers, and Docker requirements for verification.
-- [ ] Run the full test and CI suite from a clean checkout. Record actual results and any optional tests skipped; do not copy counts from the website without rechecking them.
-- [ ] Test clean installation and upgrade from the intended PyPI command on macOS, Linux and Windows. Check wheel/sdist contents, entry points, dependency resolution and package metadata.
-- [ ] Complete the first PyPI release setup, trusted publishing, version/tag process and release notes; verify a fresh install from PyPI, not a local checkout.
+- [x] Full suite from a clean checkout, 16 December 2026: 516 passed and 9 opt-in skipped on Python 3.12 and 3.14; with `DEPRECIFY_DOCKER_TESTS=1`, 524 passed and 1 skipped (the openai-node test, which needs `DEPRECIFY_NODE_TESTS` and a spec). Every pre-commit hook, the history secret scan and actionlint pass. Recheck before 1.0.
+- [ ] Test clean installation and upgrade from the intended PyPI command on macOS, Linux and Windows (macOS done for 0.9.0; Linux only through CI's source install; Windows not at all). Check wheel/sdist contents, entry points, dependency resolution and package metadata.
+- [x] First PyPI release: 0.9.0 through trusted publishing on 16 December 2026, release notes in `CHANGELOG.md`; a fresh install from PyPI (`deprecify[ui,ai,mcp]==0.9.0`, Python 3.14) ran `check` and `migrate`.
 - [ ] Exercise scan/check/migrate/verify on representative real repositories in all three languages. Keep before/after outputs and the commit SHAs in a reproducible benchmark report.
 - [ ] Review unsafe/ambiguous migration cases: preserve originals on failure, avoid overwriting concurrent edits, report unsupported transformations, and never label a change verified if tests did not exercise it.
 - [ ] Test the local dashboard from a fresh install: starts on loopback, opens in a browser, displays results, handles an empty repo/errors, and shuts down cleanly.
 - [ ] Test GitHub Action check and migration modes in disposable repositories. Confirm least-privilege permissions, SARIF behavior, PR body evidence and no automatic merge.
-- [ ] Publish an immutable Action version/tag and document the supported pinning form. Marketplace listing is useful but not a v1 blocker if the action is installable and documented from GitHub.
+- [x] The Action has release tags (`v0.9.0`, then one per release, as immutable GitHub Releases); the docs pin `@v0.9.0`, and generated kit workflows pin the release that wrote them. The Marketplace listing is still open but isn't a v1 blocker.
 - [ ] Resolve or clearly scope all known accuracy and migration gaps in `ROADMAP.md`; publish known limitations in docs.
 
 ### Website and content
@@ -110,13 +122,13 @@ Keep v1 focused on the self-hosted developer tool. A static website on Cloudflar
 - [ ] Add a real screenshot/GIF/video of the local dashboard and CLI, with captions and accessible text. Capture from the released build.
 - [ ] Publish benchmark methodology/results and at least one reproducible migration case. Add customer proof only when the person or organisation has agreed to be named.
 - [ ] Ensure security/privacy statements exactly match the code and deployment path. Clarify local CLI vs GitHub Action vs optional LLM vs any future hosted service.
-- [ ] Remove unvalidated plan prices and unsupported logos, user counts, testimonials, funding/YC claims or customer affiliations.
-- [ ] Add a dated changelog/release link and a clear contact/security reporting route.
+- [x] No unvalidated prices, logos, user counts, testimonials, funding/YC claims or customer affiliations on the site (checked 16 December 2026).
+- [x] `CHANGELOG.md` and a GitHub Release for every version; the site links to the releases and to private vulnerability reporting.
 
 ### Cloudflare Pages release
 
 - [x] Created the Pages project from the GitHub repository with Git integration; see [Cloudflare Git integration](https://developers.cloudflare.com/pages/configuration/git-integration/).
-- [x] Set project root `website`, build `npm run build`, output `dist`, `NODE_VERSION=22`, production branch `docs/readme-status`.
+- [x] Set project root `website`, build `npm run build`, output `dist`, `NODE_VERSION=22`, production branch `main` (switched from `docs/readme-status` on 16 December 2026).
 - [ ] Confirm preview deploys do not accidentally replace production and that production deploys are tied to the intended branch/commit.
 - [x] Published to `https://deprecify.pages.dev` and smoke-checked the homepage, docs, provider, pricing and security routes, HTTPS and direct refresh.
 - [ ] If using `deprecify.dev`, verify that the domain is registered to the founder/company, configure it in Cloudflare Pages and DNS, then test HTTPS and redirects. A repo `CNAME` file by itself does not provide a domain.

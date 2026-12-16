@@ -124,7 +124,7 @@ export interface StepItem {
 }
 
 export const GITHUB_ACTION_SNIPPET = `- uses: actions/checkout@v7
-- uses: Deprecify-Labs/deprecify@main
+- uses: Deprecify-Labs/deprecify@v0.9.0
   with: {mode: migrate}`;
 
 export const HOW_IT_WORKS_STEPS: StepItem[] = [
