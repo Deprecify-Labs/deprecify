@@ -18,6 +18,28 @@ env:
   UV_VERSION: "0.11.26" # same uv as the uv-lock hook in .pre-commit-config.yaml
 
 jobs:
+  website:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - name: Install website dependencies
+        run: npm ci
+        working-directory: website
+      - name: Test website utilities
+        run: npm test
+        working-directory: website
+      - name: Type-check website
+        run: npm run lint
+        working-directory: website
+      - name: Build website
+        run: npm run build
+        working-directory: website
+
   # Every pre-commit hook, on every file: whitespace and line endings, YAML/TOML/JSON,
   # uv.lock in sync, Ruff lint and format, spelling, and a secret scan of the history.
   pre-commit:
