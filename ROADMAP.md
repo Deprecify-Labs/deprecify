@@ -10,34 +10,45 @@ Ten phases of about five days each. The goal for 31 January: **Deprecify finds d
 
 | | **Now: free and self-hosted** (until 31 January) | **Later: hosted plans** (after 31 January) |
 |---|---|---|
-| Where it runs | The user's laptop, server or CI | Our cloud, on deprecify.dev |
+| Where it runs | The user's laptop, server or CI | No hosted product is available yet |
 | How it gets the code | Reads the folder in place. Code never leaves the machine | The user installs our GitHub App on chosen repos. Temporary clones, deleted after each job |
 | Interface | CLI, plus `deprecify ui`: a local dashboard on `127.0.0.1` | Web dashboard, accounts, organisation view, automatic PRs |
-| AI fixes | Bring your own key: the user's Anthropic key and bill. Optional; everything else works without it | Included in the paid plans, up to a limit |
-| Website | deprecify.dev landing page: install command, demo, docs, **waitlist for hosted plans** | The same site gains sign-in, pricing and billing |
-| Price | Free and open source (Apache 2.0) | Three plans (see [After 31 January](#-after-31-january-hosted-plans)) |
-| Running cost to us | About $0: static landing page on a free tier, packages on PyPI | About $1 per repo per month, mostly test runs and AI fixes |
+| AI fixes | Bring your own key: the user's Anthropic key and bill. Optional; everything else works without it | Not decided; hosted AI is not available |
+| Website | Static site deployed on Cloudflare Pages at `deprecify.pages.dev`; custom domain not configured | Hosted application and sign-in are future research |
+| Price | CLI is free and open source under Apache 2.0 | No hosted plans or prices are published |
+| Running cost to us | Not measured here | Not estimated until a hosted product is validated |
 
 **Why self-hosted first:**
 - It costs nothing to run.
 - No customer security review stands in the way, because code never leaves their machine.
-- It's the fastest route to installs, stars and waitlist signups before the accelerator deadline.
+- It gives a direct route to installs, stars and user conversations before the accelerator deadline.
+
+## Current status (16 December 2026)
+
+This dated status supersedes the older snapshot and website tasks below where they conflict.
+
+- **Website:** live at [deprecify.pages.dev](https://deprecify.pages.dev), deployed from the `docs/readme-status` branch through Cloudflare Pages Git integration. Routes for the home page, docs, API providers, pricing and security were smoke-checked; `/docs` also survived a direct reload.
+- **Website build:** `website/`, `npm run build`, `dist`, Node.js 22. The old GitHub Pages workflow and root `404.html` fallback were removed. Cloudflare Pages serves the React Router app from `index.html`.
+- **Domain:** `deprecify.dev` has not been connected or verified. The Cloudflare-assigned `pages.dev` hostname is the public URL for now.
+- **Pricing:** only the free open-source CLI is offered. Hosted service, prices and waitlist are not available; do not imply otherwise.
+- **Package:** the PyPI release remains an open launch gate; the site documents source installation until publication.
+- **Next work:** merge/maintain the website branch deliberately, finish package and Action release gates, refresh the full roadmap against the shipped code, and get user evidence before claiming traction.
 
 ---
 
-## 📍 Where we stand (13 December 2026)
+## 📍 Product status snapshot (16 December 2026)
 
 | Area | State |
 |---|---|
 | Scanner (`deprecify scan`) | ✅ Works for **Python, JavaScript/TypeScript and Java**. Follows imports, aliases, client variables, `self.` / `this.` attributes, type annotations, declared Java types and scopes. 108 API providers (241 SDK packages), raw HTTP calls in all three languages, 16 manifest and lockfile formats (PyPI, npm, Maven/Gradle). `--exclude`, `--ecosystem`, `--provider` filters; text, JSON and Markdown output |
-| Tests and CI | ✅ 292 tests passing, including every knowledge-base entry run against real code and a 100-line limit per Python module. Accuracy benchmark on 38 open-source repositories: 99.2% precision, estimated recall 93% (Python) to 99% (JS/TS). CI runs every pre-commit hook (Ruff, codespell, uv lock, file checks), a gitleaks scan of the whole history, and the tests on Python 3.12 and 3.14 (Deprecify supports 3.12+); a tag-triggered PyPI release workflow |
+| Tests and CI | ✅ Repository reports 510 tests. Accuracy results and scope are documented in [benchmarks/RESULTS.md](benchmarks/RESULTS.md); the README currently reports 99.1% precision (337/340 sampled uses) across a 57-repository corpus. Recheck these figures against the benchmark before a v1 announcement. |
 | Repo hygiene | ✅ Apache 2.0, NOTICE, CONTRIBUTING, SECURITY, issue templates, pre-commit with gitleaks |
 | Breaking-change detection | ✅ `deprecify check` with 151 sourced deprecations from 19 providers (328 retired model IDs), text/JSON/Markdown/SARIF output and `--fail-on`. ✅ `deprecify diff` for OpenAPI specs, with `--code` to find the lines each change reaches |
-| Migrations, verification, PRs | ✅ `deprecify migrate` with six tested recipes (OpenAI 0.x to 1.x, retired model IDs and four SDK changes), `--verify` with the project's own tests in a container, and opt-in AI fixes. ❌ PRs not started |
-| Distribution | ✅ Local dashboard (`deprecify ui`). ❌ Not on PyPI. No GitHub Action, landing page or docs |
+| Migrations, verification, PRs | ✅ `deprecify migrate` with eight recipes, `--verify` with the project's own tests in a container, opt-in AI fixes, and a GitHub Action that opens reviewable pull requests. |
+| Distribution | ✅ Local dashboard, GitHub Action, docs and website. ❌ Package not yet published to PyPI. |
 | Users and traction | ❌ None yet |
 
-**Phase 2 started early (13 December):** the knowledge base and `deprecify check` are built and tested; the landing page, HTML report and changelog watchers are next. The code was also restructured: the scanner, registry and CLI are packages with one job per file and no Python module over 100 lines, verified to give byte-identical scan results on all 38 benchmark repositories.
+**Phase 2 started early (13 December):** the knowledge base, `deprecify check`, HTML report and website are built; the website is now live on Cloudflare Pages. PyPI release and changelog automation remain separate work. The scanner, registry and CLI are packages with one job per file and no Python module over 100 lines, verified to give byte-identical scan results on the original 38-repository benchmark.
 
 **Scanner gaps found in v0.1 are fixed** (Phase 1, 13 December): clients on `self`, annotated and `with` bindings, scopes and reassignment, namespace packages, the 10-SDK registry and missing lockfile support. **JavaScript/TypeScript and Java scanning moved forward from Phase 8 into Phase 1.** The [accuracy benchmark](benchmarks/RESULTS.md) is done. Java lambda parameters are now followed. Still open, and the main recall gaps it found: untyped parameters, factory functions, and clients shared across files.
 
@@ -56,7 +67,7 @@ Ten phases of about five days each. The goal for 31 January: **Deprecify finds d
 | API-provider conversations | 10+, with 3 design partners and 1+ signed letter of intent |
 | GitHub stars | 250+ |
 | Weekly active repos (Action installs or CLI telemetry opt-in) | 25+ |
-| Waitlist signups for hosted plans | 150+ |
+| Hosted-product waitlist | No waitlist is open; validate demand through interviews first |
 
 ---
 
@@ -91,7 +102,7 @@ Ten phases of about five days each. The goal for 31 January: **Deprecify finds d
 
 **Goal:** tell a developer *which of their calls will break, when, and what to do*, and give people a place to find Deprecify.
 
-- [ ] **Landing page at deprecify.dev** (static HTML on GitHub Pages, no build step, its own repo `Deprecify-Labs/deprecify.dev`; built in Phase 9, not yet published): headline, install command with a copy button, demo GIF, how it works, supported APIs, "free, open source, runs on your machine, bring your own key", docs link and a **waitlist for hosted plans**
+- [x] **Website:** React site with install guidance, terminal demo, workflow, provider coverage, security, pricing FAQ and original graphics; deployed on Cloudflare Pages at `deprecify.pages.dev`. The custom domain is not configured.
 - [x] `deprecify scan -f html` and `deprecify check -f html -o report.html`: one self-contained HTML report (inline styles, no scripts, light and dark), no server. Its design becomes the local dashboard's design
 
 - [x] Data format: `src/deprecify/deprecations/data/<provider>.toml` (TOML instead of YAML: no extra dependency, real dates). Each entry holds symbol patterns per language, HTTP endpoints, model IDs or whole SDKs, announced and sunset dates, replacement, kind and a **required source URL**, plus `examples` and `safe` code that the tests run through the real scanner
@@ -237,7 +248,7 @@ Ten phases of about five days each. The goal for 31 January: **Deprecify finds d
 - [x] `deprecify agent-check <spec>` CLI and a shareable report: text, JSON and a self-contained HTML page. `--record` saves attempts and `--agent recorded` replays them for free
 - [x] **Provider migration kit (prototype):** a provider publishes a deprecation, and Deprecify generates the recipe, the knowledge-base entry and a one-click "fix my repo" Action for their customers. A kit is one TOML file: entries plus URL and method renames. `deprecify kit init OLD NEW` drafts it from two spec versions (removed and deprecated operations, moved paths as renames), `kit check` validates it, `--kit` adds it to `check` and `migrate` (the `provider-kit` recipe), and `kit action` writes the customers' workflow; the Action gained a `kit` input (https only). Prototype limits: fixes are renames only, and the SDK calls that reach an endpoint are left for the provider to fill in
 - [x] Agent checks run locally with the provider's own key, like everything else before 31 January: `--agent claude` takes the key from `ant auth login`, `ANTHROPIC_API_KEY` or the keychain, estimates every turn's cost at its most before sending it, and stops at `--max-cost` (default $2) and the monthly cap. Not yet run with a real key
-- [ ] deprecify.dev: full docs and a pricing page showing the three hosted plans as "coming soon", linked to the waitlist. **Built, not yet published**: static pages (home, docs, pricing, 404) in their own repo `Deprecify-Labs/deprecify.dev` for GitHub Pages. Still to do: create the repo, point the DNS, and set the waitlist form's address
+- [x] Website deployed on Cloudflare Pages; hosted service and pricing remain unvalidated research, with no waitlist or purchase flow.
 
 **Done when:** at least 2 design-partner API companies have seen their own agent-check report, and one has agreed to a pilot.
 **Business:** pricing hypothesis (free CLI and Action for developers; paid for API providers, priced per deprecation campaign or per seat). Get 1+ letter of intent.
@@ -297,4 +308,4 @@ What the hosted version needs that the self-hosted one doesn't: the GitHub App, 
 
 ## 🚫 Not before 31 January
 
-The hosted website (accounts, GitHub App, billing and the three paid plans); Kotlin, Go, C# and Ruby support; SOC 2; a GitLab or Bitbucket integration; a VS Code extension. These come after there's signal from users, the waitlist and design partners.
+The hosted application (accounts, GitHub App and billing); Kotlin, Go, C# and Ruby support; SOC 2; a GitLab or Bitbucket integration; and a VS Code extension. These come after there is evidence from users and design partners.

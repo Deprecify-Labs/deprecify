@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deprecify: catch API changes before they break your app</title>
+    <meta
+      name="description"
+      content="Open-source developer tool that finds known API changes across Python, JavaScript/TypeScript and Java projects, maps them to your code, and helps you review supported migrations."
+    />
+    <meta property="og:title" content="Deprecify: catch API changes before they break your app" />
+    <meta
+      property="og:description"
+      content="Open-source developer tool that finds known API changes across Python, JavaScript/TypeScript and Java projects, maps them to your code, and helps you review supported migrations."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://deprecify.pages.dev/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Deprecify: catch API changes before they break your app" />
+    <meta
+      name="twitter:description"
+      content="Open-source developer tool that finds known API changes across Python, JavaScript/TypeScript and Java projects, maps them to your code, and helps you review supported migrations."
+    />
+    <meta name="theme-color" content="#0b0c10" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('deprecify-theme');
+          var mode = stored === 'light' || stored === 'dark' || stored === 'system' ? stored : 'system';
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = mode === 'dark' || (mode === 'system' && prefersDark);
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

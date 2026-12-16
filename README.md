@@ -5,9 +5,9 @@
 ### Deprecate your API without breaking your customers.
 
 Deprecify finds every place your code depends on an external API, works out
-which of those calls a breaking change or deprecation will hit, and (on the
-roadmap) rewrites them, **verifies the fix against your tests**, and opens a
-pull request that a human merges.
+which of those calls a breaking change or deprecation will hit, rewrites them
+with tested recipes, **verifies the fix against your tests**, and opens a pull
+request that a human merges.
 
 The question it answers is not *"what changed in this API?"*
 It is *"which lines of **my** code will break, when, and what's the tested fix?"*
@@ -35,7 +35,7 @@ It is *"which lines of **my** code will break, when, and what's the tested fix?"
 
 <br />
 
-**v0.2 in development** · Python, JavaScript/TypeScript and Java · 108 API providers · 151 tracked deprecations, every one sourced · 16 manifest and lockfile formats · raw HTTP detection · OpenAPI diff linked to your code · tested migration recipes, verified by your own tests · local dashboard · 99% precision on 57 open-source repos · 510 tests · Python 3.12+
+**v0.2 in development** · Python, JavaScript/TypeScript and Java · 108 API providers · 151 tracked deprecations, every one sourced · 16 manifest and lockfile formats · raw HTTP detection · OpenAPI diff linked to your code · tested migration recipes, verified by your own tests · local dashboard · GitHub Action · MCP server for AI assistants · agent checks and migration kits for API providers · 99% precision on 57 open-source repos · 510 tests · Python 3.12+
 
 </div>
 
@@ -59,24 +59,32 @@ anyone sees it.
 
 > **What exists today, and what doesn't.**
 >
-> **Built today: the scanner and the deprecation check.**
+> **Built and tested** (merged on `main`, not yet released to PyPI):
 >
-> - `deprecify scan` finds which of 108 API providers a **Python,
+> - **Find:** `deprecify scan` finds which of 108 API providers a **Python,
 >   JavaScript/TypeScript or Java** repository uses: every SDK call, every raw HTTP
 >   call to a known API, the version declared in your manifests and the version
 >   pinned in your lockfile. It is [benchmarked on 57 open-source
 >   repositories](benchmarks/RESULTS.md): 99.1% precision (337 of 340 sampled uses), and
 >   an estimated 93–99% recall depending on the language.
-> - `deprecify check` matches that against a knowledge base of **151 deprecations
->   from 19 providers**: removed SDK APIs, shut-down endpoints, 328 retired AI model
->   IDs and SDKs past end of support. Every entry links to the provider's own
->   announcement, and each finding says how soon it breaks and what replaces it.
->   It writes text, JSON, Markdown or SARIF, and `--fail-on` turns it into a CI gate.
+> - **Check:** `deprecify check` matches that against a knowledge base of **151
+>   deprecations from 19 providers**: removed SDK APIs, shut-down endpoints, 328
+>   retired AI model IDs and SDKs past end of support. Every entry links to the
+>   provider's own announcement, and each finding says how soon it breaks and what
+>   replaces it. `deprecify diff` does the same from two versions of an OpenAPI spec,
+>   down to the lines each change reaches.
+> - **Fix:** `deprecify migrate` with 8 tested recipes, `--verify` with your own tests
+>   in a Docker sandbox, and opt-in AI fixes with your own key, kept only when the
+>   tests pass.
+> - **Deliver:** text, JSON, Markdown, SARIF and HTML reports, a local dashboard
+>   (`deprecify ui`), a GitHub Action that opens pull requests (never merged by it), and
+>   an MCP server for AI coding assistants.
+> - **For API providers:** `deprecify agent-check` and migration kits (a prototype).
 >
-> **Planned, not built:** OpenAPI diff, migrations, verification, pull requests,
-> the GitHub Action and agent checks, scheduled in [ROADMAP.md](ROADMAP.md).
-> Diagrams in this README draw built parts with **solid** lines and planned parts
-> with **dashed** lines.
+> **Not done yet:** the first PyPI release and the Marketplace listing; a real run of
+> the AI features against Anthropic's API (tested with recorded runs and a fake model
+> so far); migration pull requests opened on real projects (17 prepared). See
+> [ROADMAP.md](ROADMAP.md).
 
 ### Status at a glance
 
@@ -145,40 +153,38 @@ flowchart LR
     end
 
     REPO --> SCAN --> CLI
-    FEEDS -.-> KB
+    FEEDS --> KB
     SPEC --> DIFF
     SCAN --> MATCH
     KB --> MATCH
     MATCH --> CLI
     MATCH --> UI
     DIFF --> MATCH
-    MATCH --> MIG -.-> VER -.-> PR
+    MATCH --> MIG --> VER --> PR
     MIG --> CLI
-    MATCH -.-> GHA
-    SCAN -.-> MCP
-    DIFF -.-> PROV
+    MATCH --> GHA
+    SCAN --> MCP
+    SPEC --> PROV
 
     classDef built fill:#d1fae5,stroke:#047857,stroke-width:2px,color:#064e3b
-    classDef planned fill:#f3f4f6,stroke:#9ca3af,stroke-width:1px,stroke-dasharray:5 5,color:#374151
-    class REPO,SCAN,CLI,UI,KB,MATCH,SPEC,DIFF,MIG built
-    class FEEDS,VER,PR,GHA,MCP,PROV planned
+    class REPO,SCAN,CLI,UI,KB,MATCH,SPEC,DIFF,MIG,FEEDS,VER,PR,GHA,MCP,PROV built
 ```
 
-**Green is built and tested. Grey dashed is planned.** The scanner is the
+**Every part of this diagram is built and tested.** The scanner is the
 foundation: every later stage consumes its `ScanReport`. The knowledge base is
-curated by hand today, from each provider's own pages; changelog watchers that
-propose updates come later in Phase 2.
+curated by hand from each provider's own pages; a weekly changelog watcher reads 45
+providers' deprecation pages and proposes updates as a pull request for a person to review.
 
 ### The migration lifecycle
 
-Once the pipeline is complete, a breaking change becomes a merged fix in five steps:
+A breaking change becomes a merged fix in five steps:
 
-1. **Detect** the change, from the knowledge base or a spec diff. *(Knowledge base: built.)*
-2. **Locate** every affected call site, endpoint and model ID in your code. *(Built.)*
-3. **Fix** it with a tested recipe, or an opt-in LLM patch using your own key. *(Planned.)*
-4. **Verify** the fix against your tests and a mock of the new API. *(Planned.)*
+1. **Detect** the change, from the knowledge base or a spec diff.
+2. **Locate** every affected call site, endpoint and model ID in your code.
+3. **Fix** it with a tested recipe, or an opt-in LLM patch using your own key.
+4. **Verify** the fix against your tests and a mock of the new API.
 5. **Open a pull request** that a person reviews and merges. Without a verified fix,
-   Deprecify reports the file, line, deadline and source instead. *(Reporting: built.)*
+   Deprecify reports the file, line, deadline and source instead.
 
 ### Design principles
 
@@ -190,14 +196,14 @@ Once the pipeline is complete, a breaking change becomes a merged fix in five st
 | **Verify before suggesting** | No change is presented as a fix unless the repo's tests pass against it. |
 | **A human always merges** | Deprecify opens pull requests. It never pushes to a default branch and never auto-merges. |
 | **Every deprecation cites a source** | Knowledge-base entries require a link to the provider's changelog or notice. |
-| **Your code stays local** | `scan` and `check` make no network calls: the knowledge base ships inside the package. The planned LLM fallback is off by default and uses your own key. |
+| **Your code stays local** | `scan` and `check` make no network calls: the knowledge base ships inside the package. The LLM fallback is off by default and uses your own key. |
 
 ---
 
 ## 🔬 Low-level design (LLD)
 
-This section documents the code that exists today: about 5,600 lines in 96
-Python modules, plus about 2,000 lines of knowledge-base data. Every Python module is at most 100 lines,
+This section documents the code that exists today: about 14,700 lines in 238
+Python modules, plus about 2,300 lines of knowledge-base data. Every Python module is at most 100 lines,
 which a test enforces, so each file does one job.
 
 ### Repo flow
@@ -248,8 +254,8 @@ statements, definitions, calls and references. **Each layer only calls the
 layers below it**, so a file can be read on its own. The only exception is the
 `visit` dispatcher, which finds `_visit_<node type>` handlers by name.
 
-`models.py` holds the shared types on purpose: the CLI, the planned GitHub
-Action and any hosted service all speak `ScanReport`.
+`models.py` holds the shared types on purpose: the CLI, the GitHub Action, the
+dashboard, the MCP server and any future hosted service all speak `ScanReport`.
 
 ### Data model
 
@@ -834,7 +840,7 @@ entry, so `--kit` changes nothing for code that doesn't use your API.
 ```mermaid
 flowchart LR
     subgraph RUN["Runs on your machine: pip install deprecify"]
-        TY["Typer<br/><small>CLI: scan, check, apis</small>"]
+        TY["Typer<br/><small>CLI: scan, check, diff, migrate, ui, ...</small>"]
         AST["Python ast<br/><small>Python code</small>"]
         TS["tree-sitter<br/><small>JavaScript, TypeScript, Java</small>"]
         STD["tomllib, json, xml.etree, configparser<br/><small>16 manifest formats, knowledge base</small>"]
@@ -863,9 +869,9 @@ flowchart LR
 | Layer | Built today | Planned (phase) |
 |---|---|---|
 | Language | Python 3.12+. Scans Python, JavaScript/TypeScript and Java | Kotlin, Go, C# and Ruby (after 31 January) |
-| CLI | [Typer](https://typer.tiangolo.com/): `scan`, `check`, `diff`, `migrate`, `ui`, `apis`, `deprecations`, `mcp`, `assistants` | `agent-check` command (9) |
+| CLI | [Typer](https://typer.tiangolo.com/): `scan`, `check`, `diff`, `migrate`, `ui`, `apis`, `deprecations`, `mcp`, `assistants`, `key`, `agent-check`, `kit` | A first paid `agent-check --agent claude` run (9) |
 | Dashboard | [Starlette](https://www.starlette.io/) and [uvicorn](https://www.uvicorn.org/), in the optional `ui` extra. The page is plain HTML, CSS and JavaScript: no build step, no Node, nothing loaded from the web | The landing page's branding (2); publishing the Docker image to a registry |
-| Knowledge base | TOML read with the standard library's `tomllib`; 151 entries, each with a source and tested examples. A weekly workflow watches 45 providers' deprecation pages and opens a pull request with new dates, model IDs and API paths | Provider-submitted entries (9) |
+| Knowledge base | TOML read with the standard library's `tomllib`; 151 entries, each with a source and tested examples. A weekly workflow watches 45 providers' deprecation pages and opens a pull request with new dates, model IDs and API paths. API providers' migration kits add their own entries (`--kit`) | API versions selected at runtime, such as Stripe's (2) |
 | Code analysis | Standard-library `ast` for Python; [tree-sitter](https://tree-sitter.github.io/) with the JavaScript, TypeScript and Java grammars, across files for JavaScript modules and Java's own factory methods; [LibCST](https://github.com/Instagram/LibCST) for Python rewrites, and edits to tree-sitter's tree for JavaScript, TypeScript and Java, both keeping formatting and comments | More recipes per language |
 | Manifests | `tomllib`, `json`, `configparser`, `xml.etree`, `ast` and a PEP 508 parser: 16 formats across PyPI, npm and Maven/Gradle, including 7 lockfiles | More ecosystems after 31 January |
 | API specs | OpenAPI 3.0 / 3.1 in JSON or YAML ([PyYAML](https://pyyaml.org/), C loader), `$ref` resolution, a client-side diff of operations, parameters, bodies, responses and authentication. Changes are linked to call sites: raw HTTP calls by URL, SDK calls by method name, and request fields written out in the call | External `$ref` files and Swagger 2.0 |
@@ -876,7 +882,7 @@ flowchart LR
 | Quality | [Ruff](https://docs.astral.sh/ruff/) lint + format, [pytest](https://pytest.org/) with coverage on [Codecov](https://codecov.io/gh/Deprecify-Labs/deprecify), [codespell](https://github.com/codespell-project/codespell), [pre-commit](https://pre-commit.com/) hooks (tests on push), [accuracy benchmark](benchmarks/RESULTS.md) on 57 open-source repos | More independent applications in the benchmark (10) |
 | CI | GitHub Actions: every pre-commit hook plus a secret scan of the whole git history, tests on Python 3.12 and 3.14 (the oldest and newest supported), tag-triggered release | Marketplace listing (7) |
 | Security | [gitleaks](https://github.com/gitleaks/gitleaks) on every commit and over the whole history in CI, private vulnerability reporting; a project's tests run in a sandbox, without its secrets files | Signed releases (10) |
-| Docs | Markdown | MkDocs site on deprecify.dev (9) |
+| Docs | Markdown and website | [deprecify.pages.dev](https://deprecify.pages.dev): static React site on Cloudflare Pages; custom domain not configured |
 
 Runtime dependencies: **Typer**, **PyYAML**, **LibCST** and **tree-sitter** with its JavaScript,
 TypeScript and Java grammars. All ship prebuilt wheels, so nothing is compiled
@@ -889,7 +895,7 @@ unless a program sets up tracing; Deprecify doesn't.
 
 ## ⚡ Quick start
 
-Install from GitHub (a PyPI release is planned for Phase 1):
+Install from GitHub (Deprecify isn't on PyPI yet; the first release is pending):
 
 ```bash
 uv tool install git+https://github.com/Deprecify-Labs/deprecify

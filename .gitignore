@@ -211,6 +211,12 @@ tempCodeRunnerFile.py
 # Ruff stuff:
 .ruff_cache/
 
+# Static marketing site
+website/node_modules/
+website/dist/
+website/coverage/
+website/.env*
+
 # PyPI configuration file
 .pypirc
 

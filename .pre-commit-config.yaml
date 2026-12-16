@@ -48,8 +48,8 @@ repos:
     rev: v2.4.3
     hooks:
       - id: codespell
-        # benchmark review sheets quote third-party source code as it was written
-        exclude: ^(uv\.lock|benchmarks/review/.*\.csv)$
+        # Lockfiles contain checksums, not prose; benchmark sheets quote sources verbatim.
+        exclude: ^(uv\.lock|website/package-lock\.json|benchmarks/review/.*\.csv)$
 
   # ── Secrets ──────────────────────────────────────────────────────────────────
   - repo: https://github.com/gitleaks/gitleaks
