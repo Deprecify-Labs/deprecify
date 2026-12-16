@@ -152,8 +152,8 @@ export default function Security() {
             <section id="this-website" className="scroll-mt-24">
               <h2 className="type-h2 text-[var(--text)]">This website</h2>
               <p className="mt-4">
-                <code className="inline-code">deprecify.dev</code> sets no cookies, runs no
-                analytics or trackers, and makes no third-party requests. Its fonts are self-hosted
+                This static site sets no cookies, runs no analytics or trackers, and loads no
+                third-party assets. Its fonts are self-hosted
                 inside the static bundle. The only browser storage used is{' '}
                 <code className="inline-code">localStorage</code> for your theme preference (Light,
                 Dark, or System).

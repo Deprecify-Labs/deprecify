@@ -5,7 +5,6 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { REPO_URL } from '../config';
 import { Logo } from './Logo';
 import { Button } from './Button';
-import { WaitlistButton } from './WaitlistButton';
 
 export interface NavItem {
   label: string;
@@ -134,7 +133,6 @@ export function MobileMenu({ open, onClose, navItems }: MobileMenuProps) {
                 <Github className="h-4 w-4" aria-hidden="true" />
                 Star on GitHub
               </Button>
-              <WaitlistButton variant="secondary" fullWidth />
             </div>
           </motion.div>
         </div>

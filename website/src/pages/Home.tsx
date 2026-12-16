@@ -30,6 +30,7 @@ import { usePageMeta } from '../hooks/usePageMeta';
 import {
   COMPARISON_ROWS,
   GITHUB_ACTION_SNIPPET,
+  HOME_FAQS,
   HERO_TERMINAL_TABS,
   HOW_IT_WORKS_STEPS,
   MEASURED_STATS,
@@ -49,8 +50,9 @@ import { StatCard } from '../components/StatCard';
 import { FeatureCard } from '../components/FeatureCard';
 import { Callout } from '../components/Callout';
 import { ComparisonTable } from '../components/ComparisonTable';
-import { WaitlistButton } from '../components/WaitlistButton';
 import { Reveal } from '../components/Reveal';
+import { DependencyMap } from '../components/DependencyMap';
+import { FAQ } from '../components/FAQ';
 
 function AnimatedStat({ item }: { item: StatStripItem }) {
   const ref = useRef<HTMLDivElement | null>(null);
@@ -118,8 +120,8 @@ const PRIVACY_ICONS = {
 
 export default function Home() {
   usePageMeta(
-    'Deprecify: deprecate your API without breaking your customers',
-    `Open-source developer tool that detects ${STATS.providers} API providers, checks ${STATS.deprecations} sourced deprecations, migrates code with tested recipes, verifies with your tests, and opens a pull request.`,
+    'Deprecify: catch API changes before they break your app',
+    `Open-source developer tool that finds known API changes across ${STATS.providers} providers, maps them to your code, and helps you review supported migrations.`,
   );
 
   const [activeStepIndex, setActiveStepIndex] = useState(0);
@@ -165,14 +167,14 @@ export default function Home() {
               </Badge>
 
               <h1 className="type-h1 text-[var(--text)]">
-                Deprecate your API{' '}
-                <span className="accent-gradient-text">without breaking</span> your customers.
+                Catch API changes{' '}
+                <span className="accent-gradient-text">before they break</span> your app.
               </h1>
 
               <p className="mt-6 max-w-[540px] text-[18px] sm:text-[20px] leading-[1.55] text-[var(--muted)]">
-                Deprecify finds every deprecated API call, retired AI model and outdated SDK in
-                your code, fixes it with tested recipes, checks the fix with your own tests, and
-                opens the pull request. You merge it.
+                Deprecify scans for known API deprecations, retired models and SDK changes. It links
+                findings to their sources, applies a tested recipe when one exists, checks the
+                change with your tests, and can open a pull request for you to review.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -214,6 +216,24 @@ export default function Home() {
               <AnimatedStat key={item.label} item={item} />
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Product workflow illustration */}
+      <section className="section-pad border-b border-[var(--line)] bg-[color-mix(in_srgb,var(--surface)_55%,var(--bg))]">
+        <div className="container-page">
+          <Reveal>
+            <div className="mx-auto max-w-3xl text-center">
+              <Badge tone="accent" className="mb-4">From upstream change to safe review</Badge>
+              <h2 className="type-h2 text-[var(--text)]">Find the impact before it finds production.</h2>
+              <p className="mx-auto mt-4 max-w-2xl text-[16px] leading-[1.65] text-[var(--muted)]">
+                Deprecify connects provider changes to the SDK calls and dependency versions in your repository, then gives your team a migration to inspect.
+              </p>
+            </div>
+          </Reveal>
+          <Reveal delay={0.1} className="mt-10">
+            <DependencyMap />
+          </Reveal>
         </div>
       </section>
 
@@ -603,7 +623,7 @@ export default function Home() {
 
                   {/* Stylised HTML/CSS mock of the local dashboard */}
                   <div
-                    aria-label="Preview of the Deprecify local dashboard"
+                    aria-label="Illustrative preview of the Deprecify local dashboard with example findings"
                     className="mt-5 overflow-hidden rounded-[10px] border border-[var(--line)] bg-[var(--bg)]"
                   >
                     <div className="flex items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--surface-2)] px-4 py-2.5 text-[12px]">
@@ -614,6 +634,9 @@ export default function Home() {
                         <span aria-hidden="true">·</span>
                         <span>Settings</span>
                       </div>
+                      <span className="inline-flex items-center gap-1.5 rounded-md border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--muted)]">
+                        Example data
+                      </span>
                       <span className="inline-flex items-center gap-1.5 rounded-md border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--text)]">
                         <RefreshCw className="h-3 w-3 text-[var(--muted)]" aria-hidden="true" />
                         Rescan
@@ -645,11 +668,11 @@ export default function Home() {
                             aria-hidden="true"
                           />
                           <span className="truncate font-mono text-[var(--text)]">
-                            openai · gpt-4o
+                            openai.ChatCompletion.create
                           </span>
                         </div>
                         <span className="shrink-0 font-mono text-[12px] text-[var(--soon)]">
-                          30 days
+                          Removed in 1.0
                         </span>
                       </div>
 
@@ -773,7 +796,7 @@ export default function Home() {
       {/* 7.10 Private by design */}
       <section className="section-pad border-t border-[var(--line)] bg-[color-mix(in_srgb,var(--surface)_45%,var(--bg))]">
         <div className="container-page">
-          <SectionHeading title="Your code stays on your machine." />
+          <SectionHeading title="Local by default. AI only when you choose." />
 
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {PRIVATE_BY_DESIGN_ITEMS.map((item, idx) => {
@@ -812,6 +835,23 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Product FAQ */}
+      <section className="section-pad border-t border-[var(--line)] bg-[color-mix(in_srgb,var(--surface)_45%,var(--bg))]">
+        <div className="container-page">
+          <div className="mx-auto max-w-3xl">
+            <Reveal>
+              <div className="mb-8 text-center">
+                <Badge tone="neutral" className="mb-4">Questions, answered</Badge>
+                <h2 className="type-h2 text-[var(--text)]">Before you run your first scan.</h2>
+              </div>
+            </Reveal>
+            <Reveal delay={0.06}>
+              <FAQ items={[...HOME_FAQS]} />
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
       {/* 7.12 Final CTA band */}
       <section className="section-pad border-t border-[var(--line)]">
         <div className="container-page">
@@ -819,13 +859,15 @@ export default function Home() {
             <div className="gradient-border-card relative overflow-hidden px-6 py-12 text-center sm:px-12 sm:py-16">
               <div className="cta-glow pointer-events-none absolute inset-0" aria-hidden="true" />
               <div className="relative z-10 mx-auto max-w-xl">
-                <h2 className="type-h2 text-[var(--text)]">Hosted plans are on the way.</h2>
+                <h2 className="type-h2 text-[var(--text)]">Make the next API change a routine update.</h2>
                 <p className="mt-4 text-[17px] leading-[1.6] text-[var(--muted)]">
-                  A hosted version with a GitHub App, organisation-wide views and automatic pull
-                  requests is coming. The open-source tool stays free.
+                  Start with a local scan. See the evidence, review the suggested migration, and choose what to merge.
                 </p>
                 <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                  <WaitlistButton variant="primary" label="Join the waitlist" />
+                  <Button to="/docs#install" variant="primary">
+                    Install from source
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Button>
                   <Button href={REPO_URL} variant="secondary">
                     <Github className="h-4 w-4" aria-hidden="true" />
                     Star on GitHub

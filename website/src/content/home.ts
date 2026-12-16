@@ -9,22 +9,16 @@ export interface TerminalTabItem {
 export const CHECK_TERMINAL_LINES: string[] = [
   '$ deprecify check ./my-app',
   'Checked 1 file (1 Python) in ./my-app',
-  `against ${STATS.deprecations} deprecations, as of 15 Dec 2026.`,
+  `against ${STATS.deprecations} sourced deprecations.`,
   '',
   'OVERDUE (1)',
   '  ✖ Module-level API classes such as openai.ChatCompletion',
   '    were removed in openai 1.0',
-  '    openai · removed 6 Nov 2023 (1135 days ago)',
+  '    openai · removed in 1.0',
   '    Your version: openai 0.28.1 (requirements.txt): works with',
   '    the version you pin, and breaks when you upgrade to 1.0.0',
   '    Replace with: client = OpenAI(); client.chat.completions.create(...)',
   '      app.py:7  openai.ChatCompletion.create',
-  '',
-  'WITHIN 30 DAYS (1)',
-  '  ▲ GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini shut down',
-  '    openai · shutdown 14 Jan 2027 (in 30 days)',
-  '    Replace with: gpt-6-luna.',
-  '      app.py:7  gpt-4o',
 ];
 
 export const MIGRATE_TERMINAL_LINES: string[] = [
@@ -38,9 +32,9 @@ export const MIGRATE_TERMINAL_LINES: string[] = [
   '+client = openai.OpenAI(api_key=openai.api_key or os.environ.get(...))',
   '',
   ' def summarise(text):',
-  '-    reply = openai.ChatCompletion.create(model="gpt-4o", ...)',
+  '-    reply = openai.ChatCompletion.create(model=model, ...)',
   '-    return reply["choices"][0]["message"]["content"]',
-  '+    reply = client.chat.completions.create(model="gpt-4o", ...)',
+  '+    reply = client.chat.completions.create(model=model, ...)',
   '+    return reply.choices[0].message.content',
   '',
   '--- a/requirements.txt',
@@ -310,3 +304,30 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
     highlighted: true,
   },
 ];
+
+export const HOME_FAQS = [
+  {
+    question: 'What does Deprecify do?',
+    answer:
+      'It scans Python, JavaScript/TypeScript and Java projects for known API and SDK changes, maps findings to your code, and can apply supported migrations for you to review.',
+  },
+  {
+    question: 'Does my source code leave my machine?',
+    answer:
+      'The open-source scan and check run locally. Optional AI fixes use your own provider key; the CLI shows the change for review. See the security page for the exact data flow.',
+    linkText: 'Read the security details',
+    linkTo: '/security',
+  },
+  {
+    question: 'Will it automatically change or merge my code?',
+    answer:
+      'No. Migrations are reviewable, and the GitHub Action can open a pull request. Deprecify never merges a pull request for you.',
+  },
+  {
+    question: 'Is Deprecify available today?',
+    answer:
+      'The open-source CLI is available from the repository. The package is not yet published on PyPI; use the documented source install for now.',
+    linkText: 'See installation instructions',
+    linkTo: '/docs#install',
+  },
+] as const;

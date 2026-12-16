@@ -1,6 +1,5 @@
-export const SITE_URL = "https://deprecify.dev";
+export const SITE_URL = "https://deprecify.pages.dev";
 export const REPO_URL = "https://github.com/Deprecify-Labs/deprecify";
-export const WAITLIST_URL = ""; // set to the waitlist form (Tally / Google Form) when it exists
 export const INSTALL_COMMAND = 'uv tool install "git+https://github.com/Deprecify-Labs/deprecify"';
 // after the PyPI release this becomes: "pipx install deprecify"
 export const ISSUES_URL = `${REPO_URL}/issues/new`;

@@ -1,4 +1,3 @@
-import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import { ISSUES_URL } from '../config';
 import { usePageMeta } from '../hooks/usePageMeta';
@@ -15,7 +14,6 @@ import { StepCard } from '../components/StepCard';
 import { Terminal } from '../components/Terminal';
 import { CodeBlock } from '../components/CodeBlock';
 import { Callout } from '../components/Callout';
-import { WaitlistButton } from '../components/WaitlistButton';
 import { SectionHeading } from '../components/SectionHeading';
 import { Reveal } from '../components/Reveal';
 
@@ -148,29 +146,18 @@ export default function Providers() {
             </Callout>
           </Reveal>
 
-          {/* 5. Mini hosted plan card for providers */}
+          {/* 5. Invite feedback from API providers */}
           <Reveal delay={0.08}>
             <div className="surface-card flex flex-col items-start justify-between gap-6 p-6 sm:p-8 md:flex-row md:items-center">
               <div>
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <h2 className="type-h3 text-[var(--text)]">Business and API providers</h2>
-                  <Badge tone="neutral">Coming soon</Badge>
+                  <h2 className="type-h3 text-[var(--text)]">Help shape the provider workflow</h2>
                 </div>
-                <p className="mt-2 text-[16px] text-[var(--muted)]">
-                  From about $1,000 / month. Coming soon.
+                <p className="mt-2 max-w-2xl text-[15px] leading-[1.6] text-[var(--muted)]">
+                  Hosted services are still being explored. If you maintain an API and have a deprecation or migration in progress, share the use case with us.
                 </p>
-                <div className="mt-3">
-                  <Link
-                    to="/pricing"
-                    className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--accent)] hover:underline underline-offset-4"
-                  >
-                    See all plans
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </div>
               </div>
-
-              <WaitlistButton variant="primary" label="Join the waitlist" />
+              <Button href={ISSUES_URL} variant="primary" className="shrink-0">Share a use case <ArrowRight className="h-4 w-4" aria-hidden="true" /></Button>
             </div>
           </Reveal>
         </div>

@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import type { FaqItem } from '../content/pricing';
 
 interface FAQProps {
-  items: FaqItem[];
+  items: readonly FaqItem[];
 }
 
 export function FAQ({ items }: FAQProps) {
@@ -60,12 +60,23 @@ export function FAQ({ items }: FAQProps) {
                     <p>{item.answer}</p>
                     {item.linkTo && item.linkText && (
                       <p className="mt-2.5">
-                        <Link
-                          to={item.linkTo}
-                          className="font-medium text-[var(--accent)] hover:underline underline-offset-4"
-                        >
-                          {item.linkText} →
-                        </Link>
+                        {item.linkTo.startsWith('https://') ? (
+                          <a
+                            href={item.linkTo}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-medium text-[var(--accent)] hover:underline underline-offset-4"
+                          >
+                            {item.linkText} →
+                          </a>
+                        ) : (
+                          <Link
+                            to={item.linkTo}
+                            className="font-medium text-[var(--accent)] hover:underline underline-offset-4"
+                          >
+                            {item.linkText} →
+                          </Link>
+                        )}
                       </p>
                     )}
                   </div>

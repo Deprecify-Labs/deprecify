@@ -1,50 +1,9 @@
 export const SELF_HOSTED_BULLETS = [
-  'Every command: scan, check, diff, migrate, verify',
-  'The GitHub Action and the MCP server',
-  'Runs on your machine or CI; code never leaves it',
-  'AI fixes with your own key (optional)',
+  'Scan, check, diff, migrate and verify locally',
+  'Use the GitHub Action and MCP server',
+  'Keep source code in your repository during scan and check',
+  'Opt-in AI fixes use your own provider key',
 ] as const;
-
-export interface HostedPlan {
-  name: string;
-  price: string;
-  audience: string;
-  features: string[];
-  accentBorder?: boolean;
-}
-
-export const HOSTED_PLANS: HostedPlan[] = [
-  {
-    name: 'Free',
-    price: '$0',
-    audience: 'For individuals',
-    features: ['Hosted scan and check for public repositories', 'No AI fixes'],
-  },
-  {
-    name: 'Team',
-    price: 'About $25 / developer / month or about $10 / repo / month',
-    audience: 'For startup teams',
-    features: [
-      'Private repositories through a GitHub App',
-      'AI fixes up to a monthly limit',
-      'Automatic pull requests',
-      'Slack alerts',
-    ],
-    accentBorder: true,
-  },
-  {
-    name: 'Business and API providers',
-    price: 'From about $1,000 / month',
-    audience: 'For larger companies and API companies',
-    features: [
-      'Every repository in the organisation',
-      'Single sign-on',
-      'Customer migration campaigns',
-      'Agent checks',
-      'Support',
-    ],
-  },
-];
 
 export interface FaqItem {
   question: string;
@@ -55,33 +14,27 @@ export interface FaqItem {
 
 export const PRICING_FAQ: FaqItem[] = [
   {
-    question: 'Will the open-source tool stay free?',
+    question: 'Does Deprecify cost anything today?',
     answer:
-      'Yes. Apache 2.0, and everything in it today stays in it. Hosted plans add hosting, organisation views and automation.',
+      'The CLI is free to use under the Apache 2.0 license. Optional AI fixes use your own provider key, so any model charges are billed by that provider.',
   },
   {
-    question: 'Does my code leave my machine?',
+    question: 'Are hosted plans available?',
     answer:
-      'Not with the open-source tool. With hosted plans, through a GitHub App on repositories you choose, cloned temporarily and deleted after each job.',
+      'No. Hosted plans are being explored, but there is no hosted product, price or launch date to sign up for yet.',
   },
   {
-    question: 'Do I need an AI key?',
+    question: 'Will the open-source code stay available?',
     answer:
-      'No. Scan, check, recipes and verification work without one. AI fixes are optional and use your own Anthropic key.',
+      'The repository is licensed under Apache 2.0. You can read the license and source code on GitHub.',
+    linkText: 'View the repository',
+    linkTo: 'https://github.com/Deprecify-Labs/deprecify',
   },
   {
-    question: 'Which languages are supported?',
-    answer: 'Python, JavaScript/TypeScript and Java.',
-  },
-  {
-    question: 'I run an API. How can this help my customers migrate?',
+    question: 'How can I suggest a provider or share feedback?',
     answer:
-      'Agent checks test whether AI coding agents can integrate your API from your docs, and migration kits let customers run fixes and open verified pull requests.',
-    linkText: 'Read more on For API providers',
-    linkTo: '/providers',
-  },
-  {
-    question: 'When do hosted plans launch?',
-    answer: "When there's demand. Join the waitlist to hear first.",
+      'Open an issue on GitHub with the provider, SDK version and migration problem you are trying to solve.',
+    linkText: 'Open an issue',
+    linkTo: 'https://github.com/Deprecify-Labs/deprecify/issues/new',
   },
 ];

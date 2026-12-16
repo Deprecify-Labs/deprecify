@@ -12,7 +12,6 @@ import {
 } from '../config';
 import { Logo } from './Logo';
 import { CopyCommand } from './CopyCommand';
-import { WaitlistButton } from './WaitlistButton';
 
 function FooterExternalLink({ href, children }: { href: string; children: string }) {
   return (
@@ -39,7 +38,7 @@ export function Footer() {
               <Logo />
             </Link>
             <p className="mt-3 max-w-xs text-[14px] leading-relaxed text-[var(--muted)]">
-              Deprecate your API without breaking your customers.
+              Catch API changes before they break your app.
             </p>
             <p className="mt-2 text-[14px] text-[var(--muted)]">
               Free and open source, Apache 2.0.
@@ -123,15 +122,13 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Column 5: Hosted plans */}
+          {/* Column 5: Feedback */}
           <div>
-            <h2 className="text-[14px] font-semibold text-[var(--text)]">Hosted plans</h2>
-            <div className="mt-4">
-              <WaitlistButton variant="secondary" size="sm" />
-              <p className="mt-3 text-[13px] leading-relaxed text-[var(--muted)]">
-                Coming soon. The open-source tool stays free.
-              </p>
-            </div>
+            <h2 className="text-[14px] font-semibold text-[var(--text)]">Feedback</h2>
+            <ul className="mt-4 space-y-2.5">
+              <li><FooterExternalLink href={ISSUES_URL}>Share a use case</FooterExternalLink></li>
+              <li><FooterExternalLink href={ROADMAP_URL}>See what is planned</FooterExternalLink></li>
+            </ul>
           </div>
         </div>
 
