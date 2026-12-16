@@ -6,41 +6,52 @@ export interface TerminalTabItem {
   lines: string[];
 }
 
+// Real output of the deprecify CLI, captured on 16 December 2026 from a two-file sample app
+// (app.py calling openai.ChatCompletion, requirements.txt pinning openai==0.28.1). Only the
+// temporary folder's path is shortened to ./my-app. Recapture when the output changes.
 export const CHECK_TERMINAL_LINES: string[] = [
-  '$ deprecify check ./my-app',
-  'Checked 1 file (1 Python) in ./my-app',
-  `against ${STATS.deprecations} sourced deprecations.`,
-  '',
-  'OVERDUE (1)',
-  '  ✖ Module-level API classes such as openai.ChatCompletion',
-  '    were removed in openai 1.0',
-  '    openai · removed in 1.0',
-  '    Your version: openai 0.28.1 (requirements.txt): works with',
-  '    the version you pin, and breaks when you upgrade to 1.0.0',
-  '    Replace with: client = OpenAI(); client.chat.completions.create(...)',
-  '      app.py:7  openai.ChatCompletion.create',
+  "$ deprecify check ./my-app",
+  "Checked 1 file (1 Python) in ./my-app",
+  "against 151 deprecations, as of 16 Dec 2026.",
+  "",
+  "OVERDUE (1)",
+  "  ✖ Module-level API classes such as openai.ChatCompletion were removed in openai 1.0",
+  "    openai · removed 6 Nov 2023 (1136 days ago)",
+  "    Your version: openai 0.28.1 (requirements.txt): works with the version you pin, and breaks when you upgrade to 1.0.0 or later",
+  "    Replace with: Create a client and call its resources: client = OpenAI(); client.chat.completions.create(...).",
+  "    Source: https://github.com/openai/openai-python/discussions/742",
+  "      app.py:7  openai.ChatCompletion.create",
+  "",
+  "1 deprecation affects this code: 1 overdue.",
 ];
 
 export const MIGRATE_TERMINAL_LINES: string[] = [
-  '$ deprecify migrate ./my-app',
-  '--- a/app.py',
-  '+++ b/app.py',
-  '+import os',
-  ' import openai',
-  '',
-  ' openai.api_key = "set-from-env"',
-  '+client = openai.OpenAI(api_key=openai.api_key or os.environ.get(...))',
-  '',
-  ' def summarise(text):',
-  '-    reply = openai.ChatCompletion.create(model=model, ...)',
-  '-    return reply["choices"][0]["message"]["content"]',
-  '+    reply = client.chat.completions.create(model=model, ...)',
-  '+    return reply.choices[0].message.content',
-  '',
-  '--- a/requirements.txt',
-  '+++ b/requirements.txt',
-  '-openai==0.28.1',
-  '+openai>=1,<2.34',
+  "$ deprecify migrate ./my-app",
+  "Migrating ./my-app with model-ids, openai-python-v1, openai-node-v4, langchain-classic, pinecone-v3-client, slack-files-upload-v2, huggingface-repo-settings, aws-java-sdk-s3-v2",
+  "",
+  "--- a/app.py",
+  "+++ b/app.py",
+  "@@ -1,8 +1,10 @@",
+  "+import os",
+  " import openai",
+  " ",
+  " openai.api_key = \"set-from-env\"",
+  "+client = openai.OpenAI(api_key=openai.api_key or os.environ.get(\"OPENAI_API_KEY\", \"\"))",
+  " ",
+  " ",
+  " def summarise(text, model):",
+  "-    reply = openai.ChatCompletion.create(model=model, messages=[{\"role\": \"user\", \"content\": text}])",
+  "-    return reply[\"choices\"][0][\"message\"][\"content\"]",
+  "+    reply = client.chat.completions.create(model=model, messages=[{\"role\": \"user\", \"content\": text}])",
+  "+    return reply.choices[0].message.content",
+  "",
+  "--- a/requirements.txt",
+  "+++ b/requirements.txt",
+  "@@ -1 +1 @@",
+  "-openai==0.28.1",
+  "+openai>=1,<2.34",
+  "",
+  "2 files would change. Run again with --apply to write them.",
 ];
 
 export const VERIFY_TERMINAL_LINES: string[] = [
@@ -237,7 +248,7 @@ export const MEASURED_STATS = [
   {
     value: '37 of 37 tests',
     description:
-      'A real project moved from openai 0.x to 1.x with no hand edits. Its tests passed before and after.',
+      'scrapeghost moved from openai 0.x to 1.x with no hand edits: all 37 of its offline tests passed before and after (its live API tests are left out). Reproduce with benchmarks/migrate_real.py.',
   },
   {
     value: `${STATS.tests} tests`,

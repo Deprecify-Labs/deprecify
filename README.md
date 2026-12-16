@@ -16,9 +16,9 @@ It is *"which lines of **my** code will break, when, and what's the tested fix?"
 
 [![CI](https://img.shields.io/github/actions/workflow/status/Deprecify-Labs/deprecify/ci.yml?branch=main&label=CI&logo=githubactions&style=flat-square)](https://github.com/Deprecify-Labs/deprecify/actions/workflows/ci.yml)
 [![Coverage](https://codecov.io/gh/Deprecify-Labs/deprecify/graph/badge.svg)](https://codecov.io/gh/Deprecify-Labs/deprecify)
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue?style=flat-square)](LICENSE)
-[![Python](https://img.shields.io/badge/python-3.12%20%7C%203.13%20%7C%203.14-3776AB?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
-[![Status](https://img.shields.io/badge/status-pre--alpha-orange?style=flat-square)](ROADMAP.md)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue?style=flat-square)](https://github.com/Deprecify-Labs/deprecify/blob/main/LICENSE)
+[![Python](https://img.shields.io/badge/python-3.12%20%7C%203.13%20%7C%203.14-3776AB?style=flat-square&logo=python&logoColor=white)](https://github.com/Deprecify-Labs/deprecify/blob/main/pyproject.toml)
+[![Status](https://img.shields.io/badge/status-beta-yellow?style=flat-square)](https://github.com/Deprecify-Labs/deprecify/blob/main/ROADMAP.md)
 [![GitHub stars](https://img.shields.io/github/stars/Deprecify-Labs/deprecify?style=flat-square)](https://github.com/Deprecify-Labs/deprecify/stargazers)
 [![GitHub issues](https://img.shields.io/github/issues/Deprecify-Labs/deprecify?style=flat-square)](https://github.com/Deprecify-Labs/deprecify/issues)
 [![Last commit](https://img.shields.io/github/last-commit/Deprecify-Labs/deprecify?style=flat-square)](https://github.com/Deprecify-Labs/deprecify/commits/main)
@@ -35,7 +35,7 @@ It is *"which lines of **my** code will break, when, and what's the tested fix?"
 
 <br />
 
-**v0.2 in development** · Python, JavaScript/TypeScript and Java · 108 API providers · 151 tracked deprecations, every one sourced · 16 manifest and lockfile formats · raw HTTP detection · OpenAPI diff linked to your code · tested migration recipes, verified by your own tests · local dashboard · GitHub Action · MCP server for AI assistants · agent checks and migration kits for API providers · 99% precision on 57 open-source repos · 510 tests · Python 3.12+
+**v0.9.0 beta** · Python, JavaScript/TypeScript and Java · 108 API providers · 151 tracked deprecations, every one sourced · 16 manifest and lockfile formats · raw HTTP detection · OpenAPI diff linked to your code · tested migration recipes, verified by your own tests · local dashboard · GitHub Action · MCP server for AI assistants · agent checks and migration kits for API providers · 99% precision on 57 open-source repos · 511 tests · Python 3.12+
 
 </div>
 
@@ -65,7 +65,7 @@ anyone sees it.
 >   JavaScript/TypeScript or Java** repository uses: every SDK call, every raw HTTP
 >   call to a known API, the version declared in your manifests and the version
 >   pinned in your lockfile. It is [benchmarked on 57 open-source
->   repositories](benchmarks/RESULTS.md): 99.1% precision (337 of 340 sampled uses), and
+>   repositories](https://github.com/Deprecify-Labs/deprecify/blob/main/benchmarks/RESULTS.md): 99.1% precision (337 of 340 sampled uses), and
 >   an estimated 93–99% recall depending on the language.
 > - **Check:** `deprecify check` matches that against a knowledge base of **151
 >   deprecations from 19 providers**: removed SDK APIs, shut-down endpoints, 328
@@ -84,7 +84,7 @@ anyone sees it.
 > **Not done yet:** the first PyPI release and the Marketplace listing; a real run of
 > the AI features against Anthropic's API (tested with recorded runs and a fake model
 > so far); migration pull requests opened on real projects (17 prepared). See
-> [ROADMAP.md](ROADMAP.md).
+> [ROADMAP.md](https://github.com/Deprecify-Labs/deprecify/blob/main/ROADMAP.md).
 
 ### Status at a glance
 
@@ -442,7 +442,7 @@ Deadlines are judged on `--as-of` (default: today) and grouped as **overdue**,
 ### Knowledge-base entry format
 
 One TOML file per provider in
-[`src/deprecify/deprecations/data/`](src/deprecify/deprecations/data). TOML needs
+[`src/deprecify/deprecations/data/`](https://github.com/Deprecify-Labs/deprecify/tree/main/src/deprecify/deprecations/data). TOML needs
 no extra dependency, and its dates are real dates.
 
 ```toml
@@ -492,7 +492,7 @@ YAML files, or https URLs) operation by operation, from a client's side:
 - **Safe** changes are additions and relaxations. Renaming a path parameter or
   spelling `enum: [x]` as `const: x` isn't a change.
 
-Checked against real history ([`benchmarks/openapi_history.py`](benchmarks/openapi_history.py)):
+Checked against real history ([`benchmarks/openapi_history.py`](https://github.com/Deprecify-Labs/deprecify/blob/main/benchmarks/openapi_history.py)):
 diffing commits of OpenAI's published spec reports the Evals API deprecation as 12
 deprecated operations dated 30 November 2026 (the date on OpenAI's deprecations
 page), the Local Shell removal as 33 requests that no longer accept it, a rewrite of
@@ -549,7 +549,7 @@ YOUR CODE: 3 changes reach 3 places in your code
   that send it; a newly required one at those that don't. When part of a request is
   built elsewhere, the place is reported as "may send it" rather than skipped.
 
-Checked on real code ([`benchmarks/spec_links.py`](benchmarks/spec_links.py)): four
+Checked on real code ([`benchmarks/spec_links.py`](https://github.com/Deprecify-Labs/deprecify/blob/main/benchmarks/spec_links.py)): four
 pinned repositories, in Python, JavaScript and Java, against pinned versions of
 OpenAI's and Stripe's published specs. Each SDK method linked goes to the right
 operation; webhook helpers and endpoints Stripe has since removed stay unlinked.
@@ -582,7 +582,7 @@ It is built to be safe to leave running:
   the web.
 
 To share it with your team, run it with `--host 0.0.0.0` and a password of 12
-characters or more, behind HTTPS. The [`Dockerfile`](Dockerfile) does this for a
+characters or more, behind HTTPS. The [`Dockerfile`](https://github.com/Deprecify-Labs/deprecify/blob/main/Dockerfile) does this for a
 mounted repository, as a non-root user with the locked dependencies:
 
 ```bash
@@ -611,13 +611,13 @@ something in it has no rewrite, it stays as it was, and the notes say what.
 | `huggingface-repo-settings` | `update_repo_visibility` becomes `update_repo_settings` |
 
 Each recipe names the knowledge-base entries it fixes and ships with fixtures in
-[`tests/recipes/`](tests/recipes): a small repository before and after, and the notes
+[`tests/recipes/`](https://github.com/Deprecify-Labs/deprecify/tree/main/tests/recipes): a small repository before and after, and the notes
 it should leave. The OpenAI fixture's own tests are then run against the real openai
 1.x SDK, with no API key. The Node fixture runs on openai 6 and 7 against a mock of
 OpenAI's published API and type-checks with `tsc --strict`, and the AWS fixtures compile
 against SDK 2.x and run against an S3 mock (opt-in tests).
 
-Checked on a real project ([`benchmarks/migrate_real.py`](benchmarks/migrate_real.py)):
+Checked on a real project ([`benchmarks/migrate_real.py`](https://github.com/Deprecify-Labs/deprecify/blob/main/benchmarks/migrate_real.py)):
 scrapeghost, an open-source scraper whose maintainer moved it to openai 1.x by hand in
 November 2023 and then needed six commits of fixes. At its last commit on 0.x, all 37 of
 its own tests pass on openai 0.27.10; after `deprecify migrate`, with no edits by hand, all
@@ -701,7 +701,7 @@ and retired model IDs. `deprecify mcp` is an MCP server they can ask before they
 It runs on your machine over stdio: no account, no key, nothing sent anywhere. Set it up:
 
 ```bash
-pip install "deprecify[mcp]"
+uv tool install "deprecify[mcp] @ git+https://github.com/Deprecify-Labs/deprecify"
 deprecify assistants                    # prints the setup for Claude Code, Codex, Cursor and Antigravity
 deprecify assistants cursor --write     # or add it to this project: .cursor/mcp.json and a rule
 ```
@@ -713,7 +713,7 @@ ask `is_retired` before adding or changing a model ID or SDK call. Running it tw
 For Claude Code alone:
 
 ```bash
-claude mcp add --scope project deprecify -- uvx --from "deprecify[mcp]" deprecify mcp
+claude mcp add --scope project deprecify -- uvx --from "deprecify[mcp] @ git+https://github.com/Deprecify-Labs/deprecify" deprecify mcp
 ```
 
 Tested with the MCP SDK's own client in the test suite, and in Claude Code (`claude mcp list`:
@@ -839,7 +839,7 @@ entry, so `--kit` changes nothing for code that doesn't use your API.
 
 ```mermaid
 flowchart LR
-    subgraph RUN["Runs on your machine: pip install deprecify"]
+    subgraph RUN["Runs on your machine: uv tool install deprecify"]
         TY["Typer<br/><small>CLI: scan, check, diff, migrate, ui, ...</small>"]
         AST["Python ast<br/><small>Python code</small>"]
         TS["tree-sitter<br/><small>JavaScript, TypeScript, Java</small>"]
@@ -879,7 +879,7 @@ flowchart LR
 | LLM fallback | Claude (`claude-opus-5-5`) through the [Anthropic SDK](https://github.com/anthropics/anthropic-sdk-python), in the optional `ai` extra; your own key or `ant auth login`; [keyring](https://github.com/jaraco/keyring) for a saved key | Fixes for JavaScript/TypeScript and Java code (8) |
 | Integrations | SARIF 2.1.0 for GitHub code scanning, Markdown for PR comments and descriptions, `--fail-on` exit codes. A composite GitHub Action (`action.yml`). An MCP server on the official [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk), in the optional `mcp` extra | GitHub Marketplace and MCP directory listings (7) |
 | Packaging | [hatchling](https://hatch.pypa.io/), [uv](https://docs.astral.sh/uv/), release workflow with PyPI trusted publishing | First PyPI release (1) |
-| Quality | [Ruff](https://docs.astral.sh/ruff/) lint + format, [pytest](https://pytest.org/) with coverage on [Codecov](https://codecov.io/gh/Deprecify-Labs/deprecify), [codespell](https://github.com/codespell-project/codespell), [pre-commit](https://pre-commit.com/) hooks (tests on push), [accuracy benchmark](benchmarks/RESULTS.md) on 57 open-source repos | More independent applications in the benchmark (10) |
+| Quality | [Ruff](https://docs.astral.sh/ruff/) lint + format, [pytest](https://pytest.org/) with coverage on [Codecov](https://codecov.io/gh/Deprecify-Labs/deprecify), [codespell](https://github.com/codespell-project/codespell), [pre-commit](https://pre-commit.com/) hooks (tests on push), [accuracy benchmark](https://github.com/Deprecify-Labs/deprecify/blob/main/benchmarks/RESULTS.md) on 57 open-source repos | More independent applications in the benchmark (10) |
 | CI | GitHub Actions: every pre-commit hook plus a secret scan of the whole git history, tests on Python 3.12 and 3.14 (the oldest and newest supported), tag-triggered release | Marketplace listing (7) |
 | Security | [gitleaks](https://github.com/gitleaks/gitleaks) on every commit and over the whole history in CI, private vulnerability reporting; a project's tests run in a sandbox, without its secrets files | Signed releases (10) |
 | Docs | Markdown and website | [deprecify.pages.dev](https://deprecify.pages.dev): static React site on Cloudflare Pages; custom domain not configured |
@@ -1107,8 +1107,8 @@ Apache `HttpGet`/`HttpPost` in Java.
 `deprecify apis` lists each provider's packages, API hosts and the page where it
 announces deprecations (45 providers have one recorded); `--format json` gives
 all of it. Adding an API is a two-line change in its category file in
-[`src/deprecify/known_apis/`](src/deprecify/known_apis). See
-[CONTRIBUTING.md](CONTRIBUTING.md), or
+[`src/deprecify/known_apis/`](https://github.com/Deprecify-Labs/deprecify/tree/main/src/deprecify/known_apis). See
+[CONTRIBUTING.md](https://github.com/Deprecify-Labs/deprecify/blob/main/CONTRIBUTING.md), or
 [request one](https://github.com/Deprecify-Labs/deprecify/issues/new?template=api_request.yml).
 
 ---
@@ -1151,7 +1151,7 @@ Home Assistant, and the official AWS, Google Cloud, Azure, Stripe, Twilio, OpenA
 Anthropic and LangChain4j samples. On 15 December, 19 more were added, so 25 are mainly
 TypeScript or JavaScript and 15 mainly Java (57 in all, 23,800 files): precision on them
 was 40 of 40 for Java and, after a fix the sample led to, 39 of 40 for JavaScript and
-TypeScript ([details](benchmarks/RESULTS.md#typescript-and-java-at-scale-15-december-2026)).
+TypeScript ([details](https://github.com/Deprecify-Labs/deprecify/blob/main/benchmarks/RESULTS.md#typescript-and-java-at-scale-15-december-2026)).
 
 | | Python | JavaScript / TypeScript | Java |
 |---|---|---|---|
@@ -1162,7 +1162,7 @@ TypeScript ([details](benchmarks/RESULTS.md#typescript-and-java-at-scale-15-dece
 The benchmark found 13 problems, now fixed and covered by tests, and led to Java lambda
 parameters being followed. Method, confidence
 intervals, every reviewed row and the per-repository results:
-**[benchmarks/RESULTS.md](benchmarks/RESULTS.md)**. To rerun it:
+**[benchmarks/RESULTS.md](https://github.com/Deprecify-Labs/deprecify/blob/main/benchmarks/RESULTS.md)**. To rerun it:
 `uv run python benchmarks/run.py --workdir ~/deprecify-bench`.
 
 `deprecify check` on the same 38 repositories (as of 13 December 2026) found
@@ -1172,7 +1172,7 @@ deprecated API. The other was a model name inside a Python docstring. Three of t
 Azure OpenAI configuration, where Azure's own retirement dates apply rather than
 OpenAI's. In configuration files it found 17 places, all real settings, such as
 `langchain4j.open-ai.chat-model.model-name=gpt-4o-mini` and `MEM0_DEFAULT_LLM_MODEL=gpt-5-mini`.
-Details are in [benchmarks/RESULTS.md](benchmarks/RESULTS.md#deprecify-check-on-the-corpus).
+Details are in [benchmarks/RESULTS.md](https://github.com/Deprecify-Labs/deprecify/blob/main/benchmarks/RESULTS.md#deprecify-check-on-the-corpus).
 
 ---
 
@@ -1211,7 +1211,7 @@ and added JavaScript/TypeScript and Java. What's left:
 ## 🗺️ Roadmap
 
 Ten phases from 13 December 2026 to 31 January 2027. Full deliverables, exit
-criteria and targets are in **[ROADMAP.md](ROADMAP.md)**.
+criteria and targets are in **[ROADMAP.md](https://github.com/Deprecify-Labs/deprecify/blob/main/ROADMAP.md)**.
 
 ```mermaid
 gantt
@@ -1379,13 +1379,13 @@ git checkout -b feature/my-change
 uv run ruff check . && uv run ruff format . && uv run pytest
 ```
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`SECURITY.md`](SECURITY.md)
+See [`CONTRIBUTING.md`](https://github.com/Deprecify-Labs/deprecify/blob/main/CONTRIBUTING.md) · [`SECURITY.md`](https://github.com/Deprecify-Labs/deprecify/blob/main/SECURITY.md)
 
 ---
 
 ## 📄 License
 
-Apache 2.0. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+Apache 2.0. See [`LICENSE`](https://github.com/Deprecify-Labs/deprecify/blob/main/LICENSE) and [`NOTICE`](https://github.com/Deprecify-Labs/deprecify/blob/main/NOTICE).
 Copyright 2026 Deprecify Labs.
 
 ## 👤 Maintainer

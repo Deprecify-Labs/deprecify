@@ -146,9 +146,9 @@ export const DOCS_GROUPS: DocsGroup[] = [
 ];
 
 export const OPTIONAL_EXTRAS = [
-  { extra: 'deprecify[ui]', purpose: 'Local web dashboard on 127.0.0.1' },
-  { extra: 'deprecify[ai]', purpose: 'Optional AI fixes with your own Anthropic key' },
-  { extra: 'deprecify[mcp]', purpose: 'MCP server for AI coding assistants' },
+  { extra: 'ui', purpose: 'Local web dashboard on 127.0.0.1 (deprecify ui)' },
+  { extra: 'ai', purpose: 'Optional AI fixes with your own Anthropic key (--allow-llm)' },
+  { extra: 'mcp', purpose: 'MCP server for AI coding assistants (deprecify mcp)' },
 ] as const;
 
 export const FULL_GITHUB_ACTION_YAML = `# .github/workflows/deprecify.yml

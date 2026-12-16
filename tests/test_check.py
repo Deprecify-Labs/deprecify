@@ -232,3 +232,13 @@ def test_apis_and_deprecations_commands():
     assert {p["ecosystem"] for p in data[0]["packages"]} == {"pypi", "npm", "maven"}
     listing = runner.invoke(app, ["deprecations", "--provider", "slack"])
     assert listing.exit_code == 0 and "slack-files-upload" in listing.output
+
+
+def test_the_summary_agrees_with_its_count(tmp_path: Path):
+    from deprecify.output.check_text import summary
+
+    one = _repo(tmp_path / "one", {"app.py": "import openai\nopenai.ChatCompletion.create()\n"})
+    report = check(one, as_of=date(2026, 12, 16))
+    assert summary(report) == "1 deprecation affects this code: 1 overdue."
+    report.findings *= 2
+    assert summary(report).startswith("2 deprecations affect this code")

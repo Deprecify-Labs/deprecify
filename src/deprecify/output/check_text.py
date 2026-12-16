@@ -13,7 +13,8 @@ def summary(report: CheckReport) -> str:
     parts = [f"{count} {name}" for name, count in counts.items() if count]
     if not report.findings:
         return "No known deprecations affect this code."
-    return f"{plural(len(report.findings), 'deprecation')} affect this code: {', '.join(parts)}."
+    verb = "affects" if len(report.findings) == 1 else "affect"
+    return f"{plural(len(report.findings), 'deprecation')} {verb} this code: {', '.join(parts)}."
 
 
 def render(report: CheckReport, show_sites: int = 5) -> str:

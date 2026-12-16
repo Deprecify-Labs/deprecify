@@ -47,17 +47,42 @@ Deprecify detects deprecated API and SDK usage across Python, JavaScript/TypeScr
 ### Release blockers or facts to verify before publishing
 
 - [x] **Cloudflare Pages project created and deployed** on 16 December 2026 from commit `1a0ac42` (`docs/readme-status`).
-- [ ] **Production branch decision:** the website is present on `docs/readme-status` but absent from `origin/main`. Merge the website into `main` before choosing `main` as Cloudflare's production branch, or explicitly choose and maintain another production branch.
+- [ ] **Production branch:** the website was merged into `main` in #10. Switch Cloudflare's production branch from `docs/readme-status` to `main`, then delete `docs/readme-status`.
 - [x] Cloudflare project settings: repo `Deprecify-Labs/deprecify`, root `website`, branch `docs/readme-status`, build `npm run build`, output `dist`, `NODE_VERSION=22`.
 - [x] Published at `https://deprecify.pages.dev`; direct routes for `/docs`, `/providers`, `/pricing` and `/security` work. `/docs` also passed a direct reload, and the browser console showed no errors.
 - [x] Updated `SITE_URL`, social metadata, sitemap and robots to `https://deprecify.pages.dev`; removed `website/public/CNAME` pending domain setup.
 - [x] Removed disabled waitlist CTAs. Feedback links now go to GitHub issues.
-- [ ] `INSTALL_COMMAND` currently installs from GitHub. Keep that only if the package is not on PyPI. After publishing the package, test and switch the website to the exact PyPI install command and supported version.
-- [ ] Audit every public metric and sample output against current code/data before release. Current website config shows 108 providers, 151 deprecations, 328 retired model IDs, 8 recipes, 3 languages, 99.1% precision across 57 repositories and 510 tests. The Home content also says 337/340 sampled uses. Recompute/reconcile these figures, define precision and sample scope, date them, and link the methodology.
-- [ ] Verify the demo transcript against real CLI output and provider sources, and label dashboard rows as illustrative examples.
+- [ ] `INSTALL_COMMAND` and `INSTALL_EXTRAS_COMMAND` install from GitHub (the docs now show how to add the `ui`, `ai` and `mcp` extras). After publishing the package, test and switch them to `pipx install deprecify` and `pipx install "deprecify[ui,ai,mcp]"`, and switch `SOURCE` in `src/deprecify/assistants/setup.py` and the README's install lines the same way.
+- [x] Audited on 16 December 2026 against the code: 151 deprecations, 19 knowledge-base providers, 328 retired model IDs and 8 recipes match `deprecify deprecations` and `migrate --list`; 337/340 is the sum of the three precision samples in `benchmarks/RESULTS.md` (258/260, 40/40 Java, 39/40 JS/TS); all 42 `deprecify` commands on the site exist with the flags shown. The 37/37 claim now says the live API tests are left out.
+- [ ] Date the figures on the site, say what precision measures (sampled uses that are real SDK uses), and link the methodology from each.
+- [x] The `check` and `migrate` demo transcripts are now real CLI output captured on 16 December 2026 (see the comment in `website/src/content/home.ts`). Capturing them found and fixed a grammar bug: "1 deprecation affect".
+- [ ] Label the dashboard illustration's rows as illustrative examples.
 - [x] Removed speculative prices; the pricing page says the current CLI is free/open source and hosted products are not available.
 - [x] Added a current Cloudflare deployment status to `ROADMAP.md` and removed the stale unpublished/GitHub Pages website claims. The detailed phase plan still needs a full review before v1.
 - [ ] Check the live responsive UI, keyboard navigation, reduced motion, contrast, metadata/social preview, broken links, spelling and install commands after the Cloudflare deployment.
+
+## Releasing 0.9.0 (the first PyPI release, a public beta)
+
+The repository side is ready on `release/v0.9.0-prep`: version `0.9.0`, classifier Beta,
+`CHANGELOG.md`, PyPI links to `deprecify.pages.dev`, absolute links in the README (PyPI can't
+follow relative ones). Then, in order:
+
+1. Merge `release/v0.9.0-prep` into `main`.
+2. On pypi.org, add a **pending trusted publisher**: project `deprecify`, owner
+   `Deprecify-Labs`, repository `deprecify`, workflow `release.yml`, environment `pypi`. A
+   pending publisher does **not** reserve the name: it is claimed only when the first upload
+   succeeds, so do steps 2 and 3 together.
+3. Push the tag from an up-to-date `main`: `git tag v0.9.0 && git push origin v0.9.0`. The
+   release workflow checks the tag matches `pyproject.toml`, runs lint and tests, builds and
+   publishes.
+4. In a fresh shell: `pipx install deprecify==0.9.0`, then `deprecify --version` and
+   `deprecify check` on a sample project.
+5. Switch the install commands to PyPI (see the website item above), and pin the Action in the
+   docs to `@v0.9.0` instead of `@main`.
+6. Create a GitHub Release for `v0.9.0` with the `CHANGELOG.md` entry.
+7. Update the repository's homepage field on GitHub to `https://deprecify.pages.dev`.
+8. Create `Deprecify-Labs/deprecify-action` from the local folder (its default version is now
+   `0.9.0`) and list it on the Marketplace when ready.
 
 ## Version 1 scope and acceptance gates
 
