@@ -4,7 +4,7 @@ export const INSTALL_COMMAND = 'uv tool install "git+https://github.com/Deprecif
 // after the PyPI release this becomes: "pipx install deprecify"
 export const ISSUES_URL = `${REPO_URL}/issues/new`;
 export const SECURITY_REPORT_URL = `${REPO_URL}/security/advisories/new`;
-export const ROADMAP_URL = `${REPO_URL}/blob/main/ROADMAP.md`;
+export const ROADMAP_URL = `${REPO_URL}/blob/docs/readme-status/ROADMAP.md`;
 export const BENCHMARK_URL = `${REPO_URL}/blob/main/benchmarks/RESULTS.md`;
 export const CONTRIBUTING_URL = `${REPO_URL}/blob/main/CONTRIBUTING.md`;
 export const LICENSE_URL = `${REPO_URL}/blob/main/LICENSE`;

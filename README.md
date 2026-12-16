@@ -882,7 +882,7 @@ flowchart LR
 | Quality | [Ruff](https://docs.astral.sh/ruff/) lint + format, [pytest](https://pytest.org/) with coverage on [Codecov](https://codecov.io/gh/Deprecify-Labs/deprecify), [codespell](https://github.com/codespell-project/codespell), [pre-commit](https://pre-commit.com/) hooks (tests on push), [accuracy benchmark](benchmarks/RESULTS.md) on 57 open-source repos | More independent applications in the benchmark (10) |
 | CI | GitHub Actions: every pre-commit hook plus a secret scan of the whole git history, tests on Python 3.12 and 3.14 (the oldest and newest supported), tag-triggered release | Marketplace listing (7) |
 | Security | [gitleaks](https://github.com/gitleaks/gitleaks) on every commit and over the whole history in CI, private vulnerability reporting; a project's tests run in a sandbox, without its secrets files | Signed releases (10) |
-| Docs | Markdown | deprecify.dev: a static site, built and not yet published (2, 9) |
+| Docs | Markdown and website | [deprecify.pages.dev](https://deprecify.pages.dev): static React site on Cloudflare Pages; custom domain not configured |
 
 Runtime dependencies: **Typer**, **PyYAML**, **LibCST** and **tree-sitter** with its JavaScript,
 TypeScript and Java grammars. All ship prebuilt wheels, so nothing is compiled

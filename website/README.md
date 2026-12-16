@@ -33,7 +33,7 @@ npm run preview
 
 ## Deploying to Cloudflare Pages
 
-The project is configured for Cloudflare Pages with Git integration. Set the repository root to `website`, build command to `npm run build`, output directory to `dist`, and Node.js version to 22. The connected production branch is `docs/readme-status`, which currently contains the website. Cloudflare assigns `https://deprecify.pages.dev`; connect a custom domain later from the Pages project settings after its DNS is configured.
+The site is deployed through Cloudflare Pages Git integration from the `docs/readme-status` branch. Build settings: repository root `website`, build command `npm run build`, output directory `dist`, Node.js 22. Production URL: `https://deprecify.pages.dev`. A custom domain can be connected from the Pages project settings after its DNS is configured.
 
 ## Updating site configuration (`src/config.ts`)
 
