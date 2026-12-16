@@ -1,6 +1,6 @@
 name: Release
 
-# Publishes to PyPI when a version tag such as v0.2.0 is pushed.
+# Publishes to PyPI when a version tag such as v0.9.0 is pushed.
 # Uses PyPI trusted publishing: no API token is stored in GitHub.
 # One-time setup on pypi.org: add a trusted publisher for this repository,
 # workflow "release.yml", environment "pypi".

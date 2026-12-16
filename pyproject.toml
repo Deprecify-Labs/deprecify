@@ -1,6 +1,6 @@
 [project]
 name = "deprecify"
-version = "0.2.0.dev0"
+version = "0.9.0"
 description = "Deprecate your API without breaking your customers. Finds the APIs your code calls and the breaking changes coming for them."
 readme = "README.md"
 license = "Apache-2.0"
@@ -9,7 +9,7 @@ requires-python = ">=3.12"
 authors = [{ name = "Deprecify Labs" }]
 keywords = ["api", "breaking-changes", "deprecation", "migration", "codemod", "openapi", "sdk", "javascript", "typescript", "java"]
 classifiers = [
-    "Development Status :: 2 - Pre-Alpha",
+    "Development Status :: 4 - Beta",
     "Environment :: Console",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
@@ -29,7 +29,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://deprecify.dev"
+Homepage = "https://deprecify.pages.dev"
+Documentation = "https://deprecify.pages.dev/docs"
+Changelog = "https://github.com/Deprecify-Labs/deprecify/blob/main/CHANGELOG.md"
 Repository = "https://github.com/Deprecify-Labs/deprecify"
 Issues = "https://github.com/Deprecify-Labs/deprecify/issues"
 

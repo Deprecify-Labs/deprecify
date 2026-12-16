@@ -27,7 +27,7 @@ Ten phases of about five days each. The goal for 31 January: **Deprecify finds d
 
 This dated status supersedes the older snapshot and website tasks below where they conflict.
 
-- **Website:** live at [deprecify.pages.dev](https://deprecify.pages.dev), deployed from the `docs/readme-status` branch through Cloudflare Pages Git integration. Routes for the home page, docs, API providers, pricing and security were smoke-checked; `/docs` also survived a direct reload.
+- **Website:** live at [deprecify.pages.dev](https://deprecify.pages.dev), deployed through Cloudflare Pages Git integration. The website is now on `main`; switch Cloudflare's production branch from `docs/readme-status` to `main`. Routes for the home page, docs, API providers, pricing and security were smoke-checked; `/docs` also survived a direct reload.
 - **Website build:** `website/`, `npm run build`, `dist`, Node.js 22. The old GitHub Pages workflow and root `404.html` fallback were removed. Cloudflare Pages serves the React Router app from `index.html`.
 - **Domain:** `deprecify.dev` has not been connected or verified. The Cloudflare-assigned `pages.dev` hostname is the public URL for now.
 - **Pricing:** only the free open-source CLI is offered. Hosted service, prices and waitlist are not available; do not imply otherwise.
@@ -41,7 +41,7 @@ This dated status supersedes the older snapshot and website tasks below where th
 | Area | State |
 |---|---|
 | Scanner (`deprecify scan`) | ✅ Works for **Python, JavaScript/TypeScript and Java**. Follows imports, aliases, client variables, `self.` / `this.` attributes, type annotations, declared Java types and scopes. 108 API providers (241 SDK packages), raw HTTP calls in all three languages, 16 manifest and lockfile formats (PyPI, npm, Maven/Gradle). `--exclude`, `--ecosystem`, `--provider` filters; text, JSON and Markdown output |
-| Tests and CI | ✅ Repository reports 510 tests. Accuracy results and scope are documented in [benchmarks/RESULTS.md](benchmarks/RESULTS.md); the README currently reports 99.1% precision (337/340 sampled uses) across a 57-repository corpus. Recheck these figures against the benchmark before a v1 announcement. |
+| Tests and CI | ✅ 511 tests (502 run by default; 9 opt-in Docker and Node tests). Accuracy results and scope are documented in [benchmarks/RESULTS.md](benchmarks/RESULTS.md); the README currently reports 99.1% precision (337/340 sampled uses) across a 57-repository corpus. Recheck these figures against the benchmark before a v1 announcement. |
 | Repo hygiene | ✅ Apache 2.0, NOTICE, CONTRIBUTING, SECURITY, issue templates, pre-commit with gitleaks |
 | Breaking-change detection | ✅ `deprecify check` with 151 sourced deprecations from 19 providers (328 retired model IDs), text/JSON/Markdown/SARIF output and `--fail-on`. ✅ `deprecify diff` for OpenAPI specs, with `--code` to find the lines each change reaches |
 | Migrations, verification, PRs | ✅ `deprecify migrate` with eight recipes, `--verify` with the project's own tests in a container, opt-in AI fixes, and a GitHub Action that opens reviewable pull requests. |
@@ -91,7 +91,7 @@ This dated status supersedes the older snapshot and website tasks below where th
 - [x] Release workflow with PyPI trusted publishing (`.github/workflows/release.yml`)
 - [x] Registry grown from 38 to **108 providers** (241 SDK packages) in nine category files, each provider with its API hosts and, for 45, the page where it announces deprecations; `deprecify apis` lists them
 - [x] Code restructured into packages (`scanner/python`, `scanner/javascript`, `scanner/java`, `scanner/manifests`, `known_apis`, `cli`, `output`), no module over 100 lines, with identical results on the benchmark
-- [ ] Publish **v0.2.0 to PyPI**: one-time trusted-publisher setup on pypi.org, then push the `v0.2.0` tag
+- [ ] Publish to PyPI: one-time trusted-publisher setup on pypi.org, then push the tag. The first release will be **v0.9.0** (a public beta), not v0.2.0; see [V1_CHECKLIST.md](V1_CHECKLIST.md)
 
 **Done when:** `pipx install deprecify` works, and precision is ≥ 95% in each language on the benchmark (met: 99%, 100% and 98.8%).
 **Business:** set up a simple CRM (a spreadsheet is fine). Book 10 developer interviews about the last API change that broke their code.

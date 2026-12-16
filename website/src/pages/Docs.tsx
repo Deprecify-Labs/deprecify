@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router';
 import { Check, Hash, ArrowRight } from 'lucide-react';
-import { INSTALL_COMMAND, ISSUES_URL, STATS } from '../config';
+import { INSTALL_COMMAND, INSTALL_EXTRAS_COMMAND, ISSUES_URL, STATS } from '../config';
 import { usePageMeta } from '../hooks/usePageMeta';
 import {
   COMMAND_REFERENCE,
@@ -147,6 +147,11 @@ export default function Docs() {
               <h3 id="install-extras" className="type-h3 scroll-mt-24 pt-2 text-[var(--text)]">
                 Optional extras
               </h3>
+              <p>
+                Name the extras you want in square brackets, in the same install command. To get
+                all three:
+              </p>
+              <CopyCommand command={INSTALL_EXTRAS_COMMAND} />
               <div className="overflow-x-auto rounded-[12px] border border-[var(--line)] bg-[var(--surface)]">
                 <table className="w-full min-w-[420px] border-collapse text-left text-[14px]">
                   <thead>
