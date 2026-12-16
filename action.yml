@@ -63,6 +63,7 @@ runs:
         INPUT_KIT: ${{ inputs.kit }}
         PR_NUMBER: ${{ github.event.pull_request.number }}
         GH_TOKEN: ${{ inputs.token }}
+        ACTION_REF: ${{ github.action_ref }}
     - if: inputs.mode == 'check' && inputs.sarif == 'true'
       uses: github/codeql-action/upload-sarif@v4
       with:
@@ -82,3 +83,4 @@ runs:
         INPUT_BASE: ${{ inputs.base }}
         INPUT_KIT: ${{ inputs.kit }}
         GH_TOKEN: ${{ inputs.token }}
+        ACTION_REF: ${{ github.action_ref }}

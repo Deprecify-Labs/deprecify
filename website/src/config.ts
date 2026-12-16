@@ -1,10 +1,8 @@
 export const SITE_URL = "https://deprecify.pages.dev";
 export const REPO_URL = "https://github.com/Deprecify-Labs/deprecify";
-export const INSTALL_COMMAND = 'uv tool install "git+https://github.com/Deprecify-Labs/deprecify"';
+export const INSTALL_COMMAND = 'pipx install deprecify';
 // The same install with every optional extra; drop the ones you don't need.
-export const INSTALL_EXTRAS_COMMAND =
-  'uv tool install "deprecify[ui,ai,mcp] @ git+https://github.com/Deprecify-Labs/deprecify"';
-// after the PyPI release these become: "pipx install deprecify" and 'pipx install "deprecify[ui,ai,mcp]"'
+export const INSTALL_EXTRAS_COMMAND = 'pipx install "deprecify[ui,ai,mcp]"';
 export const ISSUES_URL = `${REPO_URL}/issues/new`;
 export const SECURITY_REPORT_URL = `${REPO_URL}/security/advisories/new`;
 export const ROADMAP_URL = `${REPO_URL}/blob/main/ROADMAP.md`;

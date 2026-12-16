@@ -81,7 +81,7 @@ anyone sees it.
 >   an MCP server for AI coding assistants.
 > - **For API providers:** `deprecify agent-check` and migration kits (a prototype).
 >
-> **Not done yet:** the first PyPI release and the Marketplace listing; a real run of
+> **Not done yet:** the Marketplace listing of the Action; a real run of
 > the AI features against Anthropic's API (tested with recorded runs and a fake model
 > so far); migration pull requests opened on real projects (17 prepared). See
 > [ROADMAP.md](https://github.com/Deprecify-Labs/deprecify/blob/main/ROADMAP.md).
@@ -701,7 +701,7 @@ and retired model IDs. `deprecify mcp` is an MCP server they can ask before they
 It runs on your machine over stdio: no account, no key, nothing sent anywhere. Set it up:
 
 ```bash
-uv tool install "deprecify[mcp] @ git+https://github.com/Deprecify-Labs/deprecify"
+pipx install "deprecify[mcp]"
 deprecify assistants                    # prints the setup for Claude Code, Codex, Cursor and Antigravity
 deprecify assistants cursor --write     # or add it to this project: .cursor/mcp.json and a rule
 ```
@@ -713,7 +713,7 @@ ask `is_retired` before adding or changing a model ID or SDK call. Running it tw
 For Claude Code alone:
 
 ```bash
-claude mcp add --scope project deprecify -- uvx --from "deprecify[mcp] @ git+https://github.com/Deprecify-Labs/deprecify" deprecify mcp
+claude mcp add --scope project deprecify -- uvx --from "deprecify[mcp]" deprecify mcp
 ```
 
 Tested with the MCP SDK's own client in the test suite, and in Claude Code (`claude mcp list`:
@@ -734,14 +734,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: Deprecify-Labs/deprecify@main   # a release tag once there is one
+      - uses: Deprecify-Labs/deprecify@v0.9.0   # a release tag: see the Releases page
         with: {fail-on: overdue}
   migrate:
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: Deprecify-Labs/deprecify@main
+      - uses: Deprecify-Labs/deprecify@v0.9.0
         with: {mode: migrate}
 ```
 
@@ -895,10 +895,10 @@ unless a program sets up tracing; Deprecify doesn't.
 
 ## ⚡ Quick start
 
-Install from GitHub (Deprecify isn't on PyPI yet; the first release is pending):
+Install from PyPI (Python 3.12 or newer):
 
 ```bash
-uv tool install git+https://github.com/Deprecify-Labs/deprecify
+pipx install deprecify        # or: uv tool install deprecify
 ```
 
 Scan a repository:
@@ -987,7 +987,7 @@ deprecify check . --fail-on soon --format sarif --output deprecify.sarif
 The dashboard needs the `ui` extra:
 
 ```bash
-uv tool install "deprecify[ui] @ git+https://github.com/Deprecify-Labs/deprecify"
+pipx install "deprecify[ui]"
 ```
 
 ```bash

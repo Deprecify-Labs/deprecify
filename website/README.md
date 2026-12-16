@@ -39,5 +39,5 @@ The site is deployed through Cloudflare Pages Git integration from the `docs/rea
 
 All changeable URLs, commands, and figures live in `src/config.ts`:
 
-- **`INSTALL_COMMAND`**: Currently `'uv tool install "git+https://github.com/Deprecify-Labs/deprecify"'`. Once Deprecify is published on PyPI, change this to `'pipx install deprecify'` to update every install block across the site.
+- **`INSTALL_COMMAND`** and **`INSTALL_EXTRAS_COMMAND`**: the PyPI install (`pipx install deprecify`), used by every install block across the site.
 - **`STATS`**: Every quantitative figure shown across the site (`providers`, `deprecations`, `kbProviders`, `retiredModels`, `recipes`, `languages`, `precision`, `benchmarkRepos`, `tests`) is read from `STATS`. Update the numbers there and rebuild to keep every page consistent.

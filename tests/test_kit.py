@@ -9,10 +9,11 @@ from typer.testing import CliRunner
 
 from deprecify.cli import app
 from deprecify.deprecations import KnowledgeBaseError, check
+from deprecify.kit import workflow as workflow_module
 from deprecify.kit.draft import draft
 from deprecify.kit.load import Rename, knowledge_base, load_kit
 from deprecify.kit.recipe import KitRecipe, apply
-from deprecify.kit.workflow import workflow
+from deprecify.kit.workflow import ref, workflow
 from deprecify.migrate import migrate
 
 runner = CliRunner()
@@ -181,6 +182,7 @@ def test_the_workflow_customers_copy_in(tmp_path):
     step = flow["jobs"]["migrate"]["steps"][1]
     assert step["with"] == {"mode": "migrate", "kit": "https://stripe.com/deprecify/kit.toml"}
     assert flow["permissions"] == {"contents": "write", "pull-requests": "write"}
+    assert flow["jobs"]["migrate"]["steps"][1]["uses"] == f"Deprecify-Labs/deprecify@{ref()}"
     result = runner.invoke(app, ["kit", "action", "http://stripe.com/kit.toml"])
     assert result.exit_code == 2
     out = tmp_path / "flow.yml"
@@ -191,3 +193,12 @@ def test_the_workflow_customers_copy_in(tmp_path):
         == 0
     )
     assert out.read_text().startswith("# Fixes code that uses X's deprecated API")
+
+
+@pytest.mark.parametrize(
+    ("installed", "expected"),
+    [("0.9.0", "v0.9.0"), ("1.2.3", "v1.2.3"), ("0.9.1.dev0", "main"), ("0.0.0", "main")],
+)
+def test_the_workflow_pins_the_release_that_wrote_it(monkeypatch, installed, expected):
+    monkeypatch.setattr(workflow_module, "version", lambda _name: installed)
+    assert ref() == expected

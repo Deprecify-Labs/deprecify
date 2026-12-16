@@ -1,6 +1,6 @@
 # The Deprecify dashboard, for a server your team shares.
 #
-#   docker build -t deprecify .
+#   docker build --build-arg VERSION=0.9.1 -t deprecify .
 #   docker run --rm -p 127.0.0.1:8787:8787 -e DEPRECIFY_UI_PASSWORD -v "$PWD:/repo:ro" deprecify
 #
 # Mount the repository to show at /repo, read-only. The page needs a password of at least
@@ -15,8 +15,11 @@ ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never \
 WORKDIR /app
 COPY pyproject.toml uv.lock README.md LICENSE NOTICE ./
 COPY src ./src
+# The version to report (`deprecify --version`): the image has no git history to read it from.
+ARG VERSION=0.0.0
 # The exact versions in uv.lock, without the test tools.
-RUN uv sync --locked --no-dev --extra ui --no-editable && rm -r /usr/local/bin/uv src
+RUN SETUPTOOLS_SCM_PRETEND_VERSION="$VERSION" uv sync --locked --no-dev --extra ui --no-editable \
+    && rm -r /usr/local/bin/uv src
 
 RUN useradd --create-home --uid 10001 deprecify
 USER deprecify
