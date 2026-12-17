@@ -138,9 +138,11 @@ def test_writing_setup_merges_and_never_breaks_files(tmp_path):
 
 
 def test_mcp_without_its_extra_says_how_to_install(monkeypatch):
-    monkeypatch.setitem(sys.modules, "deprecify.assistants.server", None)
+    for module in ("deprecify.assistants.server", "mcp"):
+        monkeypatch.setitem(sys.modules, module, None)
     result = runner.invoke(app, ["mcp"])
-    assert result.exit_code == 2 and "deprecify[mcp]" in result.output
+    assert result.exit_code == 2 and "the MCP server needs the 'mcp' extra" in result.output
+    assert '"deprecify[mcp]"' in result.output
 
 
 def test_pull_request_descriptions(tmp_path):

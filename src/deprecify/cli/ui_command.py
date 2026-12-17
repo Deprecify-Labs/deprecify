@@ -8,6 +8,7 @@ from typing import Annotated
 import typer
 
 from deprecify.cli.common import Exclude, fail
+from deprecify.extras import missing
 
 MIN_PASSWORD = 12
 Host = typer.Option(
@@ -36,8 +37,8 @@ def ui(
     """Open a dashboard of your APIs, their deadlines and the code that uses them."""
     try:
         from deprecify.ui.serve import LOOPBACK, run
-    except ImportError:
-        fail('the dashboard needs its extra: pip install "deprecify[ui]"')
+    except ImportError as exc:
+        fail(missing("the dashboard", "ui", exc))
     if not path.is_dir():
         fail(f"not a directory: {path}")
     if not 0 <= port <= 65535:

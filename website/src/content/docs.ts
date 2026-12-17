@@ -10,6 +10,7 @@ export const DOCS_GROUPS: DocsGroup[] = [
         title: 'Install',
         group: 'Getting started',
         subsections: [
+          { id: 'install-pip', title: 'With pip' },
           { id: 'install-extras', title: 'Optional extras' },
           { id: 'install-check', title: 'Verify installation' },
         ],
@@ -144,6 +145,10 @@ export const DOCS_GROUPS: DocsGroup[] = [
     ],
   },
 ];
+
+export const PIP_INSTALL = `python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install deprecify`;
 
 export const OPTIONAL_EXTRAS = [
   { extra: 'ui', purpose: 'Local web dashboard on 127.0.0.1 (deprecify ui)' },

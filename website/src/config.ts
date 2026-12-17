@@ -18,5 +18,5 @@ export const STATS = {
   languages: 3,
   precision: "99.1%",
   benchmarkRepos: 57,
-  tests: 511,
+  tests: 531,
 } as const;

@@ -35,7 +35,7 @@ It is *"which lines of **my** code will break, when, and what's the tested fix?"
 
 <br />
 
-**v0.9.0 beta** · Python, JavaScript/TypeScript and Java · 108 API providers · 151 tracked deprecations, every one sourced · 16 manifest and lockfile formats · raw HTTP detection · OpenAPI diff linked to your code · tested migration recipes, verified by your own tests · local dashboard · GitHub Action · MCP server for AI assistants · agent checks and migration kits for API providers · 99% precision on 57 open-source repos · 511 tests · Python 3.12+
+**v0.9.0 beta** · Python, JavaScript/TypeScript and Java · 108 API providers · 151 tracked deprecations, every one sourced · 16 manifest and lockfile formats · raw HTTP detection · OpenAPI diff linked to your code · tested migration recipes, verified by your own tests · local dashboard · GitHub Action · MCP server for AI assistants · agent checks and migration kits for API providers · 99% precision on 57 open-source repos · 531 tests · Python 3.12+
 
 </div>
 
@@ -899,6 +899,25 @@ Install from PyPI (Python 3.12 or newer):
 
 ```bash
 pipx install deprecify        # or: uv tool install deprecify
+```
+
+Both make `deprecify` available in every folder. With pip, install it inside a virtual
+environment; outside one, Homebrew, Debian and Ubuntu stop pip with
+`externally-managed-environment`:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install deprecify
+```
+
+The dashboard (`ui`), AI fixes (`ai`) and the MCP server (`mcp`) are optional extras. Name every
+one you want, because uv and pipx replace the whole install:
+
+```bash
+uv tool install "deprecify[ui,ai,mcp]"
+pipx install --force "deprecify[ui,ai,mcp]"        # --force: if it's already installed
+python -m pip install "deprecify[ui,ai,mcp]"       # in the virtual environment
 ```
 
 Scan a repository:

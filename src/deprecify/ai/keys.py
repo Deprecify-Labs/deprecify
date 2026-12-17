@@ -5,6 +5,8 @@ from __future__ import annotations
 
 import os
 
+from deprecify.extras import missing
+
 SERVICE, NAME = "deprecify", "anthropic-api-key"
 
 
@@ -30,7 +32,7 @@ def stored() -> str | None:
 def store(key: str) -> None:
     keyring = _keyring()
     if keyring is None:
-        raise RuntimeError('saving a key needs the ai extra: pip install "deprecify[ai]"')
+        raise RuntimeError(missing("saving a key", "ai"))
     keyring.set_password(SERVICE, NAME, key.strip())
 
 

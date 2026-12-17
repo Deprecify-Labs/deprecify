@@ -256,9 +256,11 @@ def test_the_command_checks_its_options(tmp_path, monkeypatch):
 
 
 def test_the_command_says_how_to_install_the_extra(tmp_path, monkeypatch):
-    monkeypatch.setitem(__import__("sys").modules, "deprecify.ui.serve", None)
+    for module in ("deprecify.ui.serve", "starlette"):
+        monkeypatch.setitem(__import__("sys").modules, module, None)
     result = runner.invoke(cli, ["ui", str(tmp_path)])
-    assert result.exit_code == 2 and 'pip install "deprecify[ui]"' in result.output
+    assert result.exit_code == 2 and "the dashboard needs the 'ui' extra" in result.output
+    assert "pip install" in result.output and '"deprecify[ui]"' in result.output
 
 
 def test_a_port_in_use_is_reported(tmp_path, monkeypatch):
