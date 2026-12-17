@@ -10,6 +10,7 @@ import typer
 from deprecify.ai import keys
 from deprecify.ai.budget import MONTHLY_CAP, Budget
 from deprecify.cli.common import fail
+from deprecify.extras import missing
 
 AllowLlm = typer.Option(
     "--allow-llm",
@@ -34,8 +35,8 @@ def proposer(path: Path, verify: bool, max_cost: float, monthly_cap: float | Non
         from deprecify.ai.model import ClaudeModel
 
         model = ClaudeModel(key=keys.stored())
-    except ImportError:
-        fail('AI fixes need the ai extra: pip install "deprecify[ai]"')
+    except ImportError as exc:
+        fail(missing("--allow-llm", "ai", exc))
     from deprecify.ai.fallback import proposer as make
     from deprecify.deprecations import check
 

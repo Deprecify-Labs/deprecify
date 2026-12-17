@@ -25,6 +25,7 @@ from deprecify.cli.agent_options import (
 )  # fmt: skip
 from deprecify.cli.common import Format, Output, emit, fail, fmt
 from deprecify.cli.verify_options import cache
+from deprecify.extras import missing
 
 
 def agent_check(
@@ -88,8 +89,8 @@ def _agent(name: AgentName, recorded: Path | None, max_cost: float, monthly_cap:
         from deprecify.agentcheck.claude import Claude
         from deprecify.ai import keys
         from deprecify.ai.budget import MONTHLY_CAP, Budget
-    except ImportError:
-        fail('--agent claude needs the ai extra: pip install "deprecify[ai]"')
+    except ImportError as exc:
+        fail(missing("--agent claude", "ai", exc))
     default = float(os.environ.get("DEPRECIFY_MONTHLY_CAP", MONTHLY_CAP))
     cap = monthly_cap if monthly_cap is not None else default
     say(f"Claude uses {keys.source()}, at most ${max_cost:.2f} this run")

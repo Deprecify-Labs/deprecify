@@ -11,6 +11,7 @@ import {
   GITHUB_ACTION_INPUTS,
   KIT_COMMANDS_BASH,
   OPTIONAL_EXTRAS,
+  PIP_INSTALL,
 } from '../content/docs';
 import { CHECK_TERMINAL_LINES, MIGRATION_RECIPES } from '../content/home';
 import { DocsSidebar } from '../components/DocsSidebar';
@@ -148,17 +149,33 @@ export default function Docs() {
               <CopyCommand command={INSTALL_COMMAND} />
               <p>
                 Requires Python 3.12 or newer. With uv instead of pipx:{' '}
-                <code className="inline-code">uv tool install deprecify</code>.
+                <code className="inline-code">uv tool install deprecify</code>. Both make it
+                available in every folder.
               </p>
+
+              <h3 id="install-pip" className="type-h3 scroll-mt-24 pt-2 text-[var(--text)]">
+                With pip
+              </h3>
+              <p>
+                Install it inside a virtual environment. Outside one, Homebrew, Debian and Ubuntu
+                stop pip with an{' '}
+                <code className="inline-code">externally-managed-environment</code> error.
+              </p>
+              <CodeBlock code={PIP_INSTALL} language="bash" />
 
               <h3 id="install-extras" className="type-h3 scroll-mt-24 pt-2 text-[var(--text)]">
                 Optional extras
               </h3>
               <p>
-                Name the extras you want in square brackets, in the same install command. To get
+                Name every extra you want in square brackets, in the same install command. To get
                 all three:
               </p>
               <CopyCommand command={INSTALL_EXTRAS_COMMAND} />
+              <p>
+                Already installed? pipx needs{' '}
+                <code className="inline-code">pipx install --force</code> to add them. uv and pipx
+                replace the whole install, so list the extras you already have too.
+              </p>
               <div className="overflow-x-auto rounded-[12px] border border-[var(--line)] bg-[var(--surface)]">
                 <table className="w-full min-w-[420px] border-collapse text-left text-[14px]">
                   <thead>

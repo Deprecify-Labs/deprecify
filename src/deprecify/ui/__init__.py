@@ -8,5 +8,5 @@
 * `static`: the page itself, plain HTML, CSS and JavaScript, with no build step and
   nothing fetched from the web
 
-Needs the `ui` extra: pip install "deprecify[ui]".
+Needs the `ui` extra (deprecify/extras.py says how to add it).
 """

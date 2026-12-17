@@ -10,14 +10,15 @@ import typer
 from deprecify.assistants.setup import CLIENTS, instructions
 from deprecify.assistants.setup_files import write as write_files
 from deprecify.cli.common import fail
+from deprecify.extras import missing
 
 
 def mcp() -> None:
     """Run the MCP server over stdio, for Claude Code, Codex, Cursor and Antigravity."""
     try:
         from deprecify.assistants.server import build
-    except ImportError:
-        fail('the MCP server needs its extra: pip install "deprecify[mcp]"')
+    except ImportError as exc:
+        fail(missing("the MCP server", "mcp", exc))
     build().run("stdio")
 
 

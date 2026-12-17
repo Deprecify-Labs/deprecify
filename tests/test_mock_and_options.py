@@ -104,9 +104,11 @@ def test_the_options_say_what_they_need(tmp_path, monkeypatch):
     ]:
         result = runner.invoke(app, ["migrate", str(tmp_path), *args])
         assert result.exit_code == 2 and error in result.output, result.output
-    monkeypatch.setitem(sys.modules, "deprecify.ai.model", None)
+    for module in ("deprecify.ai.model", "anthropic"):
+        monkeypatch.setitem(sys.modules, module, None)
     result = runner.invoke(app, ["migrate", str(tmp_path), "--verify", "--allow-llm"])
-    assert result.exit_code == 2 and 'pip install "deprecify[ai]"' in result.output
+    assert result.exit_code == 2 and "--allow-llm needs the 'ai' extra" in result.output
+    assert '"deprecify[ai]"' in result.output
 
 
 def test_the_dashboard_saves_a_key_and_never_shows_it(tmp_path, monkeypatch):
