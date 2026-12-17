@@ -4,7 +4,6 @@ import { Github, Menu } from 'lucide-react';
 import { REPO_URL } from '../config';
 import { Logo } from './Logo';
 import { Button } from './Button';
-import { ThemeToggle } from './ThemeToggle';
 import { MobileMenu, type NavItem } from './MobileMenu';
 
 const NAV_ITEMS: NavItem[] = [
@@ -33,13 +32,13 @@ export function Header() {
         Skip to content
       </a>
 
-      <header
-        className={`sticky top-0 z-40 h-16 w-full transition-[border-color,backdrop-filter,background-color] duration-200 ${
-          scrolled
-            ? 'border-b border-[var(--line)] bg-[color-mix(in_srgb,var(--surface)_84%,transparent)] backdrop-blur-[16px]'
-            : 'border-b border-transparent bg-[color-mix(in_srgb,var(--surface)_80%,transparent)] backdrop-blur-[12px]'
-        }`}
-      >
+      <header className="sticky top-0 z-40 h-[76px] w-full">
+        <div
+          aria-hidden="true"
+          className={`absolute inset-0 -z-10 border-b backdrop-blur-[14px] transition-opacity duration-300 ${
+            scrolled ? 'border-[var(--line)] bg-white/85 opacity-100' : 'border-transparent bg-transparent opacity-0'
+          }`}
+        />
         <div className="container-page flex h-full items-center justify-between gap-6">
           {/* Left: Logo */}
           <Link to="/" className="inline-flex items-center rounded-md focus-visible:outline-offset-4">
@@ -84,8 +83,6 @@ export function Header() {
                 Deprecify on GitHub
               </span>
             </span>
-
-            <ThemeToggle />
 
             <Button to="/docs#install" variant="primary" className="ml-1 hidden lg:inline-flex">
               Get started

@@ -15,29 +15,19 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://deprecify.pages.dev/" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://deprecify.pages.dev/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A tower of API calls in front of a setting sun; the retired ones are red." />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Deprecify: catch API changes before they break your app" />
     <meta
       name="twitter:description"
       content="Open-source developer tool that finds known API changes across Python, JavaScript/TypeScript and Java projects, maps them to your code, and helps you review supported migrations."
     />
-    <meta name="theme-color" content="#0b0c10" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script>
-      (function () {
-        try {
-          var stored = localStorage.getItem('deprecify-theme');
-          var mode = stored === 'light' || stored === 'dark' || stored === 'system' ? stored : 'system';
-          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var isDark = mode === 'dark' || (mode === 'system' && prefersDark);
-          document.documentElement.classList.toggle('dark', isDark);
-          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
-        } catch (e) {
-          document.documentElement.classList.add('dark');
-        }
-      })();
-    </script>
   </head>
   <body>
     <div id="root"></div>

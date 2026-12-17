@@ -80,7 +80,7 @@ export function MobileMenu({ open, onClose, navItems }: MobileMenuProps) {
             exit={{ opacity: 0 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.16 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/55 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-[#101a3a]/35 backdrop-blur-[2px]"
             aria-hidden="true"
           />
 

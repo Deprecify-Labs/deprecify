@@ -42,7 +42,7 @@ export function CodeBlock({ code, language = 'bash', className = '' }: CodeBlock
 
   return (
     <div
-      className={`overflow-hidden rounded-[12px] border border-[var(--term-line)] bg-[var(--code-bg)] text-[var(--code-text)] ${className}`}
+      className={`overflow-hidden rounded-[18px] border border-[var(--term-line)] bg-[var(--code-bg)] text-[var(--code-text)] ${className}`}
     >
       <div className="flex items-center justify-between border-b border-[var(--term-line)] bg-[var(--term-bar)] px-3.5 py-2">
         <span className="font-mono text-[12px] text-[var(--term-muted)]">{language}</span>
@@ -50,7 +50,7 @@ export function CodeBlock({ code, language = 'bash', className = '' }: CodeBlock
           type="button"
           onClick={handleCopy}
           aria-label={copied ? 'Copied code block' : `Copy ${language} snippet`}
-          className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[12px] font-medium text-[var(--term-muted)] transition-colors hover:bg-[#232732] hover:text-white cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[12px] font-medium text-[var(--term-muted)] transition-colors hover:bg-white hover:text-[var(--text)] cursor-pointer"
         >
           {copied ? (
             <>

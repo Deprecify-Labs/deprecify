@@ -1,34 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {
-  nextThemePreference,
-  parseStoredTheme,
-  resolveTheme,
-  themeLabel,
-} from './theme.ts';
 import { classifyTerminalLine, stripPrompt } from './terminalHighlight.ts';
 import { filterDocsGroups, type DocsGroup } from './docsFilter.ts';
-
-test('theme utilities cycle Light -> Dark -> System -> Light and resolve properly', () => {
-  assert.equal(nextThemePreference('light'), 'dark');
-  assert.equal(nextThemePreference('dark'), 'system');
-  assert.equal(nextThemePreference('system'), 'light');
-
-  assert.equal(parseStoredTheme('dark'), 'dark');
-  assert.equal(parseStoredTheme('light'), 'light');
-  assert.equal(parseStoredTheme('system'), 'system');
-  assert.equal(parseStoredTheme('invalid'), 'system');
-  assert.equal(parseStoredTheme(null), 'system');
-
-  assert.equal(resolveTheme('system', true), 'dark');
-  assert.equal(resolveTheme('system', false), 'light');
-  assert.equal(resolveTheme('light', true), 'light');
-  assert.equal(resolveTheme('dark', false), 'dark');
-
-  assert.match(themeLabel('light'), /Light/);
-  assert.match(themeLabel('dark'), /Dark/);
-  assert.match(themeLabel('system'), /System/);
-});
 
 test('terminal line classifier categorises urgency, diffs, commands, and comments', () => {
   assert.equal(classifyTerminalLine('$ deprecify check ./my-app', 0), 'command');

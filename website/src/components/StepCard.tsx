@@ -13,7 +13,7 @@ export function StepCard({ number, title, description, code, delay = 0 }: StepCa
     <Reveal delay={delay} className="h-full">
       <div className="surface-card surface-card-hover flex h-full flex-col p-6">
         <div className="mb-4 flex items-center justify-between gap-2">
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--surface-2)] font-mono text-[13px] font-semibold text-[var(--accent)] tabular-nums">
+          <span className="inline-flex h-7 w-7 items-center justify-center !h-10 !w-10 icon-tile icon-blue icon-tile-sm !inline-grid text-[17px] font-semibold tabular-nums">
             {number}
           </span>
           {code && <code className="inline-code text-[12px]">{code}</code>}

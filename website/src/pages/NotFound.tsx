@@ -8,8 +8,8 @@ export default function NotFound() {
   );
 
   return (
-    <section className="relative flex min-h-[calc(100vh-16rem)] items-center justify-center overflow-hidden py-24">
-      <div className="hero-dot-grid pointer-events-none absolute inset-0 opacity-65" aria-hidden="true" />
+    <section className="sky sky-short -mt-[76px] flex min-h-[calc(100vh-8rem)] items-center justify-center pt-[76px] pb-40">
+      <div className="sun bottom-[-150px] left-1/2 h-[340px] w-[340px] -translate-x-1/2" aria-hidden="true" />
       <div className="container-page relative z-10 text-center">
         <div
           className="font-mono text-[64px] sm:text-[84px] leading-none tracking-[-0.04em] text-[var(--accent)] tabular-nums"
@@ -17,7 +17,7 @@ export default function NotFound() {
         >
           404
         </div>
-        <h1 className="type-h1 mt-4 text-[var(--text)]">This page was deprecated.</h1>
+        <h1 className="type-h1 mt-4 text-[var(--text)]">This page has set.</h1>
         <p className="mx-auto mt-4 max-w-md text-[17px] leading-[1.6] text-[var(--muted)]">
           Or it never existed. Either way, here&apos;s what still works:
         </p>

@@ -1,58 +1,47 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
 
+/* Deprecify's look: white, with the colours of a sunset. In this trade a "sunset" is the day
+   an API stops working, so the same colours mean the same thing everywhere: coral is past its
+   sunset, amber is close, blue is Deprecify's work, green is proved by tests. Light only. */
 :root {
-  --bg: #fbfbfa;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-2: #f3f4f6;
-  --text: #1c1d21;
-  --muted: #5b5f6a;
-  --line: #e3e4e8;
-  --accent: #4057e8;
-  --accent-2: #8a5cf6;
+  --surface-2: #f4f7fd;
+  --text: #101a3a;
+  --muted: #536082;
+  --line: #e2e8f5;
+  --accent: #2b59ff;
+  --accent-deep: #1a3fd0;
   --accent-text: #ffffff;
-  --code-bg: #14161b;
-  --code-text: #e6e8ee;
-  --overdue: #c4372f;
-  --soon: #a86a00;
-  --ok: #1f7a4a;
-  --info: #1d5fbf;
+  --coral: #ff4b45;
+  --amber: #ffb02e;
+  --apricot: #ffd2ab;
+  --sky: #cfe0ff;
+  --overdue: #cf2233;
+  --soon: #9a5800;
+  --ok: #0a7a55;
+  --info: #1d4fd8;
 
-  --term-overdue: #ff8a80;
-  --term-soon: #ffb46b;
-  --term-ok: #5fd39a;
-  --term-info: #8fbaff;
-  --term-muted: #989fab;
-  --term-line: #232730;
-  --term-bar: #1a1d24;
+  --code-bg: #f7faff;
+  --code-text: #1b2a55;
+  --term-overdue: #c4203a;
+  --term-soon: #935200;
+  --term-ok: #0a7350;
+  --term-info: #1d4fd8;
+  --term-muted: #5f6d8f;
+  --term-line: #dde6f7;
+  --term-bar: #edf3fe;
 
-  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sunset: linear-gradient(100deg, #2b59ff 0%, #6f9bff 30%, #ffc48f 62%, #ff7a4d 84%, #ff4b45 100%);
+  --lift: 0 1px 2px rgba(22, 38, 92, 0.05), 0 12px 32px -14px rgba(22, 38, 92, 0.18);
+  --lift-high: 0 2px 4px rgba(22, 38, 92, 0.05), 0 30px 60px -24px rgba(22, 38, 92, 0.3);
 
-  --radius-card: 16px;
-  --radius-btn: 12px;
-  --radius-pill: 999px;
-}
+  --font-sans: "Funnel Sans Variable", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Funnel Display Variable", var(--font-sans);
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-.dark {
-  --bg: #0b0c10;
-  --surface: #121419;
-  --surface-2: #181b22;
-  --text: #e9eaee;
-  --muted: #a3a7b3;
-  --line: #262a33;
-  --accent: #93a5ff;
-  --accent-2: #bd9aff;
-  --accent-text: #0b0c10;
-  --code-bg: #08090c;
-  --code-text: #e6e8ee;
-  --overdue: #ff8a80;
-  --soon: #ffb46b;
-  --ok: #5fd39a;
-  --info: #8fbaff;
-
-  --term-line: #1d212b;
-  --term-bar: #101218;
+  --radius-card: 22px;
+  --radius-btn: 14px;
 }
 
 @layer base {
@@ -84,7 +73,12 @@
 
   h1, h2, h3, h4 {
     color: var(--text);
+    font-family: var(--font-display);
     text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--apricot);
   }
 
   code, pre, kbd, samp {
@@ -109,39 +103,33 @@
 }
 
 .type-h1 {
-  font-size: 38px;
-  line-height: 1.08;
-  font-weight: 650;
-  letter-spacing: -0.02em;
-}
-
-@media (min-width: 1024px) {
-  .type-h1 {
-    font-size: 56px;
-    line-height: 1.05;
-  }
+  font-size: clamp(42px, 6.1vw, 80px);
+  line-height: 0.99;
+  font-weight: 620;
+  letter-spacing: -0.035em;
 }
 
 .type-h2 {
-  font-size: 28px;
-  line-height: 1.15;
-  font-weight: 650;
-  letter-spacing: -0.02em;
-}
-
-@media (min-width: 1024px) {
-  .type-h2 {
-    font-size: 36px;
-    line-height: 1.12;
-  }
+  font-size: clamp(32px, 4.1vw, 54px);
+  line-height: 1.04;
+  font-weight: 600;
+  letter-spacing: -0.028em;
 }
 
 .type-h3 {
-  font-size: 20px;
-  line-height: 1.3;
+  font-size: 22px;
+  line-height: 1.25;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.012em;
 }
+
+/* Long pages to read: quieter headings than the home page's. */
+.reading .type-h2 {
+  font-size: clamp(27px, 2.8vw, 36px);
+  line-height: 1.12;
+}
+
+.reading .rounded-\[12px\] { border-radius: 20px; }
 
 .section-pad {
   padding-top: 72px;
@@ -157,7 +145,7 @@
 
 .container-page {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1240px;
   margin-left: auto;
   margin-right: auto;
   padding-left: 20px;
@@ -171,8 +159,8 @@
   }
 }
 
-.accent-gradient-text {
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+.sunset-text {
+  background: linear-gradient(96deg, #ea2f3f 0%, #ee5a2a 55%, #e07a12 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -182,234 +170,183 @@
   background-color: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
-  box-shadow: 0 1px 2px rgba(28, 29, 33, 0.04), 0 4px 12px rgba(28, 29, 33, 0.025);
-}
-
-.dark .surface-card {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  box-shadow: var(--lift);
 }
 
 .surface-card-hover {
-  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 200ms ease,
-    box-shadow 200ms ease;
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 260ms ease;
 }
 
 .surface-card-hover:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+  transform: translateY(-4px);
+  box-shadow: var(--lift-high);
 }
 
-.gradient-border-card {
-  background:
-    linear-gradient(var(--surface), var(--surface)) padding-box,
-    linear-gradient(90deg, var(--accent), var(--accent-2)) border-box;
-  border: 1px solid transparent;
-  border-radius: var(--radius-card);
-  box-shadow: 0 2px 16px rgba(47, 91, 211, 0.06);
-}
+/* ---- The hero's sky ---------------------------------------------------------- */
 
-.dark .gradient-border-card {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 40px -12px rgba(124, 156, 255, 0.16);
-}
-
-.hero-dot-grid {
-  background-image: radial-gradient(color-mix(in srgb, var(--muted) 28%, transparent) 1px, transparent 1px);
-  background-size: 24px 24px;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.45) 60%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.45) 60%, transparent 100%);
-}
-
-.hero-glow {
-  background: radial-gradient(
-    ellipse 68% 62% at 30% 24%,
-    color-mix(in srgb, var(--accent) 19%, transparent) 0%,
-    color-mix(in srgb, var(--accent-2) 11%, transparent) 42%,
-    transparent 74%
-  );
-  animation: hero-glow-breathe 12s ease-in-out infinite alternate;
-}
-
-@keyframes hero-glow-breathe {
-  from { opacity: 0.62; transform: scale(0.98); }
-  to { opacity: 1; transform: scale(1.04); }
-}
-
-.cta-glow {
-  background: radial-gradient(
-    ellipse 70% 60% at 50% 0%,
-    color-mix(in srgb, var(--accent) 14%, transparent) 0%,
-    color-mix(in srgb, var(--accent-2) 7%, transparent) 45%,
-    transparent 75%
-  );
-}
-
-.workflow-figure {
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  background:
-    radial-gradient(ellipse 58% 75% at 52% 42%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 76%),
-    var(--surface);
-  box-shadow: 0 18px 54px -36px color-mix(in srgb, var(--accent) 42%, transparent),
-    0 2px 7px rgba(28, 29, 33, 0.035);
-}
-
-.workflow-caption {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 18px 22px 0;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 550;
-}
-
-.workflow-caption-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--ok);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 13%, transparent);
-}
-
-.workflow-canvas {
+.sky {
   position: relative;
-  display: grid;
-  grid-template-columns: 0.9fr 1.12fr 1.65fr;
-  align-items: center;
-  gap: 28px;
-  min-height: 236px;
-  padding: 22px 24px;
+  isolation: isolate;
+  overflow: clip;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%, #eff5ff 14%, #d3e3ff 40%, #e9e3f0 58%, #ffdcc0 74%, #ffcba6 84%, #fff1e6 94%, #ffffff 100%
+  );
 }
 
-.workflow-lines {
+.sky-short {
+  background: linear-gradient(180deg, #ffffff 0%, #e6efff 34%, #f3e7ea 58%, #ffe1c9 78%, #ffffff 100%);
+}
+
+.sun {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffe2ae 0%, #ffb469 34%, #ff7f52 70%, #ff5650 100%);
+  box-shadow: 0 0 120px 30px rgba(255, 168, 106, 0.5);
+}
+
+.haze {
+  position: absolute;
+  z-index: -1;
+  left: -10%;
+  width: 120%;
+  border-radius: 50%;
+  filter: blur(34px);
+}
+
+/* The scene fades out at its edges, so shadows never end in a straight line. */
+.tower-view, .tower-still {
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(180deg, transparent, #000 5%, #000 90%, transparent);
+  mask-composite: intersect;
+}
+
+.tower-still {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  overflow: visible;
+  object-fit: contain;
+  transition: opacity 500ms ease;
+  pointer-events: none;
 }
 
-.workflow-line {
-  stroke: color-mix(in srgb, var(--accent) 38%, var(--line));
-  stroke-width: 1.5;
-  stroke-dasharray: 5 6;
-}
+/* ---- Icons ------------------------------------------------------------------- */
 
-.workflow-line-secondary {
-  stroke: color-mix(in srgb, var(--ok) 44%, var(--line));
-}
-
-.workflow-pulse {
-  fill: var(--accent);
-  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 70%, transparent));
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: workflow-pulse 3.6s ease-in-out infinite;
-}
-
-.workflow-pulse-two {
-  fill: var(--ok);
-  animation-delay: 1.1s;
-}
-
-@keyframes workflow-pulse {
-  0%, 100% { opacity: 0.3; transform: scale(0.72); }
-  45% { opacity: 1; transform: scale(1.25); }
-}
-
-.workflow-node {
+.icon-tile {
   position: relative;
-  z-index: 1;
-  min-width: 0;
-  padding: 17px;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  background: color-mix(in srgb, var(--surface) 94%, var(--bg));
-  box-shadow: 0 8px 24px -18px rgba(25, 29, 50, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  color: #ffffff;
+  background: linear-gradient(150deg, var(--from), var(--to));
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -5px 10px rgba(10, 20, 70, 0.14),
+    0 12px 20px -10px var(--to);
 }
 
-.workflow-source { animation: workflow-float 6s ease-in-out infinite; }
-.workflow-engine { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); animation: workflow-float 6s ease-in-out 0.5s infinite; }
-.workflow-result { animation: workflow-float 6s ease-in-out 1s infinite; }
+.icon-tile-sm { width: 40px; height: 40px; border-radius: 12px; }
+.icon-blue { --from: #6d95ff; --to: #2b59ff; }
+.icon-sky { --from: #b4d0ff; --to: #6f9dff; }
+.icon-coral { --from: #ff8f76; --to: #f53d45; }
+.icon-amber { --from: #ffd062; --to: #f58a1f; }
+.icon-green { --from: #4fd6a4; --to: #0b9467; }
 
-@keyframes workflow-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-3px); }
+/* ---- 3D cards ---------------------------------------------------------------- */
+
+.tilt {
+  transform-style: preserve-3d;
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
 }
 
-.workflow-icon {
-  display: inline-flex;
-  width: 34px;
-  height: 34px;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface-2);
-  color: var(--accent);
+.tilt > .pop { transform: translateZ(34px); }
+
+/* A line of code as a block that turns over, like the blocks of the tower. */
+.flip-line {
+  position: relative;
+  height: 40px;
+  transform-style: preserve-3d;
+  transition: transform 620ms cubic-bezier(0.5, 0.05, 0.15, 1);
 }
 
-.workflow-icon-source { color: var(--soon); }
-.workflow-icon-result { color: var(--ok); }
-.workflow-node-label { display: block; margin-top: 12px; color: var(--text); font-size: 14px; font-weight: 650; }
-.workflow-node code { display: block; margin-top: 6px; overflow-wrap: anywhere; color: var(--accent); font-size: 12px; }
-.workflow-node-note { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; line-height: 1.4; }
-.workflow-engine-copy { display: block; margin-top: 8px; color: var(--text); font-size: 13px; font-weight: 600; line-height: 1.45; }
-.workflow-engine-status { display: inline-flex; align-items: center; gap: 5px; margin-top: 13px; color: var(--ok); font-size: 11px; font-weight: 600; }
-.workflow-result-heading { display: flex; align-items: center; gap: 10px; }
-.workflow-result-heading .workflow-node-label { margin-top: 0; }
-.workflow-result-heading .workflow-node-note { margin-top: 2px; }
-.workflow-file-list { display: grid; gap: 7px; margin-top: 15px; }
-.workflow-file { display: flex; min-width: 0; align-items: center; gap: 7px; color: var(--muted); }
-.workflow-file > svg { flex: 0 0 auto; color: var(--accent); }
-.workflow-file code { min-width: 0; margin: 0; color: var(--text); font-size: 11px; white-space: nowrap; }
-.workflow-file-tag { margin-left: auto; padding: 3px 6px; border-radius: 6px; font-size: 9px; line-height: 1.2; white-space: nowrap; }
-.workflow-file-warning { background: color-mix(in srgb, var(--soon) 12%, var(--surface)); color: var(--soon); }
-.workflow-file-accent { background: color-mix(in srgb, var(--accent) 10%, var(--surface)); color: var(--accent); }
-.workflow-file-success { background: color-mix(in srgb, var(--ok) 11%, var(--surface)); color: var(--ok); }
+.flip-line[data-fixed="true"] { transform: rotateX(-180deg); }
 
-.workflow-footnote {
+.flip-face {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 12px 22px 16px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 11px;
+  padding: 0 14px;
+  border-radius: 9px;
+  backface-visibility: hidden;
+  white-space: pre;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
 }
 
-.workflow-footnote > span:not(.workflow-footnote-end) { color: var(--text); font-weight: 600; }
-.workflow-footnote > svg { color: var(--accent); }
-.workflow-footnote-end { margin-left: auto; }
+.flip-face-back { transform: rotateX(180deg); }
 
-@media (max-width: 900px) {
-  .workflow-canvas { grid-template-columns: 1fr 1fr; gap: 14px; padding: 18px; }
-  .workflow-lines { display: none; }
-  .workflow-source, .workflow-engine, .workflow-result { animation: none; }
-  .workflow-result { grid-column: span 2; }
+/* ---- The deadline timeline ---------------------------------------------------- */
+
+.sunset-cube {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 17px;
+  border: 0;
+  border-radius: 28%;
+  padding: 0;
+  cursor: pointer;
+  background: linear-gradient(150deg, var(--from), var(--to));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: transform 300ms cubic-bezier(0.3, 1.6, 0.5, 1), opacity 300ms ease;
 }
 
-@media (max-width: 560px) {
-  .workflow-figure { border-radius: 17px; }
-  .workflow-caption { padding: 16px 16px 0; font-size: 12px; }
-  .workflow-canvas { grid-template-columns: 1fr; gap: 10px; padding: 15px; }
-  .workflow-result { grid-column: auto; }
-  .workflow-node { padding: 14px; }
-  .workflow-footnote { flex-wrap: wrap; padding-right: 16px; padding-left: 16px; }
-  .workflow-footnote-end { width: 100%; margin: 4px 0 0; }
+.sunset-cube:hover, .sunset-cube:focus-visible, .sunset-cube[data-on="true"] { transform: scale(1.45); z-index: 2; }
+.cube-past { --from: #ff9a86; --to: #f5434a; opacity: 0.86; transform: rotate(-7deg); }
+.cube-near { --from: #ffd062; --to: #f58a1f; transform: scale(1.18); }
+.cube-next { --from: #ffe29a; --to: #ffc04d; }
+.cube-later { --from: #bcd3ff; --to: #7ea4ff; }
+
+.sun-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 56px;
+  margin: 0;
+  background: transparent;
+  cursor: grab;
+}
+
+.sun-slider:active { cursor: grabbing; }
+.sun-slider::-webkit-slider-runnable-track { height: 8px; border-radius: 8px; background: var(--track); }
+.sun-slider::-moz-range-track { height: 8px; border-radius: 8px; background: var(--track); }
+.sun-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 46px;
+  height: 46px;
+  margin-top: -19px;
+  border: 4px solid #ffffff;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffd58e, #ff7f52 65%, #ff5650);
+  box-shadow: 0 0 0 1px rgba(255, 120, 70, 0.3), 0 10px 24px -4px rgba(255, 110, 70, 0.75);
+}
+.sun-slider::-moz-range-thumb {
+  width: 38px;
+  height: 38px;
+  border: 4px solid #ffffff;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffd58e, #ff7f52 65%, #ff5650);
+  box-shadow: 0 0 0 1px rgba(255, 120, 70, 0.3), 0 10px 24px -4px rgba(255, 110, 70, 0.75);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-glow,
-  .workflow-pulse,
-  .workflow-source,
-  .workflow-engine,
-  .workflow-result {
-    animation: none !important;
-  }
+  .flip-line, .tilt, .sunset-cube, .surface-card-hover { transition: none; }
 }
 
 .inline-code {
@@ -423,7 +360,8 @@
 }
 
 .btn-primary {
-  background-color: var(--accent);
+  background: linear-gradient(180deg, #3d68ff, var(--accent) 60%, #2049ea);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 12px 24px -10px rgba(43, 89, 255, 0.75);
   color: var(--accent-text);
   border-radius: var(--radius-btn);
   transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), filter 160ms ease, opacity 160ms ease;

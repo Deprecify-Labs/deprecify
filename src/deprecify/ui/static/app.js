@@ -150,11 +150,71 @@ function login() {
   input.focus();
 }
 
+const SHOWN_BLOCKS = 7;
+
+// This project as a tower: a block for each deadline, the most urgent on top, then one for each
+// API that has none. Each block opens the page about it.
+function towerOf(apis, findings) {
+  const due = findings.map((f) => {
+    const row = apis.find((r) => r.findings.includes(f.id)); // none for a model ID on its own
+    return { name: f.provider, href: row ? apiHref(row) : "#/deadlines", bucket: f.bucket,
+      when: f.sunset ? day(f.sunset) : "", title: f.title };
+  });
+  const fine = apis.filter((row) => !row.findings.length)
+    .map((row) => ({ name: row.provider, href: apiHref(row), bucket: null, when: "", title: "no deadline" }));
+  const all = [...due, ...fine];
+  const rank = (item) => (item.bucket ? BUCKETS.indexOf(item.bucket) : BUCKETS.length);
+  const shown = all.sort((a, b) => rank(a) - rank(b)).slice(0, SHOWN_BLOCKS);
+  const blocks = shown.map(({ name, href, bucket, when, title }, i) => {
+    const block = h("a", {
+      class: `block ${bucket ? CLASS[bucket] : "none"}`, href, title,
+      "aria-label": `${name}: ${title}`,
+    }, h("i", { class: "front" }, name, h("small", {}, when)), h("i", { class: "side" }), h("i", { class: "top" }));
+    const y = (i - (shown.length - 1) / 2) * 45;
+    const turn = i % 2 ? 3 : -3;
+    const place = (out) => { block.style.transform = `translate3d(0, ${y}px, ${out}px) rotateY(${turn}deg)`; };
+    place(0);
+    block.style.animationDelay = `${(shown.length - i) * 70}ms`;
+    block.addEventListener("pointerenter", () => place(34));
+    block.addEventListener("pointerleave", () => place(0));
+    block.addEventListener("focus", () => place(34));
+    block.addEventListener("blur", () => place(0));
+    return block;
+  });
+  const tower = h("div", { class: "tower" }, blocks);
+  const stage = h("div", { class: "stage" }, tower);
+  stage.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const box = stage.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width - 0.5;
+    const y = (event.clientY - box.top) / box.height - 0.5;
+    tower.style.transform = `rotateX(${-22 + y * 14}deg) rotateY(${-32 + x * 34}deg)`;
+  });
+  stage.addEventListener("pointerleave", () => { tower.style.transform = ""; });
+  return stage;
+}
+
+function headline(summary) {
+  const overdue = summary.overdue || 0;
+  const soon = (summary["within 30 days"] || 0) + (summary["within 90 days"] || 0);
+  const rest = (summary.later || 0) + (summary["no date set"] || 0);
+  if (overdue) return `${plural(overdue, "deprecation")} past ${overdue === 1 ? "its" : "their"} sunset`;
+  if (soon) return `${plural(soon, "deprecation")} due within 90 days`;
+  if (rest) return "Nothing is due in the next 90 days";
+  return "Nothing here is being retired";
+}
+
+function nextDeadline(findings) {
+  const [next] = findings.filter((f) => f.sunset && f.days_left > 0).sort((a, b) => a.days_left - b.days_left);
+  return next ? h("p", { class: "next" }, "Next deadline", h("b", {}, next.title), deadline(next)) : null;
+}
+
 function overview() {
   const { check, scan, apis } = data;
   const languages = Object.entries(scan.languages).map(([lang, n]) => `${n} ${lang}`).join(", ");
   const tiles = BUCKETS.map((name) =>
-    h("div", { class: `tile ${CLASS[name]}` }, h("b", {}, check.summary[name] || 0), h("span", {}, name)));
+    h("div", { class: `tile ${CLASS[name]}${check.summary[name] ? "" : " zero"}` },
+      h("i", { class: "gem", "aria-hidden": "true" }), h("b", {}, check.summary[name] || 0), h("span", {}, name)));
   const rows = apis.map((row) => h("tr", {},
     h("td", {}, h("a", { href: apiHref(row) }, row.provider), h("div", { class: "muted mono" }, row.package)),
     h("td", {}, row.language),
@@ -166,16 +226,21 @@ function overview() {
   const shown = new Set(apis.flatMap((row) => row.findings));
   const other = check.findings.filter((f) => !shown.has(f.id));
   return [
-    h("h1", {}, "Overview"),
-    h("p", { class: "sub" }, `${scan.root} · ${plural(scan.files_scanned, "file")}${languages ? ` (${languages})` : ""} · `,
-      `${plural(check.deprecations_checked, "deprecation")} checked · as of ${day(check.as_of)}`),
+    h("section", { class: "sky", "aria-label": "Summary" },
+      h("div", {},
+        h("h1", {}, headline(check.summary)),
+        h("p", { class: "sub" }, h("b", { title: scan.root }, scan.root.split(/[\\/]/).filter(Boolean).pop() || scan.root),
+          ` · ${plural(scan.files_scanned, "file")}${languages ? ` (${languages})` : ""} · as of ${day(check.as_of)}`,
+          h("br"), `Checked against ${plural(check.deprecations_checked, "known deprecation")}`),
+        nextDeadline(check.findings)),
+      apis.length || check.findings.length ? [h("span", { class: "sun", "aria-hidden": "true" }), towerOf(apis, check.findings)] : null),
     h("section", { class: "tiles", "aria-label": "Deprecations by deadline" }, tiles),
     h("h2", {}, `APIs by risk (${apis.length})`),
     apis.length
       ? h("div", { class: "panel" }, h("table", {},
-          h("tr", {}, h("th", {}, "API"), h("th", {}, "Language"), h("th", {}, "Version"),
-            h("th", { class: "num" }, "Places"), h("th", { class: "num" }, "Files"), h("th", {}, "Most urgent")),
-          rows))
+          h("thead", {}, h("tr", {}, h("th", {}, "API"), h("th", {}, "Language"), h("th", {}, "Version"),
+            h("th", { class: "num" }, "Places"), h("th", { class: "num" }, "Files"), h("th", {}, "Most urgent"))),
+          h("tbody", {}, rows)))
       : h("p", { class: "empty" }, "No known API SDKs or endpoints in this folder."),
     other.length ? [h("h2", {}, "Also found"), ...other.map((f) => findingCard(f))] : null,
     scan.errors.length ? [h("h2", {}, `${plural(scan.errors.length, "file")} could not be read`),
@@ -375,7 +440,8 @@ function route() {
 window.addEventListener("hashchange", () => {
   if (location.hash.includes("token=")) takeToken();
   route();
-  view.focus();
+  view.focus({ preventScroll: true });
+  scrollTo(0, 0);
 });
 document.getElementById("rescan").addEventListener("click", () => rescan());
 takeToken();

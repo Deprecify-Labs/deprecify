@@ -10,7 +10,7 @@ export function LogoMark({ size = 24, decorative = false }: { size?: number; dec
       aria-hidden={decorative ? 'true' : undefined}
       className="shrink-0"
     >
-      <rect width="32" height="32" rx="7" fill="#2f5bd3" />
+      <rect width="32" height="32" rx="7" fill="#2b59ff" />
       <path
         d="M9 16a7 7 0 0 1 12.2-4.7M23 16a7 7 0 0 1-12.2 4.7"
         fill="none"
@@ -35,7 +35,7 @@ export function Logo({ className = '' }: { className?: string }) {
     <span className={`inline-flex items-center gap-2 select-none whitespace-nowrap shrink-0 ${className}`}>
       <LogoMark size={24} decorative />
       <span
-        className="text-[18px] leading-none tracking-[-0.02em] text-[var(--text)]"
+        className="font-[family-name:var(--font-display)] text-[21px] leading-none tracking-[-0.02em] text-[var(--text)]"
         style={{ fontWeight: 650 }}
       >
         Deprecify

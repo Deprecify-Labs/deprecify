@@ -17,7 +17,7 @@ export function FAQ({ items }: FAQProps) {
   };
 
   return (
-    <div className="divide-y divide-[var(--line)] rounded-[12px] border border-[var(--line)] bg-[var(--surface)]">
+    <div className="divide-y divide-[var(--line)] rounded-[26px] shadow-[var(--lift)] border border-[var(--line)] bg-[var(--surface)]">
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
         const panelId = `faq-panel-${idx}`;
@@ -56,7 +56,7 @@ export function FAQ({ items }: FAQProps) {
                   transition={{ duration: prefersReducedMotion ? 0 : 0.2, ease: 'easeOut' }}
                   className="overflow-hidden"
                 >
-                  <div className="px-6 pb-5 text-[15px] leading-[1.65] text-[var(--muted)]">
+                  <div className="px-6 pb-5 text-[16px] leading-[1.6] text-[var(--muted)]">
                     <p>{item.answer}</p>
                     {item.linkTo && item.linkText && (
                       <p className="mt-2.5">

@@ -56,7 +56,7 @@ Deprecify detects deprecated API and SDK usage across Python, JavaScript/TypeScr
 - [x] Audited on 16 December 2026 against the code: 151 deprecations, 19 knowledge-base providers, 328 retired model IDs and 8 recipes match `deprecify deprecations` and `migrate --list`; 337/340 is the sum of the three precision samples in `benchmarks/RESULTS.md` (258/260, 40/40 Java, 39/40 JS/TS); all 42 `deprecify` commands on the site exist with the flags shown. The 37/37 claim now says the live API tests are left out.
 - [ ] Date the figures on the site, say what precision measures (sampled uses that are real SDK uses), and link the methodology from each.
 - [x] The `check` and `migrate` demo transcripts are now real CLI output captured on 16 December 2026 (see the comment in `website/src/content/home.ts`). Capturing them found and fixed a grammar bug: "1 deprecation affect".
-- [ ] Label the dashboard illustration's rows as illustrative examples.
+- [x] The dashboard illustration is now a real screenshot (langchain4j-examples, 17 December 2026). The site's timeline, tower and before/after code are tested against the knowledge base and recipe fixtures (`tests/test_website_data.py`).
 - [x] Removed speculative prices; the pricing page says the current CLI is free/open source and hosted products are not available.
 - [x] Added a current Cloudflare deployment status to `ROADMAP.md` and removed the stale unpublished/GitHub Pages website claims. The detailed phase plan still needs a full review before v1.
 - [ ] Check the live responsive UI, keyboard navigation, reduced motion, contrast, metadata/social preview, broken links, spelling and install commands after the Cloudflare deployment.

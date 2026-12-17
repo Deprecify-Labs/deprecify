@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, GitPullRequest, Megaphone, PackageCheck } from 'lucide-react';
 import { ISSUES_URL } from '../config';
 import { usePageMeta } from '../hooks/usePageMeta';
 import {
@@ -10,6 +10,8 @@ import {
 } from '../content/providers';
 import { Badge } from '../components/Badge';
 import { Button } from '../components/Button';
+import { IconTile } from '../components/IconTile';
+import { PageHero } from '../components/PageHero';
 import { StepCard } from '../components/StepCard';
 import { Terminal } from '../components/Terminal';
 import { CodeBlock } from '../components/CodeBlock';
@@ -25,34 +27,32 @@ export default function Providers() {
 
   return (
     <div>
-      {/* 1. Hero (single column, centred, no terminal) */}
-      <section className="pt-16 pb-16 sm:pt-24 sm:pb-20">
-        <div className="container-page">
-          <div className="mx-auto max-w-3xl text-center">
-            <Badge tone="accent" className="mb-6">
-              For API companies
-            </Badge>
-            <h1 className="type-h1 text-[var(--text)]">
-              Deprecate your API without breaking your customers.
-            </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-[18px] sm:text-[20px] leading-[1.55] text-[var(--muted)]">
-              Know whether AI agents still integrate your API correctly, and hand your customers the
-              fix, as a pull request their own tests have checked.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <Button to="/docs#agent-check" variant="primary">
-                Run an agent check
-              </Button>
-              <Button href={ISSUES_URL} variant="secondary">
-                Talk to us
-              </Button>
+      <PageHero
+        icon={Megaphone}
+        tone="amber"
+        title="Retire your API. Keep your customers."
+        text="Hand customers the fix as a pull request their own tests have checked, and see whether AI agents still integrate your API correctly."
+        picture={
+          <div className="relative mx-auto hidden w-full max-w-[420px] space-y-4 lg:block" aria-hidden="true">
+            <div className="-rotate-2 rounded-[24px] bg-white/95 p-5 shadow-[var(--lift-high)]">
+              <p className="m-0 flex items-center gap-3 text-[16px] font-semibold"><IconTile icon={PackageCheck} tone="coral" small /> Your notice, as a kit</p>
+              <code className="mt-4 block rounded-xl bg-[#ffe1dd] px-3 py-2 text-[13px] text-[#a3132a]">/v1/charges/&#123;id&#125;/capture</code>
+              <code className="mt-1.5 block rounded-xl bg-[#dce7ff] px-3 py-2 text-[13px] text-[#143bc0]">/v2/payments/&#123;id&#125;/capture</code>
+            </div>
+            <div className="ml-12 rotate-1 rounded-[24px] bg-white/95 p-5 shadow-[var(--lift-high)]">
+              <p className="m-0 flex items-center gap-3 text-[16px] font-semibold"><IconTile icon={GitPullRequest} tone="blue" small /> Their pull request, tested</p>
             </div>
           </div>
+        }
+      >
+        <div className="flex flex-wrap gap-3">
+          <Button to="/docs#agent-check" variant="primary">Run an agent check</Button>
+          <Button href={ISSUES_URL} variant="secondary">Talk to us</Button>
         </div>
-      </section>
+      </PageHero>
 
       {/* 2. Can AI agents still integrate your API? */}
-      <section className="section-pad border-t border-[var(--line)]">
+      <section className="section-pad">
         <div className="container-page">
           <SectionHeading title="Can AI agents still integrate your API?" />
 
@@ -83,7 +83,7 @@ export default function Providers() {
       </section>
 
       {/* 3. Migration kits */}
-      <section className="section-pad border-t border-[var(--line)] bg-[color-mix(in_srgb,var(--surface)_45%,var(--bg))]">
+      <section className="section-pad bg-[linear-gradient(180deg,#ffffff,#f1f6ff_30%,#fff6ee_80%,#ffffff)]">
         <div className="container-page">
           <Reveal>
             <div className="flex flex-wrap items-center gap-3">
@@ -129,7 +129,7 @@ export default function Providers() {
       </section>
 
       {/* 4. Honest status */}
-      <section className="section-pad border-t border-[var(--line)]">
+      <section className="section-pad">
         <div className="container-page space-y-10">
           <Reveal>
             <Callout
