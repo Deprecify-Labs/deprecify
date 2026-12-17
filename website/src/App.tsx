@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router';
 import { motion, useReducedMotion } from 'motion/react';
-import { ThemeProvider } from './hooks/useTheme';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 
@@ -89,10 +88,8 @@ function AppShell() {
 
 export default function App() {
   return (
-    <ThemeProvider>
-      <BrowserRouter>
-        <AppShell />
-      </BrowserRouter>
-    </ThemeProvider>
+    <BrowserRouter>
+      <AppShell />
+    </BrowserRouter>
   );
 }

@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router';
-import { Check, Hash, ArrowRight } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, Hash } from 'lucide-react';
 import { INSTALL_COMMAND, INSTALL_EXTRAS_COMMAND, ISSUES_URL, REPO_URL, STATS } from '../config';
 import { usePageMeta } from '../hooks/usePageMeta';
 import {
@@ -15,6 +15,7 @@ import {
 } from '../content/docs';
 import { CHECK_TERMINAL_LINES, MIGRATION_RECIPES } from '../content/home';
 import { DocsSidebar } from '../components/DocsSidebar';
+import { PageHero } from '../components/PageHero';
 import { CopyCommand } from '../components/CopyCommand';
 import { CodeBlock } from '../components/CodeBlock';
 import { Terminal } from '../components/Terminal';
@@ -115,8 +116,19 @@ export default function Docs() {
   const currentSectionMeta = ALL_SECTIONS.find((s) => s.id === activeId) ?? ALL_SECTIONS[0];
 
   return (
-    <div className="container-page py-10 lg:py-16">
-      <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-12">
+    <div>
+      <PageHero
+        icon={BookOpen}
+        tone="blue"
+        title="Docs"
+        text={
+          <>
+            Everything runs locally. Start with <code className="inline-code">check</code>; add{' '}
+            <code className="inline-code">migrate</code> when you&apos;re ready.
+          </>
+        }
+      />
+      <div className="container-page reading flex flex-col gap-8 pb-24 lg:flex-row lg:items-start lg:gap-14">
         {/* Left sidebar (sticky on desktop, sticky dropdown on mobile) */}
         <DocsSidebar
           groups={DOCS_GROUPS}
@@ -127,12 +139,7 @@ export default function Docs() {
         {/* Centre content column (max 760px) */}
         <div className="min-w-0 flex-1 max-w-[760px]">
           <header className="mb-10">
-            <h1 className="type-h1 text-[var(--text)]">Docs</h1>
-            <p className="mt-4 text-[18px] leading-[1.6] text-[var(--muted)]">
-              Everything runs locally. Start with <code className="inline-code">check</code>; add{' '}
-              <code className="inline-code">migrate</code> when you&apos;re ready.
-            </p>
-            <Callout tone="info" className="mt-6">
+            <Callout tone="info">
               Deprecify is a public beta, on PyPI as{' '}
               <code className="inline-code">deprecify</code>. Every release is listed on{' '}
               <a href={`${REPO_URL}/releases`} className="underline underline-offset-2">

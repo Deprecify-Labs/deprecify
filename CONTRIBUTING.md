@@ -73,6 +73,12 @@ section "Knowledge-base entry format" shows a full entry. The rules:
 Run `uv run pytest tests/test_knowledge_base.py` to check your entries, and
 `deprecify deprecations --provider NAME` to see them.
 
+Then update the website's timeline and numbers, which a test keeps equal to the knowledge base:
+
+```bash
+uv run python tools/website_data.py    # and the counts in website/src/config.ts
+```
+
 ### Reviewing a changelog-watch pull request
 
 Every Monday a workflow reads each provider's deprecation page and, when it finds

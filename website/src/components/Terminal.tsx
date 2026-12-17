@@ -27,7 +27,7 @@ function lineColor(kind: TerminalLineKind): string {
     case 'comment':
       return 'var(--term-muted)';
     case 'command':
-      return '#ffffff';
+      return 'var(--text)';
     default:
       return 'var(--code-text)';
   }
@@ -129,15 +129,15 @@ export function Terminal({
 
   return (
     <div
-      className={`overflow-hidden rounded-[12px] border border-[var(--term-line)] bg-[var(--code-bg)] text-[var(--code-text)] shadow-sm dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] ${className}`}
+      className={`overflow-hidden rounded-[20px] border border-[var(--term-line)] bg-[var(--code-bg)] text-[var(--code-text)] shadow-[var(--lift)] ${className}`}
     >
       {/* Window chrome top bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--term-line)] bg-[var(--term-bar)] px-4 py-2.5">
         <div className="flex items-center gap-3 min-w-0">
           <div className="flex items-center gap-1.5" aria-hidden="true">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#363b47]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#363b47]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#363b47]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#cfdaf0]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#cfdaf0]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#cfdaf0]" />
           </div>
           <span className="truncate font-mono text-[12px] text-[var(--term-muted)]">{title}</span>
         </div>
@@ -162,7 +162,7 @@ export function Terminal({
                   onKeyDown={(e) => handleTabKeyDown(e, idx)}
                   className={`rounded-md px-2.5 py-1 font-mono text-[12px] transition-colors cursor-pointer whitespace-nowrap ${
                     selected
-                      ? 'bg-[#252a36] text-white'
+                      ? 'bg-white text-[var(--text)] shadow-sm'
                       : 'text-[var(--term-muted)] hover:text-[var(--code-text)]'
                   }`}
                 >
@@ -204,9 +204,9 @@ export function Terminal({
               const isDiffAdd = kind === 'diff-add';
               const isDiffRemove = kind === 'diff-remove';
               const bgStyle = isDiffAdd
-                ? 'rgba(95, 211, 154, 0.08)'
+                ? 'rgba(18, 168, 120, 0.1)'
                 : isDiffRemove
-                  ? 'rgba(255, 138, 128, 0.08)'
+                  ? 'rgba(255, 75, 69, 0.1)'
                   : undefined;
 
               if (prefersReducedMotion) {

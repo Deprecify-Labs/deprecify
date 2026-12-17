@@ -35,7 +35,7 @@ It is *"which lines of **my** code will break, when, and what's the tested fix?"
 
 <br />
 
-**v0.9.0 beta** · Python, JavaScript/TypeScript and Java · 108 API providers · 151 tracked deprecations, every one sourced · 16 manifest and lockfile formats · raw HTTP detection · OpenAPI diff linked to your code · tested migration recipes, verified by your own tests · local dashboard · GitHub Action · MCP server for AI assistants · agent checks and migration kits for API providers · 99% precision on 57 open-source repos · 531 tests · Python 3.12+
+**v0.9.0 beta** · Python, JavaScript/TypeScript and Java · 108 API providers · 151 tracked deprecations, every one sourced · 16 manifest and lockfile formats · raw HTTP detection · OpenAPI diff linked to your code · tested migration recipes, verified by your own tests · local dashboard · GitHub Action · MCP server for AI assistants · agent checks and migration kits for API providers · 99% precision on 57 open-source repos · 535 tests · Python 3.12+
 
 </div>
 

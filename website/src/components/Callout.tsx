@@ -16,7 +16,7 @@ export function Callout({ tone = 'info', children, action, className = '' }: Cal
 
   return (
     <div
-      className={`rounded-[12px] border p-5 sm:p-6 ${toneClasses} ${className}`}
+      className={`rounded-[20px] border p-5 sm:p-6 ${toneClasses} ${className}`}
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3.5 text-[15px] leading-[1.6] text-[var(--text)]">

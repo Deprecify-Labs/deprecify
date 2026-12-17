@@ -6,7 +6,7 @@ interface ComparisonTableProps {
 
 export function ComparisonTable({ rows }: ComparisonTableProps) {
   return (
-    <div className="overflow-x-auto rounded-[12px] border border-[var(--line)] bg-[var(--surface)]">
+    <div className="overflow-x-auto rounded-[26px] shadow-[var(--lift)] border border-[var(--line)] bg-[var(--surface)]">
       <table className="w-full min-w-[620px] border-collapse text-left text-[15px]">
         <thead>
           <tr className="border-b border-[var(--line)] bg-[var(--surface-2)]">

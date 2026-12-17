@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { ShieldCheck } from 'lucide-react';
+import { Box, EyeOff, FileCode2, KeyRound, ShieldCheck, type LucideIcon } from 'lucide-react';
 import { SECURITY_REPORT_URL } from '../config';
 import { usePageMeta } from '../hooks/usePageMeta';
 import {
@@ -8,7 +8,11 @@ import {
   WHAT_RUNS_WHERE_ROWS,
 } from '../content/security';
 import { Button } from '../components/Button';
+import { IconTile, type IconTone } from '../components/IconTile';
+import { PageHero } from '../components/PageHero';
 import { Reveal } from '../components/Reveal';
+
+const CARD_ICONS: [LucideIcon, IconTone][] = [[FileCode2, 'blue'], [EyeOff, 'sky'], [Box, 'green'], [KeyRound, 'amber']];
 
 export default function Security() {
   usePageMeta(
@@ -44,18 +48,11 @@ export default function Security() {
   }, []);
 
   return (
-    <div className="container-page py-14 lg:py-20">
-      <div className="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between">
+    <div>
+      <PageHero icon={ShieldCheck} tone="green" title="Your code stays yours" text="Deprecify runs on your machine or inside your CI. Nothing is ever sent to us." />
+      <div className="container-page reading flex flex-col gap-12 pt-6 pb-24 lg:flex-row lg:items-start lg:justify-between">
         {/* Main text column */}
         <div className="min-w-0 flex-1 max-w-[780px]">
-          <header className="mb-12">
-            <h1 className="type-h1 text-[var(--text)]">Security and privacy</h1>
-            <p className="mt-5 text-[18px] leading-[1.6] text-[var(--muted)]">
-              Deprecify is built to run on your machine or inside your CI. Your source code stays
-              under your control, and nothing is sent to Deprecify.
-            </p>
-          </header>
-
           <div className="space-y-14 text-[16px] leading-[1.7] text-[var(--muted)]">
             {/* 1. Summary */}
             <section id="summary" className="scroll-mt-24">
@@ -63,7 +60,8 @@ export default function Security() {
               <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {SECURITY_SUMMARY_CARDS.map((card, idx) => (
                   <Reveal key={card.title} delay={idx * 0.05} className="h-full">
-                    <div className="surface-card flex h-full flex-col p-5">
+                    <div className="surface-card surface-card-hover flex h-full flex-col p-6">
+                      <IconTile icon={CARD_ICONS[idx][0]} tone={CARD_ICONS[idx][1]} small className="mb-4" />
                       <h3 className="text-[17px] font-semibold text-[var(--text)]">{card.title}</h3>
                       <p className="mt-2 text-[14px] leading-[1.6] text-[var(--muted)]">
                         {card.description}
@@ -77,7 +75,7 @@ export default function Security() {
             {/* 2. What runs where */}
             <section id="what-runs-where" className="scroll-mt-24">
               <h2 className="type-h2 text-[var(--text)]">What runs where</h2>
-              <div className="mt-6 overflow-x-auto rounded-[12px] border border-[var(--line)] bg-[var(--surface)]">
+              <div className="mt-6 overflow-x-auto rounded-[22px] border border-[var(--line)] bg-[var(--surface)]">
                 <table className="w-full min-w-[580px] border-collapse text-left text-[14px]">
                   <thead>
                     <tr className="border-b border-[var(--line)] bg-[var(--surface-2)]">

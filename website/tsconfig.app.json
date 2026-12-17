@@ -23,6 +23,6 @@
       "@/*": ["./*"]
     }
   },
-  "include": ["src"],
+  "include": ["src", "src/content/*.json"],
   "exclude": ["src/**/*.test.ts"]
 }

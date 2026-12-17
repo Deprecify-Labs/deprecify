@@ -46,7 +46,7 @@ export function CopyCommand({ command, compact = false, className = '' }: CopyCo
 
   return (
     <div
-      className={`flex items-center justify-between gap-3 rounded-full border border-[var(--term-line)] bg-[var(--code-bg)] text-[var(--code-text)] ${
+      className={`flex items-center justify-between gap-3 rounded-full border border-[var(--line)] bg-white text-[var(--code-text)] shadow-[var(--lift)] ${
         compact ? 'px-3.5 py-2' : 'px-4 py-2.5'
       } ${className}`}
     >
@@ -54,7 +54,7 @@ export function CopyCommand({ command, compact = false, className = '' }: CopyCo
         <span className="select-none font-mono-code text-[var(--term-muted)]" aria-hidden="true">
           $
         </span>
-        <code className={`whitespace-nowrap font-mono ${compact ? 'text-[11.5px]' : 'text-[12px] sm:text-[12.5px]'}`}>
+        <code className={`whitespace-nowrap font-mono ${compact ? 'text-[11.5px]' : 'text-[13.5px] sm:text-[14.5px]'}`}>
           {cleanCommand}
         </code>
       </div>
@@ -63,7 +63,7 @@ export function CopyCommand({ command, compact = false, className = '' }: CopyCo
         type="button"
         onClick={handleCopy}
         aria-label={copied ? 'Copied command to clipboard' : `Copy command: ${cleanCommand}`}
-        className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--term-line)] bg-[#1d2028] px-2.5 py-1.5 text-[12px] font-medium text-[var(--code-text)] transition-colors hover:border-[var(--accent)] hover:text-white cursor-pointer"
+        className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--term-line)] bg-[var(--term-bar)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--code-text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
       >
         {copied ? (
           <>

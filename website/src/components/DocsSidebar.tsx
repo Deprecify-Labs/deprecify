@@ -95,7 +95,7 @@ export function DocsSidebar({ groups, activeId, onSelectSection }: DocsSidebarPr
   return (
     <>
       {/* Mobile sticky dropdown under header */}
-      <div className="sticky top-16 z-30 -mx-5 border-b border-[var(--line)] bg-[color-mix(in_srgb,var(--bg)_92%,transparent)] px-5 py-2.5 backdrop-blur-md sm:-mx-6 sm:px-6 lg:hidden">
+      <div className="sticky top-[76px] z-30 -mx-5 border-b border-[var(--line)] bg-[color-mix(in_srgb,var(--bg)_92%,transparent)] px-5 py-2.5 backdrop-blur-md sm:-mx-6 sm:px-6 lg:hidden">
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
@@ -128,7 +128,7 @@ export function DocsSidebar({ groups, activeId, onSelectSection }: DocsSidebarPr
 
       {/* Desktop sticky sidebar */}
       <aside className="hidden lg:block w-[240px] shrink-0">
-        <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pr-3">
+        <div className="sticky top-[104px] max-h-[calc(100vh-7rem)] overflow-y-auto pr-3">
           {renderFilterInput('docs-filter-desktop')}
           {renderNavList()}
         </div>

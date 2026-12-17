@@ -41,3 +41,15 @@ All changeable URLs, commands, and figures live in `src/config.ts`:
 
 - **`INSTALL_COMMAND`** and **`INSTALL_EXTRAS_COMMAND`**: the PyPI install (`pipx install deprecify`), used by every install block across the site.
 - **`STATS`**: Every quantitative figure shown across the site (`providers`, `deprecations`, `kbProviders`, `retiredModels`, `recipes`, `languages`, `precision`, `benchmarkRepos`, `tests`) is read from `STATS`. Update the numbers there and rebuild to keep every page consistent.
+
+## The look
+
+White, with the colours of a sunset: the day an API stops working. Coral is past its sunset,
+amber is close, blue is Deprecify's work, green is proved by tests. The tokens are at the top of
+`src/styles/index.css`. There is no dark theme.
+
+- **The 3D tower** is `src/three/tower.ts` (three.js, loaded after the page), with its calls and
+  dates in `src/three/blocks.ts`. `public/tower.webp` stands in for it without WebGL.
+- **The home page's sections** are in `src/sections/`.
+- **The timeline** reads `src/content/deadlines.json`, written by `tools/website_data.py`.
+- **Motion** follows the visitor's reduced-motion setting.
