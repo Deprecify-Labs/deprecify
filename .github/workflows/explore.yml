@@ -1,0 +1,66 @@
+name: Recheck the Explore page's projects
+
+# Every Monday, move each public repository on the website's Explore page (tools/explore.toml)
+# to its newest commit, check it with this version of Deprecify, and open or update one pull
+# request with the new results (website/public/explore). A person reviews the changes before
+# they go live; nothing is published until that pull request is merged. It never merges anything.
+#
+# Needs "Allow GitHub Actions to create and approve pull requests" (Settings, Actions, General).
+
+on:
+  schedule:
+    - cron: "41 5 * * 1" # Mondays, 05:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write # push the branch with the new results
+  pull-requests: write # open or update the pull request
+
+concurrency:
+  group: explore
+  cancel-in-progress: false
+
+env:
+  UV_VERSION: "0.11.26" # same uv as CI and the uv-lock hook
+  BRANCH: explore/weekly # one branch and one pull request, updated each week
+
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2 # no moving major tag: pin a release (immutable)
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: "3.12"
+      - run: uv sync --locked
+      - run: uv run python tools/explore.py --latest
+      - name: Open or update the pull request for review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- tools/explore.toml website/public/explore; then
+            echo "Nothing changed." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git switch -c "$BRANCH"
+          git add tools/explore.toml website/public/explore
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Recheck the Explore page's projects"
+          git push --force origin "$BRANCH"
+          {
+            echo "The weekly recheck of the projects on the Explore page, at their newest commits."
+            echo
+            echo "Before merging, review what changed in each report: are new findings real, and is"
+            echo "anything marked as the project's own code really tests, examples or docs?"
+            echo
+            git diff --stat HEAD~1 -- website/public/explore
+          } > "$RUNNER_TEMP/body.md"
+          title="Recheck the Explore page's projects, $(date -u +'%d %b %Y')"
+          open=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [[ -n "$open" ]]; then
+            gh pr edit "$open" --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --base main --head "$BRANCH" --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          fi

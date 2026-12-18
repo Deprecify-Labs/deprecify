@@ -61,18 +61,18 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  to="/providers"
+                  to="/explore"
                   className="text-[14px] text-[var(--muted)] transition-colors hover:text-[var(--text)] hover:underline underline-offset-4"
                 >
-                  For API providers
+                  Explore
                 </Link>
               </li>
               <li>
                 <Link
-                  to="/pricing"
+                  to="/providers"
                   className="text-[14px] text-[var(--muted)] transition-colors hover:text-[var(--text)] hover:underline underline-offset-4"
                 >
-                  Pricing
+                  For API providers
                 </Link>
               </li>
               <li>

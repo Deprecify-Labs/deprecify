@@ -8,8 +8,8 @@ import { MobileMenu, type NavItem } from './MobileMenu';
 
 const NAV_ITEMS: NavItem[] = [
   { label: 'Docs', to: '/docs' },
+  { label: 'Explore', to: '/explore' },
   { label: 'For API providers', to: '/providers' },
-  { label: 'Pricing', to: '/pricing' },
   { label: 'Security', to: '/security' },
 ];
 

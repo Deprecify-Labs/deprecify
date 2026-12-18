@@ -1,0 +1,1642 @@
+{
+ "repo": "simonw/llm",
+ "about": "Access large language models from the command line",
+ "archived": false,
+ "commit": "57caccaf48cd7cac0db6b8c20d38d2d24bb1e077",
+ "committed": "2026-12-14T07:48:15-08:00",
+ "scanned": "2026-12-18",
+ "deprecify": "0.9.4.dev1",
+ "data_from": null,
+ "deprecations_checked": 153,
+ "files_scanned": 61,
+ "languages": {
+  "Python": 61
+ },
+ "unread": 0,
+ "findings": [
+  {
+   "id": "openai-models-2024-09-13",
+   "provider": "openai",
+   "title": "The June 2023 and March 2023 GPT-3.5 Turbo snapshots shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2024-09-13",
+   "bucket": "overdue",
+   "replacement": "gpt-3.5-turbo (itself shut down on 23 October 2026).",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "tests/conftest.py",
+     "line": 380,
+     "symbol": "gpt-3.5-turbo-0613",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2025-06-06",
+   "provider": "openai",
+   "title": "GPT-4 32k shuts down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2025-06-06",
+   "bucket": "overdue",
+   "replacement": "gpt-4o.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 51,
+     "symbol": "gpt-4-32k",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 93,
+     "symbol": "gpt-4-32k",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 95,
+     "symbol": "gpt-4-32k",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2025-07-14",
+   "provider": "openai",
+   "title": "GPT-4.5 preview shuts down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2025-07-14",
+   "bucket": "overdue",
+   "replacement": "gpt-4.1.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 58,
+     "symbol": "gpt-4.5-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 96,
+     "symbol": "gpt-4.5-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 99,
+     "symbol": "gpt-4.5-preview",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2025-07-28",
+   "provider": "openai",
+   "title": "o1-preview shuts down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2025-07-28",
+   "bucket": "overdue",
+   "replacement": "o3.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 68,
+     "symbol": "o1-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 100,
+     "symbol": "o1-preview",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2025-10-10",
+   "provider": "openai",
+   "title": "The 2024-10-01 GPT-4o realtime and audio previews shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2025-10-10",
+   "bucket": "overdue",
+   "replacement": "gpt-realtime-1.5 and gpt-audio-1.5.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 62,
+     "symbol": "gpt-4o-audio-preview-2024-10-01",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 92,
+     "symbol": "gpt-4o-audio-preview-2024-10-01",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2025-10-27",
+   "provider": "openai",
+   "title": "The text-moderation models and o1-mini shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2025-10-27",
+   "bucket": "overdue",
+   "replacement": "omni-moderation for moderation; o4-mini for o1-mini.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 69,
+     "symbol": "o1-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 101,
+     "symbol": "o1-mini",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-02-17",
+   "provider": "openai",
+   "title": "chatgpt-4o-latest shuts down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-02-17",
+   "bucket": "overdue",
+   "replacement": "gpt-5.1-chat-latest.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 60,
+     "symbol": "chatgpt-4o-latest",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 97,
+     "symbol": "chatgpt-4o-latest",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 89,
+     "symbol": "chatgpt-4o-latest",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-03-26",
+   "provider": "openai",
+   "title": "gpt-4-0314 and the GPT-4 Turbo previews shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-03-26",
+   "bucket": "overdue",
+   "replacement": "gpt-5, or gpt-4.1 for latency-sensitive tasks that don't need reasoning (OpenAI's advice at the time).",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 53,
+     "symbol": "gpt-4-0125-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 54,
+     "symbol": "gpt-4-turbo-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 97,
+     "symbol": "gpt-4-0125-preview",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-05-07",
+   "provider": "openai",
+   "title": "The GPT-4o realtime and audio previews shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-05-07",
+   "bucket": "overdue",
+   "replacement": "gpt-realtime-1.5, gpt-realtime-mini, gpt-audio-1.5 or gpt-audio-mini.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 61,
+     "symbol": "gpt-4o-audio-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 64,
+     "symbol": "gpt-4o-mini-audio-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 90,
+     "symbol": "gpt-4o-audio-preview",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 93,
+     "symbol": "gpt-4o-mini-audio-preview",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-07-23",
+   "provider": "openai",
+   "title": "Computer-use, search, Codex, chat-latest and deep-research previews shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-07-23",
+   "bucket": "overdue",
+   "replacement": "gpt-5.6-sol or gpt-5.6-terra; gpt-audio-1.5 and gpt-realtime-2.1-mini for the 2025-10-06 audio and realtime minis.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 79,
+     "symbol": "gpt-5.1-chat-latest",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 102,
+     "symbol": "gpt-5.1-chat-latest",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-08-10",
+   "provider": "openai",
+   "title": "gpt-5.2-chat-latest and gpt-5.3-chat-latest shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-08-10",
+   "bucket": "overdue",
+   "replacement": "gpt-5.6-sol.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 80,
+     "symbol": "gpt-5.2-chat-latest",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 103,
+     "symbol": "gpt-5.2-chat-latest",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-09-28",
+   "provider": "openai",
+   "title": "gpt-3.5-turbo-instruct, gpt-3.5-turbo-1106, babbage-002 and davinci-002 shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-09-28",
+   "bucket": "overdue",
+   "replacement": "gpt-5.6-terra.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 49,
+     "symbol": "gpt-3.5-turbo-instruct",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 89,
+     "symbol": "gpt-3.5-turbo-instruct",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 90,
+     "symbol": "gpt-3.5-turbo-instruct",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 106,
+     "symbol": "gpt-3.5-turbo-instruct",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-10-23",
+   "provider": "openai",
+   "title": "GPT-3.5 Turbo, GPT-4, GPT-4 Turbo, GPT-4.1 nano, o1, o3-mini and o4-mini shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-10-23",
+   "bucket": "overdue",
+   "replacement": "gpt-5.6-sol for GPT-4, GPT-4 Turbo, gpt-4o-2024-05-13, o1, o1-pro and o3-mini; gpt-5.6-terra for GPT-3.5 Turbo and o4-mini; gpt-5.6-luna for GPT-4.1 nano.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 47,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 50,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 52,
+     "symbol": "gpt-4-1106-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 55,
+     "symbol": "gpt-4-turbo",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 56,
+     "symbol": "gpt-4-turbo-2024-04-09",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 57,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 66,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 67,
+     "symbol": "o1-2024-12-17",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 70,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 71,
+     "symbol": "o4-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 85,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 86,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 91,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 92,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 94,
+     "symbol": "gpt-4-turbo",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 95,
+     "symbol": "gpt-4-turbo",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 96,
+     "symbol": "gpt-4-1106-preview",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 104,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 107,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 108,
+     "symbol": "gpt-4-turbo",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 109,
+     "symbol": "gpt-4-turbo-2024-04-09",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 110,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 111,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 112,
+     "symbol": "o1-2024-12-17",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 113,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 114,
+     "symbol": "o4-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 807,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 857,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-12-11",
+   "provider": "openai",
+   "title": "GPT-5, GPT-5 mini, GPT-5 nano, GPT-5 pro, o3 and o3-pro shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-12-11",
+   "bucket": "overdue",
+   "replacement": "gpt-6.2-sol for GPT-5, GPT-5 pro, o3 and o3-pro (reasoning.mode: pro for the pro models); gpt-6.1-terra for GPT-5 mini; gpt-6-luna for GPT-5 nano.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "OpenAI's page still listed these under upcoming deprecations on 13 December 2026.",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 72,
+     "symbol": "o3",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 73,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 74,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 75,
+     "symbol": "gpt-5-nano",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 76,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 77,
+     "symbol": "gpt-5-mini-2025-08-07",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 78,
+     "symbol": "gpt-5-nano-2025-08-07",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 115,
+     "symbol": "o3",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 116,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 117,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 118,
+     "symbol": "gpt-5-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 119,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 120,
+     "symbol": "gpt-5-mini-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 121,
+     "symbol": "gpt-5-nano-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2027-01-14",
+   "provider": "openai",
+   "title": "GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2027-01-14",
+   "bucket": "within 30 days",
+   "replacement": "gpt-6-luna.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 206,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 213,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 223,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 230,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 239,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 239,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "tests/conftest.py",
+     "line": 287,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/conftest.py",
+     "line": 352,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_aliases.py",
+     "line": 11,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_aliases.py",
+     "line": 16,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_aliases.py",
+     "line": 22,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_aliases.py",
+     "line": 23,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_aliases.py",
+     "line": 68,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_aliases.py",
+     "line": 69,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_aliases.py",
+     "line": 124,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 80,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 80,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 525,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 548,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 559,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 717,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 739,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 772,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 790,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_options.py",
+     "line": 16,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_options.py",
+     "line": 17,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_options.py",
+     "line": 21,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_options.py",
+     "line": 26,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_options.py",
+     "line": 93,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_options.py",
+     "line": 93,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_options.py",
+     "line": 104,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_options.py",
+     "line": 114,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_options.py",
+     "line": 115,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_options.py",
+     "line": 123,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_options.py",
+     "line": 126,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_options.py",
+     "line": 129,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_fragments_cli.py",
+     "line": 226,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_keys.py",
+     "line": 93,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_keys.py",
+     "line": 103,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_keys.py",
+     "line": 113,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_keys.py",
+     "line": 122,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_llm.py",
+     "line": 212,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_llm.py",
+     "line": 228,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_llm.py",
+     "line": 243,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_llm.py",
+     "line": 254,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_llm.py",
+     "line": 581,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_llm.py",
+     "line": 587,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_llm.py",
+     "line": 605,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_llm.py",
+     "line": 613,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_llm.py",
+     "line": 622,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_llm.py",
+     "line": 656,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_llm.py",
+     "line": 658,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_llm.py",
+     "line": 659,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_llm.py",
+     "line": 666,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_llm.py",
+     "line": 680,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_llm_logs.py",
+     "line": 1434,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_logs_store.py",
+     "line": 1762,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_openai_logging.py",
+     "line": 26,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_openai_messages.py",
+     "line": 18,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_openai_messages.py",
+     "line": 96,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_openai_messages.py",
+     "line": 333,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_openai_messages.py",
+     "line": 352,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_openai_messages.py",
+     "line": 368,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_openai_messages.py",
+     "line": 394,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_openai_messages.py",
+     "line": 412,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_openai_messages.py",
+     "line": 425,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_openai_messages.py",
+     "line": 444,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_openai_messages.py",
+     "line": 473,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_openai_messages.py",
+     "line": 494,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_openai_messages.py",
+     "line": 517,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_openai_messages.py",
+     "line": 555,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_openai_messages.py",
+     "line": 575,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_openai_messages.py",
+     "line": 590,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_openai_messages.py",
+     "line": 605,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_openai_messages.py",
+     "line": 655,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_openai_messages.py",
+     "line": 683,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_openai_messages.py",
+     "line": 690,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_openai_messages.py",
+     "line": 712,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_openai_messages.py",
+     "line": 738,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_openai_messages.py",
+     "line": 755,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_openai_messages.py",
+     "line": 759,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_openai_responses.py",
+     "line": 738,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_openai_responses.py",
+     "line": 764,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_openai_responses.py",
+     "line": 769,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_openai_responses.py",
+     "line": 1027,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_templates.py",
+     "line": 117,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_templates.py",
+     "line": 233,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_templates.py",
+     "line": 234,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_templates.py",
+     "line": 243,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_templates.py",
+     "line": 252,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_templates.py",
+     "line": 261,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_templates.py",
+     "line": 262,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_templates.py",
+     "line": 285,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_templates.py",
+     "line": 286,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_templates.py",
+     "line": 294,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_templates.py",
+     "line": 295,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_templates.py",
+     "line": 304,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_templates.py",
+     "line": 305,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_templates.py",
+     "line": 317,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_templates.py",
+     "line": 318,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_templates.py",
+     "line": 327,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_templates.py",
+     "line": 328,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_templates.py",
+     "line": 409,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_templates.py",
+     "line": 497,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_tools.py",
+     "line": 249,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_tools.py",
+     "line": 313,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_tools_streaming.py",
+     "line": 14,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_tools_streaming.py",
+     "line": 24,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_tools_streaming.py",
+     "line": 34,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_tools_streaming.py",
+     "line": 49,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_tools_streaming.py",
+     "line": 105,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_tools_streaming.py",
+     "line": 115,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2027-04-01",
+   "provider": "openai",
+   "title": "GPT-5.1, GPT-5.3-Codex and GPT-5.4 nano shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2027-04-01",
+   "bucket": "later",
+   "replacement": "gpt-6.2-sol for GPT-5.1 and GPT-5.3-Codex; gpt-6-luna for GPT-5.4 nano.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 260,
+     "symbol": "gpt-5.1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 269,
+     "symbol": "gpt-5.1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 308,
+     "symbol": "gpt-5.4-nano",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "llm/default_plugins/openai_models.py",
+     "line": 309,
+     "symbol": "gpt-5.4-nano-2026-03-17",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 69,
+     "symbol": "gpt-5.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 136,
+     "symbol": "gpt-5.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 147,
+     "symbol": "gpt-5.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 175,
+     "symbol": "gpt-5.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 205,
+     "symbol": "gpt-5.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 227,
+     "symbol": "gpt-5.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_cli_openai_models.py",
+     "line": 694,
+     "symbol": "gpt-5.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_llm.py",
+     "line": 668,
+     "symbol": "gpt-5.4-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_llm.py",
+     "line": 682,
+     "symbol": "gpt-5.4-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_templates.py",
+     "line": 174,
+     "symbol": "gpt-5.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_templates.py",
+     "line": 176,
+     "symbol": "gpt-5.1",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  }
+ ]
+}

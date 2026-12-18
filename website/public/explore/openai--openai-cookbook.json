@@ -1,0 +1,762 @@
+{
+ "repo": "openai/openai-cookbook",
+ "about": "Examples and guides for using the OpenAI API",
+ "archived": false,
+ "commit": "e072c7cf5ba84d0a63ca509ecb797e194715c4e9",
+ "committed": "2026-12-17T13:54:50-08:00",
+ "scanned": "2026-12-18",
+ "deprecify": "0.9.4.dev1",
+ "data_from": null,
+ "deprecations_checked": 153,
+ "files_scanned": 735,
+ "languages": {
+  "Python": 564,
+  "TypeScript": 58,
+  "JavaScript": 113
+ },
+ "unread": 0,
+ "findings": [
+  {
+   "id": "openai-models-2026-05-07",
+   "provider": "openai",
+   "title": "The GPT-4o realtime and audio previews shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-05-07",
+   "bucket": "overdue",
+   "replacement": "gpt-realtime-1.5, gpt-realtime-mini, gpt-audio-1.5 or gpt-audio-mini.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "examples/evals/realtime_evals/tests/test_results_viewer.py",
+     "line": 107,
+     "symbol": "gpt-4o-realtime-preview",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "examples/voice_solutions/one_way_translation_using_realtime_api/src/pages/SpeakerPage.tsx",
+     "line": 12,
+     "symbol": "gpt-4o-realtime-preview-2024-12-17",
+     "kind": "literal",
+     "area": "examples"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-10-23",
+   "provider": "openai",
+   "title": "GPT-3.5 Turbo, GPT-4, GPT-4 Turbo, GPT-4.1 nano, o1, o3-mini and o4-mini shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-10-23",
+   "bucket": "overdue",
+   "replacement": "gpt-5.6-sol for GPT-4, GPT-4 Turbo, gpt-4o-2024-05-13, o1, o1-pro and o3-mini; gpt-5.6-terra for GPT-3.5 Turbo and o4-mini; gpt-5.6-luna for GPT-4.1 nano.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "examples/object_oriented_agentic_approach/resources/registry/agents/python_code_exec_agent.py",
+     "line": 38,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "registry.yaml",
+     "line": 3160,
+     "symbol": "o1",
+     "kind": "config",
+     "area": "code"
+    },
+    {
+     "file": "registry.yaml",
+     "line": 3387,
+     "symbol": "o3-mini",
+     "kind": "config",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-12-01",
+   "provider": "openai",
+   "title": "gpt-image-1-mini and gpt-image-1.5 shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-12-01",
+   "bucket": "overdue",
+   "replacement": "gpt-image-2.6-sunburst or gpt-image-2.6-flare.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "examples/evals/imagegen_evals/editing_harness/run_imagegen_evals.py",
+     "line": 31,
+     "symbol": "gpt-image-1.5",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/evals/imagegen_evals/generation_harness/run_imagegen_evals.py",
+     "line": 34,
+     "symbol": "gpt-image-1.5",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "registry.yaml",
+     "line": 3778,
+     "symbol": "gpt-image-1.5",
+     "kind": "config",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-12-11",
+   "provider": "openai",
+   "title": "GPT-5, GPT-5 mini, GPT-5 nano, GPT-5 pro, o3 and o3-pro shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-12-11",
+   "bucket": "overdue",
+   "replacement": "gpt-6.2-sol for GPT-5, GPT-5 pro, o3 and o3-pro (reasoning.mode: pro for the pro models); gpt-6.1-terra for GPT-5 mini; gpt-6-luna for GPT-5 nano.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "OpenAI's page still listed these under upcoming deprecations on 13 December 2026.",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "examples/gpt-5/prompt-optimization-cookbook/run_FailSafeQA.py",
+     "line": 271,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/gpt-5/prompt-optimization-cookbook/run_FailSafeQA.py",
+     "line": 272,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/gpt-5/prompt-optimization-cookbook/run_FailSafeQA.py",
+     "line": 480,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/gpt-5/prompt-optimization-cookbook/run_FailSafeQA.py",
+     "line": 481,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/gpt-5/prompt-optimization-cookbook/run_FailSafeQA.py",
+     "line": 502,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/gpt-5/prompt-optimization-cookbook/run_FailSafeQA.py",
+     "line": 503,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/gpt-5/prompt-optimization-cookbook/scripts/gen_baseline.py",
+     "line": 49,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/gpt-5/prompt-optimization-cookbook/scripts/gen_optimized.py",
+     "line": 44,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/gpt-5/prompt-optimization-cookbook/scripts/llm_judge.py",
+     "line": 96,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/gpt-5/prompt-optimization-cookbook/scripts/llm_judge.py",
+     "line": 203,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/gpt-5/prompt-optimization-cookbook/scripts/llm_judge.py",
+     "line": 240,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "registry.yaml",
+     "line": 647,
+     "symbol": "gpt-5",
+     "kind": "config",
+     "area": "code"
+    },
+    {
+     "file": "registry.yaml",
+     "line": 674,
+     "symbol": "gpt-5",
+     "kind": "config",
+     "area": "code"
+    },
+    {
+     "file": "registry.yaml",
+     "line": 755,
+     "symbol": "gpt-5",
+     "kind": "config",
+     "area": "code"
+    },
+    {
+     "file": "registry.yaml",
+     "line": 771,
+     "symbol": "gpt-5",
+     "kind": "config",
+     "area": "code"
+    },
+    {
+     "file": "registry.yaml",
+     "line": 784,
+     "symbol": "gpt-5",
+     "kind": "config",
+     "area": "code"
+    },
+    {
+     "file": "registry.yaml",
+     "line": 795,
+     "symbol": "gpt-5",
+     "kind": "config",
+     "area": "code"
+    },
+    {
+     "file": "registry.yaml",
+     "line": 3798,
+     "symbol": "gpt-5",
+     "kind": "config",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2027-01-06",
+   "provider": "openai",
+   "title": "The TTS models shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2027-01-06",
+   "bucket": "within 30 days",
+   "replacement": "gpt-realtime-2.1-mini.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "examples/audio/duplex_voice_agent_evaluation/.env.example",
+     "line": 85,
+     "symbol": "gpt-4o-mini-tts",
+     "kind": "config",
+     "area": "examples"
+    },
+    {
+     "file": "examples/audio/duplex_voice_agent_evaluation/crawl_harness/evaluate.py",
+     "line": 88,
+     "symbol": "gpt-4o-mini-tts",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/audio/duplex_voice_agent_evaluation/crawl_harness/tests/test_audio_cache.py",
+     "line": 19,
+     "symbol": "gpt-4o-mini-tts",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "examples/audio/duplex_voice_agent_evaluation/crawl_harness/tests/test_harness_config.py",
+     "line": 131,
+     "symbol": "gpt-4o-mini-tts",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "examples/audio/duplex_voice_agent_evaluation/walk_harness/generate_audio.py",
+     "line": 51,
+     "symbol": "gpt-4o-mini-tts",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/evals/realtime_evals/crawl_harness/run_realtime_evals.py",
+     "line": 73,
+     "symbol": "gpt-4o-mini-tts",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/evals/realtime_evals/walk_harness/generate_audio.py",
+     "line": 22,
+     "symbol": "gpt-4o-mini-tts",
+     "kind": "literal",
+     "area": "examples"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2027-01-14",
+   "provider": "openai",
+   "title": "GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2027-01-14",
+   "bucket": "within 30 days",
+   "replacement": "gpt-6-luna.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "examples/agents_sdk/multi-agent-portfolio-collaboration/investment_agents/editor.py",
+     "line": 7,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/agents_sdk/multi-agent-portfolio-collaboration/investment_agents/fundamental.py",
+     "line": 5,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/agents_sdk/multi-agent-portfolio-collaboration/investment_agents/macro.py",
+     "line": 5,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/agents_sdk/multi-agent-portfolio-collaboration/investment_agents/pm.py",
+     "line": 62,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/agents_sdk/multi-agent-portfolio-collaboration/investment_agents/quant.py",
+     "line": 6,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/agents_sdk/multi-agent-portfolio-collaboration/tools.py",
+     "line": 92,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/chatgpt/sharepoint_azure_function/solution_two_preprocessing.js",
+     "line": 101,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/mcp/building-a-supply-chain-copilot-with-agent-sdk-and-databricks-mcp/main.py",
+     "line": 63,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/object_oriented_agentic_approach/resources/registry/agents/file_access_agent.py",
+     "line": 36,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/partners/agentic_governance_guide/promptfoo/promptfoo_target.py",
+     "line": 134,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/partners/agentic_governance_guide/promptfoo/promptfoo_target.py",
+     "line": 141,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/partners/mcp_powered_voice_agents/search_server.py",
+     "line": 29,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/partners/mcp_powered_voice_agents/search_server.py",
+     "line": 55,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "examples"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2027-01-20",
+   "provider": "openai",
+   "title": "The GPT-4o-era realtime and audio models shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2027-01-20",
+   "bucket": "within 90 days",
+   "replacement": "gpt-realtime-2.1 or gpt-realtime-2.1-mini for realtime, gpt-audio-1.5 for audio, gpt-4o-mini-transcribe-2025-12-15 for transcription.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "examples/evals/realtime_evals/crawl_harness/run_realtime_evals.py",
+     "line": 72,
+     "symbol": "gpt-realtime",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/evals/realtime_evals/run_harness/run_realtime_evals.py",
+     "line": 60,
+     "symbol": "gpt-realtime",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/evals/realtime_evals/run_harness/run_realtime_evals.py",
+     "line": 61,
+     "symbol": "gpt-realtime",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/evals/realtime_evals/skills/bootstrap-realtime-eval/scripts/bootstrap_realtime_eval.py",
+     "line": 388,
+     "symbol": "gpt-realtime",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/evals/realtime_evals/skills/bootstrap-realtime-eval/scripts/bootstrap_realtime_eval.py",
+     "line": 393,
+     "symbol": "gpt-realtime",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/evals/realtime_evals/walk_harness/run_realtime_evals.py",
+     "line": 61,
+     "symbol": "gpt-realtime",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "registry.yaml",
+     "line": 622,
+     "symbol": "gpt-realtime-mini",
+     "kind": "config",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2027-02-26",
+   "provider": "openai",
+   "title": "Whisper and the GPT-4o transcription models shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2027-02-26",
+   "bucket": "within 90 days",
+   "replacement": "gpt-live-transcribe or gpt-transcribe.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "examples/evals/realtime_evals/shared/graders.py",
+     "line": 26,
+     "symbol": "gpt-4o-mini-transcribe",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/voice_solutions/one_way_translation_using_realtime_api/src/pages/SpeakerPage.tsx",
+     "line": 185,
+     "symbol": "whisper-1",
+     "kind": "literal",
+     "area": "examples"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2027-04-01",
+   "provider": "openai",
+   "title": "GPT-5.1, GPT-5.3-Codex and GPT-5.4 nano shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2027-04-01",
+   "bucket": "later",
+   "replacement": "gpt-6.2-sol for GPT-5.1 and GPT-5.3-Codex; gpt-6-luna for GPT-5.4 nano.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "examples/agent_optimization/live_api.py",
+     "line": 122,
+     "symbol": "gpt-5.4-nano",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/agent_optimization/live_api.py",
+     "line": 287,
+     "symbol": "gpt-5.4-nano",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/agent_optimization/simulation.py",
+     "line": 26,
+     "symbol": "gpt-5.4-nano",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/agent_optimization/simulation.py",
+     "line": 138,
+     "symbol": "gpt-5.4-nano",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/agent_optimization/simulation.py",
+     "line": 382,
+     "symbol": "gpt-5.4-nano",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/agent_optimization/simulation.py",
+     "line": 411,
+     "symbol": "gpt-5.4-nano",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/evals/realtime_evals/run_harness/run_realtime_evals.py",
+     "line": 62,
+     "symbol": "gpt-5.1",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "registry.yaml",
+     "line": 3719,
+     "symbol": "gpt-5.1",
+     "kind": "config",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2027-06-01",
+   "provider": "openai",
+   "title": "gpt-realtime-2 and gpt-live-1 shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2027-06-01",
+   "bucket": "later",
+   "replacement": "gpt-realtime-2.1 and gpt-live-1.1.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "examples/audio/audio_understanding_voice_tuning/helpers.py",
+     "line": 176,
+     "symbol": "gpt-live-1",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/audio/audio_understanding_voice_tuning/tests/test_comparison.py",
+     "line": 88,
+     "symbol": "gpt-live-1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "examples/audio/audio_understanding_voice_tuning/tests/test_conversation_eval.py",
+     "line": 296,
+     "symbol": "gpt-live-1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "examples/audio/audio_understanding_voice_tuning/tests/test_conversation_eval.py",
+     "line": 387,
+     "symbol": "gpt-live-1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "examples/audio/audio_understanding_voice_tuning/tests/test_conversation_eval.py",
+     "line": 447,
+     "symbol": "gpt-live-1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "examples/audio/audio_understanding_voice_tuning/tests/test_live_audio.py",
+     "line": 151,
+     "symbol": "gpt-live-1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "examples/audio/audio_understanding_voice_tuning/tests/test_live_audio.py",
+     "line": 170,
+     "symbol": "gpt-live-1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "examples/audio/audio_understanding_voice_tuning/tests/test_prompt_tuning.py",
+     "line": 210,
+     "symbol": "gpt-live-1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "examples/audio/audio_understanding_voice_tuning/tests/test_prompt_tuning.py",
+     "line": 213,
+     "symbol": "gpt-live-1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "examples/audio/duplex_voice_agent_evaluation/.env.example",
+     "line": 26,
+     "symbol": "gpt-live-1",
+     "kind": "config",
+     "area": "examples"
+    },
+    {
+     "file": "examples/audio/duplex_voice_agent_evaluation/assistants/client/session.py",
+     "line": 13,
+     "symbol": "gpt-live-1",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/audio/duplex_voice_agent_evaluation/assistants/config.py",
+     "line": 19,
+     "symbol": "gpt-live-1",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/audio/duplex_voice_agent_evaluation/assistants/frontend/transport.py",
+     "line": 135,
+     "symbol": "gpt-live-1",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/audio/duplex_voice_agent_evaluation/assistants/frontend/transport.py",
+     "line": 179,
+     "symbol": "gpt-live-1",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/audio/duplex_voice_agent_evaluation/assistants/responses/session.py",
+     "line": 12,
+     "symbol": "gpt-live-1",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/audio/duplex_voice_agent_evaluation/assistants/tests/test_v3_protocol.py",
+     "line": 30,
+     "symbol": "gpt-live-1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "examples/audio/duplex_voice_agent_evaluation/crawl_harness/tests/readme_example.py",
+     "line": 35,
+     "symbol": "gpt-live-1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "examples/audio/duplex_voice_agent_evaluation/crawl_harness/tests/readme_example.py",
+     "line": 45,
+     "symbol": "gpt-live-1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "examples/audio/duplex_voice_agent_evaluation/run_harness/tests/test_gpt_live_protocol.py",
+     "line": 64,
+     "symbol": "gpt-live-1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "examples/audio/sop_voice_workflows/delivery_voice/application.py",
+     "line": 26,
+     "symbol": "gpt-live-1",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/audio/sop_voice_workflows/interview_app/live.py",
+     "line": 513,
+     "symbol": "gpt-live-1",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/audio/sop_voice_workflows/interview_app/meaning.py",
+     "line": 121,
+     "symbol": "gpt-live-1",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/audio/sop_voice_workflows/voice/webrtc.py",
+     "line": 90,
+     "symbol": "gpt-live-1",
+     "kind": "literal",
+     "area": "examples"
+    }
+   ]
+  }
+ ]
+}

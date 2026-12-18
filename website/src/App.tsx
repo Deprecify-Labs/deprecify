@@ -7,8 +7,9 @@ import { Footer } from './components/Footer';
 const Home = lazy(() => import('./pages/Home'));
 const Docs = lazy(() => import('./pages/Docs'));
 const Providers = lazy(() => import('./pages/Providers'));
-const Pricing = lazy(() => import('./pages/Pricing'));
 const Security = lazy(() => import('./pages/Security'));
+const Explore = lazy(() => import('./pages/Explore'));
+const ExploreRepo = lazy(() => import('./pages/ExploreRepo'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 function ScrollManager() {
@@ -76,8 +77,9 @@ function AppShell() {
             <Route path="/" element={<Home />} />
             <Route path="/docs" element={<Docs />} />
             <Route path="/providers" element={<Providers />} />
-            <Route path="/pricing" element={<Pricing />} />
             <Route path="/security" element={<Security />} />
+            <Route path="/explore" element={<Explore />} />
+            <Route path="/explore/:slug" element={<ExploreRepo />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

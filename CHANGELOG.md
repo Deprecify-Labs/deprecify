@@ -7,6 +7,40 @@ From 0.9.1, every merge to `main` that changes the package is released automatic
 each release's notes are on the [GitHub Releases](https://github.com/Deprecify-Labs/deprecify/releases)
 page. This file keeps the highlights.
 
+## 0.10.0
+
+### Fresher data
+- 153 deprecations from 19 providers, 330 model IDs. Google moved three Gemini TTS models'
+  shutdown from 18 December 2026 to 30 January 2027 (0.9.3 still says 18 December); Cohere
+  `parse-v5.0` (15 February 2027) and `gemini-embedding-001` (14 May 2028) are new.
+- `check` says how old its data is ("data from …"), and suggests upgrading after 30 days. The MCP
+  server's answers say it too.
+- The watcher that proposes new entries runs daily, reads every provider's page again (0 left
+  unreadable, from 6), drafts the entry with its source sentence, and opens an issue when a page
+  can't be read.
+
+### Windows and macOS
+- Tested on Linux, macOS and Windows, with Python 3.12 and 3.14, and installed there with pip,
+  pipx and uv, on every change.
+- Fixed for Windows: text is read and written as UTF-8 everywhere, paths are shown with `/`,
+  CRLF files keep their line endings when fixed, and `--sandbox local` explains that it needs `sh`.
+
+### Safer migrations
+- `migrate --apply` writes all of the changes or none. A file edited since it was read stops the
+  whole write; a failed write, or Ctrl+C, puts back what was written. It never writes through a
+  symbolic link.
+- `check`, `migrate` and the dashboard name files and folders they couldn't read, with a plain
+  reason, instead of saying nothing was found. An empty folder is "No code here to check".
+- A model ID in a Python comment or docstring ("e.g. gpt-4o") is no longer reported: it
+  describes the model rather than using it.
+
+### Docs and website
+- A shorter README with real output and pictures; the detail moved to `docs/GUIDE.md`,
+  `docs/ARCHITECTURE.md` and `docs/LIMITATIONS.md`, which also lists what is experimental.
+- The website's Explore page: twelve open-source AI projects checked, line by line. The Pricing
+  page is gone: nothing is for sale.
+- A new icon, the Sunset D.
+
 ## 0.9.0 (public beta)
 
 The first release on PyPI. Everything below runs on your own machine or in your own CI; nothing

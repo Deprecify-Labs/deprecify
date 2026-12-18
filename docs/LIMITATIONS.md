@@ -3,6 +3,28 @@
 What Deprecify can't do yet, so you know when to look for yourself. Each one is a choice to miss
 something rather than guess: a finding Deprecify reports should be real.
 
+## What it runs on
+
+| | Supported |
+|---|---|
+| **Python** | 3.12, 3.13 and 3.14. CI tests 3.12 and 3.14, the two ends |
+| **Systems** | Linux, macOS and Windows. CI runs the tests on all three, and installs with pip, pipx and uv on each |
+| **Code it reads** | Python, JavaScript, TypeScript and Java, and their manifests and lockfiles |
+| **Needs nothing else** | `scan`, `check`, `migrate` (without `--verify`), `diff`, `deprecations`, `apis` |
+| **Needs Docker** | `migrate --verify` (unless `--sandbox local`) and `agent-check` |
+| **Needs an extra** | the dashboard (`ui`), AI fixes (`ai`), the MCP server (`mcp`) |
+| **`--sandbox local` on Windows** | needs `sh`, from WSL or Git Bash |
+
+## Experimental
+
+These work and are tested, but haven't been used enough for their output or options to be
+promised yet:
+
+- **AI fixes** (`migrate --allow-llm`) and **`agent-check --agent claude`**: tested with a fake
+  model and recorded runs; no run against Anthropic's API has been made yet.
+- **Migration kits** (`deprecify kit`, `--kit`): a prototype that fixes renames only.
+- **`--mock`**: Python projects only.
+
 ## Finding code
 
 | Limitation | Consequence |
@@ -24,7 +46,7 @@ something rather than guess: a finding Deprecify reports should be real.
 | Limitation | Consequence |
 |---|---|
 | **Versions need a lockfile or an exact pin** | `check` reads the version from a lockfile or `==1.2.3`-style pin. A range such as `openai>=1.0` doesn't say which version runs, so the finding doesn't claim one. API versions (Stripe, Google Ads) aren't tracked yet. |
-| **Model IDs in code strings and settings files** | IDs built at runtime, or kept in JSON, aren't found. Text that merely mentions a model inside a string or docstring is. |
+| **Model IDs in code strings and settings files** | IDs built at runtime, or kept in JSON, aren't found. In Python, an ID in a comment or docstring is skipped; in JavaScript, TypeScript and Java comments it is still reported. |
 | **One schedule per model ID** | A model ID is matched to its maker's API. Azure OpenAI deployments, and the same open model on another host, retire on their own dates. |
 | **`-latest` aliases are skipped** | Mistral's `-latest` aliases move to newer models, so only fixed IDs are reported. Cohere's bare `command` ID is skipped too, because the word is common in code. |
 | **SDK calls are linked to spec operations by name** | `client.chat.completions.create` is linked to `POST /chat/completions` because the names match, as they do in generated SDKs (OpenAI, Anthropic, Stripe and most others). A method whose name differs from its path, such as `images.generate` for `/images/generations`, isn't linked; `--code` says how many calls it linked. |
@@ -36,8 +58,5 @@ something rather than guess: a finding Deprecify reports should be real.
 
 ## Not run for real yet
 
-- **The AI features** (`--allow-llm`, `agent-check --agent claude`) are tested with a fake model
-  and recorded runs; no run against Anthropic's API has been made yet.
 - **MCP setup** is tested in Claude Code. Codex, Cursor and Antigravity read the same server,
   and their setup follows each client's documented format, but it hasn't been run in them yet.
-- **Migration kits** are a prototype and fix renames only.

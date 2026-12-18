@@ -284,7 +284,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: Deprecify-Labs/deprecify@v0.9.3
+      - uses: Deprecify-Labs/deprecify@v0.10.0
         with: {fail-on: overdue}
 ```
 
@@ -371,6 +371,8 @@ Every option, output format and exit code: [the command reference](https://githu
 - **[How it works](https://github.com/Deprecify-Labs/deprecify/blob/main/docs/ARCHITECTURE.md)**:
   the design and the code, for contributors.
 - **[The website](https://deprecify.pages.dev)**: docs, and a tower of every shutdown it knows.
+- **[Explore](https://deprecify.pages.dev/explore)**: Deprecify run on twelve open-source AI
+  projects, such as AutoGPT, mem0 and LLM, with every place linked to its line on GitHub.
 
 ---
 

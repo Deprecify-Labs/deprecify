@@ -61,7 +61,6 @@ TOP_LEVEL_ERRORS = {"InvalidRequestError"}  # openai.InvalidRequestError in 0.x
 # Per-call settings 0.x took on every method, and what 1.x calls them.
 CLIENT_OPTIONS = {"api_key": "api_key", "organization": "organization", "api_base": "base_url"}
 RENAMED_ARGS = {"request_timeout": "timeout"}
-AZURE = {"api_type", "api_version", "deployment_id", "engine"}  # engine is Azure-only with api_type
 # Module settings that can set up the client, when this file assigns them at the top level.
 MODULE_SETTINGS = {"api_key": "api_key", "organization": "organization", "api_base": "base_url"}
 

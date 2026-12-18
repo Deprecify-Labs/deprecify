@@ -288,6 +288,8 @@ and a change no test calls is *needs review*, not *verified*.
 
 ### `--allow-llm`: AI fixes for what no recipe covers
 
+> **Experimental.** Tested with a fake model and recorded runs, not yet against Anthropic's API, so its output and options may still change. See [LIMITATIONS.md](LIMITATIONS.md#experimental).
+
 With `--verify --allow-llm`, Deprecify asks Claude to rewrite the function around each
 finding that no recipe handles, such as a call to the retired Assistants API. Each fix is
 then tested like a recipe, on top of the recipe changes already kept, and applied only
@@ -356,14 +358,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: Deprecify-Labs/deprecify@v0.9.3   # a release tag: see the Releases page
+      - uses: Deprecify-Labs/deprecify@v0.10.0   # a release tag: see the Releases page
         with: {fail-on: overdue}
   migrate:
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: Deprecify-Labs/deprecify@v0.9.3
+      - uses: Deprecify-Labs/deprecify@v0.10.0
         with: {mode: migrate}
 ```
 
@@ -382,6 +384,8 @@ installs Deprecify from the same checkout, so the Action and the tool are always
 It isn't listed on the GitHub Marketplace yet.
 
 ## Can AI agents still integrate your API? (`deprecify agent-check`)
+
+> **Experimental.** The Claude agent is tested with recorded runs, not yet against Anthropic's API, so its output and options may still change. See [LIMITATIONS.md](LIMITATIONS.md#experimental).
 
 More and more integrations are written by AI coding agents. If your docs still show a
 retired endpoint, or don't make a required field obvious, agents will keep writing code
@@ -424,6 +428,8 @@ chat: 1 of 3 worked
 - **Reports** in text, JSON and a self-contained HTML page to share.
 
 ## Migration kits for API providers
+
+> **Experimental.** A prototype that fixes renames only, so its output and options may still change. See [LIMITATIONS.md](LIMITATIONS.md#experimental).
 
 A provider that deprecates an endpoint can give its customers' Deprecify the knowledge to
 find and fix it. A kit is one TOML file: knowledge-base entries in the usual format, plus
@@ -621,7 +627,7 @@ intervals, every reviewed row and the per-repository results:
 `deprecify check` on the same 38 repositories (as of 13 December 2026) found
 **347 deprecations affecting 24 of them**, at 11,255 places, in about a minute in all.
 In a random sample of 40 places, **39 were real uses** of a retired model or a
-deprecated API. The other was a model name inside a Python docstring. Three of the 39 are in
+deprecated API. The other was a model name inside a Python docstring, which is now skipped. Three of the 39 are in
 Azure OpenAI configuration, where Azure's own retirement dates apply rather than
 OpenAI's. In configuration files it found 17 places, all real settings, such as
 `langchain4j.open-ai.chat-model.model-name=gpt-4o-mini` and `MEM0_DEFAULT_LLM_MODEL=gpt-5-mini`.

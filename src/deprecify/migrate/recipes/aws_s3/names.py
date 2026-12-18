@@ -79,5 +79,3 @@ WHOLE_NOTE = (
     "https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/migration-tool.html"
 )
 UNSUPPORTED = "Not changed: {code} has no rewrite here yet"
-RETURN_NOTE = "Not changed: {code} returns a different type in 2.x, and its value is used here"
-REGION_NOTE = 'Region.of(...) takes the region\'s ID, such as "eu-west-2": check {code}'

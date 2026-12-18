@@ -446,11 +446,13 @@ tests/                         One file per area, such as test_python_scanner.py
   workflows/ci.yml       Hooks, a history secret scan, tests and installs on Linux, macOS and Windows,
                          the Action on all three, the website
   workflows/release.yml  Build and publish to PyPI (trusted publishing) after a merge to main
+  workflows/explore.yml  Weekly: recheck the Explore page's projects, open a pull request
   workflows/watch-changelogs.yml  Daily: compare providers' deprecation pages, open a PR
   ISSUE_TEMPLATE/        Bug report and API request forms
 tools/changelog_watch/   Read deprecation pages, keep their facts, report what's new
 tools/                   Also: release.py (version bumps), smoke_install.py (CI's install check),
-                         website_data.py (the site's numbers), brand_images.py
+                         website_data.py (the site's numbers), brand_images.py (README and social
+                         pictures), explore.py and explore.toml (the website's Explore page)
 watch/facts/             Dates, model IDs and API paths last seen on each page
 benchmarks/
   corpus.toml            57 repositories pinned to exact commits

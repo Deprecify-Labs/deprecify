@@ -1,0 +1,803 @@
+{
+ "repo": "mckaywrigley/chatbot-ui",
+ "about": "AI chat for any model",
+ "archived": false,
+ "commit": "81328b61d2a4ab597a7a057be70e785cf756d9f8",
+ "committed": "2024-06-22T11:14:46-06:00",
+ "scanned": "2026-12-18",
+ "deprecify": "0.9.4.dev1",
+ "data_from": null,
+ "deprecations_checked": 153,
+ "files_scanned": 262,
+ "languages": {
+  "JavaScript": 6,
+  "TypeScript": 256
+ },
+ "unread": 0,
+ "findings": [
+  {
+   "id": "anthropic-claude-1-and-instant",
+   "provider": "anthropic",
+   "title": "Claude 1 and Claude Instant retire on the Claude API",
+   "kind": "shutdown",
+   "sunset": "2024-11-06",
+   "bucket": "overdue",
+   "replacement": "claude-haiku-4-5-20251001.",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "lib/chat-setting-limits.ts",
+     "line": 18,
+     "symbol": "claude-instant-1.2",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/models/llm/anthropic-llm-list.ts",
+     "line": 26,
+     "symbol": "claude-instant-1.2",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/models/llm/anthropic-llm-list.ts",
+     "line": 29,
+     "symbol": "claude-instant-1.2",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "types/llms.ts",
+     "line": 29,
+     "symbol": "claude-instant-1.2",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2024-12-06",
+   "provider": "openai",
+   "title": "GPT-4 Vision previews shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2024-12-06",
+   "bucket": "overdue",
+   "replacement": "gpt-4o.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "app/api/chat/azure/route.ts",
+     "line": 29,
+     "symbol": "gpt-4-vision-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "app/api/chat/azure/route.ts",
+     "line": 58,
+     "symbol": "gpt-4-vision-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "app/api/chat/openai/route.ts",
+     "line": 32,
+     "symbol": "gpt-4-vision-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "components/sidebar/items/assistants/create-assistant.tsx",
+     "line": 93,
+     "symbol": "gpt-4-vision-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/chat-setting-limits.ts",
+     "line": 142,
+     "symbol": "gpt-4-vision-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/models/llm/openai-llm-list.ts",
+     "line": 39,
+     "symbol": "gpt-4-vision-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/models/llm/openai-llm-list.ts",
+     "line": 42,
+     "symbol": "gpt-4-vision-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "types/llms.ts",
+     "line": 15,
+     "symbol": "gpt-4-vision-preview",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "groq-2024-12-18-gemma-7b-it",
+   "provider": "groq",
+   "title": "gemma-7b-it shuts down on the Groq API",
+   "kind": "shutdown",
+   "sunset": "2024-12-18",
+   "bucket": "overdue",
+   "replacement": "gemma2-9b-it.",
+   "source": "https://console.groq.com/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "lib/chat-setting-limits.ts",
+     "line": 121,
+     "symbol": "gemma-7b-it",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/models/llm/groq-llm-list.ts",
+     "line": 51,
+     "symbol": "gemma-7b-it",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/models/llm/groq-llm-list.ts",
+     "line": 54,
+     "symbol": "gemma-7b-it",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "types/llms.ts",
+     "line": 46,
+     "symbol": "gemma-7b-it",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "groq-2025-03-20-mixtral-8x7b-32768",
+   "provider": "groq",
+   "title": "mixtral-8x7b-32768 shuts down on the Groq API",
+   "kind": "shutdown",
+   "sunset": "2025-03-20",
+   "bucket": "overdue",
+   "replacement": "mistral-saba-24b or llama-3.3-70b-versatile.",
+   "source": "https://console.groq.com/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "lib/chat-setting-limits.ts",
+     "line": 115,
+     "symbol": "mixtral-8x7b-32768",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/models/llm/groq-llm-list.ts",
+     "line": 36,
+     "symbol": "mixtral-8x7b-32768",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/models/llm/groq-llm-list.ts",
+     "line": 39,
+     "symbol": "mixtral-8x7b-32768",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "types/llms.ts",
+     "line": 45,
+     "symbol": "mixtral-8x7b-32768",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-claude-2-and-3-sonnet",
+   "provider": "anthropic",
+   "title": "Claude 2.0, Claude 2.1 and Claude Sonnet 3 retire on the Claude API",
+   "kind": "shutdown",
+   "sunset": "2025-07-21",
+   "bucket": "overdue",
+   "replacement": "claude-opus-4-8 for Claude 2; claude-sonnet-5-5 for Sonnet 3.",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "lib/chat-setting-limits.ts",
+     "line": 12,
+     "symbol": "claude-2.1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/chat-setting-limits.ts",
+     "line": 30,
+     "symbol": "claude-3-sonnet-20240229",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/models/llm/anthropic-llm-list.ts",
+     "line": 10,
+     "symbol": "claude-2.1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/models/llm/anthropic-llm-list.ts",
+     "line": 13,
+     "symbol": "claude-2.1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/models/llm/anthropic-llm-list.ts",
+     "line": 58,
+     "symbol": "claude-3-sonnet-20240229",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/models/llm/anthropic-llm-list.ts",
+     "line": 61,
+     "symbol": "claude-3-sonnet-20240229",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "types/llms.ts",
+     "line": 28,
+     "symbol": "claude-2.1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "types/llms.ts",
+     "line": 31,
+     "symbol": "claude-3-sonnet-20240229",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "groq-2025-08-30-llama3-70b-8192",
+   "provider": "groq",
+   "title": "llama3-70b-8192, llama3-8b-8192 shut down on the Groq API",
+   "kind": "shutdown",
+   "sunset": "2025-08-30",
+   "bucket": "overdue",
+   "replacement": "llama-3.3-70b-versatile and llama-3.1-8b-instant.",
+   "source": "https://console.groq.com/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "lib/chat-setting-limits.ts",
+     "line": 103,
+     "symbol": "llama3-8b-8192",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/chat-setting-limits.ts",
+     "line": 109,
+     "symbol": "llama3-70b-8192",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/models/llm/groq-llm-list.ts",
+     "line": 6,
+     "symbol": "llama3-8b-8192",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/models/llm/groq-llm-list.ts",
+     "line": 9,
+     "symbol": "llama3-8b-8192",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/models/llm/groq-llm-list.ts",
+     "line": 21,
+     "symbol": "llama3-70b-8192",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "types/llms.ts",
+     "line": 43,
+     "symbol": "llama3-8b-8192",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "types/llms.ts",
+     "line": 44,
+     "symbol": "llama3-70b-8192",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-claude-3-5-sonnet",
+   "provider": "anthropic",
+   "title": "Claude Sonnet 3.5 retires on the Claude API",
+   "kind": "shutdown",
+   "sunset": "2025-10-28",
+   "bucket": "overdue",
+   "replacement": "claude-sonnet-5-5.",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "lib/chat-setting-limits.ts",
+     "line": 42,
+     "symbol": "claude-3-5-sonnet-20240620",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/models/llm/anthropic-llm-list.ts",
+     "line": 90,
+     "symbol": "claude-3-5-sonnet-20240620",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/models/llm/anthropic-llm-list.ts",
+     "line": 93,
+     "symbol": "claude-3-5-sonnet-20240620",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "types/llms.ts",
+     "line": 33,
+     "symbol": "claude-3-5-sonnet-20240620",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "google-generative-ai-js-end-of-support",
+   "provider": "google-generativeai",
+   "title": "The @google/generative-ai JavaScript SDK is no longer supported",
+   "kind": "end-of-support",
+   "sunset": "2025-11-30",
+   "bucket": "overdue",
+   "replacement": "The Google Gen AI SDK: npm install @google/genai.",
+   "source": "https://github.com/google-gemini/deprecated-generative-ai-js",
+   "notes": "",
+   "pinned": {
+    "npm": {
+     "package": "@google/generative-ai",
+     "version": "0.11.4",
+     "source": "package-lock.json",
+     "status": null
+    }
+   },
+   "sites": [
+    {
+     "file": "app/api/chat/google/route.ts",
+     "line": 3,
+     "symbol": "import \"@google/generative-ai\"",
+     "kind": "import",
+     "area": "code"
+    },
+    {
+     "file": "app/api/chat/google/route.ts",
+     "line": 19,
+     "symbol": "new @google/generative-ai.GoogleGenerativeAI",
+     "kind": "call",
+     "area": "code"
+    },
+    {
+     "file": "app/api/chat/google/route.ts",
+     "line": 20,
+     "symbol": "@google/generative-ai.GoogleGenerativeAI().getGenerativeModel",
+     "kind": "call",
+     "area": "code"
+    },
+    {
+     "file": "app/api/chat/google/route.ts",
+     "line": 24,
+     "symbol": "@google/generative-ai.GoogleGenerativeAI().getGenerativeModel().startChat",
+     "kind": "call",
+     "area": "code"
+    },
+    {
+     "file": "app/api/chat/google/route.ts",
+     "line": 31,
+     "symbol": "@google/generative-ai.GoogleGenerativeAI().getGenerativeModel().startChat().sendMessageStream",
+     "kind": "call",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-claude-3-opus",
+   "provider": "anthropic",
+   "title": "Claude Opus 3 retires on the Claude API",
+   "kind": "shutdown",
+   "sunset": "2026-01-05",
+   "bucket": "overdue",
+   "replacement": "claude-opus-4-8.",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "lib/chat-setting-limits.ts",
+     "line": 36,
+     "symbol": "claude-3-opus-20240229",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/models/llm/anthropic-llm-list.ts",
+     "line": 74,
+     "symbol": "claude-3-opus-20240229",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/models/llm/anthropic-llm-list.ts",
+     "line": 77,
+     "symbol": "claude-3-opus-20240229",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "types/llms.ts",
+     "line": 32,
+     "symbol": "claude-3-opus-20240229",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-03-26",
+   "provider": "openai",
+   "title": "gpt-4-0314 and the GPT-4 Turbo previews shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-03-26",
+   "bucket": "overdue",
+   "replacement": "gpt-5, or gpt-4.1 for latency-sensitive tasks that don't need reasoning (OpenAI's advice at the time).",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "app/api/chat/azure/route.ts",
+     "line": 26,
+     "symbol": "gpt-4-turbo-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "app/api/command/route.ts",
+     "line": 37,
+     "symbol": "gpt-4-turbo-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "components/sidebar/items/assistants/create-assistant.tsx",
+     "line": 92,
+     "symbol": "gpt-4-turbo-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "components/utility/global-state.tsx",
+     "line": 80,
+     "symbol": "gpt-4-turbo-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/chat-setting-limits.ts",
+     "line": 136,
+     "symbol": "gpt-4-turbo-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/models/llm/openai-llm-list.ts",
+     "line": 23,
+     "symbol": "gpt-4-turbo-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/models/llm/openai-llm-list.ts",
+     "line": 26,
+     "symbol": "gpt-4-turbo-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "types/llms.ts",
+     "line": 14,
+     "symbol": "gpt-4-turbo-preview",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-claude-3-haiku",
+   "provider": "anthropic",
+   "title": "Claude Haiku 3 retires on the Claude API",
+   "kind": "shutdown",
+   "sunset": "2026-04-20",
+   "bucket": "overdue",
+   "replacement": "claude-haiku-4-5-20251001.",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "lib/chat-setting-limits.ts",
+     "line": 24,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/models/llm/anthropic-llm-list.ts",
+     "line": 42,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/models/llm/anthropic-llm-list.ts",
+     "line": 45,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "types/llms.ts",
+     "line": 30,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-assistants-api",
+   "provider": "openai",
+   "title": "The Assistants API shuts down",
+   "kind": "shutdown",
+   "sunset": "2026-08-26",
+   "bucket": "overdue",
+   "replacement": "The Responses API and the Conversations API.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {
+    "npm": {
+     "package": "openai",
+     "version": "4.24.7",
+     "source": "package-lock.json",
+     "status": null
+    }
+   },
+   "sites": [
+    {
+     "file": "app/api/assistants/openai/route.ts",
+     "line": 18,
+     "symbol": "openai().beta.assistants.list",
+     "kind": "call",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-09-28",
+   "provider": "openai",
+   "title": "gpt-3.5-turbo-instruct, gpt-3.5-turbo-1106, babbage-002 and davinci-002 shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-09-28",
+   "bucket": "overdue",
+   "replacement": "gpt-5.6-terra.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "components/sidebar/items/assistants/create-assistant.tsx",
+     "line": 94,
+     "symbol": "gpt-3.5-turbo-1106",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-10-23",
+   "provider": "openai",
+   "title": "GPT-3.5 Turbo, GPT-4, GPT-4 Turbo, GPT-4.1 nano, o1, o3-mini and o4-mini shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-10-23",
+   "bucket": "overdue",
+   "replacement": "gpt-5.6-sol for GPT-4, GPT-4 Turbo, gpt-4o-2024-05-13, o1, o1-pro and o3-mini; gpt-5.6-terra for GPT-3.5 Turbo and o4-mini; gpt-5.6-luna for GPT-4.1 nano.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "app/[locale]/[workspaceid]/layout.tsx",
+     "line": 162,
+     "symbol": "gpt-4-1106-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "app/api/chat/azure/route.ts",
+     "line": 23,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "app/api/command/route.ts",
+     "line": 24,
+     "symbol": "gpt-4-1106-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "components/chat/chat-hooks/use-chat-handler.tsx",
+     "line": 162,
+     "symbol": "gpt-4-1106-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "components/sidebar/items/assistants/create-assistant.tsx",
+     "line": 95,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/chat-setting-limits.ts",
+     "line": 129,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/chat-setting-limits.ts",
+     "line": 148,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/models/llm/openai-llm-list.ts",
+     "line": 54,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/models/llm/openai-llm-list.ts",
+     "line": 57,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/models/llm/openai-llm-list.ts",
+     "line": 70,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/models/llm/openai-llm-list.ts",
+     "line": 73,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "types/llms.ts",
+     "line": 16,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "types/llms.ts",
+     "line": 17,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2027-01-14",
+   "provider": "openai",
+   "title": "GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2027-01-14",
+   "bucket": "within 30 days",
+   "replacement": "gpt-6-luna.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "app/api/chat/openai/route.ts",
+     "line": 33,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/chat-setting-limits.ts",
+     "line": 154,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/models/llm/openai-llm-list.ts",
+     "line": 7,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "lib/models/llm/openai-llm-list.ts",
+     "line": 10,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "types/llms.ts",
+     "line": 13,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  }
+ ]
+}

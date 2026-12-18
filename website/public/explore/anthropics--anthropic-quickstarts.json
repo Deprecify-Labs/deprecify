@@ -1,0 +1,692 @@
+{
+ "repo": "anthropics/anthropic-quickstarts",
+ "about": "Projects to get started building applications with the Claude API",
+ "archived": false,
+ "commit": "9089c6a3c9cee90dcc882aacad5a7b79589d890d",
+ "committed": "2026-12-17T21:07:50Z",
+ "scanned": "2026-12-18",
+ "deprecify": "0.9.4.dev1",
+ "data_from": null,
+ "deprecations_checked": 153,
+ "files_scanned": 437,
+ "languages": {
+  "Python": 233,
+  "TypeScript": 186,
+  "JavaScript": 18
+ },
+ "unread": 0,
+ "findings": [
+  {
+   "id": "anthropic-claude-4-2025-05-14",
+   "provider": "anthropic",
+   "title": "Claude Opus 4 and Claude Sonnet 4 retire on the Claude API",
+   "kind": "shutdown",
+   "sunset": "2026-06-15",
+   "bucket": "overdue",
+   "replacement": "claude-opus-4-8 for Opus 4; claude-sonnet-5-5 for Sonnet 4.",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "computer-use-demo/computer_use_demo/streamlit.py",
+     "line": 114,
+     "symbol": "claude-sonnet-4-20250514",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "computer-use-demo/computer_use_demo/streamlit.py",
+     "line": 115,
+     "symbol": "claude-opus-4-20250514",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-claude-opus-4-1",
+   "provider": "anthropic",
+   "title": "Claude Opus 4.1 retires on the Claude API",
+   "kind": "shutdown",
+   "sunset": "2026-08-05",
+   "bucket": "overdue",
+   "replacement": "claude-opus-4-8.",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "computer-use-demo/computer_use_demo/streamlit.py",
+     "line": 112,
+     "symbol": "claude-opus-4-1-20250805",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-10-23",
+   "provider": "openai",
+   "title": "GPT-3.5 Turbo, GPT-4, GPT-4 Turbo, GPT-4.1 nano, o1, o3-mini and o4-mini shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-10-23",
+   "bucket": "overdue",
+   "replacement": "gpt-5.6-sol for GPT-4, GPT-4 Turbo, gpt-4o-2024-05-13, o1, o1-pro and o3-mini; gpt-5.6-terra for GPT-3.5 Turbo and o4-mini; gpt-5.6-luna for GPT-4.1 nano.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_api.py",
+     "line": 6,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_api.py",
+     "line": 7,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_api.py",
+     "line": 8,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_api.py",
+     "line": 10,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_api.py",
+     "line": 17,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_api.py",
+     "line": 18,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_api.py",
+     "line": 19,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_api.py",
+     "line": 21,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_api.py",
+     "line": 22,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_inventory.py",
+     "line": 6,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_inventory.py",
+     "line": 8,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_inventory.py",
+     "line": 14,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_notifications.py",
+     "line": 5,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_notifications.py",
+     "line": 15,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_orders.py",
+     "line": 12,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_orders.py",
+     "line": 13,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_orders.py",
+     "line": 14,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_orders.py",
+     "line": 18,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_orders.py",
+     "line": 20,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_orders.py",
+     "line": 24,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_orders.py",
+     "line": 25,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_orders.py",
+     "line": 26,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_orders.py",
+     "line": 30,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_orders.py",
+     "line": 32,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_orders.py",
+     "line": 36,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_orders.py",
+     "line": 37,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_orders.py",
+     "line": 38,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_orders.py",
+     "line": 39,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_pagination.py",
+     "line": 15,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_payments.py",
+     "line": 6,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_payments.py",
+     "line": 7,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_payments.py",
+     "line": 8,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_payments.py",
+     "line": 9,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_payments.py",
+     "line": 10,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_payments.py",
+     "line": 14,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_payments.py",
+     "line": 16,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_payments.py",
+     "line": 18,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_payments.py",
+     "line": 22,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_payments.py",
+     "line": 24,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_payments.py",
+     "line": 25,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_pricing.py",
+     "line": 14,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_pricing.py",
+     "line": 15,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_pricing.py",
+     "line": 16,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_pricing.py",
+     "line": 23,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_pricing.py",
+     "line": 24,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_pricing.py",
+     "line": 25,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_pricing.py",
+     "line": 26,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_reports.py",
+     "line": 8,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_reports.py",
+     "line": 9,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_reports.py",
+     "line": 16,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_reports.py",
+     "line": 17,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_reports.py",
+     "line": 22,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_reports.py",
+     "line": 28,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_reports.py",
+     "line": 29,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_reports.py",
+     "line": 30,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_reports.py",
+     "line": 31,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_shipping.py",
+     "line": 24,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_shipping.py",
+     "line": 25,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_shipping.py",
+     "line": 26,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_shipping.py",
+     "line": 27,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_shipping.py",
+     "line": 28,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_store.py",
+     "line": 8,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_store.py",
+     "line": 15,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_store.py",
+     "line": 16,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_store.py",
+     "line": 17,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_store.py",
+     "line": 19,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-claude-sonnet-4-5",
+   "provider": "anthropic",
+   "title": "Claude Sonnet 4.5 retires on the Claude API",
+   "kind": "shutdown",
+   "sunset": "2026-11-30",
+   "bucket": "overdue",
+   "replacement": "claude-sonnet-5-5.",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autonomous-coding/autonomous_agent_demo.py",
+     "line": 24,
+     "symbol": "claude-sonnet-4-5-20250929",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "browser-use-demo/browser_use_demo/streamlit.py",
+     "line": 25,
+     "symbol": "claude-sonnet-4-5-20250929",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "browser-use-demo/browser_use_demo/streamlit.py",
+     "line": 54,
+     "symbol": "claude-sonnet-4-5-20250929",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "browser-use-demo/tests/test_sampling_loop.py",
+     "line": 356,
+     "symbol": "claude-sonnet-4-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "browser-use-demo/tests/test_sampling_loop.py",
+     "line": 415,
+     "symbol": "claude-sonnet-4-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "browser-use-demo/tests/test_sampling_loop.py",
+     "line": 479,
+     "symbol": "claude-sonnet-4-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "browser-use-demo/tests/test_sampling_loop.py",
+     "line": 521,
+     "symbol": "claude-sonnet-4-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "browser-use-demo/tests/test_sampling_loop.py",
+     "line": 533,
+     "symbol": "claude-sonnet-4-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "computer-use-demo/computer_use_demo/streamlit.py",
+     "line": 116,
+     "symbol": "claude-sonnet-4-5-20250929",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "computer-use-demo/computer_use_demo/streamlit.py",
+     "line": 119,
+     "symbol": "claude-sonnet-4-5",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "computer-use-demo/tests/streamlit_test.py",
+     "line": 39,
+     "symbol": "claude-sonnet-4-5",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-12-11",
+   "provider": "openai",
+   "title": "GPT-5, GPT-5 mini, GPT-5 nano, GPT-5 pro, o3 and o3-pro shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-12-11",
+   "bucket": "overdue",
+   "replacement": "gpt-6.2-sol for GPT-5, GPT-5 pro, o3 and o3-pro (reasoning.mode: pro for the pro models); gpt-6.1-terra for GPT-5 mini; gpt-6-luna for GPT-5 nano.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "OpenAI's page still listed these under upcoming deprecations on 13 December 2026.",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "pr-review-crew/tinyshop/tests/test_pagination.py",
+     "line": 15,
+     "symbol": "o3",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-claude-opus-4-5",
+   "provider": "anthropic",
+   "title": "Claude Opus 4.5 retires on the Claude API",
+   "kind": "shutdown",
+   "sunset": "2027-01-22",
+   "bucket": "within 90 days",
+   "replacement": "claude-opus-5-5.",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "browser-use-demo/browser_use_demo/streamlit.py",
+     "line": 55,
+     "symbol": "claude-opus-4-5-20251101",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "computer-use-demo/computer_use_demo/streamlit.py",
+     "line": 124,
+     "symbol": "claude-opus-4-5-20251101",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "computer-use-demo/computer_use_demo/streamlit.py",
+     "line": 125,
+     "symbol": "claude-opus-4-5",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  }
+ ]
+}

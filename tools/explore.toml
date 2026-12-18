@@ -1,0 +1,64 @@
+# The public repositories on the website's Explore page, each pinned to the commit scanned.
+# `uv run python tools/explore.py --latest` moves every pin to its newest commit and rescans.
+# `about` is the project's own GitHub description, shortened.
+
+[[repo]]
+repo = "simonw/llm"
+about = "Access large language models from the command line"
+commit = "57caccaf48cd7cac0db6b8c20d38d2d24bb1e077"
+
+[[repo]]
+repo = "chroma-core/chroma"
+about = "Search infrastructure for AI"
+commit = "de23e66316caa9edbc571427c9d9e617a8abf458"
+
+[[repo]]
+repo = "mckaywrigley/chatbot-ui"
+about = "AI chat for any model"
+commit = "81328b61d2a4ab597a7a057be70e785cf756d9f8"
+
+[[repo]]
+repo = "mem0ai/mem0"
+about = "The memory layer for AI agents"
+commit = "01e71093f862b7a76d83384433f7be3a955da06e"
+
+[[repo]]
+repo = "microsoft/autogen"
+about = "A programming framework for agentic AI"
+commit = "8390985108cb1e3881f5f7297765758d8ad2540c"
+archived = true
+
+[[repo]]
+repo = "Significant-Gravitas/AutoGPT"
+about = "A team of AI agents for research, content, sales and operations"
+commit = "a7ee8a663d26d6229820df4804235b0e60dd0b30"
+
+[[repo]]
+repo = "openai/openai-cookbook"
+about = "Examples and guides for using the OpenAI API"
+commit = "e072c7cf5ba84d0a63ca509ecb797e194715c4e9"
+
+[[repo]]
+repo = "openai/openai-agents-python"
+about = "A lightweight framework for multi-agent workflows"
+commit = "bc66eb31a815c818e1b5c22a712114dfd0e725a2"
+
+[[repo]]
+repo = "openai/openai-agents-js"
+about = "A lightweight framework for multi-agent workflows and voice agents"
+commit = "3f3d0a6880e666a9232229eb7d3efd54d513e417"
+
+[[repo]]
+repo = "anthropics/anthropic-quickstarts"
+about = "Projects to get started building applications with the Claude API"
+commit = "9089c6a3c9cee90dcc882aacad5a7b79589d890d"
+
+[[repo]]
+repo = "langchain4j/langchain4j-examples"
+about = "Examples for LangChain4j, the Java library for LLM applications"
+commit = "59263973de368701db0240180d0a0f263bd359ad"
+
+[[repo]]
+repo = "jamesturk/scrapeghost"
+about = "An experimental library for scraping websites with OpenAI's GPT API"
+commit = "8ac3abda1f4cd39f00c3734784e3a5f846e3fb4f"

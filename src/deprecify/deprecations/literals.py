@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from collections.abc import Iterable
 
+from deprecify.deprecations.prose import inside, spans
 from deprecify.models import CallSite
 
 # Prefixes that still mean the provider's own API: LiteLLM and OpenRouter style
@@ -57,9 +58,10 @@ class LiteralFinder:
             return
         line, last = 1, 0
         quoted = _QUOTED_JS if language in ("JavaScript", "TypeScript") else _QUOTED
+        prose = spans(text) if language == "Python" else []  # comments and docstrings
         for match in quoted.finditer(text):
             found = self.split(match.group(2))
-            if found is None:
+            if found is None or (prose and inside(prose, match.start())):
                 continue
             line += text.count("\n", last, match.start())
             last = match.start()

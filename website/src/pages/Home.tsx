@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { BrainCircuit, CalendarX2, PlugZap, Wand2 } from 'lucide-react';
 import { useInView, useReducedMotion } from 'motion/react';
-import { INSTALL_COMMAND, STATS } from '../config';
+import { INSTALL_COMMAND, KNOWS_URL, STATS, STATS_AS_OF_TEXT } from '../config';
 import { COMPARISON_ROWS, HOME_FAQS } from '../content/home';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { Button } from '../components/Button';
@@ -52,7 +52,7 @@ const NUMBERS = [
 export default function Home() {
   usePageMeta(
     'Deprecify: catch API changes before they break your app',
-    'Open-source tool that finds retired API calls, AI models and SDKs in Python, JavaScript/TypeScript and Java code, replaces them with tested recipes, and proves the fix with your tests.',
+    'Open-source tool that finds retired API calls, AI models and SDKs in Python, JavaScript/TypeScript and Java code, rewrites the common cases with tested recipes, and checks each change with your tests.',
   );
 
   return (
@@ -72,6 +72,10 @@ export default function Home() {
               </div>
             ))}
           </dl>
+          <p className="mt-6 text-[14px] text-[var(--muted)]">
+            Counted from Deprecify&apos;s own data on {STATS_AS_OF_TEXT}.{' '}
+            <a href={KNOWS_URL} target="_blank" rel="noopener noreferrer">What these cover</a>
+          </p>
         </div>
       </section>
 

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { ChevronDown } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import type { FaqItem } from '../content/pricing';
+import type { FaqItem } from '../content/home';
 
 interface FAQProps {
   items: readonly FaqItem[];

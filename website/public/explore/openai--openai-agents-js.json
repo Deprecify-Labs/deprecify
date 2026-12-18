@@ -1,0 +1,1630 @@
+{
+ "repo": "openai/openai-agents-js",
+ "about": "A lightweight framework for multi-agent workflows and voice agents",
+ "archived": false,
+ "commit": "3f3d0a6880e666a9232229eb7d3efd54d513e417",
+ "committed": "2026-12-17T20:01:46-08:00",
+ "scanned": "2026-12-18",
+ "deprecify": "0.9.4.dev1",
+ "data_from": null,
+ "deprecations_checked": 153,
+ "files_scanned": 1197,
+ "languages": {
+  "JavaScript": 60,
+  "TypeScript": 1129,
+  "Python": 8
+ },
+ "unread": 0,
+ "findings": [
+  {
+   "id": "openai-models-2025-10-10",
+   "provider": "openai",
+   "title": "The 2024-10-01 GPT-4o realtime and audio previews shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2025-10-10",
+   "bucket": "overdue",
+   "replacement": "gpt-realtime-1.5 and gpt-audio-1.5.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "packages/agents-realtime/src/openaiRealtimeBase.ts",
+     "line": 55,
+     "symbol": "gpt-4o-realtime-preview-2024-10-01",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-02-12",
+   "provider": "openai",
+   "title": "codex-mini-latest shuts down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-02-12",
+   "bucket": "overdue",
+   "replacement": "gpt-5-codex-mini.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 202,
+     "symbol": "codex-mini-latest",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-05-07",
+   "provider": "openai",
+   "title": "The GPT-4o realtime and audio previews shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-05-07",
+   "bucket": "overdue",
+   "replacement": "gpt-realtime-1.5, gpt-realtime-mini, gpt-audio-1.5 or gpt-audio-mini.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "packages/agents-realtime/src/openaiRealtimeBase.ts",
+     "line": 54,
+     "symbol": "gpt-4o-realtime-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-realtime/src/openaiRealtimeBase.ts",
+     "line": 56,
+     "symbol": "gpt-4o-realtime-preview-2024-12-17",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-realtime/src/openaiRealtimeBase.ts",
+     "line": 57,
+     "symbol": "gpt-4o-realtime-preview-2025-06-03",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-realtime/src/openaiRealtimeBase.ts",
+     "line": 58,
+     "symbol": "gpt-4o-mini-realtime-preview",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-claude-4-2025-05-14",
+   "provider": "anthropic",
+   "title": "Claude Opus 4 and Claude Sonnet 4 retire on the Claude API",
+   "kind": "shutdown",
+   "sunset": "2026-06-15",
+   "bucket": "overdue",
+   "replacement": "claude-opus-4-8 for Opus 4; claude-sonnet-5-5 for Sonnet 4.",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "examples/ai-sdk/stream.ts",
+     "line": 38,
+     "symbol": "claude-sonnet-4-20250514",
+     "kind": "literal",
+     "area": "examples"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-07-23",
+   "provider": "openai",
+   "title": "Computer-use, search, Codex, chat-latest and deep-research previews shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-07-23",
+   "bucket": "overdue",
+   "replacement": "gpt-5.6-sol or gpt-5.6-terra; gpt-audio-1.5 and gpt-realtime-2.1-mini for the 2025-10-06 audio and realtime minis.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 183,
+     "symbol": "gpt-5-codex",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 188,
+     "symbol": "gpt-5.1-codex",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 189,
+     "symbol": "gpt-5.1-codex-max",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 190,
+     "symbol": "gpt-5.1-codex-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 192,
+     "symbol": "gpt-5.2-codex",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 210,
+     "symbol": "o3-deep-research",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 213,
+     "symbol": "o4-mini-deep-research",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 221,
+     "symbol": "gpt-5-chat-latest",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 222,
+     "symbol": "gpt-5.1-chat-latest",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/test/agent.test.ts",
+     "line": 477,
+     "symbol": "gpt-5.2-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/agent.test.ts",
+     "line": 511,
+     "symbol": "gpt-5-chat-latest",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 30,
+     "symbol": "gpt-5.2-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 35,
+     "symbol": "gpt-5-chat-latest",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 36,
+     "symbol": "gpt-5.1-chat-latest",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 55,
+     "symbol": "gpt-5-chat-latest",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 56,
+     "symbol": "gpt-5.1-chat-latest",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 232,
+     "symbol": "gpt-5.2-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 288,
+     "symbol": "gpt-5.1-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 294,
+     "symbol": "gpt-5-chat-latest",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 295,
+     "symbol": "gpt-5.1-chat-latest",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/sandboxCapabilities.test.ts",
+     "line": 83,
+     "symbol": "o3-deep-research",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/sandboxCapabilities.test.ts",
+     "line": 86,
+     "symbol": "o4-mini-deep-research",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/src/openaiResponsesModel.ts",
+     "line": 361,
+     "symbol": "computer-use-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-openai/test/openaiResponsesModel.helpers.test.ts",
+     "line": 87,
+     "symbol": "computer-use-preview",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-realtime/src/openaiRealtimeBase.ts",
+     "line": 61,
+     "symbol": "gpt-realtime-mini-2025-10-06",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-08-10",
+   "provider": "openai",
+   "title": "gpt-5.2-chat-latest and gpt-5.3-chat-latest shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-08-10",
+   "bucket": "overdue",
+   "replacement": "gpt-5.6-sol.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 223,
+     "symbol": "gpt-5.2-chat-latest",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 224,
+     "symbol": "gpt-5.3-chat-latest",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 37,
+     "symbol": "gpt-5.2-chat-latest",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 38,
+     "symbol": "gpt-5.3-chat-latest",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 57,
+     "symbol": "gpt-5.2-chat-latest",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 58,
+     "symbol": "gpt-5.3-chat-latest",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 296,
+     "symbol": "gpt-5.2-chat-latest",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 297,
+     "symbol": "gpt-5.3-chat-latest",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-gpt-image-1-2026-10-23",
+   "provider": "openai",
+   "title": "gpt-image-1 shuts down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-10-23",
+   "bucket": "overdue",
+   "replacement": "gpt-image-2.5-sunburst or gpt-image-2.5-flare.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "packages/agents-openai/src/tools.ts",
+     "line": 287,
+     "symbol": "gpt-image-1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-openai/src/types/providerData.ts",
+     "line": 52,
+     "symbol": "gpt-image-1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-openai/test/tools.test.ts",
+     "line": 113,
+     "symbol": "gpt-image-1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/tools.test.ts",
+     "line": 118,
+     "symbol": "gpt-image-1",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-10-23",
+   "provider": "openai",
+   "title": "GPT-3.5 Turbo, GPT-4, GPT-4 Turbo, GPT-4.1 nano, o1, o3-mini and o4-mini shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-10-23",
+   "bucket": "overdue",
+   "replacement": "gpt-5.6-sol for GPT-4, GPT-4 Turbo, gpt-4o-2024-05-13, o1, o1-pro and o3-mini; gpt-5.6-terra for GPT-3.5 Turbo and o4-mini; gpt-5.6-luna for GPT-4.1 nano.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 177,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 178,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 203,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 204,
+     "symbol": "o1-2024-12-17",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 205,
+     "symbol": "o1-pro",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 208,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 211,
+     "symbol": "o4-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 212,
+     "symbol": "o4-mini-2025-04-16",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/test/agent.test.ts",
+     "line": 455,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/agent.test.ts",
+     "line": 465,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/sandboxCapabilities.test.ts",
+     "line": 79,
+     "symbol": "o1-pro",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/sandboxCapabilities.test.ts",
+     "line": 80,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/openaiResponsesCompactionSession.test.ts",
+     "line": 428,
+     "symbol": "o1-pro",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-realtime/test/openaiRealtimeBase.test.ts",
+     "line": 1727,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-claude-sonnet-4-5",
+   "provider": "anthropic",
+   "title": "Claude Sonnet 4.5 retires on the Claude API",
+   "kind": "shutdown",
+   "sunset": "2026-11-30",
+   "bucket": "overdue",
+   "replacement": "claude-sonnet-5-5.",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "examples/ai-sdk/index.ts",
+     "line": 89,
+     "symbol": "claude-sonnet-4-5",
+     "kind": "literal",
+     "area": "examples"
+    }
+   ]
+  },
+  {
+   "id": "gemini-2026-12-01-gemini-2-5-pro",
+   "provider": "google-genai",
+   "title": "gemini-2.5-pro, gemini-2.5-flash shut down on the Gemini API",
+   "kind": "shutdown",
+   "sunset": "2026-12-01",
+   "bucket": "overdue",
+   "replacement": "gemini-3.8-flash for 2.5 Pro and gemini-3.5-flash-lite for 2.5 Flash (requests route there automatically).",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "examples/ai-sdk/stream.ts",
+     "line": 39,
+     "symbol": "gemini-2.5-flash",
+     "kind": "literal",
+     "area": "examples"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-12-01",
+   "provider": "openai",
+   "title": "gpt-image-1-mini and gpt-image-1.5 shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-12-01",
+   "bucket": "overdue",
+   "replacement": "gpt-image-2.6-sunburst or gpt-image-2.6-flare.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "packages/agents-openai/src/tools.ts",
+     "line": 287,
+     "symbol": "gpt-image-1-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-openai/src/tools.ts",
+     "line": 287,
+     "symbol": "gpt-image-1.5",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-openai/src/types/providerData.ts",
+     "line": 52,
+     "symbol": "gpt-image-1-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-openai/src/types/providerData.ts",
+     "line": 52,
+     "symbol": "gpt-image-1.5",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-openai/test/tools.test.ts",
+     "line": 122,
+     "symbol": "gpt-image-1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/tools.test.ts",
+     "line": 127,
+     "symbol": "gpt-image-1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/tools.test.ts",
+     "line": 131,
+     "symbol": "gpt-image-1.5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/tools.test.ts",
+     "line": 136,
+     "symbol": "gpt-image-1.5",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-12-11",
+   "provider": "openai",
+   "title": "GPT-5, GPT-5 mini, GPT-5 nano, GPT-5 pro, o3 and o3-pro shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-12-11",
+   "bucket": "overdue",
+   "replacement": "gpt-6.2-sol for GPT-5, GPT-5 pro, o3 and o3-pro (reasoning.mode: pro for the pro models); gpt-6.1-terra for GPT-5 mini; gpt-6-luna for GPT-5 nano.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "OpenAI's page still listed these under upcoming deprecations on 13 December 2026.",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "packages/agents-core/src/defaultModel.ts",
+     "line": 21,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 182,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 184,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 185,
+     "symbol": "gpt-5-nano",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 186,
+     "symbol": "gpt-5-pro",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 206,
+     "symbol": "o3",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 207,
+     "symbol": "o3-2025-04-16",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 209,
+     "symbol": "o3-pro",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/test/agent.test.ts",
+     "line": 473,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/agent.test.ts",
+     "line": 510,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/agent.test.ts",
+     "line": 574,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/agent.test.ts",
+     "line": 589,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/agent.test.ts",
+     "line": 601,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/agent.test.ts",
+     "line": 891,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 27,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 33,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 34,
+     "symbol": "gpt-5-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 45,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 54,
+     "symbol": "o3",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 81,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 135,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 221,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 225,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 276,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 279,
+     "symbol": "gpt-5-mini-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 282,
+     "symbol": "gpt-5-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 285,
+     "symbol": "gpt-5-nano-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/run.test.ts",
+     "line": 9499,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/run.test.ts",
+     "line": 9536,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/runner/modelSettings.test.ts",
+     "line": 72,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/sandboxCapabilities.test.ts",
+     "line": 34,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/sandboxCapabilities.test.ts",
+     "line": 44,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/sandboxCapabilities.test.ts",
+     "line": 81,
+     "symbol": "o3-pro",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/sandboxCompactionPolicy.test.ts",
+     "line": 17,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/sandboxRunner.test.ts",
+     "line": 4531,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/sandboxRunner.test.ts",
+     "line": 4548,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-extensions/test/ai-sdk-ui/completedReasoning.test.ts",
+     "line": 39,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/fileSearchReplay.test.ts",
+     "line": 65,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/hostedMcpReplay.test.ts",
+     "line": 82,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/imageGenerationReplay.test.ts",
+     "line": 78,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/openaiConversationsSession.test.ts",
+     "line": 1136,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/openaiResponsesCompactionSession.runner.test.ts",
+     "line": 462,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/runnerAstraSettings.test.ts",
+     "line": 57,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/runnerAstraSettings.test.ts",
+     "line": 65,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/runnerStoreSettings.test.ts",
+     "line": 30,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-realtime/test/openaiRealtimeBase.test.ts",
+     "line": 1771,
+     "symbol": "o3",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2027-01-14",
+   "provider": "openai",
+   "title": "GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2027-01-14",
+   "bucket": "within 30 days",
+   "replacement": "gpt-6-luna.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 173,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 174,
+     "symbol": "gpt-4.1-2025-04-14",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 175,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 176,
+     "symbol": "gpt-4.1-mini-2025-04-14",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 217,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 218,
+     "symbol": "gpt-4o-2024-08-06",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 219,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 220,
+     "symbol": "gpt-4o-mini-2024-07-18",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/test/agent.test.ts",
+     "line": 539,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/agent.test.ts",
+     "line": 573,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 41,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 53,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 111,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 301,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/run.test.ts",
+     "line": 11227,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/run.test.ts",
+     "line": 11228,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/runner/modelSettings.test.ts",
+     "line": 100,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/runner/modelSettings.test.ts",
+     "line": 133,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/sandboxRunner.test.ts",
+     "line": 4567,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/sandboxRunner.test.ts",
+     "line": 4570,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/sandboxRunner.test.ts",
+     "line": 4583,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/sandboxRuntime.test.ts",
+     "line": 904,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/sandboxTools.test.ts",
+     "line": 266,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/sandboxTools.test.ts",
+     "line": 315,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/sandboxTools.test.ts",
+     "line": 342,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/sandboxTools.test.ts",
+     "line": 391,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/sandboxTools.test.ts",
+     "line": 450,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/sandboxTools.test.ts",
+     "line": 488,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/sandboxTools.test.ts",
+     "line": 539,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/sandboxTools.test.ts",
+     "line": 570,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/sandboxTools.test.ts",
+     "line": 686,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/sandboxTools.test.ts",
+     "line": 747,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/sandboxTools.test.ts",
+     "line": 765,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/stubs.ts",
+     "line": 86,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/fileSearchReplay.test.ts",
+     "line": 80,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/openaiChatCompletionsModel.test.ts",
+     "line": 1983,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/openaiProvider.test.ts",
+     "line": 188,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/openaiProvider.test.ts",
+     "line": 227,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/openaiProvider.test.ts",
+     "line": 247,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/openaiProvider.test.ts",
+     "line": 269,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/openaiProvider.test.ts",
+     "line": 283,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/openaiProvider.test.ts",
+     "line": 305,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/openaiProvider.test.ts",
+     "line": 306,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/openaiProvider.test.ts",
+     "line": 320,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/openaiProvider.test.ts",
+     "line": 321,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/openaiProvider.test.ts",
+     "line": 339,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/openaiProvider.test.ts",
+     "line": 340,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/openaiProvider.test.ts",
+     "line": 356,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/openaiProvider.test.ts",
+     "line": 358,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/openaiProvider.test.ts",
+     "line": 373,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/openaiResponsesCompactionSession.test.ts",
+     "line": 179,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/openaiResponsesCompactionSession.test.ts",
+     "line": 202,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/openaiResponsesCompactionSession.test.ts",
+     "line": 357,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/rawModelEvents.test.ts",
+     "line": 44,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/responsesWebSocketSession.test.ts",
+     "line": 38,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/runnerAstraSettings.test.ts",
+     "line": 70,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/runnerStoreSettings.test.ts",
+     "line": 49,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2027-01-20",
+   "provider": "openai",
+   "title": "The GPT-4o-era realtime and audio models shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2027-01-20",
+   "bucket": "within 90 days",
+   "replacement": "gpt-realtime-2.1 or gpt-realtime-2.1-mini for realtime, gpt-audio-1.5 for audio, gpt-4o-mini-transcribe-2025-12-15 for transcription.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "examples/realtime-server-controlled/test/realtimeCall.test.ts",
+     "line": 17,
+     "symbol": "gpt-realtime",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "examples/realtime-server-controlled/test/realtimeCall.test.ts",
+     "line": 59,
+     "symbol": "gpt-realtime",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-realtime/src/openaiRealtimeBase.ts",
+     "line": 48,
+     "symbol": "gpt-realtime",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-realtime/src/openaiRealtimeBase.ts",
+     "line": 53,
+     "symbol": "gpt-realtime-2025-08-28",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-realtime/src/openaiRealtimeBase.ts",
+     "line": 60,
+     "symbol": "gpt-realtime-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-realtime/src/openaiRealtimeBase.ts",
+     "line": 62,
+     "symbol": "gpt-realtime-mini-2025-12-15",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2027-02-26",
+   "provider": "openai",
+   "title": "Whisper and the GPT-4o transcription models shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2027-02-26",
+   "bucket": "within 90 days",
+   "replacement": "gpt-live-transcribe or gpt-transcribe.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "packages/agents-realtime/src/clientMessages.ts",
+     "line": 65,
+     "symbol": "gpt-4o-transcribe",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-realtime/src/clientMessages.ts",
+     "line": 66,
+     "symbol": "gpt-4o-mini-transcribe",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-realtime/src/clientMessages.ts",
+     "line": 67,
+     "symbol": "gpt-4o-mini-transcribe-2025-12-15",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-realtime/src/clientMessages.ts",
+     "line": 68,
+     "symbol": "gpt-4o-transcribe-diarize",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-realtime/src/clientMessages.ts",
+     "line": 70,
+     "symbol": "whisper-1",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2027-04-01",
+   "provider": "openai",
+   "title": "GPT-5.1, GPT-5.3-Codex and GPT-5.4 nano shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2027-04-01",
+   "bucket": "later",
+   "replacement": "gpt-6.2-sol for GPT-5.1 and GPT-5.3-Codex; gpt-6-luna for GPT-5.4 nano.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 187,
+     "symbol": "gpt-5.1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 195,
+     "symbol": "gpt-5.3-codex",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
+     "line": 198,
+     "symbol": "gpt-5.4-nano",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "packages/agents-core/test/agent.test.ts",
+     "line": 474,
+     "symbol": "gpt-5.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/agent.test.ts",
+     "line": 485,
+     "symbol": "gpt-5.3-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 28,
+     "symbol": "gpt-5.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 45,
+     "symbol": "gpt-5.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 159,
+     "symbol": "gpt-5.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 163,
+     "symbol": "gpt-5.1-2025-11-13",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 181,
+     "symbol": "gpt-5.3-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 203,
+     "symbol": "gpt-5.4-nano-2026-03-17",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-core/test/defaultModel.test.ts",
+     "line": 214,
+     "symbol": "gpt-5.4-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-openai/test/openaiChatCompletionsModel.test.ts",
+     "line": 1759,
+     "symbol": "gpt-5.1",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2027-06-01",
+   "provider": "openai",
+   "title": "gpt-realtime-2 and gpt-live-1 shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2027-06-01",
+   "bucket": "later",
+   "replacement": "gpt-realtime-2.1 and gpt-live-1.1.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "packages/agents-realtime/src/openaiRealtimeBase.ts",
+     "line": 50,
+     "symbol": "gpt-realtime-2",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  }
+ ]
+}

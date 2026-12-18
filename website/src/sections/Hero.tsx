@@ -63,8 +63,8 @@ export function Hero() {
             Catch API changes <span className="sunset-text">before they break</span> your app.
           </h1>
           <p className="mt-6 max-w-[490px] text-[19px] leading-[1.55] text-[#34426b]">
-            Deprecify finds the retired calls, models and SDKs in your code, swaps in their
-            replacements, and proves it with your own tests.
+            Deprecify finds the retired calls, models and SDKs in your code, rewrites the common
+            cases, and checks each change with your own tests.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button to="/docs#install" variant="primary" className="!h-[52px] !px-6 !text-[17px]">
