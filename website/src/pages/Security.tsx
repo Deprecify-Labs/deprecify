@@ -152,9 +152,7 @@ export default function Security() {
               <p className="mt-4">
                 This static site sets no cookies, runs no analytics or trackers, and loads no
                 third-party assets. Its fonts are self-hosted
-                inside the static bundle. The only browser storage used is{' '}
-                <code className="inline-code">localStorage</code> for your theme preference (Light,
-                Dark, or System).
+                inside the static bundle, and it stores nothing in your browser.
               </p>
             </section>
 

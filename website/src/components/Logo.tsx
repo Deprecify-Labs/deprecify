@@ -1,8 +1,12 @@
+import { useId } from 'react';
+
+/** The Sunset D: a D whose opening ends at a horizon, with the sun half set on it. */
 export function LogoMark({ size = 24, decorative = false }: { size?: number; decorative?: boolean }) {
+  const id = useId().replace(/:/g, '');
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 32 32"
+      viewBox="0 0 64 64"
       width={size}
       height={size}
       role={decorative ? undefined : 'img'}
@@ -10,22 +14,23 @@ export function LogoMark({ size = 24, decorative = false }: { size?: number; dec
       aria-hidden={decorative ? 'true' : undefined}
       className="shrink-0"
     >
-      <rect width="32" height="32" rx="7" fill="#2b59ff" />
+      <defs>
+        <linearGradient id={`${id}t`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#4a76ff" />
+          <stop offset=".55" stopColor="#2b59ff" />
+          <stop offset="1" stopColor="#1d44dc" />
+        </linearGradient>
+        <clipPath id={`${id}k`}>
+          <path d="M24.5 21h4.5a11 11 0 0 1 10.247 15H24.5z" />
+        </clipPath>
+      </defs>
+      <rect width="64" height="64" rx="14.5" fill={`url(#${id}t)`} />
       <path
-        d="M9 16a7 7 0 0 1 12.2-4.7M23 16a7 7 0 0 1-12.2 4.7"
-        fill="none"
-        stroke="#fff"
-        strokeWidth="2.6"
-        strokeLinecap="round"
+        d="M14 10h15a22 22 0 0 1 0 44H14z M24.5 21h4.5a11 11 0 0 1 10.247 15H24.5z"
+        fill="#fff"
+        fillRule="evenodd"
       />
-      <path
-        d="M21.6 7.6v4.2h-4.2M10.4 24.4v-4.2h4.2"
-        fill="none"
-        stroke="#fff"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      <circle clipPath={`url(#${id}k)`} cx="32" cy="36" r="6.8" fill="#ff8a45" />
     </svg>
   );
 }

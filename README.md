@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🔄 Deprecify
+<img src="https://raw.githubusercontent.com/Deprecify-Labs/deprecify/main/docs/brand/png/deprecify-logo.png" alt="Deprecify" height="64">
 
 ### Deprecate your API without breaking your customers.
 
@@ -734,14 +734,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: Deprecify-Labs/deprecify@v0.9.0   # a release tag: see the Releases page
+      - uses: Deprecify-Labs/deprecify@v0.9.3   # a release tag: see the Releases page
         with: {fail-on: overdue}
   migrate:
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: Deprecify-Labs/deprecify@v0.9.0
+      - uses: Deprecify-Labs/deprecify@v0.9.3
         with: {mode: migrate}
 ```
 
