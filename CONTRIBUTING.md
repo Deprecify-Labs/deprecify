@@ -1,6 +1,8 @@
 # Contributing to Deprecify
 
-Thanks for helping! Deprecify is early, so issues and small pull requests are the most useful contributions right now.
+Thanks for helping! Issues and small pull requests are the most useful contributions right now.
+Everyone here follows the [code of conduct](CODE_OF_CONDUCT.md). How the code fits together is
+in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Set up
 
@@ -48,8 +50,8 @@ in `tests/test_python_scanner.py`, `tests/test_javascript_scanner.py` or
 ## Add a deprecation
 
 Entries live in one TOML file per provider in
-[`src/deprecify/deprecations/data/`](src/deprecify/deprecations/data). The README
-section "Knowledge-base entry format" shows a full entry. The rules:
+[`src/deprecify/deprecations/data/`](src/deprecify/deprecations/data). [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#knowledge-base-entry-format)
+shows a full entry. The rules:
 
 - **Cite the provider's own page** in `source`: its deprecation page, changelog,
   migration guide or package registry notice. Blog posts about it don't count.

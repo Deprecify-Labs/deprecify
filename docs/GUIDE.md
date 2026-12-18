@@ -1,0 +1,628 @@
+# The Deprecify guide
+
+How to use every command. To start, the [README](../README.md) has a 30-second example; how it
+works inside is in [ARCHITECTURE.md](ARCHITECTURE.md), and what it can't do yet in
+[LIMITATIONS.md](LIMITATIONS.md).
+
+## Install
+
+Install from PyPI (Python 3.12 or newer):
+
+```bash
+pipx install deprecify        # or: uv tool install deprecify
+```
+
+Both make `deprecify` available in every folder. With pip, install it inside a virtual
+environment; outside one, Homebrew, Debian and Ubuntu stop pip with
+`externally-managed-environment`:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install deprecify
+```
+
+The dashboard (`ui`), AI fixes (`ai`) and the MCP server (`mcp`) are optional extras. Name every
+one you want, because uv and pipx replace the whole install:
+
+```bash
+uv tool install "deprecify[ui,ai,mcp]"
+pipx install --force "deprecify[ui,ai,mcp]"        # --force: if it's already installed
+python -m pip install "deprecify[ui,ai,mcp]"       # in the virtual environment
+```
+
+## `deprecify scan`: which APIs your code uses
+
+The examples on this page are real runs on a small support bot: one file that calls OpenAI the
+0.x way with `gpt-4o`, one that calls Claude Sonnet 4.5, and a `requirements.txt` that pins
+`openai==0.28.1` and `anthropic==0.40.0`.
+
+```bash
+deprecify scan .
+```
+
+```text
+Scanned 2 files (2 Python) in /home/you/support-bot
+
+● anthropic (Python)  [anthropic==0.40.0 (requirements.txt)]  2 uses
+    app/summary.py:1  from anthropic import Anthropic
+    app/summary.py:3  anthropic.Anthropic
+    app/summary.py:7  anthropic.Anthropic().messages.create
+● openai (Python)  [openai==0.28.1 (requirements.txt)]  1 use
+    app/reply.py:1  import openai
+    app/reply.py:5  openai.ChatCompletion.create
+```
+
+Each API is listed with the version your manifest declares (and the one your lockfile pins, if
+there is one) and every place your code uses it. Imports are listed but not counted as uses. A
+repository can mix Python, JavaScript/TypeScript and Java; each language's use of an API is
+listed on its own, because each SDK has its own versions and deprecations.
+
+## `deprecify check`: what is being retired
+
+```bash
+deprecify check .
+```
+
+```text
+Checked 2 files (2 Python) in /home/you/support-bot
+against 153 deprecations, as of 18 Dec 2026.
+
+OVERDUE (2)
+  ✖ Module-level API classes such as openai.ChatCompletion were removed in openai 1.0
+    openai · removed 6 Nov 2023 (1138 days ago)
+    Your version: openai 0.28.1 (requirements.txt): works with the version you pin, and breaks when you upgrade to 1.0.0 or later
+    Replace with: Create a client and call its resources: client = OpenAI(); client.chat.completions.create(...).
+    Source: https://github.com/openai/openai-python/discussions/742
+      app/reply.py:5  openai.ChatCompletion.create
+  ✖ Claude Sonnet 4.5 retires on the Claude API
+    anthropic · shutdown 30 Nov 2026 (18 days ago)
+    Replace with: claude-sonnet-5-5.
+    Source: https://platform.claude.com/docs/en/about-claude/model-deprecations
+      app/summary.py:8  claude-sonnet-4-5
+
+WITHIN 30 DAYS (1)
+  ▲ GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini shut down on the OpenAI API
+    openai · shutdown 14 Jan 2027 (in 27 days)
+    Replace with: gpt-6-luna.
+    Source: https://developers.openai.com/api/docs/deprecations
+      app/reply.py:6  gpt-4o
+
+3 deprecations affect this code: 2 overdue, 1 within 30 days.
+```
+
+In CI, fail the build and upload the results to GitHub code scanning:
+
+```bash
+deprecify check . --fail-on soon --format sarif --output deprecify.sarif
+```
+
+## `deprecify diff`: what changed between two spec versions
+
+`deprecify diff old.yaml new.yaml` compares two OpenAPI 3.0 or 3.1 documents (JSON or
+YAML files, or https URLs) operation by operation, from a client's side:
+
+- **Requests break** when they stop accepting something they used to: a removed
+  property, parameter or enum value, a newly required field, a narrower type, a
+  removed `oneOf` variant, a body that is now required.
+- **Responses break** when they stop providing something: a removed property or
+  success status, a property that may now be missing or `null`.
+- **Deprecations** are operations, parameters or properties newly marked
+  `deprecated: true`. The removal date is read from an `x-sunset` extension, a
+  declared `Sunset` header, or a sentence in the description ("scheduled the
+  shutdown ... for November 30, 2026").
+- **Safe** changes are additions and relaxations. Renaming a path parameter or
+  spelling `enum: [x]` as `const: x` isn't a change.
+
+Checked against real history ([`benchmarks/openapi_history.py`](../benchmarks/openapi_history.py)):
+diffing commits of OpenAI's published spec reports the Evals API deprecation as 12
+deprecated operations dated 30 November 2026 (the date on OpenAI's deprecations
+page), the Local Shell removal as 33 requests that no longer accept it, a rewrite of
+`enum` as `const` as no change, and the new Agents API as 49 safe additions.
+
+### `deprecify diff --code`: which lines a spec change reaches
+
+`deprecify diff old.json new.json --code .` scans the repository too, and lists the
+places each breaking change or deprecation reaches. Given this `billing.py`:
+
+```python
+import stripe
+
+
+def sign_up(email):
+    return stripe.Customer.create(email=email, legacy_flag=True)
+
+
+def guest():
+    return stripe.Customer.create(description="guest")
+
+
+def everyone(**filters):
+    return stripe.Customer.list(**filters)
+```
+
+and a spec version that removes `legacy_flag`, makes `email` required and deprecates
+listing customers, the end of the report reads:
+
+```text
+YOUR CODE: 3 changes reach 3 places in your code
+  /home/you/shop
+  POST /v1/customers
+    ✖ request body: email: Now required.
+        billing.py:9  doesn't send it
+    ✖ request body: legacy_flag: Removed: requests that still send it may be rejected.
+        billing.py:5  sends it
+  GET /v1/customers
+    △ operation: Marked deprecated.
+        billing.py:13  calls it
+  Linked 3 of 3 calls (stripe SDK and HTTP calls) to operations in the specs.
+```
+
+- **Raw HTTP calls** are matched by method and URL to a path template, after taking
+  off the spec's server path (`https://api.openai.com/v1`).
+- **SDK calls** are matched by name, which generated SDKs share with their paths:
+  `client.chat.completions.create` is `POST /chat/completions`,
+  `stripe.Customer.retrieve` is `GET /v1/customers/{customer}`, and
+  `PaymentIntent.confirm` is `POST /v1/payment_intents/{intent}/confirm`. A call is
+  linked only when exactly one operation fits. Whose SDK to look at comes from the
+  spec's `servers`, or `--provider`.
+- **Fields** are read from what the call writes out: keyword arguments, `json={...}`,
+  object literals and `JSON.stringify({...})`. A removed field points at the calls
+  that send it; a newly required one at those that don't. When part of a request is
+  built elsewhere, the place is reported as "may send it" rather than skipped.
+
+Checked on real code ([`benchmarks/spec_links.py`](../benchmarks/spec_links.py)): four
+pinned repositories, in Python, JavaScript and Java, against pinned versions of
+OpenAI's and Stripe's published specs. Each SDK method linked goes to the right
+operation; webhook helpers and endpoints Stripe has since removed stay unlinked.
+
+## `deprecify ui`: a dashboard on your machine
+
+`deprecify ui` starts a server on `127.0.0.1:8787` and opens your browser. The page
+appears at once and fills in when the scan finishes (a few seconds for a repository
+of 1,000 files). It has four screens:
+
+- **Overview:** deadline counts and every API, most urgent first.
+- **API detail:** the deprecations that affect one API, and every place your code
+  uses it, with the code around each place.
+- **Deadlines:** a timeline of every dated deprecation, with today marked.
+- **Settings:** folders to ignore, applied with a rescan.
+
+It is built to be safe to leave running:
+
+- It listens on `127.0.0.1` only. A new access token is printed each time, in
+  the part of the address after `#`, so browsers don't send it to servers or keep it
+  in logs. Every data request needs it in an `Authorization` header, never a cookie,
+  so other sites open in the same browser can't use it.
+- Requests for any other host name are refused, which stops DNS rebinding. A
+  strict Content Security Policy allows only the page's own script and styles,
+  and every value from your code is shown as text, never as HTML.
+- Code is only shown around the places the scan reported. In `.env` and other
+  settings files, only the matching line is shown, so a key on the next line stays
+  hidden.
+- Nothing is sent anywhere: no telemetry, no AI calls, no fonts or scripts from
+  the web.
+
+To share it with your team, run it with `--host 0.0.0.0` and a password of 12
+characters or more, behind HTTPS. The [`Dockerfile`](../Dockerfile) does this for a
+mounted repository, as a non-root user with the locked dependencies:
+
+```bash
+docker build -t deprecify .
+docker run --rm -p 127.0.0.1:8787:8787 -e DEPRECIFY_UI_PASSWORD -v "$PWD:/repo:ro" deprecify
+```
+
+## `deprecify migrate`: fix it, with tested recipes
+
+`deprecify migrate .` shows, as a unified diff, what each recipe would change in the code
+that `check` flags, and lists what it left for a person to decide. `--apply` writes the
+changes. Python rewrites go through [LibCST](https://github.com/Instagram/LibCST), and
+JavaScript, TypeScript and Java ones edit tree-sitter's tree in place, so formatting and
+comments stay as they were. A JavaScript or Java file is moved as a whole or not at all: if
+something in it has no rewrite, it stays as it was, and the notes say what.
+
+| Recipe | What it changes |
+|---|---|
+| `openai-python-v1` | openai 0.x to 1.x. `openai.ChatCompletion.create(...)` becomes `client.chat.completions.create(...)`, with one client per file made from the module settings 0.x used. `resp["choices"][0]["message"]` becomes `resp.choices[0].message` for names that hold a response, streams included. `openai.error.*` moves to the top level under its new names (`Timeout` is `APITimeoutError`), keeping local aliases. Per-call `api_key=` becomes `client.with_options(...)`, and `request_timeout` becomes `timeout`. Tests follow: `patch("app.openai.ChatCompletion.create")` patches the 1.x resource class, and fake responses are built with `openai.types` classes. The requirement moves to `openai>=1,<2.34`: from 2.34 on, a client can't be made without a key, and the recipe makes one when the module is imported (so tests that mock the calls run without a key). Azure configurations, `acreate` with runtime settings and removed endpoints are reported, not guessed |
+| `openai-node-v4` | openai (Node) v3 to the current client. `new OpenAIApi(new Configuration({ apiKey }))` becomes `new OpenAI({ apiKey })` (`basePath` is `baseURL`), in ESM and CommonJS; `openai.createChatCompletion(req)` becomes `openai.chat.completions.create(req)`, and the positional methods (`createTranscription(file, model)`) get one request object. v3 returned axios responses: `res.data.choices` becomes `res.choices` and `const { data } = await ...` becomes `const data = await ...`. In the `catch` around them, `error.response.status` becomes `error.status` and `if (error.response)` becomes `error instanceof OpenAI.APIError`. v3's types (`ChatCompletionRequestMessage`) become `OpenAI.Chat.*`. The requirement moves to `openai@^6.0.0` (7 needs Node.js 22). Removed endpoints, axios options, mocks of v3's classes and the client's new need for a key at construction are noted |
+| `aws-java-sdk-s3-v2` | AWS SDK for Java 1.x to 2.x, for S3: the client (`AmazonS3ClientBuilder` chains, `defaultClient()`, and the `new AmazonS3Client(...)` constructors AWS's own tool leaves, kept on us-east-1 as in 1.x), credentials providers, `putObject`, `getObjectAsString`, deletes, copies, listings and their getters, and the S3 and service exception types and getters. The dependency moves to `software.amazon.awssdk:s3` in `pom.xml` or Gradle, and 1.x stays alongside while any file still uses it |
+| `model-ids` | A retired model ID becomes the one its provider names, wherever code or settings choose a model (`model="gpt-4o"`, `"model": ...`, `.model("gpt-4o")` in Java builders, `OPENAI_MODEL=` in `.env`), in any language. Only where the provider's notice names exactly one replacement (125 mappings, each checked against the notice's own text). Price tables and test expectations that merely mention a model are left alone |
+| `langchain-classic` | LangChain 1.0: imports from the modules that moved (chains, retrievers, the hub and others) come from `langchain_classic` |
+| `pinecone-v3-client` | `pinecone.init(...)` becomes a `Pinecone` client, and `pinecone.Index(...)` uses it |
+| `slack-files-upload-v2` | `files_upload` becomes `files_upload_v2`, where it posts to one channel |
+| `huggingface-repo-settings` | `update_repo_visibility` becomes `update_repo_settings` |
+
+Each recipe names the knowledge-base entries it fixes and ships with fixtures in
+[`tests/recipes/`](../tests/recipes): a small repository before and after, and the notes
+it should leave. The OpenAI fixture's own tests are then run against the real openai
+1.x SDK, with no API key. The Node fixture runs on openai 6 and 7 against a mock of
+OpenAI's published API and type-checks with `tsc --strict`, and the AWS fixtures compile
+against SDK 2.x and run against an S3 mock (opt-in tests).
+
+Checked on a real project ([`benchmarks/migrate_real.py`](../benchmarks/migrate_real.py)):
+scrapeghost, an open-source scraper whose maintainer moved it to openai 1.x by hand in
+November 2023 and then needed six commits of fixes. At its last commit on 0.x, all 37 of
+its own tests pass on openai 0.27.10; after `deprecify migrate`, with no edits by hand, all
+37 pass on openai 1.109.1, with no API key set.
+
+### `deprecify migrate --verify`: does it still work?
+
+`--verify` runs the project's own tests before and after the migration, and only shows
+and writes the changes that broke nothing:
+
+1. It copies the repository twice to a temporary folder, without `.git`, virtual
+   environments or secrets files (`.env`, `.netrc`, `.pypirc`), and migrates one copy.
+2. It installs each copy in a Docker container, with network access, so dependencies
+   can download: uv for Python; npm, Yarn or pnpm from the lockfile for JavaScript; Maven
+   or Gradle for Java, which also fetch their test runners without running any test.
+3. It runs the tests in a container with **no network**, no host environment variables,
+   a read-only system and a non-root user: pytest under coverage.py; Jest, Vitest, Mocha
+   or `node --test` with their own reports and coverage; JUnit under Maven or Gradle with
+   JaCoCo's agent. The toolchain is the one most changed files are written in.
+4. It compares the tests one by one. A test that passed before and fails after is new;
+   tests that already failed don't count against the change.
+5. If anything fails that passed before, it tests each recipe on its own, leaves out the
+   ones that broke tests, and runs the tests again without them.
+
+Every change it keeps gets a label:
+
+| Label | Meaning |
+|---|---|
+| ✔ verified | nothing newly fails, and passing tests ran every changed function (coverage records which test ran each line). For JavaScript and Java, the tests ran every changed line that is code (coverage for the whole run) |
+| ? needs review | nothing newly fails, but no passing test ran some of the change, no test passes at all, or the project has no tests |
+| ✖ breaks tests | tests that passed before fail with it: not shown, not written, and the command exits with code 1 |
+
+Tests that call the real API can run with `--mock openai=openapi.yaml` (Python projects, so
+far): a mock server
+built from the spec answers inside the container, and the OpenAI or Anthropic SDK is
+pointed at it, so no key or network is needed. The real `openai` 1.x SDK parses its
+answers to OpenAI's published spec into proper response objects. Run in Docker against
+that spec, on projects whose tests call the API with nothing mocked in the test, a
+migration that reads the response where it calls the API is *verified*, and one that
+passes the response to a helper reading it as a dict is *breaks tests*.
+
+Checked in Docker on small projects built for it: a migration that turns a test's fake
+response into a 1.x object, which a helper then reads as a dict, is labelled *breaks
+tests* and nothing is kept; with two recipes, only the one that broke a test is left out;
+and a change no test calls is *needs review*, not *verified*.
+
+### `--allow-llm`: AI fixes for what no recipe covers
+
+With `--verify --allow-llm`, Deprecify asks Claude to rewrite the function around each
+finding that no recipe handles, such as a call to the retired Assistants API. Each fix is
+then tested like a recipe, on top of the recipe changes already kept, and applied only
+when nothing newly fails *and* passing tests ran it. Everything else is reported with the
+reason, never applied.
+
+- **Your key, your bill.** Sign in with `ant auth login`, or set `ANTHROPIC_API_KEY`, or
+  save a key in this machine's keychain with `deprecify key set` (or the dashboard's
+  Settings page). The request goes from your machine to Anthropic's API, never through
+  Deprecify, and the key is never printed or written to a file.
+- **Priced first.** Each fix is priced at its most before it is sent, from a free token
+  count: "up to $0.41" for a typical function, which assumes the longest possible reply at
+  the dearest rates. What it actually cost is recorded. Limits: $2 per run and $20 per
+  month by default (`--max-cost`, `--monthly-cap`).
+- **Narrow.** One function per file per run, Python only, and never a model retirement:
+  which model to move to is your choice.
+- **Nothing without it.** Scanning, checking, recipe fixes and verification all work with
+  no key.
+
+## Your AI assistant asks first (MCP)
+
+Coding assistants learned APIs from old code, so they still write `openai.ChatCompletion.create`
+and retired model IDs. `deprecify mcp` is an MCP server they can ask before they write:
+
+| Tool | What it answers | Writes? |
+|---|---|---|
+| `is_retired` | Is this model ID, SDK call or endpoint deprecated or retired? When, what replaces it, and the provider's notice | No |
+| `check_code` | What in this repository (or one file) is affected, and where | No |
+| `list_recipes` | Which migrations Deprecify can make | No |
+| `plan_migration` | The diff a recipe would make, and what to check by hand | No |
+| `apply_migration` | Make it. With `verify`, the project's tests run before and after in Docker, and only changes that broke no test are written | Yes |
+
+It runs on your machine over stdio: no account, no key, nothing sent anywhere. Set it up:
+
+```bash
+pipx install "deprecify[mcp]"
+deprecify assistants                    # prints the setup for Claude Code, Codex, Cursor and Antigravity
+deprecify assistants cursor --write     # or add it to this project: .cursor/mcp.json and a rule
+```
+
+`--write` adds the server to the client's project config (`.mcp.json`, `.codex/config.toml`,
+`.cursor/mcp.json`, `.agents/mcp_config.json`), keeps what is already there, leaves a file it
+can't parse alone, and adds one rule to `CLAUDE.md`, `AGENTS.md` or the client's rules folder:
+ask `is_retired` before adding or changing a model ID or SDK call. Running it twice changes nothing.
+For Claude Code alone:
+
+```bash
+claude mcp add --scope project deprecify -- uvx --from "deprecify[mcp]" deprecify mcp
+```
+
+Tested with the MCP SDK's own client in the test suite, and in Claude Code (`claude mcp list`:
+connected). Codex, Cursor and Antigravity read the same server; their setup follows each
+client's documented format but hasn't been run in those clients yet.
+
+## Pull requests from CI (GitHub Action)
+
+```yaml
+# .github/workflows/deprecify.yml
+on:
+  pull_request:
+  schedule: [{cron: "0 6 * * 1"}]     # Mondays: open migration pull requests
+permissions: {contents: write, pull-requests: write, security-events: write}
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: Deprecify-Labs/deprecify@v0.9.3   # a release tag: see the Releases page
+        with: {fail-on: overdue}
+  migrate:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: Deprecify-Labs/deprecify@v0.9.3
+        with: {mode: migrate}
+```
+
+- **`mode: check`** (default) uploads SARIF to code scanning, writes a job summary, and keeps one
+  comment on the pull request up to date. `fail-on` (`overdue`, `soon`, `any`) fails the job.
+- **`mode: migrate`** opens one pull request per recipe, on a `deprecify/<recipe>` branch, and
+  updates it on the next run. The description comes from `deprecify migrate --format markdown`:
+  what changed, the provider's notice, the test results before and after, and what to check by
+  hand. With `verify: true` (the default) a change that breaks a test is left out. **It never
+  merges anything.** Repositories must allow Actions to create pull requests (Settings → Actions).
+
+The same description is available anywhere: `deprecify migrate --verify -f markdown -o pr.md`.
+
+`uses: Deprecify-Labs/deprecify@<tag>` runs the Action from this repository at that release, and
+installs Deprecify from the same checkout, so the Action and the tool are always the same version.
+It isn't listed on the GitHub Marketplace yet.
+
+## Can AI agents still integrate your API? (`deprecify agent-check`)
+
+More and more integrations are written by AI coding agents. If your docs still show a
+retired endpoint, or don't make a required field obvious, agents will keep writing code
+that breaks. `agent-check` measures it:
+
+```bash
+deprecify agent-check openapi.json --docs docs/ --agent claude -f html -o agent-check.html
+```
+
+1. **Tasks.** One per operation in the spec (`--limit`, default 5), or your own in a TOML
+   file (`--tasks`): a prompt and the operations a correct program calls.
+2. **The agent** gets only your docs and the spec, through two tools (list the files, read
+   one a page at a time), and submits one program per attempt (`--attempts`, default 3).
+3. **Each program runs in Docker against a mock of your API**, built from the spec, with no
+   network. The mock answers like your API, records every request, and returns 400 when a
+   required parameter or body field is missing.
+4. **The score**: an attempt works when it calls what the task expects, with nothing
+   missing, and exits cleanly. The report lists the deprecated operations attempts still
+   called, the deprecated SDK calls and retired model IDs in their code (from
+   `deprecify check`), and the endpoints they invented.
+
+Three recorded attempts at one task, run against OpenAI's published spec:
+
+```text
+1 of 3 attempts worked (33%) · cost $0.00
+
+chat: 1 of 3 worked
+  ✔ attempt 1
+  ✖ attempt 2: never called POST /chat/completions; the program exited with 1
+      deprecated in its code: Module-level API classes such as openai.ChatCompletion were removed in openai 1.0 (line 5, 6)
+      deprecated in its code: GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini shut down on the OpenAI API (line 6)
+  ✖ attempt 3: called POST /chat/completions, but it lacked body field 'messages'; the program exited with 1
+```
+
+- **Agents.** `--agent claude` uses your own Anthropic key (as for `--allow-llm`), with the
+  same per-run and monthly limits; each turn's cost is estimated at its most before it is sent.
+  `--agent recorded --recorded runs.json` replays attempts saved with `--record`, for free:
+  to rerun the scoring after you change your docs' examples, or to compare agents.
+- **Docker only.** The programs are written by an AI, so they never run on your machine.
+- **Reports** in text, JSON and a self-contained HTML page to share.
+
+## Migration kits for API providers
+
+A provider that deprecates an endpoint can give its customers' Deprecify the knowledge to
+find and fix it. A kit is one TOML file: knowledge-base entries in the usual format, plus
+**renames** that fix the code.
+
+```bash
+deprecify kit init old-openapi.json new-openapi.json -p stripe \
+  --source https://stripe.com/docs/upgrades -o kit.toml   # a first draft, to complete
+deprecify kit check kit.toml                              # does it load?
+deprecify check . --kit kit.toml                          # customers: what's affected
+deprecify migrate . --kit kit.toml --verify               # customers: fix it, tested
+deprecify kit action https://example.com/kit.toml -p Stripe -o deprecify-stripe.yml
+```
+
+- **`kit init`** compares two versions of the spec. Removed and newly deprecated operations
+  become entries; an operation that kept its `operationId` but moved path becomes a URL
+  rename. What a spec can't say, such as the SDK calls that reach an endpoint or what
+  replaces a removal, is left as comments to fill in.
+- **Renames** are `url = ["/v1/charges/{charge}/capture", "/v2/payments/{charge}/capture"]`
+  (whatever the code puts where `{charge}` is moves along) or `call = ["old_name",
+  "new_name"]`, in any language, only on lines the scan tied to one of the kit's entries.
+  A flagged line no rename fits is left and listed to check by hand.
+- **`kit action`** writes the workflow customers copy into `.github/workflows/`. It runs
+  the Action with `kit:` set to where you publish the kit (https only), and opens a pull
+  request with the fix, checked by their tests. It never merges anything.
+
+This is a prototype: kits fix renames only, and a kit's entries match code like any other
+entry, so `--kit` changes nothing for code that doesn't use your API.
+
+## Command reference
+
+| Command | What it does |
+|---|---|
+| `deprecify scan [PATH]` | Which API SDKs a repository uses, and where (default: current directory) |
+| `deprecify check [PATH]` | Which deprecations affect it, how soon, what replaces them, and the source |
+| `deprecify apis [NAME]` | The 108 supported providers: SDK packages, API hosts, changelog pages |
+| `deprecify diff OLD NEW` | What changed between two versions of an OpenAPI spec (files or https URLs), for clients. With `--code PATH`, the places each change reaches |
+| `deprecify migrate [PATH]` | Show the fixes the recipes would make, as a diff; `--apply` writes them |
+| `deprecify ui [PATH]` | Open the dashboard in your browser, served from 127.0.0.1. Needs the `ui` extra |
+| `deprecify mcp` | Run the MCP server over stdio, for AI assistants. Needs the `mcp` extra |
+| `deprecify assistants [CLIENT...]` | Print the MCP setup for Claude Code, Codex, Cursor and Antigravity; `--write` adds it to the project at `--path` |
+| `deprecify agent-check SPEC` | Ask an AI agent to integrate the API from its docs, run the programs against a mock in Docker, and score them |
+| `deprecify kit init\|check\|action` | Migration kits for API providers: draft one from two specs, check it, write the workflow for customers |
+| `deprecify key set\|status\|forget` | Keep an Anthropic API key in this machine's keychain, for AI fixes. Never printed |
+| `deprecify deprecations` | Every deprecation in the knowledge base, most urgent first |
+| `deprecify --version` | Show the installed version |
+
+| Option | Commands | What it does |
+|---|---|---|
+| `--format`, `-f` | all | `text` (default), `json`, `markdown`; `html` for `scan` and `check`; `sarif` for `check`; `migrate` takes `text`, `json` or `markdown` (a pull request's description) |
+| `--json` | `scan`, `check`, `diff`, `migrate` | Same as `--format json` |
+| `--apply` | `migrate` | Write the changes: all of them or none. A file edited since the scan read it stops the write; a failed write puts back what it wrote |
+| `--recipe`, `-r` | `migrate` | Run only this recipe. Repeatable. `--list` shows them all |
+| `--verify` | `migrate` | Run the project's tests before and after, and label each change. Only changes that broke no test are shown and written |
+| `--sandbox` | `migrate` | Where `--verify` runs the tests: `docker` (default), or `local`, on this machine, with network and no container |
+| `--mock PROVIDER=SPEC` | `migrate` | During `--verify`, answer `openai` or `anthropic` requests from an OpenAPI spec. Repeatable |
+| `--allow-llm` | `migrate` | With `--verify`: ask Claude to fix what no recipe covers, and keep a fix only when the tests pass and ran it |
+| `--max-cost`, `--monthly-cap`, `--max-fixes` | `migrate` (the first two also `agent-check`) | Limits for AI fixes: dollars this run (default 2), dollars this month (default 20, or `DEPRECIFY_MONTHLY_CAP`), and how many fixes (default 5) |
+| `--timeout` | `migrate`, `agent-check` | Seconds each install and test run may take (default 900) |
+| `--output`, `-o FILE` | all | Write the report to a file instead of printing it |
+| `--all` | `scan`, `check` | Show every place instead of the first five |
+| `--ecosystem`, `-e` | `scan`, `check`, `apis` | Only `python`, `js` or `java`. Repeatable |
+| `--provider`, `-p` | `scan`, `check`, `deprecations` | Only this provider, such as `openai`. Repeatable |
+| `--exclude`, `-x GLOB` | `scan`, `check`, `migrate`, `ui`, `diff --code` | Skip matching folders or files, such as `tests` or `*.spec.ts`. Repeatable |
+| `--code PATH` | `diff` | Scan this repository and list the places each breaking change or deprecation reaches |
+| `--provider`, `-p` | `diff` | Whose API the spec describes, such as `stripe`, when its `servers` don't say. Needed to link SDK calls |
+| `--port` | `ui` | Port to listen on (default 8787, or the next free one) |
+| `--host` | `ui` | Address to listen on (default `127.0.0.1`). Any other address needs `--password` |
+| `--password` | `ui` | Password for the page, 12 characters or more. Prefer the `DEPRECIFY_UI_PASSWORD` variable |
+| `--no-browser` | `ui` | Print the address instead of opening it |
+| `--fail-on` | `check` | Exit with code 1 when anything is `overdue`, due within 90 days (`soon`), or at all (`any`) |
+| `--fail-on` | `diff` | Exit with code 1 on `breaking` changes, or on `deprecation`s too. With `--code`, only changes that reach your code count |
+| `--as-of DATE` | `check` | Judge deadlines on another day, such as your next release date |
+| `--kb PATH` | `check`, `deprecations` | Add your own knowledge-base TOML file or folder |
+| `--kit PATH` | `check`, `migrate` | Add a provider's migration kit: its deprecations, and for `migrate` the `provider-kit` recipe |
+| `--docs`, `--tasks`, `--limit` | `agent-check` | The API's docs folder; your own tasks (TOML), or how many to derive from the spec (default 5) |
+| `--agent`, `--recorded`, `--record` | `agent-check` | `claude` (your key) or `recorded` (replay a saved file); save attempts to replay later |
+| `--attempts` | `agent-check` | Attempts per task (default 3) |
+| `--category`, `-c` | `apis` | Only categories containing this text, such as `payments` |
+
+| Exit code | Meaning |
+|---|---|
+| `0` | Completed (unreadable files are listed, not fatal) |
+| `1` | `check --fail-on` or `diff --fail-on` matched at least one finding, or `migrate --verify` found a recipe that breaks tests |
+| `2` | Bad input: the path is not a directory, an option is invalid, or a knowledge-base file is malformed |
+
+### JSON output
+
+```json
+{
+  "root": "/home/you/acme",
+  "files_scanned": 3,
+  "languages": { "Java": 1, "Python": 1, "TypeScript": 1 },
+  "apis": [
+    {
+      "provider": "openai",
+      "package": "openai",
+      "ecosystem": "pypi",
+      "declared": { "name": "openai", "specifier": ">=1.0", "source": "requirements.txt", "locked": false, "ecosystem": "pypi" },
+      "locked": { "name": "openai", "specifier": "==1.54.0", "source": "uv.lock", "locked": true, "ecosystem": "pypi" },
+      "call_sites": [
+        { "file": "api/chat.py", "line": 1, "symbol": "from openai import OpenAI", "kind": "import" },
+        { "file": "api/chat.py", "line": 5, "symbol": "openai.OpenAI", "kind": "call" },
+        { "file": "api/chat.py", "line": 8, "symbol": "openai.OpenAI().chat.completions.create", "kind": "call" }
+      ]
+    }
+  ],
+  "errors": []
+}
+```
+
+(The other three APIs are left out above.) `declared` is `null` when an SDK is
+used but not listed in any manifest. That's often a sign of an unpinned,
+transitive dependency. `locked` is `null` when no lockfile pins it. Locked
+specifiers are always written `==version`, in every ecosystem.
+
+## Supported APIs
+
+**108 API providers, 241 SDK packages**, in Python (PyPI), JavaScript/TypeScript
+(npm) and Java (Maven and Gradle). "Raw HTTP" means calls made without the SDK
+are found too, for the 74 providers whose API host is known: `requests`, `httpx`,
+`aiohttp` or `urllib` in Python; `fetch`, `axios`, `got`, `ky` or `new URL()` in
+JavaScript; `URI.create`, `HttpRequest`, `RestTemplate`, `WebClient`, OkHttp or
+Apache `HttpGet`/`HttpPost` in Java.
+
+| Category | Providers |
+|---|---|
+| AI models (15) | Anthropic, OpenAI, Google Gemini API, Google Generative AI SDK (legacy), Google Vertex AI, Azure OpenAI, Mistral AI, Cohere, Groq, xAI, DeepSeek, Together AI, Fireworks AI, Perplexity, OpenRouter |
+| AI speech, images and embeddings (7) | Hugging Face, Replicate, Stability AI, Voyage AI, ElevenLabs, AssemblyAI, Deepgram |
+| AI frameworks and vector databases (14) | LangChain (core, community, OpenAI), LangChain4j, LlamaIndex, LiteLLM, Spring AI, Semantic Kernel, Vercel AI SDK, Pinecone, Weaviate, Qdrant, Chroma |
+| Payments and commerce (14) | Stripe, Plaid, PayPal (and its legacy REST and Checkout SDKs), Shopify, Braintree, Adyen, Square, Razorpay, GoCardless, Mollie, Paddle, Checkout.com |
+| Messaging and email (12) | Twilio, Twilio SendGrid, Resend, Slack, Vonage, Mailgun, Postmark, Mailchimp, Discord, Telegram Bot API, Pusher, OneSignal |
+| Developer platforms (6) | GitHub, GitLab, Atlassian (Jira, Confluence), Linear, Datadog, PagerDuty |
+| CRM, productivity and documents (11) | HubSpot, Salesforce, Notion, Airtable, Asana, Intercom, Zendesk, Docusign, Dropbox, Xero, Contentful |
+| Identity, analytics, maps and social (12) | Auth0, Okta, Clerk, Mixpanel, Segment, Google Maps Platform, Mapbox, Google Ads API, Google APIs, Meta Graph API, X (Twitter), Reddit |
+| Cloud (17) | AWS (and the end-of-support JavaScript v2 and Java 1.x SDKs), Google Cloud Storage, BigQuery, Pub/Sub, Firestore, Firebase Admin, Azure Blob Storage, Cosmos DB, Service Bus, Key Vault, Cloudflare, Supabase, Vercel, DigitalOcean, Heroku |
+
+`deprecify apis` lists each provider's packages, API hosts and the page where it
+announces deprecations (45 providers have one recorded); `--format json` gives
+all of it. Adding an API is a two-line change in its category file in
+[`src/deprecify/known_apis/`](../src/deprecify/known_apis). See
+[CONTRIBUTING.md](../CONTRIBUTING.md), or
+[request one](https://github.com/Deprecify-Labs/deprecify/issues/new?template=api_request.yml).
+
+## What `deprecify check` knows
+
+153 entries from 19 providers, each checked by hand against the provider's own deprecation
+page, changelog or migration guide. A daily job reads those pages and proposes changes for a
+person to review. `deprecify deprecations` lists them all, and `check` says how old its data is.
+
+| Provider | Entries | Covers |
+|---|---|---|
+| OpenAI | 40 | 146 retired or retiring model IDs (GPT-3 to GPT-5, o-series, realtime, audio, image, Sora); the Assistants API; the Realtime beta; Edits, Fine-tunes, Engines, Prompts, Evals and audio translations endpoints; self-serve fine-tuning; the Python 1.0 and Node 4 SDK removals |
+| Google | 36 | 58 Gemini API model IDs; the end of support for `google-generativeai` and `@google/generative-ai`; the Vertex AI SDK's generative modules (removed after 24 June 2026) |
+| Groq | 24 | 39 model IDs |
+| Mistral AI | 20 | 51 model IDs |
+| Anthropic | 11 | 23 Claude model IDs |
+| Cohere | 5 | 13 model IDs; the deprecated Generate, Summarize, Classify and Connectors endpoints |
+| HubSpot | 3 | OAuth v1 (shuts down 16 February 2027), Contact Lists v1, HubDB v2 |
+| PayPal | 3 | The legacy Python and Node.js REST SDKs and the Checkout Node.js SDK |
+| AWS | 2 | End of support for the SDK for JavaScript v2 and the SDK for Java 1.x |
+| Hugging Face | 2 | `huggingface_hub` 1.0 removals (`Repository`, Keras 2 and TensorFlow helpers); `InferenceApi` |
+| LangChain | 2 | LangChain 1.0 moving chains, retrievers, the hub and older modules to `langchain-classic`, in Python and JavaScript |
+| Pinecone | 2 | `pinecone.init()` (Python SDK v3) and the legacy `PineconeClient` (Node.js) |
+| LangChain4j | 1 | `ChatLanguageModel` renamed to `ChatModel` in 1.0 |
+| Slack | 1 | `files.upload` (sunset 12 November 2025) |
+| Stripe | 1 | The Sources API |
+
+Your own deprecations, such as an internal API's sunset or a provider notice not
+covered yet, go in a TOML file passed with `--kb`. API providers can ship theirs, with
+the fixes, as a [migration kit](#migration-kits-for-api-providers) (`--kit`).
+
+## Accuracy
+
+Measured on 38 open-source repositories (20,810 files) pinned to exact commits:
+LibreChat, AnythingLLM, pydantic-ai, the OpenAI Agents SDK, Netflix Dispatch, Saleor,
+Home Assistant, and the official AWS, Google Cloud, Azure, Stripe, Twilio, OpenAI,
+Anthropic and LangChain4j samples. On 15 December, 19 more were added, so 25 are mainly
+TypeScript or JavaScript and 15 mainly Java (57 in all, 23,800 files): precision on them
+was 40 of 40 for Java and, after a fix the sample led to, 39 of 40 for JavaScript and
+TypeScript ([details](../benchmarks/RESULTS.md#typescript-and-java-at-scale-15-december-2026)).
+
+| | Python | JavaScript / TypeScript | Java |
+|---|---|---|---|
+| Precision (sampled uses that are real SDK uses) | 99 / 100 | 80 / 80 | 79 / 80 |
+| Import recall | 100% | 100% | 100% |
+| Recall of uses (estimated) | 92.9% | 99.1% | 97.3% |
+
+The benchmark found 13 problems, now fixed and covered by tests, and led to Java lambda
+parameters being followed. Method, confidence
+intervals, every reviewed row and the per-repository results:
+**[benchmarks/RESULTS.md](../benchmarks/RESULTS.md)**. To rerun it:
+`uv run python benchmarks/run.py --workdir ~/deprecify-bench`.
+
+`deprecify check` on the same 38 repositories (as of 13 December 2026) found
+**347 deprecations affecting 24 of them**, at 11,255 places, in about a minute in all.
+In a random sample of 40 places, **39 were real uses** of a retired model or a
+deprecated API. The other was a model name inside a Python docstring. Three of the 39 are in
+Azure OpenAI configuration, where Azure's own retirement dates apply rather than
+OpenAI's. In configuration files it found 17 places, all real settings, such as
+`langchain4j.open-ai.chat-model.model-name=gpt-4o-mini` and `MEM0_DEFAULT_LLM_MODEL=gpt-5-mini`.
+Details are in [benchmarks/RESULTS.md](../benchmarks/RESULTS.md#deprecify-check-on-the-corpus).

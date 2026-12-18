@@ -2,12 +2,13 @@ import { Link } from 'react-router';
 import { Shield, ArrowUpRight } from 'lucide-react';
 import {
   BENCHMARK_URL,
+  CHANGELOG_URL,
   CONTRIBUTING_URL,
   INSTALL_COMMAND,
   ISSUES_URL,
   LICENSE_URL,
+  LIMITATIONS_URL,
   REPO_URL,
-  ROADMAP_URL,
   SECURITY_REPORT_URL,
 } from '../config';
 import { Logo } from './Logo';
@@ -93,7 +94,7 @@ export function Footer() {
                 <FooterExternalLink href={REPO_URL}>GitHub repository</FooterExternalLink>
               </li>
               <li>
-                <FooterExternalLink href={ROADMAP_URL}>Roadmap</FooterExternalLink>
+                <FooterExternalLink href={CHANGELOG_URL}>Changelog</FooterExternalLink>
               </li>
               <li>
                 <FooterExternalLink href={BENCHMARK_URL}>Benchmark results</FooterExternalLink>
@@ -127,7 +128,7 @@ export function Footer() {
             <h2 className="text-[14px] font-semibold text-[var(--text)]">Feedback</h2>
             <ul className="mt-4 space-y-2.5">
               <li><FooterExternalLink href={ISSUES_URL}>Share a use case</FooterExternalLink></li>
-              <li><FooterExternalLink href={ROADMAP_URL}>See what is planned</FooterExternalLink></li>
+              <li><FooterExternalLink href={LIMITATIONS_URL}>Known limitations</FooterExternalLink></li>
             </ul>
           </div>
         </div>

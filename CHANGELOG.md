@@ -49,5 +49,3 @@ is sent to Deprecify.
 - Continuous integration runs on Linux only. macOS has been tested by hand; Windows has not.
 - MCP setup is tested in Claude Code only, not yet in Codex, Cursor or Antigravity.
 - Migration kits fix renames only.
-
-See [ROADMAP.md](ROADMAP.md) and [V1_CHECKLIST.md](V1_CHECKLIST.md) for what comes before 1.0.

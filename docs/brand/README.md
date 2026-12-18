@@ -19,6 +19,7 @@ through the website and the dashboard: a sunset sky, and coral for whatever is p
 | `deprecify-mark-white.svg`, `deprecify-mark-ink.svg` | The D alone, white or ink, on photos or plain backgrounds |
 | `png/deprecify-icon-*.png` | The icon from 16 to 1024 px |
 | `favicon.ico` | Old browsers' tab icon (16 and 32 px) |
+| `social/` | Banners for X, LinkedIn and YouTube, and the bios: [the profile kit](social/README.md) |
 
 ## Colours
 

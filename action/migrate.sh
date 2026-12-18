@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # The Action's migrate mode: one branch and one pull request per recipe, never merged.
 set -euo pipefail
-# From this checkout, or what DEPRECIFY_SOURCE names: the Marketplace listing repository
-# (Deprecify-Labs/deprecify-action) sets it to a PyPI release and ships these same scripts.
+# From this checkout, or what DEPRECIFY_SOURCE names, such as a PyPI release, for a copy of
+# these scripts published from another repository.
 kit=()  # a provider's migration kit: TOML data, read by Deprecify, never run
 if [[ -n "${INPUT_KIT:-}" ]]; then
   curl --fail --silent --show-error --location --proto '=https' "$INPUT_KIT" -o "$RUNNER_TEMP/kit.toml"
