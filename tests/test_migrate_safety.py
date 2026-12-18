@@ -131,11 +131,11 @@ def test_a_file_that_does_not_parse_is_left_alone_and_said(tmp_path: Path) -> No
     (repo / "app.py").write_bytes(APP.encode() + b"def broken(:\n")
     report = migrate(repo, ["openai-python-v1"])
     assert "app.py" not in {c.file for c in report.changes}
-    assert report.unread and report.unread[0].startswith("app.py: SyntaxError")
+    assert report.unread == ["app.py: doesn't parse (line 6: invalid syntax)"]
     for command in (["migrate", str(repo)], ["check", str(repo)]):
         said = CliRunner().invoke(app, command).output
         assert "1 file could not be read, so nothing in them was checked" in said, command
-        assert "app.py: SyntaxError" in said
+        assert "app.py: doesn't parse" in said
 
 
 def test_libcst_recipes_skip_a_file_they_cannot_parse() -> None:

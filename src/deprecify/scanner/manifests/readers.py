@@ -19,6 +19,7 @@ from deprecify.scanner.manifests.npm_locks import read_pnpm_lock, read_yarn_lock
 from deprecify.scanner.manifests.pypi import read_pyproject, read_setup_cfg, read_setup_py
 from deprecify.scanner.manifests.pypi_locks import read_pipfile, read_pipfile_lock, read_toml_lock
 from deprecify.scanner.manifests.requirements import read_requirements
+from deprecify.scanner.unread import why
 
 _READERS: dict[str, Callable[[Path, Path], list[Dependency]]] = {
     # Python
@@ -78,5 +79,5 @@ def read_manifests(root: Path, files: list[Path]) -> tuple[list[Dependency], lis
             configparser.Error,
             ElementTree.ParseError,
         ) as exc:
-            errors.append(f"{path.relative_to(root)}: {exc.__class__.__name__}: {exc}")
+            errors.append(f"{path.relative_to(root).as_posix()}: {why(exc)}")
     return deps, errors
