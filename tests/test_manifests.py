@@ -21,7 +21,7 @@ def test_parse_requirement_variants():
 
 def test_read_requirements(tmp_path: Path):
     path = tmp_path / "requirements.txt"
-    path.write_text("stripe==7.0.0\n\n-e .\nopenai>=1\n")
+    path.write_text("stripe==7.0.0\n\n-e .\nopenai>=1\n", encoding="utf-8")
     deps = read_requirements(path, tmp_path)
     assert [(d.name, d.specifier, d.source) for d in deps] == [
         ("stripe", "==7.0.0", "requirements.txt"),
@@ -35,7 +35,8 @@ def test_read_pyproject_pep621_and_poetry(tmp_path: Path):
         '[project]\ndependencies = ["stripe>=5"]\n'
         '[project.optional-dependencies]\nai = ["openai>=1"]\n'
         '[tool.poetry.dependencies]\npython = "^3.11"\ntwilio = "^8.0"\n'
-        'cohere = { version = "^5.0" }\n'
+        'cohere = { version = "^5.0" }\n',
+        encoding="utf-8",
     )
     names = {(d.name, d.specifier) for d in read_pyproject(path, tmp_path)}
     assert names == {("stripe", ">=5"), ("openai", ">=1"), ("twilio", "^8.0"), ("cohere", "^5.0")}
@@ -45,7 +46,8 @@ def test_pyproject_dependency_groups_and_poetry_groups(tmp_path: Path):
     path = tmp_path / "pyproject.toml"
     path.write_text(
         '[dependency-groups]\ndev = ["anthropic>=0.40", {include-group = "x"}]\n'
-        '[tool.poetry.group.ai.dependencies]\ngroq = "*"\n'
+        '[tool.poetry.group.ai.dependencies]\ngroq = "*"\n',
+        encoding="utf-8",
     )
     names = {(d.name, d.specifier) for d in read_pyproject(path, tmp_path)}
     assert names == {("anthropic", ">=0.40"), ("groq", "")}
@@ -67,7 +69,7 @@ def test_every_manifest_and_lockfile_format(tmp_path: Path):
     paths = []
     for name, content in files.items():
         path = tmp_path / name
-        path.write_text(content)
+        path.write_text(content, encoding="utf-8")
         assert is_manifest(path), name
         paths.append(path)
     assert not is_manifest(tmp_path / "notes.txt")
@@ -95,7 +97,8 @@ def test_setup_py_is_never_executed(tmp_path: Path):
     path.write_text(
         f"open({str(marker)!r}, 'w')\n"
         "from setuptools import setup\n"
-        "setup(install_requires=['stripe'])\n"
+        "setup(install_requires=['stripe'])\n",
+        encoding="utf-8",
     )
     deps, errors = read_manifests(tmp_path, [path])
     assert [d.name for d in deps] == ["stripe"] and errors == []
@@ -106,7 +109,7 @@ def test_broken_manifests_are_reported_not_fatal(tmp_path: Path):
     bad = {"pyproject.toml": "[project\n", "Pipfile.lock": "{not json", "setup.py": "setup(\n"}
     paths = []
     for name, content in bad.items():
-        (tmp_path / name).write_text(content)
+        (tmp_path / name).write_text(content, encoding="utf-8")
         paths.append(tmp_path / name)
     deps, errors = read_manifests(tmp_path, paths)
     assert deps == [] and len(errors) == 3
@@ -115,7 +118,7 @@ def test_broken_manifests_are_reported_not_fatal(tmp_path: Path):
 def _read(root: Path, name: str, text: str):
     path = root / name
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text)
+    path.write_text(text, encoding="utf-8")
     assert is_manifest(path)
     deps, errors = read_manifests(root, [path])
     assert errors == []
@@ -227,7 +230,10 @@ def test_pom_xml_with_properties_and_dependency_management(tmp_path: Path):
 
 def test_pom_with_entity_declarations_is_refused(tmp_path: Path):
     path = tmp_path / "pom.xml"
-    path.write_text('<!DOCTYPE p [<!ENTITY x SYSTEM "file:///etc/passwd">]><project>&x;</project>')
+    path.write_text(
+        '<!DOCTYPE p [<!ENTITY x SYSTEM "file:///etc/passwd">]><project>&x;</project>',
+        encoding="utf-8",
+    )
     deps, errors = read_manifests(tmp_path, [path])
     assert deps == [] and "entity declarations" in errors[0]
 

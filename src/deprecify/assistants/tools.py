@@ -7,6 +7,7 @@ from datetime import date
 from pathlib import Path
 
 from deprecify.deprecations import bucket, check, load, when
+from deprecify.deprecations.freshness import released
 from deprecify.deprecations.literals import LiteralFinder
 from deprecify.deprecations.patterns import matches_symbol, matches_url
 
@@ -26,6 +27,12 @@ def _entry(entry, today: date) -> dict:
     }
 
 
+def _age() -> dict:
+    """When this copy's data is from, so an assistant can weigh a "not retired"."""
+    when = released()
+    return {"data_from": when.isoformat() if when else None}
+
+
 def is_retired(name: str, knowledge_base=None) -> dict:
     """A model ID ("gpt-4o", "openai/gpt-4o"), an SDK symbol ("openai.ChatCompletion.create")
     or an API URL, looked up in the knowledge base."""
@@ -34,7 +41,7 @@ def is_retired(name: str, knowledge_base=None) -> dict:
     if found is not None:
         model = found[1]
         entries = [_entry(e, today) | {"replace_with": kb.final(model)} for e in kb.models[model]]
-        return {"name": name, "retired": True, "model": model, "found": entries}
+        return {"name": name, "retired": True, "model": model, "found": entries, **_age()}
     entries = [
         _entry(entry, today)
         for entry in kb.entries
@@ -45,7 +52,7 @@ def is_retired(name: str, knowledge_base=None) -> dict:
         )  # fmt: skip
     ]
     unique = list({item["id"]: item for item in entries}.values())
-    return {"name": name, "retired": bool(unique), "found": unique}
+    return {"name": name, "retired": bool(unique), "found": unique, **_age()}
 
 
 def check_code(path: str = ".", file: str | None = None) -> dict:

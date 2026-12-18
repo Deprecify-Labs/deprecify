@@ -19,7 +19,7 @@ LEGACY = 'import openai\nopenai.ChatCompletion.create(model="gpt-4-32k", message
 def _repo(root: Path, files: dict[str, str]) -> Path:
     for name, text in files.items():
         (root / name).parent.mkdir(parents=True, exist_ok=True)
-        (root / name).write_text(text)
+        (root / name).write_text(text, encoding="utf-8")
     return root
 
 
@@ -28,7 +28,8 @@ def _kb(path: Path, extra: str) -> Path:
     path.write_text(
         'provider = "stripe"\n\n[[deprecation]]\nid = "acme-charges"\nkind = "shutdown"\n'
         'title = "Charges <v1> & co go away"\nsource = "https://example.com/log"\n'
-        'sunset = 2027-01-01\nsymbols.pypi = ["stripe.Charge"]\n' + extra
+        'sunset = 2027-01-01\nsymbols.pypi = ["stripe.Charge"]\n' + extra,
+        encoding="utf-8",
     )
     return path
 
@@ -75,7 +76,7 @@ def test_versions_limit_an_entry_to_the_sdk_versions_it_is_about(tmp_path, pin, 
     kb = _kb(tmp_path / "kb.toml", 'versions.pypi = "<2.0"\n')
     repo = _repo(tmp_path / "r", {"p.py": "import stripe\nstripe.Charge.create()\n"})
     if pin:
-        (repo / "requirements.txt").write_text(pin + "\n")
+        (repo / "requirements.txt").write_text(pin + "\n", encoding="utf-8")
     findings = check(repo, extra=[kb], as_of=date(2026, 12, 13)).findings
     assert any(f.deprecation.id == "acme-charges" for f in findings) is kept
 

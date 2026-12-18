@@ -34,7 +34,7 @@ def from_requirements(lines: list[str], source: str) -> list[Dependency]:
 
 def read_requirements(path: Path, root: Path) -> list[Dependency]:
     text = textfile.read(path)  # UTF-16 too
-    return from_requirements(text.splitlines(), str(path.relative_to(root)))
+    return from_requirements(text.splitlines(), path.relative_to(root).as_posix())
 
 
 def spec_text(spec: object) -> str:

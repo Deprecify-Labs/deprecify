@@ -58,6 +58,7 @@ def finish(root: Node, found: list[Node], plan: Plan) -> None:
     """Replace the 1.x imports with the 2.x ones the new code uses."""
     source, wanted = root.text or b"", sorted(plan.needed)
     for index, node in enumerate(found):
-        end = node.end_byte + (1 if source[node.end_byte : node.end_byte + 1] == b"\n" else 0)
+        after = source[node.end_byte : node.end_byte + 2]  # the line's end, CRLF on Windows
+        end = node.end_byte + (2 if after == b"\r\n" else 1 if after[:1] == b"\n" else 0)
         new = "".join(f"import {i};\n" for i in wanted) if index == 0 else ""
         plan.edits.append(Edit(node.start_byte, end, new))

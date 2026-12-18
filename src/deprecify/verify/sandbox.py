@@ -31,6 +31,19 @@ class Result:
     timed_out: bool = False
 
 
+NO_SH = (
+    "the local sandbox runs the tests with `sh`, which this machine doesn't have: on Windows,"
+    " run Deprecify in WSL or Git Bash, or use --sandbox docker"
+)
+TEXT = {"text": True, "encoding": "utf-8", "errors": "replace"}  # the same on every OS
+
+
+def _as_me() -> tuple[str, ...]:
+    """Run as this user, so files the tests write stay ours. Windows has no user ids;
+    Docker Desktop there maps file ownership itself."""
+    return ("--user", f"{os.getuid()}:{os.getgid()}") if hasattr(os, "getuid") else ()
+
+
 class Docker:
     name = "a Docker container: no network for the tests, no host environment"
     isolated = True
@@ -53,14 +66,14 @@ class Docker:
             "docker", "run", "--rm", "--name", name, "--read-only", "--tmpfs", "/tmp:rw,exec",
             "-e", "MAVEN_CONFIG=/tmp/.m2",  # the Maven image copies its settings there
             "--cap-drop", "ALL", "--security-opt", "no-new-privileges", "--pids-limit", "512",
-            "--user", f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp",
+            *_as_me(), "-e", "HOME=/tmp",
             "-e", "UV_PYTHON_DOWNLOADS=never", *env,
             "-v", f"{work}:/work", "-v", f"{self.cache}:/cache", "-w", "/work",
             *(() if network else ("--network", "none")),
             image, "sh", "-c", script,
         ]  # fmt: skip
         try:
-            done = subprocess.run(command, capture_output=True, text=True, timeout=timeout)
+            done = subprocess.run(command, capture_output=True, timeout=timeout, **TEXT)
         except subprocess.TimeoutExpired:
             subprocess.run(["docker", "kill", name], capture_output=True, timeout=60)
             return Result(124, f"timed out after {timeout} s", timed_out=True)
@@ -79,7 +92,9 @@ class Local:
         env |= {"HOME": str(work / ".deprecify"), **dict(caches(str(self.cache)))}
         try:
             done = subprocess.run(["sh", "-c", script], cwd=work, env=env, capture_output=True,
-                                  text=True, timeout=timeout)  # fmt: skip
+                                  timeout=timeout, **TEXT)  # fmt: skip
         except subprocess.TimeoutExpired:
             return Result(124, f"timed out after {timeout} s", timed_out=True)
+        except FileNotFoundError:  # Windows has no sh outside Git Bash and WSL
+            return Result(127, NO_SH)
         return Result(done.returncode, done.stdout + done.stderr)

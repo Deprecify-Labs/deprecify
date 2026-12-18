@@ -81,13 +81,18 @@ uv run python tools/website_data.py    # and the counts in website/src/config.ts
 
 ### Reviewing a changelog-watch pull request
 
-Every Monday a workflow reads each provider's deprecation page and, when it finds
-new model IDs, API paths or dates still to come, opens a pull request that updates
-`watch/facts/` and lists what's new. Open the page, decide whether the news is a
-deprecation, and add or update knowledge-base entries on that branch (with
-examples, as above). Pushing your changes starts CI. If nothing needs an entry,
-merge the facts update on its own so the next run compares against it. To run it by
-hand: `uv run python -m tools.changelog_watch.watch --report watch-report.md`.
+Every morning a workflow reads each provider's deprecation page (or a plain copy of it, listed in
+`tools/changelog_watch/sources.py`) and, when it finds new model IDs, API paths or dates still to
+come, opens or updates one pull request that refreshes `watch/facts/` and lists what's new. Each
+new date comes with a drafted entry and the sentence it came from. Read the quote, open the page,
+and decide whether it's a deprecation: many aren't (a menu that looks different, a blog post).
+Finish the drafts that are, on that branch, and delete the rest. Pushing your changes starts CI.
+If nothing needs an entry, merge the facts update on its own so the next run compares against it.
+
+A page the watcher can't read opens an issue, "The deprecation watcher can't read some pages".
+Give it a plain source in `sources.py`, or move it to `BY_HAND` if none exists.
+
+To run it by hand: `uv run python -m tools.changelog_watch.watch --report watch-report.md`.
 
 To try entries without changing Deprecify, put them in your own TOML file and
 pass it with `deprecify check --kb my-deprecations.toml`.

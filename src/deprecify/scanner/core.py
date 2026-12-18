@@ -39,7 +39,7 @@ def scan(
     usages: Usages = {}
 
     for path in sources:
-        rel = str(path.relative_to(root_path))
+        rel = path.relative_to(root_path).as_posix()
         language, scan_source = language_of(path.name)  # type: ignore[misc]
         report.files_scanned += 1  # counted even when the file can't be read
         report.languages[language] = report.languages.get(language, 0) + 1

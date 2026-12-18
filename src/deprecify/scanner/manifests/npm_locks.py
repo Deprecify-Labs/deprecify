@@ -18,7 +18,7 @@ def _npm_name(descriptor: str) -> str:
 
 def read_yarn_lock(path: Path, root: Path) -> list[Dependency]:
     """yarn.lock, both Yarn 1 and Yarn Berry (2+) formats."""
-    source = str(path.relative_to(root))
+    source = path.relative_to(root).as_posix()
     deps = []
     names: list[str] = []
     for line in path.read_text(encoding="utf-8-sig").splitlines():
@@ -41,7 +41,7 @@ _PNPM_KEY = re.compile(r"^/?((?:@[^/@]+/)?[^/@()]+)[@/](\d[^()_\s]*)")
 
 def read_pnpm_lock(path: Path, root: Path) -> list[Dependency]:
     """pnpm-lock.yaml: the package keys under `packages:` (lockfile versions 5 to 9)."""
-    source = str(path.relative_to(root))
+    source = path.relative_to(root).as_posix()
     deps = []
     in_packages = False
     for line in path.read_text(encoding="utf-8-sig").splitlines():

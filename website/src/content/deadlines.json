@@ -109,14 +109,15 @@
   {"date": "2026-12-15", "api": "Google Gemini API", "title": "gemini-4-argon shuts down on the Gemini API", "source": "https://aistudio.google.com/docs/deprecations"},
   {"date": "2026-12-15", "api": "Google Gemini API", "title": "lyria-realtime-exp shuts down on the Gemini API", "source": "https://aistudio.google.com/docs/deprecations"},
   {"date": "2026-12-15", "api": "OpenAI", "title": "The self-serve fine-tuning API moves to restricted access", "source": "https://developers.openai.com/api/docs/deprecations"},
-  {"date": "2026-12-18", "api": "Google Gemini API", "title": "gemini-3.1-flash-tts-preview, gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts shut down on the Gemini API", "source": "https://aistudio.google.com/docs/deprecations"},
   {"date": "2026-12-31", "api": "Mistral AI", "title": "codestral-2508 shuts down on the Mistral API", "source": "https://docs.mistral.ai/models"},
   {"date": "2027-01-06", "api": "OpenAI", "title": "The TTS models shut down on the OpenAI API", "source": "https://developers.openai.com/api/docs/deprecations"},
   {"date": "2027-01-14", "api": "OpenAI", "title": "GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini shut down on the OpenAI API", "source": "https://developers.openai.com/api/docs/deprecations"},
   {"date": "2027-01-20", "api": "OpenAI", "title": "The GPT-4o-era realtime and audio models shut down on the OpenAI API", "source": "https://developers.openai.com/api/docs/deprecations"},
   {"date": "2027-01-22", "api": "Anthropic", "title": "Claude Opus 4.5 retires on the Claude API", "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations"},
+  {"date": "2027-01-30", "api": "Google Gemini API", "title": "gemini-3.1-flash-tts-preview, gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts shut down on the Gemini API", "source": "https://aistudio.google.com/docs/deprecations"},
   {"date": "2027-02-01", "api": "OpenAI", "title": "gpt-5.5-cyber-preview shuts down on the OpenAI API", "source": "https://developers.openai.com/api/docs/deprecations"},
   {"date": "2027-02-10", "api": "OpenAI", "title": "gpt-image-2 shuts down on the OpenAI API", "source": "https://developers.openai.com/api/docs/deprecations"},
+  {"date": "2027-02-15", "api": "Cohere", "title": "Parse 5.0 (parse-v5.0) is deprecated on the Cohere API", "source": "https://docs.cohere.com/docs/deprecations"},
   {"date": "2027-02-16", "api": "HubSpot", "title": "HubSpot's v1 OAuth API shuts down", "source": "https://developers.hubspot.com/changelog/v1-oauth-api-deprecation"},
   {"date": "2027-02-26", "api": "OpenAI", "title": "The audio translations endpoint (/v1/audio/translations) shuts down", "source": "https://developers.openai.com/api/docs/deprecations"},
   {"date": "2027-02-26", "api": "OpenAI", "title": "Whisper and the GPT-4o transcription models shut down on the OpenAI API", "source": "https://developers.openai.com/api/docs/deprecations"},
@@ -126,5 +127,6 @@
   {"date": "2027-04-30", "api": "Mistral AI", "title": "mistral-large-2512, mistral-medium-3-5 shut down on the Mistral API", "source": "https://docs.mistral.ai/models"},
   {"date": "2027-04-30", "api": "Mistral AI", "title": "voxtral-mini-2602, voxtral-mini-transcribe-realtime-2602, voxtral-mini-tts-2603 shut down on the Mistral API", "source": "https://docs.mistral.ai/models"},
   {"date": "2027-05-07", "api": "Google Gemini API", "title": "gemini-3.1-flash-lite shuts down on the Gemini API", "source": "https://aistudio.google.com/docs/deprecations"},
-  {"date": "2027-06-01", "api": "OpenAI", "title": "gpt-realtime-2 and gpt-live-1 shut down on the OpenAI API", "source": "https://developers.openai.com/api/docs/deprecations"}
+  {"date": "2027-06-01", "api": "OpenAI", "title": "gpt-realtime-2 and gpt-live-1 shut down on the OpenAI API", "source": "https://developers.openai.com/api/docs/deprecations"},
+  {"date": "2028-05-14", "api": "Google Gemini API", "title": "gemini-embedding-001 shuts down on the Gemini API", "source": "https://aistudio.google.com/docs/deprecations"}
 ]

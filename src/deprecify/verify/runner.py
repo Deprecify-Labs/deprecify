@@ -6,6 +6,7 @@ import shutil
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from deprecify import textfile
 from deprecify.scanner.files import SKIP_DIRS
 
 OUT = ".deprecify"  # where the run leaves its reports, inside the copy
@@ -38,7 +39,8 @@ def copy(root: Path, to: Path, changes: dict[str, str]) -> Path:
     shutil.copytree(root, to, ignore=_ignore, symlinks=True)
     for file, text in changes.items():
         (to / file).parent.mkdir(parents=True, exist_ok=True)
-        (to / file).write_text(text, encoding="utf-8")
+        original = root / file  # its encoding and line endings: write_text would add \r
+        textfile.write(to / file, text, like=original.read_bytes() if original.is_file() else b"")
     return to
 
 

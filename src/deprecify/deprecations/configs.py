@@ -64,7 +64,7 @@ def scan_configs(root: Path, exclude: tuple[str, ...], finder: LiteralFinder) ->
             text = path.read_text(encoding="utf-8-sig")
         except (OSError, UnicodeDecodeError):
             continue
-        rel = str(path.relative_to(root))
+        rel = path.relative_to(root).as_posix()
         for number, line in enumerate(text.splitlines(), 1):
             if line.lstrip().startswith(_COMMENTS):
                 continue

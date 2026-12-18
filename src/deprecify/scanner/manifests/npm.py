@@ -13,7 +13,7 @@ _NPM_SECTIONS = ("dependencies", "devDependencies", "peerDependencies", "optiona
 
 def read_package_json(path: Path, root: Path) -> list[Dependency]:
     data = json.loads(path.read_text(encoding="utf-8-sig"))
-    source = str(path.relative_to(root))
+    source = path.relative_to(root).as_posix()
     deps = []
     for section in _NPM_SECTIONS:
         table = data.get(section) if isinstance(data, dict) else None
@@ -26,7 +26,7 @@ def read_package_json(path: Path, root: Path) -> list[Dependency]:
 def read_package_lock(path: Path, root: Path) -> list[Dependency]:
     """package-lock.json and npm-shrinkwrap.json, lockfile versions 1 to 3."""
     data = json.loads(path.read_text(encoding="utf-8-sig"))
-    source = str(path.relative_to(root))
+    source = path.relative_to(root).as_posix()
     deps = []
     for key, info in (data.get("packages") or {}).items():  # v2 and v3
         name = info.get("name") if isinstance(info, dict) else None

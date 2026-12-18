@@ -16,7 +16,7 @@ def _calls(root: Path) -> set[tuple[str, int, str]]:
 def _write(root: Path, files: dict[str, str]) -> Path:
     for name, body in files.items():
         (root / name).parent.mkdir(parents=True, exist_ok=True)
-        (root / name).write_text(body)
+        (root / name).write_text(body, encoding="utf-8")
     return root
 
 

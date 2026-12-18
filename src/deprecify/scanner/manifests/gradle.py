@@ -19,7 +19,7 @@ _GRADLE_MAP = re.compile(
 
 def read_gradle(path: Path, root: Path) -> list[Dependency]:
     """build.gradle and build.gradle.kts, read as text: the build script is never run."""
-    source = str(path.relative_to(root))
+    source = path.relative_to(root).as_posix()
     deps = []
     for line in path.read_text(encoding="utf-8-sig").splitlines():
         code = line.split("//", 1)[0]
@@ -32,7 +32,7 @@ def read_gradle(path: Path, root: Path) -> list[Dependency]:
 def read_version_catalog(path: Path, root: Path) -> list[Dependency]:
     """gradle/libs.versions.toml: the [libraries] table, with version.ref resolved."""
     data = tomllib.loads(path.read_text(encoding="utf-8-sig"))
-    source = str(path.relative_to(root))
+    source = path.relative_to(root).as_posix()
     versions = data.get("versions", {})
 
     def version_of(spec: object) -> str:
@@ -70,7 +70,7 @@ def read_version_catalog(path: Path, root: Path) -> list[Dependency]:
 
 def read_gradle_lockfile(path: Path, root: Path) -> list[Dependency]:
     """gradle.lockfile: `group:artifact:version=configurations` lines."""
-    source = str(path.relative_to(root))
+    source = path.relative_to(root).as_posix()
     deps = []
     for line in path.read_text(encoding="utf-8-sig").splitlines():
         line = line.strip()

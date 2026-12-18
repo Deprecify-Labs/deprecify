@@ -26,7 +26,7 @@ OpenAI().beta.assistants.create(model="gpt-4o")
 def _repo(tmp_path: Path, files: dict[str, str]) -> Path:
     for name, text in files.items():
         (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
-        (tmp_path / name).write_text(text)
+        (tmp_path / name).write_text(text, encoding="utf-8")
     return tmp_path
 
 
@@ -121,7 +121,7 @@ def test_whole_sdk_entries_point_at_the_manifest_when_code_never_calls_it(tmp_pa
 def _kb_file(tmp_path: Path, body: str) -> Path:
     path = tmp_path / "extra.toml"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text('provider = "stripe"\n\n[[deprecation]]\n' + body)
+    path.write_text('provider = "stripe"\n\n[[deprecation]]\n' + body, encoding="utf-8")
     return path
 
 
@@ -206,7 +206,9 @@ def test_cli_formats_and_fail_on(tmp_path: Path):
     written = runner.invoke(
         app, ["check", str(repo), "--as-of", DAY, "-f", "markdown", "-o", str(out)]
     )
-    assert written.exit_code == 0 and out.read_text().startswith("## Deprecify check:")
+    assert written.exit_code == 0 and out.read_text(encoding="utf-8").startswith(
+        "## Deprecify check:"
+    )
 
 
 def test_cli_filters_and_errors(tmp_path: Path):

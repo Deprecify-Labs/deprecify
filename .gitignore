@@ -233,3 +233,6 @@ __marimo__/
 
 # macOS Finder
 .DS_Store
+
+# Written by the release workflow, shipped in the package (see [tool.hatch.build] artifacts)
+src/deprecify/deprecations/data/RELEASED

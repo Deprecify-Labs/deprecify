@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import sys
 from typing import Annotated
 
 import typer
@@ -18,6 +19,8 @@ from deprecify.cli.kit_command import app as kit_app
 from deprecify.cli.migrate_command import migrate_
 from deprecify.cli.scan_command import scan
 from deprecify.cli.ui_command import ui
+
+UTF8 = ("utf-8", "utf8")
 
 app = typer.Typer(
     help="Find the APIs your code calls and the breaking changes coming for them.",
@@ -40,6 +43,15 @@ def main(
     ] = None,
 ) -> None:
     """Deprecify: deprecate your API without breaking your customers."""
+    _utf8()
+
+
+def _utf8() -> None:
+    """Read and print UTF-8 on every OS. On Windows, pipes and files otherwise use the old
+    code page, which can't hold characters such as → and stops the program."""
+    for stream in (sys.stdin, sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure") and (stream.encoding or "").lower() not in UTF8:
+            stream.reconfigure(encoding="utf-8", errors="replace")
 
 
 app.command()(scan)

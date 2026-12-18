@@ -75,6 +75,8 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest -q
+      - name: Record the day this release's deprecation data is from
+        run: date -u +%F > src/deprecify/deprecations/data/RELEASED
       - run: uv build
       - name: Check the build carries the version
         run: |

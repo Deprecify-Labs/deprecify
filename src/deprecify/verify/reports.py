@@ -36,7 +36,7 @@ def junit(files: Iterable[Path]) -> dict[str, str] | None:
 def jest(path: Path, tree: Path) -> dict[str, str] | None:
     """Jest's --json results: "src/app.test.js::suite name test name" -> outcome."""
     try:
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return None
     status = {"passed": "passed", "failed": "failed", "pending": "skipped", "skipped": "skipped"}
@@ -50,7 +50,7 @@ def jest(path: Path, tree: Path) -> dict[str, str] | None:
 def istanbul(path: Path, tree: Path) -> Lines:
     run: dict[str, set[int]] = {}
     code: dict[str, set[int]] = {}
-    data = json.loads(path.read_text()) if path.is_file() else {}
+    data = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
     for name, info in data.items():
         file = _relative(info.get("path", name), tree)
         for key, span in info.get("statementMap", {}).items():
@@ -65,7 +65,7 @@ def lcov(path: Path, tree: Path) -> Lines:
     run: dict[str, set[int]] = {}
     code: dict[str, set[int]] = {}
     file = ""
-    for line in path.read_text().splitlines() if path.is_file() else ():
+    for line in path.read_text(encoding="utf-8").splitlines() if path.is_file() else ():
         if line.startswith("SF:"):
             file = _relative(line[3:].strip(), tree)
         elif line.startswith("DA:"):

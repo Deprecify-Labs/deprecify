@@ -27,7 +27,7 @@ def read_pom(path: Path, root: Path) -> list[Dependency]:
     if "<!ENTITY" in text:
         raise ValueError("entity declarations are not allowed in pom.xml")
     project = ElementTree.fromstring(text)
-    source = str(path.relative_to(root))
+    source = path.relative_to(root).as_posix()
     properties = {
         "project.version": _child_text(project, "version"),
         "version": _child_text(project, "version"),

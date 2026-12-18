@@ -70,8 +70,8 @@ class NodeTools:
 
 def _node(root: Path, data: dict) -> int:
     """The Node.js major to run: .nvmrc or .node-version, else engines.node's lowest."""
-    for name in (".nvmrc", ".node-version"):
-        if (root / name).is_file() and (m := re.search(r"\d+", (root / name).read_text())):
+    for file in (root / ".nvmrc", root / ".node-version"):
+        if file.is_file() and (m := re.search(r"\d+", file.read_text(encoding="utf-8"))):
             return min((n for n in NODES if n >= int(m[0])), default=NODES[-1])
     lowest = re.search(r"\d+", str(data.get("engines", {}).get("node", "")))
     want = int(lowest[0]) if lowest else DEFAULT
@@ -82,7 +82,7 @@ def plan(root: Path) -> NodeTools | None:
     """How to test a JavaScript project, or None when it has no test runner this knows."""
     path = root / "package.json"
     try:
-        data = json.loads(path.read_text()) if path.is_file() else None
+        data = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
     except json.JSONDecodeError:
         return None
     if not isinstance(data, dict):

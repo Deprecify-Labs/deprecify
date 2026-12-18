@@ -44,7 +44,7 @@ def _repo(tmp_path: Path) -> Path:
         ".env": "OPENAI_MODEL=gpt-4-32k\nOPENAI_API_KEY=sk-not-a-real-key\n",
     }
     for name, text in files.items():
-        (tmp_path / name).write_text(text)
+        (tmp_path / name).write_text(text, encoding="utf-8")
     return tmp_path
 
 
@@ -91,14 +91,14 @@ def test_code_is_shown_only_for_files_the_scan_reported(tmp_path):
     assert env["lines"] == ["OPENAI_MODEL=gpt-4-32k"]
     assert state.snippet(".env", 2) is None  # the key on the next line isn't a place
     assert state.snippet("app.py", 3) is None  # nor is a blank line in a reported file
-    (tmp_path / "notes.txt").write_text("secret\n")
+    (tmp_path / "notes.txt").write_text("secret\n", encoding="utf-8")
     for file, line in [("notes.txt", 1), ("../app.py", 1), ("app.py", 0), ("app.py", 99)]:
         assert state.snippet(file, line) is None
 
 
 def test_code_is_never_read_through_a_link_that_leaves_the_folder(tmp_path):
     outside = tmp_path / "outside.py"
-    outside.write_text("import openai\nopenai.Model.list()\n")
+    outside.write_text("import openai\nopenai.Model.list()\n", encoding="utf-8")
     root = tmp_path / "repo"
     root.mkdir()
     (root / "app.py").symlink_to(outside)
@@ -184,10 +184,10 @@ def test_a_failed_scan_is_reported(tmp_path):
 
 
 def test_the_page_never_builds_html_from_strings():
-    script = (resources.files("deprecify.ui") / "static" / "app.js").read_text("utf-8")
+    script = (resources.files("deprecify.ui") / "static" / "app.js").read_text(encoding="utf-8")
     for risky in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval("):
         assert risky not in script
-    page = (resources.files("deprecify.ui") / "static" / "index.html").read_text("utf-8")
+    page = (resources.files("deprecify.ui") / "static" / "index.html").read_text(encoding="utf-8")
     assert "<script>" not in page and "style=" not in page  # the CSP allows neither
     assert not re.search(r"(src|href)=\"https?:", page)  # nothing loaded from the web
 
@@ -277,7 +277,9 @@ def test_the_real_dashboard_opens_within_ten_seconds(tmp_path):
     started = time.monotonic()
     command = [sys.executable, "-c", "from deprecify.cli import app; app()", "ui",
                str(_repo(tmp_path)), "--no-browser", "--port", "0"]  # fmt: skip
-    process = subprocess.Popen(command, stderr=subprocess.PIPE, text=True)
+    process = subprocess.Popen(
+        command, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace"
+    )
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))  # no proxies
     try:
         url = process.stderr.readline().split(": ", 1)[1].strip()

@@ -57,7 +57,9 @@ def test_requirements_move_to_the_recipes_range(file, before, after):
 
 def test_replacements_must_come_from_the_entrys_own_text(tmp_path):
     def kb(replacement: str, table: str):
-        (tmp_path / "x.toml").write_text(ENTRY.format(replacement=replacement, table=table))
+        (tmp_path / "x.toml").write_text(
+            ENTRY.format(replacement=replacement, table=table), encoding="utf-8"
+        )
         return load([tmp_path / "x.toml"])
 
     loaded = kb("new-a for A; new-b for B.", '"old-a" = "new-a"\n"old-b" = "new-b"')
@@ -85,12 +87,12 @@ def test_apply_keeps_line_endings_and_skips_files_edited_since(tmp_path):
         "requirements.txt": "openai==0.28.1\n",
     })  # fmt: skip
     report = migrate(repo, ["openai-python-v1"])
-    (repo / "c.py").write_text(OLD + "# edited meanwhile\n")
+    (repo / "c.py").write_text(OLD + "# edited meanwhile\n", encoding="utf-8")
     apply(report)
     assert report.skipped == ["c.py"] and "c.py" not in report.written
     assert b"client.models.list()\r\n" in (repo / "a.py").read_bytes()
     assert (repo / "b.py").read_bytes().startswith(b"\xef\xbb\xbf")
-    assert (repo / "requirements.txt").read_text() == "openai>=1,<2.34\n"
+    assert (repo / "requirements.txt").read_text(encoding="utf-8") == "openai>=1,<2.34\n"
 
 
 def test_nothing_happens_where_no_recipe_applies(tmp_path):
@@ -184,13 +186,13 @@ def test_the_command(tmp_path):
     dry = runner.invoke(app, ["migrate", str(repo)])
     assert dry.exit_code == 0 and "+client.models.list()" in dry.output
     assert "2 files would change. Run again with --apply" in dry.output
-    assert (repo / "a.py").read_text() == OLD
+    assert (repo / "a.py").read_text(encoding="utf-8") == OLD
     data = json.loads(runner.invoke(app, ["migrate", str(repo), "--json"]).output)
     assert [c["file"] for c in data["changes"]] == ["a.py", "requirements.txt"]
     written = runner.invoke(app, ["migrate", str(repo), "--apply", "-r", "openai-python-v1"])
-    assert (
-        "Wrote 2 files." in written.output and "client.models.list()" in (repo / "a.py").read_text()
-    )
+    assert "Wrote 2 files." in written.output and "client.models.list()" in (
+        repo / "a.py"
+    ).read_text(encoding="utf-8")
     again = runner.invoke(app, ["migrate", str(repo)])
     assert "Nothing to migrate" in again.output
     for args, error in [(["-r", "nope"], "no recipe"), (["-f", "sarif"], "text, json or markdown"),
@@ -207,7 +209,7 @@ def test_utf16_requirements_and_pipfiles_move_too(tmp_path):
     (repo / "requirements.txt").write_bytes("openai==0.28.1\r\nflask\r\n".encode("utf-16"))
     report = apply(migrate(repo, ["openai-python-v1"]))
     assert {"a.py", "Pipfile", "requirements.txt"} <= set(report.written)
-    assert (repo / "Pipfile").read_text() == '[packages]\nopenai = ">=1,<2.34"\n'
+    assert (repo / "Pipfile").read_text(encoding="utf-8") == '[packages]\nopenai = ">=1,<2.34"\n'
     raw = (repo / "requirements.txt").read_bytes()
     assert raw.startswith(b"\xff\xfe")  # still UTF-16, little-endian, as it was
     assert raw.decode("utf-16") == "openai>=1,<2.34\r\nflask\r\n"

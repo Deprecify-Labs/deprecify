@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from deprecify import textfile
 from deprecify.assistants.setup import FILES, RULE, SERVER, codex_table
 
 CURSOR_RULE = (
@@ -17,7 +18,7 @@ def _json(path: Path) -> str | None:
     data = {}
     if path.exists():
         try:
-            data = json.loads(path.read_text() or "{}")
+            data = json.loads(path.read_text(encoding="utf-8") or "{}")
         except ValueError:
             return None
     if not isinstance(data, dict):
@@ -26,15 +27,19 @@ def _json(path: Path) -> str | None:
     return json.dumps(data, indent=2) + "\n"
 
 
+def _read(path: Path) -> str:
+    return textfile.read(path) if path.exists() else ""
+
+
 def _toml(path: Path) -> str:
-    text = path.read_text() if path.exists() else ""
+    text = _read(path)
     if "[mcp_servers.deprecify]" in text:
         return text
     return text + ("\n" if text and not text.endswith("\n\n") else "") + codex_table()
 
 
 def _rule(path: Path, client: str) -> str:
-    text = path.read_text() if path.exists() else ""
+    text = _read(path)
     if "is_retired" in text:
         return text
     if path.suffix == ".mdc":
@@ -52,8 +57,8 @@ def write(client: str, root: Path) -> tuple[list[str], list[str]]:
         if text is None:
             problems.append(f"{name}: not valid JSON, so it was left alone")
             continue
-        if not path.exists() or path.read_text() != text:
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(text)
+        if not path.exists() or textfile.read(path) != text:
+            path.parent.mkdir(parents=True, exist_ok=True)  # keep the file's line endings:
+            textfile.write(path, text, like=path.read_bytes() if path.exists() else b"")
             written.append(name)
     return written, problems

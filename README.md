@@ -35,7 +35,7 @@ It is *"which lines of **my** code will break, when, and what's the tested fix?"
 
 <br />
 
-**v0.9.0 beta** · Python, JavaScript/TypeScript and Java · 108 API providers · 151 tracked deprecations, every one sourced · 16 manifest and lockfile formats · raw HTTP detection · OpenAPI diff linked to your code · tested migration recipes, verified by your own tests · local dashboard · GitHub Action · MCP server for AI assistants · agent checks and migration kits for API providers · 99% precision on 57 open-source repos · 535 tests · Python 3.12+
+**v0.9.0 beta** · Python, JavaScript/TypeScript and Java · 108 API providers · 153 tracked deprecations, every one sourced · 16 manifest and lockfile formats · raw HTTP detection · OpenAPI diff linked to your code · tested migration recipes, verified by your own tests · local dashboard · GitHub Action · MCP server for AI assistants · agent checks and migration kits for API providers · 99% precision on 57 open-source repos · 556 tests · Python 3.12+
 
 </div>
 
@@ -67,8 +67,8 @@ anyone sees it.
 >   pinned in your lockfile. It is [benchmarked on 57 open-source
 >   repositories](https://github.com/Deprecify-Labs/deprecify/blob/main/benchmarks/RESULTS.md): 99.1% precision (337 of 340 sampled uses), and
 >   an estimated 93–99% recall depending on the language.
-> - **Check:** `deprecify check` matches that against a knowledge base of **151
->   deprecations from 19 providers**: removed SDK APIs, shut-down endpoints, 328
+> - **Check:** `deprecify check` matches that against a knowledge base of **153
+>   deprecations from 19 providers**: removed SDK APIs, shut-down endpoints, 330
 >   retired AI model IDs and SDKs past end of support. Every entry links to the
 >   provider's own announcement, and each finding says how soon it breaks and what
 >   replaces it. `deprecify diff` does the same from two versions of an OpenAPI spec,
@@ -92,11 +92,11 @@ anyone sees it.
 |---|---|---|---|
 | 🧩 | Find SDK calls, raw HTTP calls, declared and locked versions | `deprecify scan` | ✅ **Built** (v0.1, improved in v0.2) |
 | 🌐 | Python, JavaScript/TypeScript and Java code, PyPI, npm and Maven/Gradle manifests | `deprecify scan` | ✅ **Built** (v0.2) |
-| 📚 | Match calls, endpoints and model IDs against 151 sourced deprecations | `deprecify check` | ✅ **Built** (v0.3 in development) |
+| 📚 | Match calls, endpoints and model IDs against 153 sourced deprecations | `deprecify check` | ✅ **Built** (v0.3 in development) |
 | 📄 | Text, JSON, Markdown, SARIF and self-contained HTML reports; `--fail-on` exit codes for CI | `deprecify check -f html -o report.html` | ✅ **Built** (v0.3 in development) |
 | 🔢 | Say whether a removal breaks your pinned version now or on upgrade | `deprecify check` | ✅ **Built** (v0.3 in development) |
 | ⚙️ | Find retired model IDs in `.env`, YAML, TOML, INI and properties files | `deprecify check` | ✅ **Built** (v0.3 in development) |
-| 👀 | Watch providers' deprecation pages weekly and open a pull request with what's new | scheduled workflow | ✅ **Built** (v0.3 in development) |
+| 👀 | Watch providers' deprecation pages daily and open a pull request with what's new, with entries drafted | scheduled workflow | ✅ **Built** (v0.3 in development) |
 | 🗂️ | List the 108 supported providers, their SDKs, hosts and changelogs | `deprecify apis` | ✅ **Built** (v0.3 in development) |
 | 🔍 | Classify every change between two OpenAPI specs as breaking, deprecation or safe, with removal dates | `deprecify diff` | ✅ **Built** (v0.4 in development) |
 | 🎯 | Point each breaking spec change at the lines it reaches: calls that send a removed field, or don't send a newly required one | `deprecify diff OLD NEW --code .` | ✅ **Built** (v0.4.1 in development) |
@@ -172,7 +172,7 @@ flowchart LR
 
 **Every part of this diagram is built and tested.** The scanner is the
 foundation: every later stage consumes its `ScanReport`. The knowledge base is
-curated by hand from each provider's own pages; a weekly changelog watcher reads 45
+curated by hand from each provider's own pages; a daily changelog watcher reads 45
 providers' deprecation pages and proposes updates as a pull request for a person to review.
 
 ### The migration lifecycle
@@ -216,7 +216,7 @@ flowchart TB
     CLI["<b>cli/</b><br/>Typer app, one file per command<br/><small>scan, check, apis, deprecations</small>"]
     OUT["<b>output/</b><br/><small>text, Markdown, JSON, SARIF</small>"]
     CHK["<b>deprecations/</b><br/><small>check(), loader, validation,<br/>pattern and model-ID matching, deadlines</small>"]
-    DATA[("<b>deprecations/data/*.toml</b><br/><small>151 entries, each with a source</small>")]
+    DATA[("<b>deprecations/data/*.toml</b><br/><small>153 entries, each with a source</small>")]
     SCAN["<b>scanner/</b><br/><small>core.scan, files.walk, dependencies</small>"]
     PY["<b>scanner/python/</b><br/><small>stdlib ast, 7-layer visitor</small>"]
     JS["<b>scanner/javascript/</b><br/><small>tree-sitter, 12-layer visitor</small>"]
@@ -849,7 +849,7 @@ flowchart LR
     subgraph DEV["Builds and checks it"]
         UV["uv + hatchling<br/><small>locked installs, builds</small>"]
         QA["Ruff, pytest + coverage,<br/>codespell, gitleaks"]
-        CI["GitHub Actions<br/><small>pre-commit, tests on 3.12 and 3.14,<br/>Codecov, weekly watcher, PyPI release</small>"]
+        CI["GitHub Actions<br/><small>pre-commit, tests on 3.12 and 3.14,<br/>Codecov, daily watcher, PyPI release</small>"]
     end
     TY --> AST
     TY --> TS
@@ -871,7 +871,7 @@ flowchart LR
 | Language | Python 3.12+. Scans Python, JavaScript/TypeScript and Java | Kotlin, Go, C# and Ruby (after 31 January) |
 | CLI | [Typer](https://typer.tiangolo.com/): `scan`, `check`, `diff`, `migrate`, `ui`, `apis`, `deprecations`, `mcp`, `assistants`, `key`, `agent-check`, `kit` | A first paid `agent-check --agent claude` run (9) |
 | Dashboard | [Starlette](https://www.starlette.io/) and [uvicorn](https://www.uvicorn.org/), in the optional `ui` extra. The page is plain HTML, CSS and JavaScript: no build step, no Node, nothing loaded from the web | The landing page's branding (2); publishing the Docker image to a registry |
-| Knowledge base | TOML read with the standard library's `tomllib`; 151 entries, each with a source and tested examples. A weekly workflow watches 45 providers' deprecation pages and opens a pull request with new dates, model IDs and API paths. API providers' migration kits add their own entries (`--kit`) | API versions selected at runtime, such as Stripe's (2) |
+| Knowledge base | TOML read with the standard library's `tomllib`; 153 entries, each with a source and tested examples. A daily workflow watches 45 providers' deprecation pages and opens a pull request with new dates, model IDs and API paths. API providers' migration kits add their own entries (`--kit`) | API versions selected at runtime, such as Stripe's (2) |
 | Code analysis | Standard-library `ast` for Python; [tree-sitter](https://tree-sitter.github.io/) with the JavaScript, TypeScript and Java grammars, across files for JavaScript modules and Java's own factory methods; [LibCST](https://github.com/Instagram/LibCST) for Python rewrites, and edits to tree-sitter's tree for JavaScript, TypeScript and Java, both keeping formatting and comments | More recipes per language |
 | Manifests | `tomllib`, `json`, `configparser`, `xml.etree`, `ast` and a PEP 508 parser: 16 formats across PyPI, npm and Maven/Gradle, including 7 lockfiles | More ecosystems after 31 January |
 | API specs | OpenAPI 3.0 / 3.1 in JSON or YAML ([PyYAML](https://pyyaml.org/), C loader), `$ref` resolution, a client-side diff of operations, parameters, bodies, responses and authentication. Changes are linked to call sites: raw HTTP calls by URL, SDK calls by method name, and request fields written out in the call | External `$ref` files and Swagger 2.0 |
@@ -1134,7 +1134,7 @@ all of it. Adding an API is a two-line change in its category file in
 
 ## 📚 What `deprecify check` knows
 
-151 entries from 19 providers, checked on 13 December 2026 against each
+153 entries from 19 providers, checked on 13 December 2026 against each
 provider's own deprecation page, changelog or migration guide. `deprecify
 deprecations` lists them all.
 
@@ -1223,7 +1223,7 @@ and added JavaScript/TypeScript and Java. What's left:
 | **Six recipes, Python only** | `migrate` fixes OpenAI 0.x to 1.x, retired model IDs, LangChain 1.0 imports, Pinecone v3, Slack's file upload and huggingface_hub's repo settings. JavaScript/TypeScript and Java rewrites come in Phase 8. Anything a recipe can't decide safely is listed under "To check by hand" |
 | **Verification runs pytest, in Docker** | `--verify` needs pytest tests and Docker; `--sandbox local` runs them on this machine instead, where they can reach the network. A change is only as checked as the tests that run it: a test that mocks the API with a plain dict can pass even when real 1.x responses wouldn't, which is what `--mock` is for |
 | **AI fixes are narrow on purpose** | One function per file per run, Python only, never for model retirements (choosing the next model is yours), and only kept when passing tests ran the change |
-| **The knowledge base is curated** | 151 entries from 19 providers, checked by hand on 13 December 2026. A provider notice that isn't in it isn't reported; `--kb` adds your own. |
+| **The knowledge base is curated** | 153 entries from 19 providers, checked by hand on 13 December 2026. A provider notice that isn't in it isn't reported; `--kb` adds your own. |
 
 ---
 
@@ -1284,7 +1284,7 @@ src/deprecify/                 Every Python module is at most 100 lines (a test 
   textfile.py                  Read and write files in their own encoding (UTF-8, UTF-16)
   ui/                          deprecify ui: the server, its token check, and the page in static/
   dates.py                     Dates written in prose, shared by diff and the watcher
-    data/*.toml                151 knowledge-base entries, one file per provider
+    data/*.toml                153 knowledge-base entries, one file per provider
   scanner/
     core.py, files.py          scan(): walk the repo, read each file once, call hooks
     dependencies.py            Attach declared and locked versions to what was found
@@ -1320,7 +1320,7 @@ tests/
 .github/
   workflows/ci.yml       Every pre-commit hook, a history secret scan, tests on 3.12 and 3.14, the Action on a fixture
   workflows/release.yml  Tag-triggered build and PyPI publish (trusted publishing)
-  workflows/watch-changelogs.yml  Weekly: compare providers' deprecation pages, open a PR
+  workflows/watch-changelogs.yml  Daily: compare providers' deprecation pages, open a PR
   ISSUE_TEMPLATE/        Bug report and API request forms
 tools/changelog_watch/   Read deprecation pages, keep their facts, report what's new
 watch/facts/             Dates, model IDs and API paths last seen on each page

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from deprecify.deprecations import BUCKETS, CheckReport, bucket
+from deprecify.deprecations.freshness import released, stale_note
 from deprecify.output.labels import ICON, deadline, files_line, pinned_lines, plural
 
 
@@ -19,10 +20,13 @@ def summary(report: CheckReport) -> str:
 
 def render(report: CheckReport, show_sites: int = 5) -> str:
     scan = report.scan
+    data = f" (data from {when:%d %b %Y})" if (when := released()) else ""
     lines = [
         f"Checked {files_line(scan.files_scanned, scan.languages)} in {scan.root}",
-        f"against {plural(report.checked, 'deprecation')}, as of {report.as_of:%d %b %Y}.",
+        f"against {plural(report.checked, 'deprecation')}{data}, as of {report.as_of:%d %b %Y}.",
     ]
+    if note := stale_note():
+        lines += ["", note]
     for name in BUCKETS:
         group = [f for f in report.findings if bucket(f.deprecation, report.as_of) == name]
         if not group:

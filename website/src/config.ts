@@ -11,12 +11,12 @@ export const CONTRIBUTING_URL = `${REPO_URL}/blob/main/CONTRIBUTING.md`;
 export const LICENSE_URL = `${REPO_URL}/blob/main/LICENSE`;
 export const STATS = {
   providers: 108,
-  deprecations: 151,
+  deprecations: 153,
   kbProviders: 19,
-  retiredModels: 328,
+  retiredModels: 330,
   recipes: 8,
   languages: 3,
   precision: "99.1%",
   benchmarkRepos: 57,
-  tests: 535,
+  tests: 556,
 } as const;
