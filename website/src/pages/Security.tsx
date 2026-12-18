@@ -55,7 +55,7 @@ export default function Security() {
         <div className="min-w-0 flex-1 max-w-[780px]">
           <div className="space-y-14 text-[16px] leading-[1.7] text-[var(--muted)]">
             {/* 1. Summary */}
-            <section id="summary" className="scroll-mt-24">
+            <section id="summary">
               <h2 className="type-h2 text-[var(--text)]">Summary</h2>
               <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {SECURITY_SUMMARY_CARDS.map((card, idx) => (
@@ -73,7 +73,7 @@ export default function Security() {
             </section>
 
             {/* 2. What runs where */}
-            <section id="what-runs-where" className="scroll-mt-24">
+            <section id="what-runs-where">
               <h2 className="type-h2 text-[var(--text)]">What runs where</h2>
               <div className="mt-6 overflow-x-auto rounded-[22px] border border-[var(--line)] bg-[var(--surface)]">
                 <table className="w-full min-w-[580px] border-collapse text-left text-[14px]">
@@ -108,7 +108,7 @@ export default function Security() {
             </section>
 
             {/* 3. The test sandbox */}
-            <section id="test-sandbox" className="scroll-mt-24">
+            <section id="test-sandbox">
               <h2 className="type-h2 text-[var(--text)]">The test sandbox</h2>
               <p className="mt-4">
                 When you pass <code className="inline-code">--verify</code>, Deprecify runs your
@@ -120,7 +120,7 @@ export default function Security() {
             </section>
 
             {/* 4. The dashboard */}
-            <section id="dashboard" className="scroll-mt-24">
+            <section id="dashboard">
               <h2 className="type-h2 text-[var(--text)]">The dashboard</h2>
               <p className="mt-4">
                 <code className="inline-code">deprecify ui</code> binds to{' '}
@@ -135,7 +135,7 @@ export default function Security() {
             </section>
 
             {/* 5. Keys */}
-            <section id="keys" className="scroll-mt-24">
+            <section id="keys">
               <h2 className="type-h2 text-[var(--text)]">Keys</h2>
               <p className="mt-4">
                 Optional AI features read your Anthropic credentials from the OS keychain (via{' '}
@@ -147,7 +147,7 @@ export default function Security() {
             </section>
 
             {/* 6. This website */}
-            <section id="this-website" className="scroll-mt-24">
+            <section id="this-website">
               <h2 className="type-h2 text-[var(--text)]">This website</h2>
               <p className="mt-4">
                 This static site sets no cookies, runs no analytics or trackers, and loads no
@@ -157,7 +157,7 @@ export default function Security() {
             </section>
 
             {/* 7. Report a vulnerability */}
-            <section id="report-vulnerability" className="scroll-mt-24">
+            <section id="report-vulnerability">
               <div className="surface-card p-6 sm:p-8">
                 <div className="flex items-start gap-3.5">
                   <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border border-[var(--line)] bg-[var(--surface-2)] text-[var(--accent)]">

@@ -64,11 +64,12 @@ function AppShell() {
       <Header />
       <motion.main
         id="main-content"
+        tabIndex={-1} // the skip link's target, focusable in every browser
         key={location.pathname}
         initial={{ opacity: prefersReducedMotion ? 1 : 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: prefersReducedMotion ? 0 : 0.15, ease: 'easeOut' }}
-        className="flex-1"
+        className="flex-1 focus:outline-none"
       >
         <Suspense fallback={<PageFallback />}>
           <Routes>

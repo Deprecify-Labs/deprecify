@@ -77,7 +77,7 @@ export function DocsSidebar({ groups, activeId, onSelectSection }: DocsSidebarPr
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Filter sections"
-        className="w-full rounded-[10px] border border-[var(--line)] bg-[var(--surface)] py-2 pr-8 pl-9 text-[14px] text-[var(--text)] placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:outline-none"
+        className="w-full rounded-[10px] border border-[var(--line)] bg-[var(--surface)] py-2 pr-8 pl-9 text-[14px] text-[var(--text)] placeholder:text-[var(--muted)] focus:border-[var(--accent)]"
       />
       {query && (
         <button
