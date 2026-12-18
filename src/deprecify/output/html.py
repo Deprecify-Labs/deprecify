@@ -45,7 +45,9 @@ def sites_table(rows: list[tuple[str, str, str]]) -> str:
 def page(title: str, subtitle: str, body: str) -> str:
     """Wrap `body` (already escaped HTML) in the page template."""
     template = Template(
-        (resources.files("deprecify.output") / "templates" / "page.html").read_text("utf-8")
+        (resources.files("deprecify.output") / "templates" / "page.html").read_text(
+            encoding="utf-8"
+        )
     )
     return template.substitute(
         title=esc(title), subtitle=esc(subtitle), body=body, version=esc(__version__)

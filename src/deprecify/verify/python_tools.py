@@ -31,7 +31,7 @@ class PythonTools:
         return f"{venv} && uv pip install -q --python .venv/bin/python {install}"
 
     def prepare(self, tree: Path) -> None:
-        (tree / OUT / "coveragerc").write_text(COVERAGE)
+        (tree / OUT / "coveragerc").write_text(COVERAGE, encoding="utf-8")
 
     def test(self) -> str:
         rc = shlex.quote(f"{OUT}/coveragerc")

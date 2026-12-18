@@ -67,6 +67,10 @@ dev = [
 requires = ["hatchling>=1.26", "hatch-vcs>=0.5"]
 build-backend = "hatchling.build"
 
+[tool.hatch.build]
+# The release workflow writes the data's date here; .gitignore keeps it out of commits.
+artifacts = ["src/deprecify/deprecations/data/RELEASED"]
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/deprecify"]
 

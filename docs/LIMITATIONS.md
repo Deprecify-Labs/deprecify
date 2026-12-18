@@ -1,0 +1,62 @@
+# Known limitations
+
+What Deprecify can't do yet, so you know when to look for yourself. Each one is a choice to miss
+something rather than guess: a finding Deprecify reports should be real.
+
+## What it runs on
+
+| | Supported |
+|---|---|
+| **Python** | 3.12, 3.13 and 3.14. CI tests 3.12 and 3.14, the two ends |
+| **Systems** | Linux, macOS and Windows. CI runs the tests on all three, and installs with pip, pipx and uv on each |
+| **Code it reads** | Python, JavaScript, TypeScript and Java, and their manifests and lockfiles |
+| **Needs nothing else** | `scan`, `check`, `migrate` (without `--verify`), `diff`, `deprecations`, `apis` |
+| **Needs Docker** | `migrate --verify` (unless `--sandbox local`) and `agent-check` |
+| **Needs an extra** | the dashboard (`ui`), AI fixes (`ai`), the MCP server (`mcp`) |
+| **`--sandbox local` on Windows** | needs `sh`, from WSL or Git Bash |
+
+## Experimental
+
+These work and are tested, but haven't been used enough for their output or options to be
+promised yet:
+
+- **AI fixes** (`migrate --allow-llm`) and **`agent-check --agent claude`**: tested with a fake
+  model and recorded runs; no run against Anthropic's API has been made yet.
+- **Migration kits** (`deprecify kit`, `--kit`): a prototype that fixes renames only.
+- **`--mock`**: Python projects only.
+
+## Finding code
+
+| Limitation | Consequence |
+|---|---|
+| **No cross-module tracking** | A client created in `clients.py` (or `client.ts`) and imported elsewhere is found where it's created, but calls through it in other files are missed unless they're typed (`def f(client: OpenAI)`, `f(client: OpenAI)`, `OpenAIClient client`). |
+| **Factories aren't followed** | `client = make_client()` hides the name unless the result is typed where it's used. In Java, a declared type is enough. |
+| **Untyped parameters** | `def f(container): container.query_items()` isn't followed: the parameter's type isn't written down. Java lambda parameters are followed when the receiver is known (see below). |
+| **Unresolved Java receivers** | A lambda is only followed when the object it's passed to resolves. With a factory method (`getEc2AsyncClient().createVpc(...).thenCompose(r -> ...)`) or an ambiguous wildcard, neither is followed. After `.map(...)` the element type is unknown. |
+| **Wrappers and dynamic imports** | `instructor.from_openai(client)`, `pytest.importorskip("google.genai")` and lazy `import()` helpers hide the SDK. |
+| **Source order, not control flow** | Within a scope, the last assignment above a line wins. Different branches of an `if` aren't told apart. |
+| **HTTP detection needs a static URL** | URLs built at runtime (from config files or environment variables) aren't matched. Constants, f-strings, template literals, `+`, `urljoin`, and `??` / `\|\|` fallbacks are. |
+| **Ambiguous Java wildcards** | With two SDK wildcard imports, or one plus a non-JDK wildcard, names aren't guessed. |
+| **Newest Python syntax** | Python files are parsed by the Python running Deprecify, so Python 3.14 syntax (`except A, B:`) needs Deprecify on Python 3.14. Such files are listed as errors. |
+| **Generated and bundled code** | `.d.ts`, `*.min.js`, files over 2 MB and build folders (`dist`, `build`, `target`, `.next`, `node_modules`) are skipped. |
+| **Three languages** | Python, JavaScript/TypeScript and Java. Kotlin files aren't scanned (their Gradle manifests are read). Go, C#, Ruby and others aren't supported yet. |
+
+## Checking and fixing
+
+| Limitation | Consequence |
+|---|---|
+| **Versions need a lockfile or an exact pin** | `check` reads the version from a lockfile or `==1.2.3`-style pin. A range such as `openai>=1.0` doesn't say which version runs, so the finding doesn't claim one. API versions (Stripe, Google Ads) aren't tracked yet. |
+| **Model IDs in code strings and settings files** | IDs built at runtime, or kept in JSON, aren't found. In Python, an ID in a comment or docstring is skipped; in JavaScript, TypeScript and Java comments it is still reported. |
+| **One schedule per model ID** | A model ID is matched to its maker's API. Azure OpenAI deployments, and the same open model on another host, retire on their own dates. |
+| **`-latest` aliases are skipped** | Mistral's `-latest` aliases move to newer models, so only fixed IDs are reported. Cohere's bare `command` ID is skipped too, because the word is common in code. |
+| **SDK calls are linked to spec operations by name** | `client.chat.completions.create` is linked to `POST /chat/completions` because the names match, as they do in generated SDKs (OpenAI, Anthropic, Stripe and most others). A method whose name differs from its path, such as `images.generate` for `/images/generations`, isn't linked; `--code` says how many calls it linked. |
+| **Request fields are read from literals** | `create(model=..., functions=[...])`, `json={...}` and `JSON.stringify({...})` say which fields a call sends. A request built elsewhere, `**kwargs` or a spread is reported as "may send it". Fields in Java calls aren't read yet. |
+| **Eight recipes** | `migrate` fixes OpenAI 0.x to 1.x (Python) and v3 to the current client (Node), retired model IDs in any language, LangChain 1.0 imports, Pinecone v3, Slack's file upload, huggingface_hub's repo settings, and AWS SDK for Java 1.x to 2.x for S3. Anything a recipe can't decide safely is listed under "To check by hand". Other deprecations are reported, not fixed. |
+| **Verification needs tests, and Docker** | `--verify` runs pytest, Jest, Vitest, Mocha, `node --test`, Maven or Gradle tests in Docker. `--sandbox local` runs them on this machine instead, where they can reach the network; on Windows it needs WSL or Git Bash. A change is only as checked as the tests that run it: a test that mocks the API with a plain dict can pass even when real 1.x responses wouldn't, which is what `--mock` is for (Python projects only). |
+| **AI fixes are narrow on purpose** | One function per file per run, Python only, never for model retirements (choosing the next model is yours), and only kept when passing tests ran the change |
+| **The knowledge base is curated** | 153 entries from 19 providers, each checked by hand. A provider notice that isn't in it isn't reported; `--kb` adds your own. |
+
+## Not run for real yet
+
+- **MCP setup** is tested in Claude Code. Codex, Cursor and Antigravity read the same server,
+  and their setup follows each client's documented format, but it hasn't been run in them yet.

@@ -110,12 +110,13 @@ models = ["gemini-2.5-flash-image"]
 "gemini-2.5-flash-image" = "gemini-3.1-flash-lite-image"
 
 [[deprecation]]
-id = "gemini-2026-12-18-gemini-3-1-flash-tts-preview"
+id = "gemini-2027-01-30-gemini-3-1-flash-tts-preview"
 title = "gemini-3.1-flash-tts-preview, gemini-2.5-flash-preview-tts, gemini-2.5-pro-preview-tts shut down on the Gemini API"
 kind = "shutdown"
-sunset = 2026-12-18
+sunset = 2027-01-30
 replacement = "gemini-3.8-flash-tts or gemini-3.8-flash-lite-tts."
 source = "https://aistudio.google.com/docs/deprecations"
+notes = "Google moved this from 18 December 2026 to 30 January 2027 (seen on 18 December 2026)."
 models = [
   "gemini-3.1-flash-tts-preview",
   "gemini-2.5-flash-preview-tts",
@@ -369,6 +370,15 @@ models = ["gemini-2.5-flash-image-preview"]
 
 [deprecation.replacements]
 "gemini-2.5-flash-image-preview" = "gemini-nano-banana-3"
+
+[[deprecation]]
+id = "gemini-2028-05-14-gemini-embedding-001"
+title = "gemini-embedding-001 shuts down on the Gemini API"
+kind = "shutdown"
+sunset = 2028-05-14
+replacement = "gemini-embedding-2."
+source = "https://aistudio.google.com/docs/deprecations"
+models = ["gemini-embedding-001"]
 
 [[deprecation]]
 id = "gemini-2026-01-14-text-embedding-004"

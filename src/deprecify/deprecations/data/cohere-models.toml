@@ -2,6 +2,20 @@
 provider = "cohere"
 
 [[deprecation]]
+id = "cohere-2027-02-15-parse-v5-0"
+title = "Parse 5.0 (parse-v5.0) is deprecated on the Cohere API"
+kind = "shutdown"
+sunset = 2027-02-15
+announced = 2026-12-16
+replacement = "parse-v5.1, with the same inputs and outputs: change the model parameter."
+source = "https://docs.cohere.com/docs/deprecations"
+notes = "From 16 December 2026, requests to parse-v5.0 return a deprecation notice. Microsoft Foundry also ends it on 15 February 2027; private deployments get no more security fixes after 16 December 2026."
+models = ["parse-v5.0"]
+
+[deprecation.replacements]
+"parse-v5.0" = "parse-v5.1"
+
+[[deprecation]]
 id = "cohere-2026-04-04-embed-english-v2-0"
 title = "Embed v2.0 and Aya Expanse 8B / Aya Vision 8B shut down on the Cohere API"
 kind = "shutdown"

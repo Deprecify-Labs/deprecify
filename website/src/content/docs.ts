@@ -167,14 +167,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: Deprecify-Labs/deprecify@v0.9.0
+      - uses: Deprecify-Labs/deprecify@v0.10.0
         with: {fail-on: overdue}
   migrate:
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: Deprecify-Labs/deprecify@v0.9.0
+      - uses: Deprecify-Labs/deprecify@v0.10.0
         with: {mode: migrate}`;
 
 export const GITHUB_ACTION_INPUTS = [

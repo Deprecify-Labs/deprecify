@@ -87,8 +87,8 @@ await fetch(URL, { method: "POST", headers: {} });
 
 
 def _repo(tmp_path: Path) -> Path:
-    (tmp_path / "billing.py").write_text(PYTHON)
-    (tmp_path / "billing.js").write_text(JS)
+    (tmp_path / "billing.py").write_text(PYTHON, encoding="utf-8")
+    (tmp_path / "billing.js").write_text(JS, encoding="utf-8")
     return tmp_path
 
 
@@ -232,8 +232,8 @@ def test_status_rules():
 
 def test_the_command_shows_your_code(tmp_path):
     old, new = tmp_path / "old.json", tmp_path / "new.yaml"
-    old.write_text(json.dumps(OLD))
-    new.write_text(json.dumps(_new()))
+    old.write_text(json.dumps(OLD), encoding="utf-8")
+    new.write_text(json.dumps(_new()), encoding="utf-8")
     repo = _repo(tmp_path / "repo") if (tmp_path / "repo").mkdir() is None else None
     result = runner.invoke(app, ["diff", str(old), str(new), "--code", str(repo)])
     assert result.exit_code == 0, result.output
@@ -250,10 +250,12 @@ def test_the_command_shows_your_code(tmp_path):
 
 def test_fail_on_counts_only_changes_that_reach_your_code(tmp_path):
     old, new = tmp_path / "old.json", tmp_path / "new.json"
-    old.write_text(json.dumps(OLD))
-    new.write_text(json.dumps(_new()))
+    old.write_text(json.dumps(OLD), encoding="utf-8")
+    new.write_text(json.dumps(_new()), encoding="utf-8")
     (tmp_path / "repo").mkdir()
-    (tmp_path / "repo" / "app.py").write_text("import stripe\nstripe.Customer.search()\n")
+    (tmp_path / "repo" / "app.py").write_text(
+        "import stripe\nstripe.Customer.search()\n", encoding="utf-8"
+    )
     args = ["diff", str(old), str(new), "--fail-on", "breaking"]
     assert runner.invoke(app, args).exit_code == 1
     assert runner.invoke(app, [*args, "--code", str(tmp_path / "repo")]).exit_code == 0
@@ -318,8 +320,8 @@ def test_javascript_fields(code, name, http, paths, unknown):
 
 
 def test_unreadable_files_and_java_calls_are_unknown(tmp_path):
-    (tmp_path / "Bad.py").write_text("def (:\n")
-    (tmp_path / "App.java").write_text("class App {}\n")
+    (tmp_path / "Bad.py").write_text("def (:\n", encoding="utf-8")
+    (tmp_path / "App.java").write_text("class App {}\n", encoding="utf-8")
     reader = SentReader(tmp_path)
     for file in ("Bad.py", "App.java", "missing.py"):
         assert reader.sent(CallSite(file, 1, "x.create", "call")) is UNKNOWN

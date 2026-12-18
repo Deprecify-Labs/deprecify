@@ -38,7 +38,13 @@ def _date(match: re.Match) -> date | None:
         return None
 
 
+def find_date_spans(text: str) -> list[tuple[int, int, date]]:
+    """(start, end, date) for every date written in `text`, in order."""
+    return sorted(
+        (m.start(), m.end(), d) for p in _PATTERNS for m in p.finditer(text) if (d := _date(m))
+    )
+
+
 def find_dates(text: str) -> list[date]:
     """Every date in `text`, in the order they appear, without repeats."""
-    found = [(m.start(), d) for p in _PATTERNS for m in p.finditer(text) if (d := _date(m))]
-    return list(dict.fromkeys(d for _, d in sorted(found)))
+    return list(dict.fromkeys(d for _, _, d in find_date_spans(text)))

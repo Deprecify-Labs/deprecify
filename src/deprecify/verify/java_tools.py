@@ -38,8 +38,8 @@ class JavaTools:
         """JaCoCo's jars (from Maven Central, once), and for Maven a class with no tests in
         each test folder, so setup resolves surefire's runner without running project code."""
         for folder in tree.rglob("src/test/java") if self.build == "maven" else ():
-            (folder / "DeprecifyPlaceholder.java").write_text(PLACEHOLDER)
-        (tree / OUT / "fetch.gradle").write_text(FETCH)
+            (folder / "DeprecifyPlaceholder.java").write_text(PLACEHOLDER, encoding="utf-8")
+        (tree / OUT / "fetch.gradle").write_text(FETCH, encoding="utf-8")
         (tree / OUT / "jacoco").mkdir(parents=True, exist_ok=True)
         for name, path in JARS.items():
             kept = self.cache / "jacoco" / JACOCO / name
@@ -68,7 +68,11 @@ class JavaTools:
 def _gradle_java(root: Path) -> int:
     """A JDK the project's Gradle runs on: 21 from Gradle 8.5, 17 from 7.3, else 11."""
     props = root / "gradle" / "wrapper" / "gradle-wrapper.properties"
-    found = re.search(r"gradle-(\d+)\.(\d+)", props.read_text()) if props.is_file() else None
+    found = (
+        re.search(r"gradle-(\d+)\.(\d+)", props.read_text(encoding="utf-8"))
+        if props.is_file()
+        else None
+    )
     version = (int(found[1]), int(found[2])) if found else (8, 14)
     return 21 if version >= (8, 5) else 17 if version >= (7, 3) else 11
 

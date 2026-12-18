@@ -30,4 +30,5 @@ class MigrationReport:
     changes: list[FileChange] = field(default_factory=list)
     notes: list[Note] = field(default_factory=list)
     written: list[str] = field(default_factory=list)  # files `apply()` wrote
-    skipped: list[str] = field(default_factory=list)  # changed on disk since they were read
+    skipped: list[str] = field(default_factory=list)  # changed on disk: so nothing written
+    unread: list[str] = field(default_factory=list)  # files the scan couldn't read, and why

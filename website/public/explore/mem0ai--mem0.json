@@ -1,0 +1,2183 @@
+{
+ "repo": "mem0ai/mem0",
+ "about": "The memory layer for AI agents",
+ "archived": false,
+ "commit": "01e71093f862b7a76d83384433f7be3a955da06e",
+ "committed": "2026-12-16T16:59:40+05:30",
+ "scanned": "2026-12-18",
+ "deprecify": "0.9.4.dev1",
+ "data_from": null,
+ "deprecations_checked": 153,
+ "files_scanned": 1033,
+ "languages": {
+  "JavaScript": 30,
+  "TypeScript": 585,
+  "Python": 418
+ },
+ "unread": 0,
+ "findings": [
+  {
+   "id": "openai-models-2025-07-28",
+   "provider": "openai",
+   "title": "o1-preview shuts down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2025-07-28",
+   "bucket": "overdue",
+   "replacement": "o3.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "mem0/llms/base.py",
+     "line": 59,
+     "symbol": "o1-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 346,
+     "symbol": "o1-preview",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "groq-2025-08-30-llama3-70b-8192",
+   "provider": "groq",
+   "title": "llama3-70b-8192, llama3-8b-8192 shut down on the Groq API",
+   "kind": "shutdown",
+   "sunset": "2025-08-30",
+   "bucket": "overdue",
+   "replacement": "llama-3.3-70b-versatile and llama-3.1-8b-instant.",
+   "source": "https://console.groq.com/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "integrations/vercel-ai-sdk/tests/mem0-provider-tests/mem0-groq.test.ts",
+     "line": 40,
+     "symbol": "llama3-8b-8192",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/tests/mem0-provider-tests/mem0-groq.test.ts",
+     "line": 54,
+     "symbol": "llama3-8b-8192",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/tests/utils-test/groq-integration.test.ts",
+     "line": 38,
+     "symbol": "llama3-8b-8192",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/tests/utils-test/groq-integration.test.ts",
+     "line": 54,
+     "symbol": "llama3-8b-8192",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "mem0-ts/src/oss/src/llms/groq.ts",
+     "line": 17,
+     "symbol": "llama3-70b-8192",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "tests/llms/test_groq.py",
+     "line": 18,
+     "symbol": "llama3-70b-8192",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_groq.py",
+     "line": 32,
+     "symbol": "llama3-70b-8192",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_groq.py",
+     "line": 38,
+     "symbol": "llama3-70b-8192",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_groq.py",
+     "line": 74,
+     "symbol": "llama3-70b-8192",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "groq-2025-10-08-gemma2-9b-it",
+   "provider": "groq",
+   "title": "gemma2-9b-it shuts down on the Groq API",
+   "kind": "shutdown",
+   "sunset": "2025-10-08",
+   "bucket": "overdue",
+   "replacement": "llama-3.1-8b-instant.",
+   "source": "https://console.groq.com/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "examples/multimodal-demo/src/constants/messages.ts",
+     "line": 28,
+     "symbol": "gemma2-9b-it",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/vercel-ai-sdk-chat-app/src/constants/messages.ts",
+     "line": 28,
+     "symbol": "gemma2-9b-it",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/config/test-config.ts",
+     "line": 30,
+     "symbol": "gemma2-9b-it",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/config/test-config.ts",
+     "line": 42,
+     "symbol": "gemma2-9b-it",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "langchain-python-v1-classic",
+   "provider": "langchain",
+   "title": "LangChain 1.0 moved chains, retrievers, the hub and older modules out of `langchain`",
+   "kind": "removal",
+   "sunset": "2025-10-17",
+   "bucket": "overdue",
+   "replacement": "pip install langchain-classic and import from langchain_classic, or move to langchain.agents.create_agent and the provider packages (langchain-openai and others).",
+   "source": "https://docs.langchain.com/oss/python/migrate/langchain-v1",
+   "notes": "langchain 1.0.0 was published to PyPI on 17 October 2025. In 1.0, `langchain` keeps agents, messages, tools, chat_models (init_chat_model) and embeddings (init_embeddings).",
+   "pinned": {
+    "pypi": {
+     "package": "langchain",
+     "version": "0.3.30",
+     "source": "poetry.lock",
+     "status": "works with the version you pin, and breaks when you upgrade to 1.0.0 or later"
+    }
+   },
+   "sites": [
+    {
+     "file": "examples/misc/personalized_search.py",
+     "line": 8,
+     "symbol": "from langchain.agents import AgentExecutor",
+     "kind": "import",
+     "area": "examples"
+    },
+    {
+     "file": "examples/misc/personalized_search.py",
+     "line": 12,
+     "symbol": "from langchain.schema import HumanMessage",
+     "kind": "import",
+     "area": "examples"
+    },
+    {
+     "file": "examples/misc/personalized_search.py",
+     "line": 145,
+     "symbol": "langchain.agents.AgentExecutor",
+     "kind": "call",
+     "area": "examples"
+    },
+    {
+     "file": "examples/misc/personalized_search.py",
+     "line": 173,
+     "symbol": "langchain.schema.HumanMessage",
+     "kind": "call",
+     "area": "examples"
+    },
+    {
+     "file": "mem0/vector_stores/vertex_ai_vector_search.py",
+     "line": 17,
+     "symbol": "from langchain.schema import Document",
+     "kind": "import",
+     "area": "code"
+    },
+    {
+     "file": "mem0/vector_stores/vertex_ai_vector_search.py",
+     "line": 625,
+     "symbol": "langchain.schema.Document",
+     "kind": "call",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-claude-3-5-sonnet",
+   "provider": "anthropic",
+   "title": "Claude Sonnet 3.5 retires on the Claude API",
+   "kind": "shutdown",
+   "sunset": "2025-10-28",
+   "bucket": "overdue",
+   "replacement": "claude-sonnet-5-5.",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "examples/misc/multillm_memory.py",
+     "line": 41,
+     "symbol": "claude-3-5-sonnet-20241022",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/config/test-config.ts",
+     "line": 25,
+     "symbol": "claude-3-5-sonnet-20240620",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/utils/test_factory.py",
+     "line": 48,
+     "symbol": "claude-3-5-sonnet-20240620",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/utils/test_factory.py",
+     "line": 53,
+     "symbol": "claude-3-5-sonnet-20240620",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "google-generativeai-python-end-of-support",
+   "provider": "google-generativeai",
+   "title": "The google-generativeai Python SDK is no longer supported",
+   "kind": "end-of-support",
+   "sunset": "2025-11-30",
+   "bucket": "overdue",
+   "replacement": "The Google Gen AI SDK: pip install google-genai, then from google import genai.",
+   "source": "https://github.com/google-gemini/deprecated-generative-ai-python",
+   "notes": "Google says all support for this SDK ended permanently on 30 November 2025.",
+   "pinned": {
+    "pypi": {
+     "package": "google-generativeai",
+     "version": "0.8.5",
+     "source": "poetry.lock",
+     "status": null
+    }
+   },
+   "sites": [
+    {
+     "file": "pyproject.toml",
+     "line": 64,
+     "symbol": "google-generativeai",
+     "kind": "dependency",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "gemini-2026-01-14-text-embedding-004",
+   "provider": "google-genai",
+   "title": "text-embedding-004 shuts down on the Gemini API",
+   "kind": "shutdown",
+   "sunset": "2026-01-14",
+   "bucket": "overdue",
+   "replacement": "gemini-embedding-2.",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "mem0-ts/src/oss/tests/google-embedder.test.ts",
+     "line": 144,
+     "symbol": "text-embedding-004",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "mem0-ts/src/oss/tests/google-embedder.test.ts",
+     "line": 150,
+     "symbol": "text-embedding-004",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-03-26",
+   "provider": "openai",
+   "title": "gpt-4-0314 and the GPT-4 Turbo previews shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-03-26",
+   "bucket": "overdue",
+   "replacement": "gpt-5, or gpt-4.1 for latency-sensitive tasks that don't need reasoning (OpenAI's advice at the time).",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "mem0-ts/src/oss/.env.example",
+     "line": 6,
+     "symbol": "gpt-4-turbo-preview",
+     "kind": "config",
+     "area": "code"
+    },
+    {
+     "file": "mem0-ts/src/oss/examples/basic.ts",
+     "line": 171,
+     "symbol": "gpt-4-turbo-preview",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "mem0-ts/src/oss/examples/basic.ts",
+     "line": 210,
+     "symbol": "gpt-4-turbo-preview",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "mem0-ts/src/oss/examples/basic.ts",
+     "line": 250,
+     "symbol": "gpt-4-turbo-preview",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "mem0-ts/src/oss/examples/basic.ts",
+     "line": 285,
+     "symbol": "gpt-4-turbo-preview",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "mem0-ts/src/oss/examples/vector-stores/azure-ai-search.ts",
+     "line": 33,
+     "symbol": "gpt-4-turbo-preview",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "mem0-ts/src/oss/examples/vector-stores/memory.ts",
+     "line": 27,
+     "symbol": "gpt-4-turbo-preview",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "mem0-ts/src/oss/examples/vector-stores/pgvector.ts",
+     "line": 34,
+     "symbol": "gpt-4-turbo-preview",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "mem0-ts/src/oss/examples/vector-stores/qdrant.ts",
+     "line": 35,
+     "symbol": "gpt-4-turbo-preview",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "mem0-ts/src/oss/examples/vector-stores/redis.ts",
+     "line": 30,
+     "symbol": "gpt-4-turbo-preview",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "mem0-ts/src/oss/examples/vector-stores/supabase.ts",
+     "line": 34,
+     "symbol": "gpt-4-turbo-preview",
+     "kind": "literal",
+     "area": "examples"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-claude-3-haiku",
+   "provider": "anthropic",
+   "title": "Claude Haiku 3 retires on the Claude API",
+   "kind": "shutdown",
+   "sunset": "2026-04-20",
+   "bucket": "overdue",
+   "replacement": "claude-haiku-4-5-20251001.",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "examples/multimodal-demo/src/constants/messages.ts",
+     "line": 26,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/vercel-ai-sdk-chat-app/src/constants/messages.ts",
+     "line": 26,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/config/test-config.ts",
+     "line": 41,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/tests/mem0-provider-tests/mem0_anthropic.test.ts",
+     "line": 39,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/tests/mem0-provider-tests/mem0_anthropic.test.ts",
+     "line": 53,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/tests/mem0-toolcalls.test.ts",
+     "line": 73,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/tests/utils-test/anthropic-integration.test.ts",
+     "line": 38,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/tests/utils-test/anthropic-integration.test.ts",
+     "line": 54,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "gemini-2026-06-01-gemini-2-0-flash",
+   "provider": "google-genai",
+   "title": "gemini-2.0-flash, gemini-2.0-flash-001, gemini-2.0-flash-lite and others shut down on the Gemini API",
+   "kind": "shutdown",
+   "sunset": "2026-06-01",
+   "bucket": "overdue",
+   "replacement": "gemini-3.6-flash for 2.0 Flash; gemini-3.1-flash-lite for 2.0 Flash-Lite.",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "integrations/vercel-ai-sdk/tests/v3-provider-contract.test.ts",
+     "line": 163,
+     "symbol": "gemini-2.0-flash",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/tests/v3-provider-contract.test.ts",
+     "line": 168,
+     "symbol": "gemini-2.0-flash",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "mem0-ts/src/oss/src/llms/google.ts",
+     "line": 13,
+     "symbol": "gemini-2.0-flash",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "mem0/llms/gemini.py",
+     "line": 37,
+     "symbol": "gemini-2.0-flash",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "tests/llms/test_gemini.py",
+     "line": 125,
+     "symbol": "gemini-2.0-flash",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_gemini.py",
+     "line": 137,
+     "symbol": "gemini-2.0-flash",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_gemini.py",
+     "line": 149,
+     "symbol": "gemini-2.0-flash",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_gemini.py",
+     "line": 159,
+     "symbol": "gemini-2.0-flash",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_gemini.py",
+     "line": 169,
+     "symbol": "gemini-2.0-flash",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_gemini.py",
+     "line": 182,
+     "symbol": "gemini-2.0-flash",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_gemini.py",
+     "line": 196,
+     "symbol": "gemini-2.0-flash",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_gemini.py",
+     "line": 215,
+     "symbol": "gemini-2.0-flash",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_gemini.py",
+     "line": 243,
+     "symbol": "gemini-2.0-flash",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_gemini.py",
+     "line": 252,
+     "symbol": "gemini-2.0-flash",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_gemini.py",
+     "line": 299,
+     "symbol": "gemini-2.0-flash",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "google-vertex-ai-sdk-generative-modules",
+   "provider": "google-vertex-ai",
+   "title": "The Vertex AI SDK's generative AI modules are removed",
+   "kind": "removal",
+   "sunset": "2026-06-24",
+   "bucket": "overdue",
+   "replacement": "The Google Gen AI SDK: google-genai (Python), @google/genai (Node.js), com.google.genai:google-genai (Java).",
+   "source": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/deprecations/genai-vertexai-sdk",
+   "notes": "Google: no longer available after 24 June 2026; SDK releases after that date don't include these modules. The whole @google-cloud/vertexai package is affected.",
+   "pinned": {
+    "pypi": {
+     "package": "google-cloud-aiplatform",
+     "version": "1.71.1",
+     "source": "poetry.lock",
+     "status": null
+    }
+   },
+   "sites": [
+    {
+     "file": "mem0/embeddings/vertexai.py",
+     "line": 4,
+     "symbol": "from vertexai.language_models import TextEmbeddingInput",
+     "kind": "import",
+     "area": "code"
+    },
+    {
+     "file": "mem0/embeddings/vertexai.py",
+     "line": 4,
+     "symbol": "from vertexai.language_models import TextEmbeddingModel",
+     "kind": "import",
+     "area": "code"
+    },
+    {
+     "file": "mem0/embeddings/vertexai.py",
+     "line": 42,
+     "symbol": "vertexai.language_models.TextEmbeddingModel.from_pretrained",
+     "kind": "call",
+     "area": "code"
+    },
+    {
+     "file": "mem0/embeddings/vertexai.py",
+     "line": 61,
+     "symbol": "vertexai.language_models.TextEmbeddingInput",
+     "kind": "call",
+     "area": "code"
+    },
+    {
+     "file": "mem0/embeddings/vertexai.py",
+     "line": 62,
+     "symbol": "vertexai.language_models.TextEmbeddingModel.from_pretrained().get_embeddings",
+     "kind": "call",
+     "area": "code"
+    },
+    {
+     "file": "mem0/embeddings/vertexai.py",
+     "line": 77,
+     "symbol": "vertexai.language_models.TextEmbeddingInput",
+     "kind": "call",
+     "area": "code"
+    },
+    {
+     "file": "mem0/embeddings/vertexai.py",
+     "line": 78,
+     "symbol": "vertexai.language_models.TextEmbeddingModel.from_pretrained().get_embeddings",
+     "kind": "call",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "groq-2026-08-16-llama-3-1-8b-instant",
+   "provider": "groq",
+   "title": "llama-3.1-8b-instant, llama-3.3-70b-versatile shut down on the Groq API",
+   "kind": "shutdown",
+   "sunset": "2026-08-16",
+   "bucket": "overdue",
+   "replacement": "openai/gpt-oss-20b for Llama 3.1 8B; openai/gpt-oss-120b or qwen/qwen3.6-27b for Llama 3.3 70B.",
+   "source": "https://console.groq.com/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "mem0/llms/groq.py",
+     "line": 23,
+     "symbol": "llama-3.3-70b-versatile",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "tests/llms/test_groq.py",
+     "line": 109,
+     "symbol": "llama-3.3-70b-versatile",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "groq-2026-09-21-groq-compound",
+   "provider": "groq",
+   "title": "groq/compound, groq/compound-mini shut down on the Groq API",
+   "kind": "shutdown",
+   "sunset": "2026-09-21",
+   "bucket": "overdue",
+   "replacement": "None listed by Groq.",
+   "source": "https://console.groq.com/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "tests/llms/test_groq.py",
+     "line": 89,
+     "symbol": "groq/compound",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_groq.py",
+     "line": 89,
+     "symbol": "groq/compound-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_groq.py",
+     "line": 124,
+     "symbol": "groq/compound",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_groq.py",
+     "line": 139,
+     "symbol": "groq/compound",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-10-23",
+   "provider": "openai",
+   "title": "GPT-3.5 Turbo, GPT-4, GPT-4 Turbo, GPT-4.1 nano, o1, o3-mini and o4-mini shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-10-23",
+   "bucket": "overdue",
+   "replacement": "gpt-5.6-sol for GPT-4, GPT-4 Turbo, gpt-4o-2024-05-13, o1, o1-pro and o3-mini; gpt-5.6-terra for GPT-3.5 Turbo and o4-mini; gpt-5.6-luna for GPT-4.1 nano.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "examples/misc/diet_assistant_voice_cartesia.py",
+     "line": 40,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/misc/fitness_checker.py",
+     "line": 21,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/misc/multillm_memory.py",
+     "line": 37,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/misc/multillm_memory.py",
+     "line": 45,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/misc/personal_assistant_agno.py",
+     "line": 24,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/misc/personalized_search.py",
+     "line": 38,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/misc/test.py",
+     "line": 38,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "examples/misc/test.py",
+     "line": 47,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "examples/misc/test.py",
+     "line": 58,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "examples/multiagents/llamaindex_learning_system.py",
+     "line": 45,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/multimodal-demo/src/hooks/useChat.ts",
+     "line": 175,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/multimodal-demo/useChat.ts",
+     "line": 175,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/yt-assistant-chrome/src/background.js",
+     "line": 7,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "integrations/openclaw/sqlite-resilience.test.ts",
+     "line": 425,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/openclaw/sqlite-resilience.test.ts",
+     "line": 443,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/openclaw/tests/config.test.ts",
+     "line": 350,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/config/test-config.ts",
+     "line": 19,
+     "symbol": "gpt-4-turbo",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/config/test-config.ts",
+     "line": 40,
+     "symbol": "gpt-4-turbo",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/tests/mem0-provider-tests/mem0-openai.test.ts",
+     "line": 36,
+     "symbol": "gpt-4-turbo",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/tests/mem0-provider-tests/mem0-openai.test.ts",
+     "line": 49,
+     "symbol": "gpt-4-turbo",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/tests/utils-test/openai-integration.test.ts",
+     "line": 36,
+     "symbol": "gpt-4-turbo",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/tests/utils-test/openai-integration.test.ts",
+     "line": 51,
+     "symbol": "gpt-4-turbo",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "mem0-ts/src/oss/tests/factory.unit.test.ts",
+     "line": 324,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "mem0/llms/base.py",
+     "line": 59,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "mem0/llms/base.py",
+     "line": 59,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "server/dashboard/src/app/(root)/dashboard/configuration/page.tsx",
+     "line": 152,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "server/dashboard/src/app/setup/page.tsx",
+     "line": 446,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "tests/llms/test_azure_openai.py",
+     "line": 8,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_azure_openai.py",
+     "line": 186,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_azure_openai.py",
+     "line": 207,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_azure_openai.py",
+     "line": 227,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_azure_openai.py",
+     "line": 232,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_azure_openai.py",
+     "line": 267,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_azure_openai_structured.py",
+     "line": 223,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_azure_openai_structured.py",
+     "line": 240,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_litellm.py",
+     "line": 45,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_litellm.py",
+     "line": 60,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_litellm.py",
+     "line": 100,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_litellm.py",
+     "line": 137,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 22,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 30,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 38,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 46,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 60,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 66,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 102,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 115,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 136,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 158,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 177,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 195,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 211,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 241,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 258,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 276,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 342,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 343,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 347,
+     "symbol": "o1-2024-12-17",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 348,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 368,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 384,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 386,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 392,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 442,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 459,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 498,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai_structured.py",
+     "line": 25,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai_structured.py",
+     "line": 36,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_memory_integration.py",
+     "line": 14,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_memory_integration.py",
+     "line": 88,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_proxy.py",
+     "line": 75,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_proxy.py",
+     "line": 82,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_proxy.py",
+     "line": 97,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_proxy.py",
+     "line": 119,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_proxy.py",
+     "line": 144,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_proxy.py",
+     "line": 149,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-12-11",
+   "provider": "openai",
+   "title": "GPT-5, GPT-5 mini, GPT-5 nano, GPT-5 pro, o3 and o3-pro shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-12-11",
+   "bucket": "overdue",
+   "replacement": "gpt-6.2-sol for GPT-5, GPT-5 pro, o3 and o3-pro (reasoning.mode: pro for the pro models); gpt-6.1-terra for GPT-5 mini; gpt-6-luna for GPT-5 nano.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "OpenAI's page still listed these under upcoming deprecations on 13 December 2026.",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "integrations/hermes-plugin-mem0/tests/test_plugin.py",
+     "line": 253,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/hermes-plugin-mem0/tests/test_plugin.py",
+     "line": 263,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "mem0-ts/src/community/src/integrations/langchain/mem0.ts",
+     "line": 144,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "mem0-ts/src/oss/tests/dimension-autodetect.test.ts",
+     "line": 473,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "mem0-ts/src/oss/tests/memory.add.test.ts",
+     "line": 101,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "mem0-ts/src/oss/tests/memory.crud.test.ts",
+     "line": 79,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "mem0-ts/src/oss/tests/memory.embedding-action.test.ts",
+     "line": 56,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "mem0-ts/src/oss/tests/memory.entity-boost.test.ts",
+     "line": 69,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "mem0-ts/src/oss/tests/memory.init.test.ts",
+     "line": 73,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "mem0-ts/src/oss/tests/memory.init.test.ts",
+     "line": 98,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "mem0-ts/src/oss/tests/memory.llm-error.test.ts",
+     "line": 62,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "mem0-ts/src/oss/tests/memory.prototype-key-embedding.test.ts",
+     "line": 35,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "mem0-ts/src/oss/tests/memory.rerank.test.ts",
+     "line": 59,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "mem0-ts/src/oss/tests/memory.validation.test.ts",
+     "line": 54,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "mem0-ts/src/oss/tests/notices.decay-feature.test.ts",
+     "line": 123,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "mem0-ts/src/oss/tests/notices.decay-usage.test.ts",
+     "line": 153,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "mem0-ts/src/oss/tests/notices.first-run.test.ts",
+     "line": 122,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "mem0-ts/src/oss/tests/notices.performance-slow-query.test.ts",
+     "line": 168,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "mem0-ts/src/oss/tests/notices.scale-threshold.test.ts",
+     "line": 165,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "mem0-ts/src/oss/tests/notices.temporal-feature.test.ts",
+     "line": 127,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "mem0-ts/src/oss/tests/notices.temporal-usage.test.ts",
+     "line": 159,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "mem0/llms/base.py",
+     "line": 59,
+     "symbol": "o3",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "mem0/llms/base.py",
+     "line": 60,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "mem0/llms/base.py",
+     "line": 106,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "server/.env.example",
+     "line": 24,
+     "symbol": "gpt-5-mini",
+     "kind": "config",
+     "area": "code"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 229,
+     "symbol": "o3",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 232,
+     "symbol": "o3",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 319,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 319,
+     "symbol": "gpt-5-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 344,
+     "symbol": "o3",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 345,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 352,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 353,
+     "symbol": "gpt-5-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 356,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/utils/test_factory.py",
+     "line": 25,
+     "symbol": "o3",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2027-01-14",
+   "provider": "openai",
+   "title": "GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2027-01-14",
+   "bucket": "within 30 days",
+   "replacement": "gpt-6-luna.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "examples/mem0-demo/app/api/chat/route.ts",
+     "line": 77,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/multimodal-demo/src/constants/messages.ts",
+     "line": 25,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/openai-inbuilt-tools/index.js",
+     "line": 58,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/vercel-ai-sdk-chat-app/src/constants/messages.ts",
+     "line": 25,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/yt-assistant-chrome/src/content.js",
+     "line": 8,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/yt-assistant-chrome/src/options.js",
+     "line": 6,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "integrations/hermes-plugin-mem0/tests/smoke_hermes.py",
+     "line": 44,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/hermes-plugin-mem0/tests/smoke_hermes.py",
+     "line": 76,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/tests/mem0-provider-tests/mem0-openai-structured-ouput.test.ts",
+     "line": 16,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/tests/mem0-toolcalls.test.ts",
+     "line": 30,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/tests/v3-provider-contract.test.ts",
+     "line": 38,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/tests/v3-provider-contract.test.ts",
+     "line": 44,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/tests/v3-provider-contract.test.ts",
+     "line": 55,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/tests/v3-provider-contract.test.ts",
+     "line": 88,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/tests/v3-provider-contract.test.ts",
+     "line": 111,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/tests/v3-provider-contract.test.ts",
+     "line": 129,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/tests/v3-provider-contract.test.ts",
+     "line": 142,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/tests/v3-provider-contract.test.ts",
+     "line": 155,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/tests/v3-provider-contract.test.ts",
+     "line": 191,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_azure_openai_structured.py",
+     "line": 148,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_azure_openai_structured.py",
+     "line": 250,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_azure_openai_structured.py",
+     "line": 266,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_litellm.py",
+     "line": 83,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 338,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 367,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 389,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai_structured.py",
+     "line": 41,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai_structured.py",
+     "line": 51,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/rerankers/test_llm_reranker_config.py",
+     "line": 28,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/rerankers/test_llm_reranker_config.py",
+     "line": 31,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/rerankers/test_llm_reranker_config.py",
+     "line": 34,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/rerankers/test_llm_reranker_config.py",
+     "line": 50,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/rerankers/test_llm_reranker_config.py",
+     "line": 59,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/rerankers/test_llm_reranker_nested_config.py",
+     "line": 9,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/rerankers/test_llm_reranker_nested_config.py",
+     "line": 60,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/rerankers/test_llm_reranker_nested_config.py",
+     "line": 99,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/rerankers/test_llm_reranker_nested_config.py",
+     "line": 106,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/rerankers/test_llm_reranker_nested_config.py",
+     "line": 115,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/rerankers/test_llm_reranker_nested_config.py",
+     "line": 122,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/rerankers/test_llm_reranker_nested_config.py",
+     "line": 132,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/rerankers/test_llm_reranker_nested_config.py",
+     "line": 148,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_http_client_proxies.py",
+     "line": 33,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/utils/test_factory.py",
+     "line": 57,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/utils/test_factory.py",
+     "line": 62,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2027-02-26",
+   "provider": "openai",
+   "title": "Whisper and the GPT-4o transcription models shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2027-02-26",
+   "bucket": "within 90 days",
+   "replacement": "gpt-live-transcribe or gpt-transcribe.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "examples/misc/voice_assistant_elevenlabs.py",
+     "line": 150,
+     "symbol": "whisper-1",
+     "kind": "literal",
+     "area": "examples"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2027-04-01",
+   "provider": "openai",
+   "title": "GPT-5.1, GPT-5.3-Codex and GPT-5.4 nano shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2027-04-01",
+   "bucket": "later",
+   "replacement": "gpt-6.2-sol for GPT-5.1 and GPT-5.3-Codex; gpt-6-luna for GPT-5.4 nano.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "tests/llms/test_azure_openai.py",
+     "line": 245,
+     "symbol": "gpt-5.4-nano-2026-03-17",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_azure_openai.py",
+     "line": 290,
+     "symbol": "gpt-5.4-nano-2026-03-17",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_azure_openai.py",
+     "line": 298,
+     "symbol": "gpt-5.4-nano-2026-03-17",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 379,
+     "symbol": "gpt-5.4-nano-2026-03-17",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 381,
+     "symbol": "gpt-5.4-nano-2026-03-17",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/llms/test_openai.py",
+     "line": 399,
+     "symbol": "gpt-5.4-nano-2026-03-17",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "gemini-2028-05-14-gemini-embedding-001",
+   "provider": "google-genai",
+   "title": "gemini-embedding-001 shuts down on the Gemini API",
+   "kind": "shutdown",
+   "sunset": "2028-05-14",
+   "bucket": "later",
+   "replacement": "gemini-embedding-2.",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "mem0-ts/src/oss/src/embeddings/google.ts",
+     "line": 14,
+     "symbol": "gemini-embedding-001",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "mem0-ts/src/oss/src/embeddings/vertexai.ts",
+     "line": 57,
+     "symbol": "gemini-embedding-001",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "mem0-ts/src/oss/tests/config-manager.test.ts",
+     "line": 537,
+     "symbol": "gemini-embedding-001",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "mem0-ts/src/oss/tests/config-manager.test.ts",
+     "line": 549,
+     "symbol": "gemini-embedding-001",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "mem0-ts/src/oss/tests/google-embedder.test.ts",
+     "line": 43,
+     "symbol": "gemini-embedding-001",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "mem0-ts/src/oss/tests/google-embedder.test.ts",
+     "line": 59,
+     "symbol": "gemini-embedding-001",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "mem0-ts/src/oss/tests/google-embedder.test.ts",
+     "line": 107,
+     "symbol": "gemini-embedding-001",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "mem0/embeddings/gemini.py",
+     "line": 15,
+     "symbol": "gemini-embedding-001",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "mem0/embeddings/vertexai.py",
+     "line": 15,
+     "symbol": "gemini-embedding-001",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "tests/embeddings/test_vertexai_embeddings.py",
+     "line": 51,
+     "symbol": "gemini-embedding-001",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/embeddings/test_vertexai_embeddings.py",
+     "line": 62,
+     "symbol": "gemini-embedding-001",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/embeddings/test_vertexai_embeddings.py",
+     "line": 95,
+     "symbol": "gemini-embedding-001",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/embeddings/test_vertexai_embeddings.py",
+     "line": 106,
+     "symbol": "gemini-embedding-001",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/embeddings/test_vertexai_embeddings.py",
+     "line": 154,
+     "symbol": "gemini-embedding-001",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/embeddings/test_vertexai_embeddings.py",
+     "line": 166,
+     "symbol": "gemini-embedding-001",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/embeddings/test_vertexai_embeddings.py",
+     "line": 187,
+     "symbol": "gemini-embedding-001",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/embeddings/test_vertexai_embeddings.py",
+     "line": 201,
+     "symbol": "gemini-embedding-001",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/embeddings/test_vertexai_embeddings.py",
+     "line": 218,
+     "symbol": "gemini-embedding-001",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/embeddings/test_vertexai_embeddings.py",
+     "line": 237,
+     "symbol": "gemini-embedding-001",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/embeddings/test_vertexai_embeddings.py",
+     "line": 252,
+     "symbol": "gemini-embedding-001",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/embeddings/test_vertexai_embeddings.py",
+     "line": 265,
+     "symbol": "gemini-embedding-001",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "cohere-command-r-2024-and-command",
+   "provider": "cohere",
+   "title": "Command R (03-2024), Command R+ (04-2024), Command and Command Light are deprecated",
+   "kind": "deprecation",
+   "sunset": null,
+   "bucket": "no date set",
+   "replacement": "command-r-08-2024, command-r-plus-08-2024 or command-a-03-2025.",
+   "source": "https://docs.cohere.com/docs/deprecations",
+   "notes": "Cohere gives no shutdown date. The bare ID \"command\" isn't searched for: the word is too common in code.",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "examples/multimodal-demo/src/constants/messages.ts",
+     "line": 27,
+     "symbol": "command-r-plus",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/vercel-ai-sdk-chat-app/src/constants/messages.ts",
+     "line": 27,
+     "symbol": "command-r-plus",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/config/test-config.ts",
+     "line": 35,
+     "symbol": "command-r-plus",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/config/test-config.ts",
+     "line": 43,
+     "symbol": "command-r-plus",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/tests/mem0-provider-tests/mem0-cohere.test.ts",
+     "line": 39,
+     "symbol": "command-r-plus",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/tests/mem0-provider-tests/mem0-cohere.test.ts",
+     "line": 53,
+     "symbol": "command-r-plus",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/tests/utils-test/cohere-integration.test.ts",
+     "line": 37,
+     "symbol": "command-r-plus",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "integrations/vercel-ai-sdk/tests/utils-test/cohere-integration.test.ts",
+     "line": 53,
+     "symbol": "command-r-plus",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  }
+ ]
+}

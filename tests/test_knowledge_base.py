@@ -21,7 +21,7 @@ FILE = {PYPI: "example.py", NPM: "example.ts", MAVEN: "Example.java"}
 def _finding(folder: Path, files: dict[str, str], entry: Deprecation):
     folder.mkdir(parents=True, exist_ok=True)
     for name, code in files.items():
-        (folder / name).write_text(code)
+        (folder / name).write_text(code, encoding="utf-8")
     report = check(folder, knowledge_base=KB, as_of=TODAY)
     return next((f for f in report.findings if f.deprecation.id == entry.id), None)
 

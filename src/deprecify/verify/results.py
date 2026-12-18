@@ -41,7 +41,7 @@ def executed(report: Path, outcomes: dict[str, str] | None = None) -> dict[str, 
     on import when any test passed. A line only failing tests ran doesn't count."""
     if not report.is_file():
         return {}
-    files = json.loads(report.read_text()).get("files", {})
+    files = json.loads(report.read_text(encoding="utf-8")).get("files", {})
     passed = {name for t, r in (outcomes or {}).items() if r == PASSED for name in _names(t)}
     if passed:
         passed.add("")  # run on import, outside any test

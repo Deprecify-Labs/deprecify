@@ -62,3 +62,12 @@ __all__ = [
     "EMOJI", "ICON", "KIND", "LANGUAGE", "deadline", "files_line", "pinned_lines", "plural",
     "requirement",
 ]  # fmt: skip
+
+
+def unread(errors: list[str], limit: int = 10) -> list[str]:
+    """Files the scan couldn't read, so that "nothing found" is never said of them."""
+    if not errors:
+        return []
+    more = [f"  … and {len(errors) - limit} more"] if len(errors) > limit else []
+    head = f"{plural(len(errors), 'file')} could not be read, so nothing in them was checked:"
+    return [head, *[f"  {error}" for error in errors[:limit]], *more]

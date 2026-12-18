@@ -27,7 +27,9 @@ def copy(tmp_path, monkeypatch):
 
 
 def test_every_extra_in_pyproject_is_known():
-    project = tomllib.loads((Path(__file__).parent.parent / "pyproject.toml").read_text())
+    project = tomllib.loads(
+        (Path(__file__).parent.parent / "pyproject.toml").read_text(encoding="utf-8")
+    )
     declared = project["project"]["optional-dependencies"]
     assert {name: len(needs) for name, needs in declared.items()} == {
         name: len(modules) for name, modules in extras.EXTRAS.items()

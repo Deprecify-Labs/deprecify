@@ -13,7 +13,7 @@ from deprecify.scanner.manifests.requirements import from_requirements, spec_tex
 
 def read_pyproject(path: Path, root: Path) -> list[Dependency]:
     data = tomllib.loads(path.read_text(encoding="utf-8-sig"))
-    source = str(path.relative_to(root))
+    source = path.relative_to(root).as_posix()
 
     project = data.get("project", {})
     requirements = list(project.get("dependencies", []))
@@ -42,7 +42,7 @@ def read_setup_cfg(path: Path, root: Path) -> list[Dependency]:
     if parser.has_section("options.extras_require"):
         for key in parser["options.extras_require"]:
             lines += parser.get("options.extras_require", key).splitlines()
-    return from_requirements(lines, str(path.relative_to(root)))
+    return from_requirements(lines, path.relative_to(root).as_posix())
 
 
 def read_setup_py(path: Path, root: Path) -> list[Dependency]:
@@ -62,7 +62,7 @@ def read_setup_py(path: Path, root: Path) -> list[Dependency]:
             elif keyword.arg == "extras_require" and isinstance(keyword.value, ast.Dict):
                 for value in keyword.value.values:
                     lines += literal_strings(value)
-    return from_requirements(lines, str(path.relative_to(root)))
+    return from_requirements(lines, path.relative_to(root).as_posix())
 
 
 def literal_strings(node: ast.AST) -> list[str]:

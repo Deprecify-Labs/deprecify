@@ -45,16 +45,24 @@ def test_the_script_reads_the_newest_tag_and_what_changed(tmp_path):
     git("config", "user.email", "t@example.invalid")
     git("config", "user.name", "t")
     (tmp_path / "src").mkdir()
-    (tmp_path / "src" / "a.py").write_text("a = 1\n")
+    (tmp_path / "src" / "a.py").write_text("a = 1\n", encoding="utf-8")
     git("add", "-A")
     git("commit", "-qm", "one")
     git("tag", "v0.9.0")
-    (tmp_path / "src" / "a.py").write_text("a = 2\n")
+    (tmp_path / "src" / "a.py").write_text("a = 2\n", encoding="utf-8")
     git("commit", "-qam", "two")
 
     def run(*args):
         command = [sys.executable, str(ROOT / "tools" / "release.py"), *args]
-        return subprocess.run(command, cwd=tmp_path, capture_output=True, text=True, check=True)
+        return subprocess.run(
+            command,
+            cwd=tmp_path,
+            capture_output=True,
+            text=True,
+            check=True,
+            encoding="utf-8",
+            errors="replace",
+        )
 
     assert run("--message", "Fix a (#2)").stdout.strip() == "0.9.1"
     assert run("--message", "x [skip release]").stdout.strip() == ""

@@ -6,6 +6,7 @@ import json
 from dataclasses import asdict
 
 from deprecify.deprecations import BUCKETS, CheckReport, bucket, days_left
+from deprecify.deprecations.freshness import released
 from deprecify.deprecations.versions import status
 
 
@@ -51,6 +52,7 @@ def to_dict(report: CheckReport) -> dict:
         "files_scanned": report.scan.files_scanned,
         "languages": report.scan.languages,
         "deprecations_checked": report.checked,
+        "data_from": when.isoformat() if (when := released()) else None,
         "summary": counts,
         "findings": findings,
         "errors": report.scan.errors,

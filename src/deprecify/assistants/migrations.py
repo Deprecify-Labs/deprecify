@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from deprecify.migrate import RECIPES, apply, migrate
+from deprecify.migrate import RECIPES, WriteError, apply, migrate
 from deprecify.output.migrate_text import unified
 
 
@@ -41,7 +41,10 @@ def run(path: str = ".", recipe: list[str] | None = None, verify: bool = False, 
         labels = [{"file": x.file, "label": x.label, "reason": x.reason} for x in result.labels]
         if result.error:
             labels.append({"file": "", "label": "needs review", "reason": result.error})
-    apply(report)
+    try:
+        apply(report)
+    except WriteError as exc:
+        return {"written": [], "error": str(exc)}
     return {"written": report.written, "skipped": report.skipped, "labels": labels,
             "left_out_for_breaking_tests": broken,
             "to_check_by_hand": _notes(report)}  # fmt: skip

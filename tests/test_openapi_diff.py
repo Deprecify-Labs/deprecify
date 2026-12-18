@@ -221,13 +221,13 @@ def test_authentication():
 
 
 def test_loading_json_yaml_and_bad_documents(tmp_path: Path):
-    (tmp_path / "a.json").write_text(json.dumps(BASE))
-    (tmp_path / "b.yaml").write_text(yaml.safe_dump(BASE))
+    (tmp_path / "a.json").write_text(json.dumps(BASE), encoding="utf-8")
+    (tmp_path / "b.yaml").write_text(yaml.safe_dump(BASE), encoding="utf-8")
     assert load_spec(str(tmp_path / "b.yaml")) == BASE
     assert diff(str(tmp_path / "a.json"), str(tmp_path / "b.yaml")).changes == []
-    (tmp_path / "old.yaml").write_text("swagger: '2.0'\n")
-    (tmp_path / "list.yaml").write_text("- 1\n")
-    (tmp_path / "bad.yaml").write_text("a: [1,\n")
+    (tmp_path / "old.yaml").write_text("swagger: '2.0'\n", encoding="utf-8")
+    (tmp_path / "list.yaml").write_text("- 1\n", encoding="utf-8")
+    (tmp_path / "bad.yaml").write_text("a: [1,\n", encoding="utf-8")
     cases = [
         ("old.yaml", "Swagger 2.0"),
         ("list.yaml", "not an OpenAPI"),
@@ -246,8 +246,8 @@ def test_cli_formats_and_fail_on(tmp_path: Path):
     del new["paths"]["/orders/{id}"]
     new["paths"]["/orders"]["post"]["deprecated"] = True
     old_file, new_file = tmp_path / "old.json", tmp_path / "new.yaml"
-    old_file.write_text(json.dumps(BASE))
-    new_file.write_text(yaml.safe_dump(new))
+    old_file.write_text(json.dumps(BASE), encoding="utf-8")
+    new_file.write_text(yaml.safe_dump(new), encoding="utf-8")
     text = runner.invoke(app, ["diff", str(old_file), str(new_file)])
     assert text.exit_code == 0 and "BREAKING CHANGES (1)" in text.stdout
     assert "  GET /orders/{id}\n    operation: Removed: calls to it will fail." in text.stdout

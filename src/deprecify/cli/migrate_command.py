@@ -14,7 +14,7 @@ from deprecify.cli.verify_options import Mock, Sandbox, Timeout, Verify, Where, 
 from deprecify.deprecations import KnowledgeBaseError
 from deprecify.kit.load import knowledge_base, load_kit
 from deprecify.kit.recipe import KitRecipe
-from deprecify.migrate import RECIPES, apply, migrate
+from deprecify.migrate import RECIPES, WriteError, apply, migrate
 from deprecify.output import migrate_text, pr_text, verify_text
 from deprecify.verify import verify
 
@@ -74,7 +74,10 @@ def migrate_(
         report = checked.kept  # show and write only what broke no test
     body = pr_text.render_pr(report, checked) if chosen == Format.markdown else ""  # before
     if write:  # applying, which changes what the code uses that the description explains
-        apply(report)
+        try:
+            apply(report)
+        except WriteError as exc:
+            fail(str(exc))
     extra = verify_text.render(checked) if checked else []
     if chosen == Format.json:
         emit(migrate_text.render_json(report, checked and verify_text.to_dict(checked)), output)

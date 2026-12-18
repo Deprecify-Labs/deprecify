@@ -7,8 +7,9 @@ import { Footer } from './components/Footer';
 const Home = lazy(() => import('./pages/Home'));
 const Docs = lazy(() => import('./pages/Docs'));
 const Providers = lazy(() => import('./pages/Providers'));
-const Pricing = lazy(() => import('./pages/Pricing'));
 const Security = lazy(() => import('./pages/Security'));
+const Explore = lazy(() => import('./pages/Explore'));
+const ExploreRepo = lazy(() => import('./pages/ExploreRepo'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 function ScrollManager() {
@@ -64,19 +65,21 @@ function AppShell() {
       <Header />
       <motion.main
         id="main-content"
+        tabIndex={-1} // the skip link's target, focusable in every browser
         key={location.pathname}
         initial={{ opacity: prefersReducedMotion ? 1 : 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: prefersReducedMotion ? 0 : 0.15, ease: 'easeOut' }}
-        className="flex-1"
+        className="flex-1 focus:outline-none"
       >
         <Suspense fallback={<PageFallback />}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/docs" element={<Docs />} />
             <Route path="/providers" element={<Providers />} />
-            <Route path="/pricing" element={<Pricing />} />
             <Route path="/security" element={<Security />} />
+            <Route path="/explore" element={<Explore />} />
+            <Route path="/explore/:slug" element={<ExploreRepo />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

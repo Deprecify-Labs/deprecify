@@ -23,7 +23,7 @@ STORE = Path(__file__).parent / "recipes" / "aws-java-sdk-s3-v2" / "gradle-app" 
 def _write(root: Path, files: dict[str, str]) -> Path:
     for name, body in files.items():
         (root / name).parent.mkdir(parents=True, exist_ok=True)
-        (root / name).write_text(body)
+        (root / name).write_text(body, encoding="utf-8")
     return root
 
 
@@ -55,7 +55,7 @@ def test_the_java_toolchain_and_the_choice_between_them(tmp_path):
     assert "./gradlew --no-daemon --offline -q test" in tools.test()
     assert plans.choose(root, ["App.java", "B.java", "x.js"], tmp_path).kind == "java"
     assert plans.choose(root, ["a.js", "b.ts", "App.java"], tmp_path).kind == "node"
-    (root / "pom.xml").write_text("<project/>")
+    (root / "pom.xml").write_text("<project/>", encoding="utf-8")
     tools = java_tools.plan(root, tmp_path / "cache")
     assert tools.runner == "Maven" and "surefire:test -Dtest=DeprecifyPlaceholder" in tools.setup()
 
@@ -63,22 +63,26 @@ def test_the_java_toolchain_and_the_choice_between_them(tmp_path):
 def test_the_report_readers(tmp_path):
     (tmp_path / "junit.xml").write_text(
         '<testsuites><testsuite><testcase classname="a" name="ok"/><testcase classname="a" '
-        'name="bad"><failure/></testcase></testsuite></testsuites>'
+        'name="bad"><failure/></testcase></testsuite></testsuites>',
+        encoding="utf-8",
     )
     assert junit([tmp_path / "junit.xml"]) == {"a::ok": "passed", "a::bad": "failed"}
     assert junit([tmp_path / "missing.xml"]) is None
     (tmp_path / "jest.json").write_text(json.dumps({"testResults": [{
         "name": f"{tmp_path}/test/a.test.js",
         "assertionResults": [{"fullName": "works", "status": "passed"},
-                             {"fullName": "later", "status": "pending"}]}]}))  # fmt: skip
+                             {"fullName": "later", "status": "pending"}]}]}),
+        encoding="utf-8")  # fmt: skip
     assert jest(tmp_path / "jest.json", tmp_path) == {
         "test/a.test.js::works": "passed", "test/a.test.js::later": "skipped"}  # fmt: skip
     (tmp_path / "cov.json").write_text(json.dumps({"/work/src/a.js": {
         "statementMap": {"0": {"start": {"line": 1}, "end": {"line": 1}},
                          "1": {"start": {"line": 3}, "end": {"line": 4}}},
-        "s": {"0": 1, "1": 0}}}))  # fmt: skip
+        "s": {"0": 1, "1": 0}}}), encoding="utf-8")  # fmt: skip
     assert istanbul(tmp_path / "cov.json", tmp_path) == ({"src/a.js": {1}}, {"src/a.js": {1, 3, 4}})
-    (tmp_path / "lcov.info").write_text("SF:/work/src/b.js\nDA:2,1\nDA:5,0\nend_of_record\n")
+    (tmp_path / "lcov.info").write_text(
+        "SF:/work/src/b.js\nDA:2,1\nDA:5,0\nend_of_record\n", encoding="utf-8"
+    )
     assert lcov(tmp_path / "lcov.info", tmp_path) == ({"src/b.js": {2}}, {"src/b.js": {2, 5}})
     _write(tmp_path, {"src/main/java/app/S.java": "", "jacoco.xml":
         '<report><package name="app"><sourcefile name="S.java"><line nr="7" mi="0" ci="2"/>'
@@ -143,19 +147,20 @@ def test_java_runs_in_the_sandbox_with_line_coverage(tmp_path, build):
     if build == "maven":
         (root / "build.gradle").unlink()
         shutil.copy(STORE.parent.parent / "maven-app" / "before" / "pom.xml", root / "pom.xml")
-        pom = (root / "pom.xml").read_text().replace("</dependencies>", (
+        pom = (root / "pom.xml").read_text(encoding="utf-8").replace("</dependencies>", (
             "<dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId>"
             "<version>5.11.4</version><scope>test</scope></dependency></dependencies>"
             "<build><plugins><plugin><artifactId>maven-surefire-plugin</artifactId>"
             "<version>3.5.2</version></plugin></plugins></build>"))  # fmt: skip
-        (root / "pom.xml").write_text(pom)
+        (root / "pom.xml").write_text(pom, encoding="utf-8")
     else:
         (root / "build.gradle").write_text(
             "plugins { id 'java' }\nrepositories { mavenCentral() }\ndependencies {\n"
             "  implementation 'com.amazonaws:aws-java-sdk-s3:1.12.797'\n"
             f"  testImplementation '{junit5}'\n"
             "  testRuntimeOnly 'org.junit.platform:junit-platform-launcher'\n}\n"
-            "test { useJUnitPlatform() }\n"
+            "test { useJUnitPlatform() }\n",
+            encoding="utf-8",
         )
     report = migrate(root, ["aws-java-sdk-s3-v2"])
     result = verify(report, Docker(Path.home() / ".cache" / "deprecify" / "uv"))

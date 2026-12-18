@@ -230,3 +230,9 @@ __marimo__/
 
 # Recipe fixtures: a .env file is part of what the model-ids recipe rewrites (fake values only)
 !tests/recipes/**/.env
+
+# macOS Finder
+.DS_Store
+
+# Written by the release workflow, shipped in the package (see [tool.hatch.build] artifacts)
+src/deprecify/deprecations/data/RELEASED

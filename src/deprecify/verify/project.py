@@ -36,7 +36,7 @@ def _spec(spec: str) -> str:
 def python_for(root: Path, data: dict) -> str:
     pinned = root / ".python-version"
     if pinned.is_file():
-        version = ".".join(pinned.read_text().strip().split(".")[:2])
+        version = ".".join(pinned.read_text(encoding="utf-8").strip().split(".")[:2])
         if version in PYTHONS:
             return version
     spec = data.get("project", {}).get("requires-python") or (
@@ -64,7 +64,7 @@ def plan(root: Path) -> Plan | None:
     if not has_tests(root):
         return None
     pyproject = root / "pyproject.toml"
-    data = tomllib.loads(pyproject.read_text()) if pyproject.is_file() else {}
+    data = tomllib.loads(pyproject.read_text(encoding="utf-8")) if pyproject.is_file() else {}
     found = Plan(python_for(root, data))
     extras = set(data.get("project", {}).get("optional-dependencies", {})) & set(TEST_EXTRAS)
     if data.get("project") or data.get("tool", {}).get("poetry") or (root / "setup.py").is_file():

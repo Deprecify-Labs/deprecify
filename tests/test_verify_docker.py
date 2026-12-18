@@ -46,9 +46,9 @@ def test_ask():
 
 def _repo(root: Path, app: str) -> Path:
     (root / "tests").mkdir(parents=True)
-    (root / "app.py").write_text(app)
-    (root / "tests" / "test_app.py").write_text(TEST)
-    (root / "requirements.txt").write_text("openai==0.28.1\npytest\n")
+    (root / "app.py").write_text(app, encoding="utf-8")
+    (root / "tests" / "test_app.py").write_text(TEST, encoding="utf-8")
+    (root / "requirements.txt").write_text("openai==0.28.1\npytest\n", encoding="utf-8")
     return root
 
 

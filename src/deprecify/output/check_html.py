@@ -5,7 +5,7 @@ from __future__ import annotations
 from deprecify.deprecations import BUCKETS, CheckReport, bucket
 from deprecify.output.check_text import summary
 from deprecify.output.html import CLASS, esc, link, page, sites_table
-from deprecify.output.labels import deadline, files_line, pinned_lines, plural
+from deprecify.output.labels import deadline, files_line, pinned_lines, plural, unread
 
 
 def _tiles(report: CheckReport) -> str:
@@ -49,6 +49,9 @@ def render(report: CheckReport) -> str:
         f"{plural(report.checked, 'deprecation')} checked · as of {report.as_of:%d %b %Y}"
     )
     body = _tiles(report) + f"<h2>{esc(summary(report))}</h2>"
+    if missed := unread(report.scan.errors):
+        items = "".join(f"<li>{esc(line.strip())}</li>" for line in missed[1:])
+        body += f"<p><b>{esc(missed[0])}</b></p><ul>{items}</ul>"
     if not report.findings:
         body += "<p class='empty'>Nothing in the knowledge base affects this code.</p>"
     body += "".join(_finding(report, finding) for finding in report.findings)

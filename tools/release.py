@@ -58,7 +58,14 @@ def plan(tag: str, message: str, changed: list[str], forced: str | None = None) 
 
 
 def _git(*args: str) -> str:
-    return subprocess.run(["git", *args], check=True, capture_output=True, text=True).stdout
+    return subprocess.run(
+        ["git", *args],
+        check=True,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    ).stdout
 
 
 def main() -> int:

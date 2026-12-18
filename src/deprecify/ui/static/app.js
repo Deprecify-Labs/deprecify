@@ -194,14 +194,15 @@ function towerOf(apis, findings) {
   return stage;
 }
 
-function headline(summary) {
+function headline(summary, files, unread) {
+  if (!files) return "No code here to check";  // not "nothing is retired": nothing was read
   const overdue = summary.overdue || 0;
   const soon = (summary["within 30 days"] || 0) + (summary["within 90 days"] || 0);
   const rest = (summary.later || 0) + (summary["no date set"] || 0);
   if (overdue) return `${plural(overdue, "deprecation")} past ${overdue === 1 ? "its" : "their"} sunset`;
   if (soon) return `${plural(soon, "deprecation")} due within 90 days`;
   if (rest) return "Nothing is due in the next 90 days";
-  return "Nothing here is being retired";
+  return unread ? "Nothing retired in the files that could be read" : "Nothing here is being retired";
 }
 
 function nextDeadline(findings) {
@@ -228,7 +229,7 @@ function overview() {
   return [
     h("section", { class: "sky", "aria-label": "Summary" },
       h("div", {},
-        h("h1", {}, headline(check.summary)),
+        h("h1", {}, headline(check.summary, scan.files_scanned, scan.errors.length)),
         h("p", { class: "sub" }, h("b", { title: scan.root }, scan.root.split(/[\\/]/).filter(Boolean).pop() || scan.root),
           ` · ${plural(scan.files_scanned, "file")}${languages ? ` (${languages})` : ""} · as of ${day(check.as_of)}`,
           h("br"), `Checked against ${plural(check.deprecations_checked, "known deprecation")}`),

@@ -12,7 +12,7 @@ from deprecify.scanner.manifests.requirements import spec_text
 
 def read_pipfile(path: Path, root: Path) -> list[Dependency]:
     data = tomllib.loads(path.read_text(encoding="utf-8-sig"))
-    source = str(path.relative_to(root))
+    source = path.relative_to(root).as_posix()
     deps = []
     for section in ("packages", "dev-packages"):
         for name, spec in data.get(section, {}).items():
@@ -23,7 +23,7 @@ def read_pipfile(path: Path, root: Path) -> list[Dependency]:
 def read_toml_lock(path: Path, root: Path) -> list[Dependency]:
     """uv.lock and poetry.lock: one [[package]] table per installed package."""
     data = tomllib.loads(path.read_text(encoding="utf-8-sig"))
-    source = str(path.relative_to(root))
+    source = path.relative_to(root).as_posix()
     deps = []
     for package in data.get("package", []):
         name, version = package.get("name"), package.get("version")
@@ -34,7 +34,7 @@ def read_toml_lock(path: Path, root: Path) -> list[Dependency]:
 
 def read_pipfile_lock(path: Path, root: Path) -> list[Dependency]:
     data = json.loads(path.read_text(encoding="utf-8-sig"))
-    source = str(path.relative_to(root))
+    source = path.relative_to(root).as_posix()
     deps = []
     for section in ("default", "develop"):
         for name, info in data.get(section, {}).items():

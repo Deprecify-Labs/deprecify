@@ -1,0 +1,433 @@
+{
+ "repo": "chroma-core/chroma",
+ "about": "Search infrastructure for AI",
+ "archived": false,
+ "commit": "de23e66316caa9edbc571427c9d9e617a8abf458",
+ "committed": "2026-11-28T02:53:25Z",
+ "scanned": "2026-12-18",
+ "deprecify": "0.9.4.dev1",
+ "data_from": null,
+ "deprecations_checked": 153,
+ "files_scanned": 502,
+ "languages": {
+  "Python": 251,
+  "TypeScript": 239,
+  "JavaScript": 12
+ },
+ "unread": 0,
+ "findings": [
+  {
+   "id": "anthropic-claude-3-5-sonnet",
+   "provider": "anthropic",
+   "title": "Claude Sonnet 3.5 retires on the Claude API",
+   "kind": "shutdown",
+   "sunset": "2025-10-28",
+   "bucket": "overdue",
+   "replacement": "claude-sonnet-5-5.",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "sample_apps/generative_benchmarking/functions/llm.py",
+     "line": 102,
+     "symbol": "claude-3-5-sonnet-20241022",
+     "kind": "literal",
+     "area": "examples"
+    }
+   ]
+  },
+  {
+   "id": "gemini-2025-10-30-embedding-001",
+   "provider": "google-genai",
+   "title": "embedding-001, embedding-gecko-001, gemini-embedding-exp and others shut down on the Gemini API",
+   "kind": "shutdown",
+   "sunset": "2025-10-30",
+   "bucket": "overdue",
+   "replacement": "gemini-embedding-2.",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "chromadb/utils/embedding_functions/google_embedding_function.py",
+     "line": 376,
+     "symbol": "embedding-gecko-001",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "clients/js/packages/chromadb-core/src/embeddings/GoogleGeminiEmbeddingFunction.ts",
+     "line": 25,
+     "symbol": "embedding-001",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "clients/js/packages/chromadb-core/test/embeddings/ef_schema.test.ts",
+     "line": 121,
+     "symbol": "embedding-001",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "clients/js/packages/chromadb-core/test/embeddings/ef_schema.test.ts",
+     "line": 127,
+     "symbol": "embedding-001",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "google-generative-ai-js-end-of-support",
+   "provider": "google-generativeai",
+   "title": "The @google/generative-ai JavaScript SDK is no longer supported",
+   "kind": "end-of-support",
+   "sunset": "2025-11-30",
+   "bucket": "overdue",
+   "replacement": "The Google Gen AI SDK: npm install @google/genai.",
+   "source": "https://github.com/google-gemini/deprecated-generative-ai-js",
+   "notes": "",
+   "pinned": {
+    "npm": {
+     "package": "@google/generative-ai",
+     "version": "0.1.3",
+     "source": "clients/js/pnpm-lock.yaml",
+     "status": null
+    }
+   },
+   "sites": [
+    {
+     "file": "clients/js/packages/chromadb-core/src/embeddings/GoogleGeminiEmbeddingFunction.ts",
+     "line": 85,
+     "symbol": "import(\"@google/generative-ai\")",
+     "kind": "import",
+     "area": "code"
+    },
+    {
+     "file": "clients/js/packages/chromadb-core/src/embeddings/GoogleGeminiEmbeddingFunction.ts",
+     "line": 89,
+     "symbol": "import(\"@google/generative-ai\")",
+     "kind": "import",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "google-generativeai-python-end-of-support",
+   "provider": "google-generativeai",
+   "title": "The google-generativeai Python SDK is no longer supported",
+   "kind": "end-of-support",
+   "sunset": "2025-11-30",
+   "bucket": "overdue",
+   "replacement": "The Google Gen AI SDK: pip install google-genai, then from google import genai.",
+   "source": "https://github.com/google-gemini/deprecated-generative-ai-python",
+   "notes": "Google says all support for this SDK ended permanently on 30 November 2025.",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "chromadb/utils/embedding_functions/google_embedding_function.py",
+     "line": 239,
+     "symbol": "import google.generativeai",
+     "kind": "import",
+     "area": "code"
+    },
+    {
+     "file": "chromadb/utils/embedding_functions/google_embedding_function.py",
+     "line": 266,
+     "symbol": "google.generativeai.configure",
+     "kind": "call",
+     "area": "code"
+    },
+    {
+     "file": "chromadb/utils/embedding_functions/google_embedding_function.py",
+     "line": 296,
+     "symbol": "google.generativeai.embed_content",
+     "kind": "call",
+     "area": "code"
+    },
+    {
+     "file": "chromadb/utils/embedding_functions/google_embedding_function.py",
+     "line": 389,
+     "symbol": "import google.generativeai",
+     "kind": "import",
+     "area": "code"
+    },
+    {
+     "file": "chromadb/utils/embedding_functions/google_embedding_function.py",
+     "line": 414,
+     "symbol": "google.generativeai.configure",
+     "kind": "call",
+     "area": "code"
+    },
+    {
+     "file": "chromadb/utils/embedding_functions/google_embedding_function.py",
+     "line": 436,
+     "symbol": "google.generativeai.generate_embeddings",
+     "kind": "call",
+     "area": "code"
+    },
+    {
+     "file": "examples/gemini/load_data.py",
+     "line": 8,
+     "symbol": "import google.generativeai",
+     "kind": "import",
+     "area": "examples"
+    },
+    {
+     "file": "examples/gemini/load_data.py",
+     "line": 40,
+     "symbol": "google.generativeai.configure",
+     "kind": "call",
+     "area": "examples"
+    },
+    {
+     "file": "examples/gemini/main.py",
+     "line": 5,
+     "symbol": "import google.generativeai",
+     "kind": "import",
+     "area": "examples"
+    },
+    {
+     "file": "examples/gemini/main.py",
+     "line": 9,
+     "symbol": "google.generativeai.GenerativeModel",
+     "kind": "call",
+     "area": "examples"
+    },
+    {
+     "file": "examples/gemini/main.py",
+     "line": 58,
+     "symbol": "google.generativeai.GenerativeModel().generate_content",
+     "kind": "call",
+     "area": "examples"
+    },
+    {
+     "file": "examples/gemini/main.py",
+     "line": 70,
+     "symbol": "google.generativeai.configure",
+     "kind": "call",
+     "area": "examples"
+    }
+   ]
+  },
+  {
+   "id": "cohere-2026-04-04-embed-english-v2-0",
+   "provider": "cohere",
+   "title": "Embed v2.0 and Aya Expanse 8B / Aya Vision 8B shut down on the Cohere API",
+   "kind": "shutdown",
+   "sunset": "2026-04-04",
+   "bucket": "overdue",
+   "replacement": "embed-v4.0, embed-english-v3.0 or embed-multilingual-v3.0 for embeddings; command-r7b-12-2024, command-a-03-2025 or command-a-reasoning-08-2025 for chat.",
+   "source": "https://docs.cohere.com/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "chromadb/utils/embedding_functions/cohere_embedding_function.py",
+     "line": 135,
+     "symbol": "embed-multilingual-v2.0",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "chromadb/utils/embedding_functions/cohere_embedding_function.py",
+     "line": 140,
+     "symbol": "embed-english-v2.0",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "chromadb/utils/embedding_functions/cohere_embedding_function.py",
+     "line": 142,
+     "symbol": "embed-english-light-v2.0",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "chromadb/utils/embedding_functions/cohere_embedding_function.py",
+     "line": 144,
+     "symbol": "embed-multilingual-v2.0",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "clients/js/packages/chromadb-core/src/embeddings/CohereEmbeddingFunction.ts",
+     "line": 204,
+     "symbol": "embed-english-v2.0",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "clients/js/packages/chromadb-core/src/embeddings/CohereEmbeddingFunction.ts",
+     "line": 208,
+     "symbol": "embed-english-light-v2.0",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "clients/js/packages/chromadb-core/src/embeddings/CohereEmbeddingFunction.ts",
+     "line": 220,
+     "symbol": "embed-multilingual-v2.0",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "clients/js/packages/chromadb-core/src/embeddings/CohereEmbeddingFunction.ts",
+     "line": 228,
+     "symbol": "embed-multilingual-v2.0",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "clients/new-js/packages/ai-embeddings/cohere/src/index.ts",
+     "line": 122,
+     "symbol": "embed-multilingual-v2.0",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "clients/new-js/packages/ai-embeddings/cohere/src/index.ts",
+     "line": 134,
+     "symbol": "embed-english-v2.0",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "clients/new-js/packages/ai-embeddings/cohere/src/index.ts",
+     "line": 136,
+     "symbol": "embed-english-light-v2.0",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "clients/new-js/packages/ai-embeddings/cohere/src/index.ts",
+     "line": 142,
+     "symbol": "embed-multilingual-v2.0",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "google-vertex-ai-sdk-generative-modules",
+   "provider": "google-vertex-ai",
+   "title": "The Vertex AI SDK's generative AI modules are removed",
+   "kind": "removal",
+   "sunset": "2026-06-24",
+   "bucket": "overdue",
+   "replacement": "The Google Gen AI SDK: google-genai (Python), @google/genai (Node.js), com.google.genai:google-genai (Java).",
+   "source": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/deprecations/genai-vertexai-sdk",
+   "notes": "Google: no longer available after 24 June 2026; SDK releases after that date don't include these modules. The whole @google-cloud/vertexai package is affected.",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "chromadb/utils/embedding_functions/google_embedding_function.py",
+     "line": 517,
+     "symbol": "from vertexai.language_models import TextEmbeddingModel",
+     "kind": "import",
+     "area": "code"
+    },
+    {
+     "file": "chromadb/utils/embedding_functions/google_embedding_function.py",
+     "line": 549,
+     "symbol": "vertexai.language_models.TextEmbeddingModel.from_pretrained",
+     "kind": "call",
+     "area": "code"
+    },
+    {
+     "file": "chromadb/utils/embedding_functions/google_embedding_function.py",
+     "line": 567,
+     "symbol": "vertexai.language_models.TextEmbeddingModel.from_pretrained().get_embeddings",
+     "kind": "call",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-12-11",
+   "provider": "openai",
+   "title": "GPT-5, GPT-5 mini, GPT-5 nano, GPT-5 pro, o3 and o3-pro shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-12-11",
+   "bucket": "overdue",
+   "replacement": "gpt-6.2-sol for GPT-5, GPT-5 pro, o3 and o3-pro (reasoning.mode: pro for the pro models); gpt-6.1-terra for GPT-5 mini; gpt-6-luna for GPT-5 nano.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "OpenAI's page still listed these under upcoming deprecations on 13 December 2026.",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "sample_apps/movies/src/app/api/chat/route.ts",
+     "line": 26,
+     "symbol": "gpt-5-nano",
+     "kind": "literal",
+     "area": "examples"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2027-01-14",
+   "provider": "openai",
+   "title": "GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2027-01-14",
+   "bucket": "within 30 days",
+   "replacement": "gpt-6-luna.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "examples/chat_with_your_documents/main.py",
+     "line": 79,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "examples"
+    }
+   ]
+  },
+  {
+   "id": "gemini-2028-05-14-gemini-embedding-001",
+   "provider": "google-genai",
+   "title": "gemini-embedding-001 shuts down on the Gemini API",
+   "kind": "shutdown",
+   "sunset": "2028-05-14",
+   "bucket": "later",
+   "replacement": "gemini-embedding-2.",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "chromadb/utils/embedding_functions/google_embedding_function.py",
+     "line": 16,
+     "symbol": "gemini-embedding-001",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "chromadb/utils/embedding_functions/google_embedding_function.py",
+     "line": 219,
+     "symbol": "gemini-embedding-001",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "clients/new-js/packages/ai-embeddings/google-gemini/src/index.test.ts",
+     "line": 18,
+     "symbol": "gemini-embedding-001",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "clients/new-js/packages/ai-embeddings/google-gemini/src/index.ts",
+     "line": 42,
+     "symbol": "gemini-embedding-001",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  }
+ ]
+}

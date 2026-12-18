@@ -1,0 +1,3541 @@
+{
+ "repo": "microsoft/autogen",
+ "about": "A programming framework for agentic AI",
+ "archived": true,
+ "commit": "8390985108cb1e3881f5f7297765758d8ad2540c",
+ "committed": "2026-11-12T10:19:33Z",
+ "scanned": "2026-12-18",
+ "deprecify": "0.9.4.dev1",
+ "data_from": null,
+ "deprecations_checked": 153,
+ "files_scanned": 679,
+ "languages": {
+  "JavaScript": 9,
+  "Python": 546,
+  "TypeScript": 124
+ },
+ "unread": 1,
+ "findings": [
+  {
+   "id": "openai-models-2024-09-13",
+   "provider": "openai",
+   "title": "The June 2023 and March 2023 GPT-3.5 Turbo snapshots shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2024-09-13",
+   "bucket": "overdue",
+   "replacement": "gpt-3.5-turbo (itself shut down on 23 October 2026).",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 34,
+     "symbol": "gpt-3.5-turbo-16k-0613",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 276,
+     "symbol": "gpt-3.5-turbo-0613",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 284,
+     "symbol": "gpt-3.5-turbo-16k-0613",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 473,
+     "symbol": "gpt-3.5-turbo-0613",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 474,
+     "symbol": "gpt-3.5-turbo-16k-0613",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-claude-1-and-instant",
+   "provider": "anthropic",
+   "title": "Claude 1 and Claude Instant retire on the Claude API",
+   "kind": "shutdown",
+   "sunset": "2024-11-06",
+   "bucket": "overdue",
+   "replacement": "claude-haiku-4-5-20251001.",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/anthropic/_model_info.py",
+     "line": 100,
+     "symbol": "claude-instant-1.2",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/anthropic/_model_info.py",
+     "line": 135,
+     "symbol": "claude-instant-1.2",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2024-12-06",
+   "provider": "openai",
+   "title": "GPT-4 Vision previews shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2024-12-06",
+   "bucket": "overdue",
+   "replacement": "gpt-4o.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 228,
+     "symbol": "gpt-4-1106-vision-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 467,
+     "symbol": "gpt-4-1106-vision-preview",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "mistral-2025-06-06-open-codestral-mamba",
+   "provider": "mistral",
+   "title": "open-codestral-mamba shuts down on the Mistral API",
+   "kind": "shutdown",
+   "sunset": "2025-06-06",
+   "bucket": "overdue",
+   "replacement": "Codestral 24.05.",
+   "source": "https://docs.mistral.ai/models",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "python/packages/autogen-core/src/autogen_core/models/_model_client.py",
+     "line": 49,
+     "symbol": "open-codestral-mamba",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-core/src/autogen_core/models/_model_client.py",
+     "line": 89,
+     "symbol": "open-codestral-mamba",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2025-06-06",
+   "provider": "openai",
+   "title": "GPT-4 32k shuts down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2025-06-06",
+   "bucket": "overdue",
+   "replacement": "gpt-4o.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 32,
+     "symbol": "gpt-4-32k",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 32,
+     "symbol": "gpt-4-32k-0613",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 244,
+     "symbol": "gpt-4-32k-0613",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 469,
+     "symbol": "gpt-4-32k-0613",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2025-07-14",
+   "provider": "openai",
+   "title": "GPT-4.5 preview shuts down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2025-07-14",
+   "bucket": "overdue",
+   "replacement": "gpt-4.1.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 26,
+     "symbol": "gpt-4.5-preview",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-claude-2-and-3-sonnet",
+   "provider": "anthropic",
+   "title": "Claude 2.0, Claude 2.1 and Claude Sonnet 3 retire on the Claude API",
+   "kind": "shutdown",
+   "sunset": "2025-07-21",
+   "bucket": "overdue",
+   "replacement": "claude-opus-4-8 for Claude 2; claude-sonnet-5-5 for Sonnet 3.",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/anthropic/_model_info.py",
+     "line": 73,
+     "symbol": "claude-3-sonnet-20240229",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/anthropic/_model_info.py",
+     "line": 109,
+     "symbol": "claude-2.0",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/anthropic/_model_info.py",
+     "line": 118,
+     "symbol": "claude-2.1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/anthropic/_model_info.py",
+     "line": 131,
+     "symbol": "claude-3-sonnet-20240229",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/anthropic/_model_info.py",
+     "line": 136,
+     "symbol": "claude-2.0",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/anthropic/_model_info.py",
+     "line": 137,
+     "symbol": "claude-2.1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 37,
+     "symbol": "claude-3-sonnet-20240229",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 356,
+     "symbol": "claude-3-sonnet-20240229",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 483,
+     "symbol": "claude-3-sonnet-20240229",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2025-07-28",
+   "provider": "openai",
+   "title": "o1-preview shuts down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2025-07-28",
+   "bucket": "overdue",
+   "replacement": "o3.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 18,
+     "symbol": "o1-preview",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2025-10-27",
+   "provider": "openai",
+   "title": "The text-moderation models and o1-mini shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2025-10-27",
+   "bucket": "overdue",
+   "replacement": "omni-moderation for moderation; o4-mini for o1-mini.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 19,
+     "symbol": "o1-mini",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-claude-3-5-sonnet",
+   "provider": "anthropic",
+   "title": "Claude Sonnet 3.5 retires on the Claude API",
+   "kind": "shutdown",
+   "sunset": "2025-10-28",
+   "bucket": "overdue",
+   "replacement": "claude-sonnet-5-5.",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/anthropic/_model_info.py",
+     "line": 91,
+     "symbol": "claude-3-5-sonnet-20240620",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/anthropic/_model_info.py",
+     "line": 133,
+     "symbol": "claude-3-5-sonnet-20240620",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 40,
+     "symbol": "claude-3-5-sonnet-20241022",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 380,
+     "symbol": "claude-3-5-sonnet-20241022",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 486,
+     "symbol": "claude-3-5-sonnet-20241022",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-studio/frontend/src/components/types/component-templates.ts",
+     "line": 224,
+     "symbol": "claude-3-5-sonnet-20241022",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "gemini-2025-12-02-gemini-2-5-pro-preview-03-25",
+   "provider": "google-genai",
+   "title": "gemini-2.5-pro-preview-03-25, gemini-2.5-pro-preview-05-06, gemini-2.5-pro-preview-06-05 shut down on the Gemini API",
+   "kind": "shutdown",
+   "sunset": "2025-12-02",
+   "bucket": "overdue",
+   "replacement": "gemini-3.8-flash.",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 332,
+     "symbol": "gemini-2.5-pro-preview-03-25",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 480,
+     "symbol": "gemini-2.5-pro-preview-03-25",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "gemini-2025-12-09-gemini-2-0-flash-lite-preview",
+   "provider": "google-genai",
+   "title": "gemini-2.0-flash-lite-preview, gemini-2.0-flash-lite-preview-02-05, gemini-live-2.5-flash-preview and others shut down on the Gemini API",
+   "kind": "shutdown",
+   "sunset": "2025-12-09",
+   "bucket": "overdue",
+   "replacement": "gemini-3.1-flash-lite for the Flash-Lite previews; gemini-4-live for the Live models.",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 324,
+     "symbol": "gemini-2.0-flash-lite-preview-02-05",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 479,
+     "symbol": "gemini-2.0-flash-lite-preview-02-05",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-claude-3-opus",
+   "provider": "anthropic",
+   "title": "Claude Opus 3 retires on the Claude API",
+   "kind": "shutdown",
+   "sunset": "2026-01-05",
+   "bucket": "overdue",
+   "replacement": "claude-opus-4-8.",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/anthropic/_model_info.py",
+     "line": 64,
+     "symbol": "claude-3-opus-20240229",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/anthropic/_model_info.py",
+     "line": 130,
+     "symbol": "claude-3-opus-20240229",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 38,
+     "symbol": "claude-3-opus-20240229",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 364,
+     "symbol": "claude-3-opus-20240229",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 484,
+     "symbol": "claude-3-opus-20240229",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-02-12",
+   "provider": "openai",
+   "title": "codex-mini-latest shuts down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-02-12",
+   "bucket": "overdue",
+   "replacement": "gpt-5-codex-mini.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/agents/openai/_openai_agent.py",
+     "line": 447,
+     "symbol": "codex-mini-latest",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/agents/openai/_openai_agent.py",
+     "line": 449,
+     "symbol": "codex-mini-latest",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/agents/test_openai_agent_builtin_tool_validation.py",
+     "line": 50,
+     "symbol": "codex-mini-latest",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/agents/test_openai_agent_builtin_tool_validation.py",
+     "line": 614,
+     "symbol": "codex-mini-latest",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/agents/test_openai_agent_builtin_tool_validation.py",
+     "line": 620,
+     "symbol": "codex-mini-latest",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/agents/test_openai_agent_builtin_tool_validation.py",
+     "line": 628,
+     "symbol": "codex-mini-latest",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-claude-3-5-haiku",
+   "provider": "anthropic",
+   "title": "Claude Haiku 3.5 retires on the Claude API",
+   "kind": "shutdown",
+   "sunset": "2026-02-19",
+   "bucket": "overdue",
+   "replacement": "claude-haiku-4-5-20251001.",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 39,
+     "symbol": "claude-3-5-haiku-20241022",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 372,
+     "symbol": "claude-3-5-haiku-20241022",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 485,
+     "symbol": "claude-3-5-haiku-20241022",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 832,
+     "symbol": "claude-3-5-haiku-20241022",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 1813,
+     "symbol": "claude-3-5-haiku-20241022",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 1830,
+     "symbol": "claude-3-5-haiku-20241022",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 2265,
+     "symbol": "claude-3-5-haiku-20241022",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 2553,
+     "symbol": "claude-3-5-haiku-20241022",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 2615,
+     "symbol": "claude-3-5-haiku-20241022",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 2639,
+     "symbol": "claude-3-5-haiku-20241022",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 2651,
+     "symbol": "claude-3-5-haiku-20241022",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 2661,
+     "symbol": "claude-3-5-haiku-20241022",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-claude-3-7-sonnet",
+   "provider": "anthropic",
+   "title": "Claude Sonnet 3.7 retires on the Claude API",
+   "kind": "shutdown",
+   "sunset": "2026-02-19",
+   "bucket": "overdue",
+   "replacement": "claude-sonnet-5-5.",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/anthropic/_model_info.py",
+     "line": 46,
+     "symbol": "claude-3-7-sonnet-20250219",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/anthropic/_model_info.py",
+     "line": 134,
+     "symbol": "claude-3-7-sonnet-20250219",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 41,
+     "symbol": "claude-3-7-sonnet-20250219",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 388,
+     "symbol": "claude-3-7-sonnet-20250219",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 487,
+     "symbol": "claude-3-7-sonnet-20250219",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-studio/autogenstudio/gallery/builder.py",
+     "line": 190,
+     "symbol": "claude-3-7-sonnet-20250219",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-03-26",
+   "provider": "openai",
+   "title": "gpt-4-0314 and the GPT-4 Turbo previews shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-03-26",
+   "bucket": "overdue",
+   "replacement": "gpt-5, or gpt-4.1 for latency-sensitive tasks that don't need reasoning (OpenAI's advice at the time).",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 30,
+     "symbol": "gpt-4-0125-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 30,
+     "symbol": "gpt-4-turbo-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 212,
+     "symbol": "gpt-4-0125-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 465,
+     "symbol": "gpt-4-0125-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/samples/agentchat_graphrag/settings.yaml",
+     "line": 16,
+     "symbol": "gpt-4-turbo-preview",
+     "kind": "config",
+     "area": "examples"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-claude-3-haiku",
+   "provider": "anthropic",
+   "title": "Claude Haiku 3 retires on the Claude API",
+   "kind": "shutdown",
+   "sunset": "2026-04-20",
+   "bucket": "overdue",
+   "replacement": "claude-haiku-4-5-20251001.",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "python/packages/autogen-agentchat/tests/test_assistant_agent.py",
+     "line": 3457,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/anthropic/_model_info.py",
+     "line": 82,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/anthropic/_model_info.py",
+     "line": 132,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 36,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 348,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 482,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 58,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 100,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 142,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 168,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 193,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 209,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 240,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 284,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 328,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 396,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 431,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 503,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 529,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 561,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 581,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 606,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 626,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 645,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 663,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 672,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 692,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 712,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 743,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 759,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 785,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 810,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 847,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 929,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 987,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 1018,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 1115,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-dall-e-2026-05-12",
+   "provider": "openai",
+   "title": "DALL·E 2 and DALL·E 3 shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-05-12",
+   "bucket": "overdue",
+   "replacement": "The GPT Image models (see OpenAI's image generation guide).",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "python/packages/autogen-studio/autogenstudio/gallery/tools/generate_image.py",
+     "line": 31,
+     "symbol": "dall-e-3",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "gemini-2026-06-01-gemini-2-0-flash",
+   "provider": "google-genai",
+   "title": "gemini-2.0-flash, gemini-2.0-flash-001, gemini-2.0-flash-lite and others shut down on the Gemini API",
+   "kind": "shutdown",
+   "sunset": "2026-06-01",
+   "bucket": "overdue",
+   "replacement": "gemini-3.6-flash for 2.0 Flash; gemini-3.1-flash-lite for 2.0 Flash-Lite.",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "python/packages/autogen-core/src/autogen_core/models/_model_client.py",
+     "line": 33,
+     "symbol": "gemini-2.0-flash",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-core/src/autogen_core/models/_model_client.py",
+     "line": 70,
+     "symbol": "gemini-2.0-flash",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 316,
+     "symbol": "gemini-2.0-flash",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 478,
+     "symbol": "gemini-2.0-flash",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 2650,
+     "symbol": "gemini-2.0-flash",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-claude-4-2025-05-14",
+   "provider": "anthropic",
+   "title": "Claude Opus 4 and Claude Sonnet 4 retire on the Claude API",
+   "kind": "shutdown",
+   "sunset": "2026-06-15",
+   "bucket": "overdue",
+   "replacement": "claude-opus-4-8 for Opus 4; claude-sonnet-5-5 for Sonnet 4.",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/anthropic/_model_info.py",
+     "line": 10,
+     "symbol": "claude-opus-4-20250514",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/anthropic/_model_info.py",
+     "line": 28,
+     "symbol": "claude-sonnet-4-20250514",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 42,
+     "symbol": "claude-sonnet-4-20250514",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 43,
+     "symbol": "claude-opus-4-20250514",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 396,
+     "symbol": "claude-sonnet-4-20250514",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 404,
+     "symbol": "claude-opus-4-20250514",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 488,
+     "symbol": "claude-sonnet-4-20250514",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 489,
+     "symbol": "claude-opus-4-20250514",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 1140,
+     "symbol": "claude-sonnet-4-20250514",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 1168,
+     "symbol": "claude-sonnet-4-20250514",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 1200,
+     "symbol": "claude-sonnet-4-20250514",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_anthropic_model_client.py",
+     "line": 1233,
+     "symbol": "claude-sonnet-4-20250514",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-07-23",
+   "provider": "openai",
+   "title": "Computer-use, search, Codex, chat-latest and deep-research previews shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-07-23",
+   "bucket": "overdue",
+   "replacement": "gpt-5.6-sol or gpt-5.6-terra; gpt-audio-1.5 and gpt-realtime-2.1-mini for the 2025-10-06 audio and realtime minis.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 52,
+     "symbol": "gpt-4o-mini-search-preview-2025-03-11",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 60,
+     "symbol": "gpt-4o-search-preview-2025-03-11",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-assistants-api",
+   "provider": "openai",
+   "title": "The Assistants API shuts down",
+   "kind": "shutdown",
+   "sunset": "2026-08-26",
+   "bucket": "overdue",
+   "replacement": "The Responses API and the Conversations API.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {
+    "pypi": {
+     "package": "openai",
+     "version": "1.93.0",
+     "source": "python/uv.lock",
+     "status": null
+    }
+   },
+   "sites": [
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/agents/openai/_openai_assistant_agent.py",
+     "line": 40,
+     "symbol": "from openai.resources.beta.threads import AsyncMessages",
+     "kind": "import",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/agents/openai/_openai_assistant_agent.py",
+     "line": 40,
+     "symbol": "from openai.resources.beta.threads import AsyncRuns",
+     "kind": "import",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/agents/openai/_openai_assistant_agent.py",
+     "line": 40,
+     "symbol": "from openai.resources.beta.threads import AsyncThreads",
+     "kind": "import",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/agents/openai/_openai_assistant_agent.py",
+     "line": 50,
+     "symbol": "from openai.types.beta.threads import Message",
+     "kind": "import",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/agents/openai/_openai_assistant_agent.py",
+     "line": 50,
+     "symbol": "from openai.types.beta.threads import MessageDeleted",
+     "kind": "import",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/agents/openai/_openai_assistant_agent.py",
+     "line": 50,
+     "symbol": "from openai.types.beta.threads import Run",
+     "kind": "import",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/agents/openai/_openai_assistant_agent.py",
+     "line": 51,
+     "symbol": "from openai.types.beta.threads.image_url_content_block_param import ImageURLContentBlockParam",
+     "kind": "import",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/agents/openai/_openai_assistant_agent.py",
+     "line": 52,
+     "symbol": "from openai.types.beta.threads.image_url_param import ImageURLParam",
+     "kind": "import",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/agents/openai/_openai_assistant_agent.py",
+     "line": 53,
+     "symbol": "from openai.types.beta.threads.message_content_part_param import MessageContentPartParam",
+     "kind": "import",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/agents/openai/_openai_assistant_agent.py",
+     "line": 56,
+     "symbol": "from openai.types.beta.threads.text_content_block_param import TextContentBlockParam",
+     "kind": "import",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/agents/openai/_openai_assistant_agent.py",
+     "line": 314,
+     "symbol": "openai.AsyncOpenAI().beta.assistants.retrieve",
+     "kind": "call",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/agents/openai/_openai_assistant_agent.py",
+     "line": 316,
+     "symbol": "openai.AsyncOpenAI().beta.assistants.create",
+     "kind": "call",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/agents/openai/_openai_assistant_agent.py",
+     "line": 330,
+     "symbol": "openai.AsyncOpenAI().beta.threads.retrieve",
+     "kind": "call",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/agents/openai/_openai_assistant_agent.py",
+     "line": 332,
+     "symbol": "openai.AsyncOpenAI().beta.threads.create",
+     "kind": "call",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/agents/openai/_openai_assistant_agent.py",
+     "line": 345,
+     "symbol": "openai.AsyncOpenAI().beta.threads.messages.list",
+     "kind": "call",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/agents/openai/_openai_assistant_agent.py",
+     "line": 350,
+     "symbol": "openai.AsyncOpenAI().beta.threads.messages.list().has_next_page",
+     "kind": "call",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/agents/openai/_openai_assistant_agent.py",
+     "line": 419,
+     "symbol": "openai.AsyncOpenAI().beta.threads.runs.create",
+     "kind": "call",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/agents/openai/_openai_assistant_agent.py",
+     "line": 430,
+     "symbol": "openai.AsyncOpenAI().beta.threads.runs.retrieve",
+     "kind": "call",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/agents/openai/_openai_assistant_agent.py",
+     "line": 483,
+     "symbol": "openai.AsyncOpenAI().beta.threads.runs.submit_tool_outputs",
+     "kind": "call",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/agents/openai/_openai_assistant_agent.py",
+     "line": 500,
+     "symbol": "openai.AsyncOpenAI().beta.threads.messages.list",
+     "kind": "call",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/agents/openai/_openai_assistant_agent.py",
+     "line": 531,
+     "symbol": "openai.types.beta.threads.text_content_block_param.TextContentBlockParam",
+     "kind": "call",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/agents/openai/_openai_assistant_agent.py",
+     "line": 533,
+     "symbol": "openai.types.beta.threads.image_url_content_block_param.ImageURLContentBlockParam",
+     "kind": "call",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/agents/openai/_openai_assistant_agent.py",
+     "line": 533,
+     "symbol": "openai.types.beta.threads.image_url_param.ImageURLParam",
+     "kind": "call",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/agents/openai/_openai_assistant_agent.py",
+     "line": 538,
+     "symbol": "openai.AsyncOpenAI().beta.threads.messages.create",
+     "kind": "call",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/agents/openai/_openai_assistant_agent.py",
+     "line": 556,
+     "symbol": "openai.AsyncOpenAI().beta.threads.messages.list",
+     "kind": "call",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/agents/openai/_openai_assistant_agent.py",
+     "line": 570,
+     "symbol": "openai.AsyncOpenAI().beta.threads.messages.delete",
+     "kind": "call",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/agents/openai/_openai_assistant_agent.py",
+     "line": 606,
+     "symbol": "openai.AsyncOpenAI().beta.threads.retrieve",
+     "kind": "call",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/agents/openai/_openai_assistant_agent.py",
+     "line": 618,
+     "symbol": "openai.AsyncOpenAI().beta.threads.update",
+     "kind": "call",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/agents/openai/_openai_assistant_agent.py",
+     "line": 647,
+     "symbol": "openai.AsyncOpenAI().beta.assistants.update",
+     "kind": "call",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/agents/openai/_openai_assistant_agent.py",
+     "line": 681,
+     "symbol": "openai.AsyncOpenAI().beta.assistants.delete",
+     "kind": "call",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/test_openai_assistant_agent.py",
+     "line": 339,
+     "symbol": "openai.AsyncOpenAI().beta.threads.create",
+     "kind": "call",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/test_openai_assistant_agent.py",
+     "line": 340,
+     "symbol": "openai.AsyncOpenAI().beta.threads.messages.create",
+     "kind": "call",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-09-28",
+   "provider": "openai",
+   "title": "gpt-3.5-turbo-instruct, gpt-3.5-turbo-1106, babbage-002 and davinci-002 shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-09-28",
+   "bucket": "overdue",
+   "replacement": "gpt-5.6-terra.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 260,
+     "symbol": "gpt-3.5-turbo-1106",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 268,
+     "symbol": "gpt-3.5-turbo-instruct",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 471,
+     "symbol": "gpt-3.5-turbo-1106",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 472,
+     "symbol": "gpt-3.5-turbo-instruct",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-10-23",
+   "provider": "openai",
+   "title": "GPT-3.5 Turbo, GPT-4, GPT-4 Turbo, GPT-4.1 nano, o1, o3-mini and o4-mini shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-10-23",
+   "bucket": "overdue",
+   "replacement": "gpt-5.6-sol for GPT-4, GPT-4 Turbo, gpt-4o-2024-05-13, o1, o1-pro and o3-mini; gpt-5.6-terra for GPT-3.5 Turbo and o4-mini; gpt-5.6-luna for GPT-4.1 nano.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "python/packages/autogen-agentchat/tests/test_group_chat.py",
+     "line": 581,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-agentchat/tests/test_group_chat.py",
+     "line": 1448,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-agentchat/tests/test_group_chat.py",
+     "line": 1547,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-agentchat/tests/test_group_chat.py",
+     "line": 1740,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-agentchat/tests/test_group_chat.py",
+     "line": 1744,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-agentchat/tests/test_group_chat.py",
+     "line": 1747,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-agentchat/tests/test_group_chat_endpoint.py",
+     "line": 101,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-core/src/autogen_core/models/_model_client.py",
+     "line": 25,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-core/src/autogen_core/models/_model_client.py",
+     "line": 28,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-core/src/autogen_core/models/_model_client.py",
+     "line": 61,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-core/src/autogen_core/models/_model_client.py",
+     "line": 64,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-core/tests/test_model_context.py",
+     "line": 122,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-core/tests/test_model_context.py",
+     "line": 165,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-core/tests/test_model_context.py",
+     "line": 188,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/examples/mcp_session_host_example.py",
+     "line": 178,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/experimental/task_centric_memory/_prompter.py",
+     "line": 55,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/experimental/task_centric_memory/utils/apprentice.py",
+     "line": 173,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/experimental/task_centric_memory/utils/grader.py",
+     "line": 87,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 14,
+     "symbol": "o4-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 14,
+     "symbol": "o4-mini-2025-04-16",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 16,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 16,
+     "symbol": "o3-mini-2025-01-31",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 17,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 17,
+     "symbol": "o1-2024-12-17",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 25,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 25,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 29,
+     "symbol": "gpt-4-turbo",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 29,
+     "symbol": "gpt-4-turbo-2024-04-09",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 31,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 31,
+     "symbol": "gpt-4-0613",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 33,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 33,
+     "symbol": "gpt-3.5-turbo-0125",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 68,
+     "symbol": "o4-mini-2025-04-16",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 84,
+     "symbol": "o3-mini-2025-01-31",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 92,
+     "symbol": "o1-2024-12-17",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 156,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 188,
+     "symbol": "gpt-4o-2024-05-13",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 204,
+     "symbol": "gpt-4-turbo-2024-04-09",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 220,
+     "symbol": "gpt-4-1106-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 236,
+     "symbol": "gpt-4-0613",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 252,
+     "symbol": "gpt-3.5-turbo-0125",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 447,
+     "symbol": "o4-mini-2025-04-16",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 449,
+     "symbol": "o3-mini-2025-01-31",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 450,
+     "symbol": "o1-2024-12-17",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 458,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 462,
+     "symbol": "gpt-4o-2024-05-13",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 464,
+     "symbol": "gpt-4-turbo-2024-04-09",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 466,
+     "symbol": "gpt-4-1106-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 468,
+     "symbol": "gpt-4-0613",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 470,
+     "symbol": "gpt-3.5-turbo-0125",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 93,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 165,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 184,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 196,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 544,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 639,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 731,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 814,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 890,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 963,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 1342,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 1813,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 1830,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 1907,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 1940,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 1960,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 1986,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 2044,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 2263,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 2381,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 2551,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 2598,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 2647,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 2659,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/test_filesurfer_agent.py",
+     "line": 77,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/test_filesurfer_agent.py",
+     "line": 156,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/test_openai_assistant_agent.py",
+     "line": 205,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/test_openai_assistant_agent.py",
+     "line": 349,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/test_websurfer_agent.py",
+     "line": 64,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/test_websurfer_agent.py",
+     "line": 152,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/tools/graphrag/test_graphrag_tools.py",
+     "line": 58,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-studio/frontend/src/components/views/settings/manager.tsx",
+     "line": 57,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-studio/frontend/src/components/views/settings/view/panel.tsx",
+     "line": 61,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-studio/tests/test_db_manager.py",
+     "line": 40,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-studio/tests/test_team_manager.py",
+     "line": 24,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "gemini-2026-12-01-gemini-2-5-pro",
+   "provider": "google-genai",
+   "title": "gemini-2.5-pro, gemini-2.5-flash shut down on the Gemini API",
+   "kind": "shutdown",
+   "sunset": "2026-12-01",
+   "bucket": "overdue",
+   "replacement": "gemini-3.8-flash for 2.5 Pro and gemini-3.5-flash-lite for 2.5 Flash (requests route there automatically).",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "python/packages/autogen-core/src/autogen_core/models/_model_client.py",
+     "line": 34,
+     "symbol": "gemini-2.5-pro",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-core/src/autogen_core/models/_model_client.py",
+     "line": 35,
+     "symbol": "gemini-2.5-flash",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-core/src/autogen_core/models/_model_client.py",
+     "line": 71,
+     "symbol": "gemini-2.5-pro",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-core/src/autogen_core/models/_model_client.py",
+     "line": 72,
+     "symbol": "gemini-2.5-flash",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 340,
+     "symbol": "gemini-2.5-flash",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 481,
+     "symbol": "gemini-2.5-flash",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-12-11",
+   "provider": "openai",
+   "title": "GPT-5, GPT-5 mini, GPT-5 nano, GPT-5 pro, o3 and o3-pro shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-12-11",
+   "bucket": "overdue",
+   "replacement": "gpt-6.2-sol for GPT-5, GPT-5 pro, o3 and o3-pro (reasoning.mode: pro for the pro models); gpt-6.1-terra for GPT-5 mini; gpt-6-luna for GPT-5 nano.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "OpenAI's page still listed these under upcoming deprecations on 13 December 2026.",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "python/packages/autogen-core/src/autogen_core/models/_model_client.py",
+     "line": 21,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-core/src/autogen_core/models/_model_client.py",
+     "line": 26,
+     "symbol": "o3",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-core/src/autogen_core/models/_model_client.py",
+     "line": 57,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-core/src/autogen_core/models/_model_client.py",
+     "line": 62,
+     "symbol": "o3",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 15,
+     "symbol": "o3",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 15,
+     "symbol": "o3-2025-04-16",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 20,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 20,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 21,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 21,
+     "symbol": "gpt-5-mini-2025-08-07",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 22,
+     "symbol": "gpt-5-nano",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 22,
+     "symbol": "gpt-5-nano-2025-08-07",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 76,
+     "symbol": "o3-2025-04-16",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 116,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 124,
+     "symbol": "gpt-5-mini-2025-08-07",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 132,
+     "symbol": "gpt-5-nano-2025-08-07",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 448,
+     "symbol": "o3-2025-04-16",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 453,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 454,
+     "symbol": "gpt-5-mini-2025-08-07",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 455,
+     "symbol": "gpt-5-nano-2025-08-07",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 3280,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 3288,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 3290,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 3303,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 3317,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 3319,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 3343,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 3351,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 3360,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 3374,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2027-01-14",
+   "provider": "openai",
+   "title": "GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2027-01-14",
+   "bucket": "within 30 days",
+   "replacement": "gpt-6-luna.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "python/packages/agbench/benchmarks/GAIA/config.yaml",
+     "line": 13,
+     "symbol": "gpt-4o",
+     "kind": "config",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/agbench/benchmarks/HumanEval/config.yaml",
+     "line": 13,
+     "symbol": "gpt-4o",
+     "kind": "config",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/agbench/src/agbench/linter/cli.py",
+     "line": 71,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/agbench/src/agbench/linter/coders/oai_coder.py",
+     "line": 23,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-agentchat/tests/test_assistant_agent.py",
+     "line": 360,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-agentchat/tests/test_assistant_agent.py",
+     "line": 384,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-agentchat/tests/test_assistant_agent.py",
+     "line": 412,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-agentchat/tests/test_declarative_components.py",
+     "line": 109,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-core/src/autogen_core/models/_model_client.py",
+     "line": 24,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-core/src/autogen_core/models/_model_client.py",
+     "line": 60,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-core/tests/test_models.py",
+     "line": 8,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-core/tests/test_models.py",
+     "line": 18,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/examples/mcp_session_host_example.py",
+     "line": 97,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 23,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 23,
+     "symbol": "gpt-4.1-2025-04-14",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 24,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 24,
+     "symbol": "gpt-4.1-mini-2025-04-14",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 27,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 27,
+     "symbol": "gpt-4o-2024-08-06",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 28,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 28,
+     "symbol": "gpt-4o-mini-2024-07-18",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 140,
+     "symbol": "gpt-4.1-2025-04-14",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 148,
+     "symbol": "gpt-4.1-mini-2025-04-14",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 172,
+     "symbol": "gpt-4o-2024-11-20",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 180,
+     "symbol": "gpt-4o-2024-08-06",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 196,
+     "symbol": "gpt-4o-mini-2024-07-18",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 456,
+     "symbol": "gpt-4.1-2025-04-14",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 457,
+     "symbol": "gpt-4.1-mini-2025-04-14",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 460,
+     "symbol": "gpt-4o-2024-11-20",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 461,
+     "symbol": "gpt-4o-2024-08-06",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/openai/_model_info.py",
+     "line": 463,
+     "symbol": "gpt-4o-mini-2024-07-18",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/agents/test_openai_agent_builtin_tool_validation.py",
+     "line": 48,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/agents/test_openai_agent_builtin_tool_validation.py",
+     "line": 49,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/agents/test_openai_agent_builtin_tool_validation.py",
+     "line": 51,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/agents/test_openai_agent_builtin_tool_validation.py",
+     "line": 52,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/agents/test_openai_agent_builtin_tool_validation.py",
+     "line": 53,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/agents/test_openai_agent_builtin_tool_validation.py",
+     "line": 54,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/agents/test_openai_agent_builtin_tool_validation.py",
+     "line": 55,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/agents/test_openai_agent_builtin_tool_validation.py",
+     "line": 56,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/agents/test_openai_agent_builtin_tool_validation.py",
+     "line": 97,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/agents/test_openai_agent_builtin_tool_validation.py",
+     "line": 116,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/agents/test_openai_agent_builtin_tool_validation.py",
+     "line": 142,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/agents/test_openai_agent_builtin_tool_validation.py",
+     "line": 170,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/agents/test_openai_agent_builtin_tool_validation.py",
+     "line": 198,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/agents/test_openai_agent_builtin_tool_validation.py",
+     "line": 226,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/agents/test_openai_agent_builtin_tool_validation.py",
+     "line": 254,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/agents/test_openai_agent_builtin_tool_validation.py",
+     "line": 293,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/agents/test_openai_agent_builtin_tool_validation.py",
+     "line": 321,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/agents/test_openai_agent_builtin_tool_validation.py",
+     "line": 349,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/agents/test_openai_agent_builtin_tool_validation.py",
+     "line": 388,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/agents/test_openai_agent_builtin_tool_validation.py",
+     "line": 396,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/agents/test_openai_agent_builtin_tool_validation.py",
+     "line": 428,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/agents/test_openai_agent_builtin_tool_validation.py",
+     "line": 465,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/agents/test_openai_agent_builtin_tool_validation.py",
+     "line": 472,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/agents/test_openai_agent_builtin_tool_validation.py",
+     "line": 490,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/agents/test_openai_agent_builtin_tool_validation.py",
+     "line": 500,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/agents/test_openai_agent_builtin_tool_validation.py",
+     "line": 528,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/agents/test_openai_agent_builtin_tool_validation.py",
+     "line": 576,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/agents/test_openai_agent_builtin_tool_validation.py",
+     "line": 648,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 238,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 259,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 270,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 329,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 350,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 382,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 388,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 401,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 414,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 428,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 1597,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 1658,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 1700,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 1705,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 2572,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 2649,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 2688,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 2748,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 2751,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 2794,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 2864,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 2930,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 2994,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 3026,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 3100,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 3137,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 3175,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 3209,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_openai_model_client.py",
+     "line": 3250,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_sk_chat_completion_adapter.py",
+     "line": 84,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_sk_chat_completion_adapter.py",
+     "line": 102,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_sk_chat_completion_adapter.py",
+     "line": 140,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_sk_chat_completion_adapter.py",
+     "line": 143,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_sk_chat_completion_adapter.py",
+     "line": 174,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_sk_chat_completion_adapter.py",
+     "line": 177,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_sk_chat_completion_adapter.py",
+     "line": 191,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_sk_chat_completion_adapter.py",
+     "line": 195,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_sk_chat_completion_adapter.py",
+     "line": 212,
+     "symbol": "gpt-4o-mini-2024-07-18",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_sk_chat_completion_adapter.py",
+     "line": 218,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_sk_chat_completion_adapter.py",
+     "line": 233,
+     "symbol": "gpt-4o-mini-2024-07-18",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_sk_chat_completion_adapter.py",
+     "line": 239,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_sk_chat_completion_adapter.py",
+     "line": 254,
+     "symbol": "gpt-4o-mini-2024-07-18",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_sk_chat_completion_adapter.py",
+     "line": 260,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_sk_chat_completion_adapter.py",
+     "line": 281,
+     "symbol": "gpt-4o-mini-2024-07-18",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_sk_chat_completion_adapter.py",
+     "line": 287,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_sk_chat_completion_adapter.py",
+     "line": 549,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_sk_chat_completion_adapter.py",
+     "line": 623,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_sk_chat_completion_adapter.py",
+     "line": 626,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_sk_chat_completion_adapter.py",
+     "line": 663,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_sk_chat_completion_adapter.py",
+     "line": 666,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_sk_chat_completion_adapter.py",
+     "line": 698,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_sk_chat_completion_adapter.py",
+     "line": 701,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_sk_chat_completion_adapter.py",
+     "line": 726,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_sk_chat_completion_adapter.py",
+     "line": 729,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_sk_chat_completion_adapter.py",
+     "line": 749,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/models/test_sk_chat_completion_adapter.py",
+     "line": 753,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/task_centric_memory/configs/demonstration.yaml",
+     "line": 7,
+     "symbol": "gpt-4o-2024-08-06",
+     "kind": "config",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/task_centric_memory/configs/self_teaching.yaml",
+     "line": 7,
+     "symbol": "gpt-4o-2024-08-06",
+     "kind": "config",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/task_centric_memory/configs/teachability.yaml",
+     "line": 7,
+     "symbol": "gpt-4o-2024-08-06",
+     "kind": "config",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/test_openai_agent.py",
+     "line": 66,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/test_openai_agent.py",
+     "line": 82,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/test_openai_agent.py",
+     "line": 94,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/test_openai_agent.py",
+     "line": 154,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/test_openai_agent.py",
+     "line": 282,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/test_openai_agent.py",
+     "line": 299,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/tools/graphrag/test_graphrag_tools.py",
+     "line": 179,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-ext/tests/tools/graphrag/test_graphrag_tools.py",
+     "line": 231,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "python/packages/autogen-studio/autogenstudio/datamodel/types.py",
+     "line": 108,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-studio/autogenstudio/gallery/builder.py",
+     "line": 174,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-studio/autogenstudio/gallery/builder.py",
+     "line": 200,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-studio/autogenstudio/gallery/builder.py",
+     "line": 442,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-studio/autogenstudio/gallery/builder.py",
+     "line": 607,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-studio/frontend/src/components/types/component-templates.ts",
+     "line": 85,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-studio/frontend/src/components/types/component-templates.ts",
+     "line": 119,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-studio/frontend/src/components/types/component-templates.ts",
+     "line": 156,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-studio/frontend/src/components/types/component-templates.ts",
+     "line": 179,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-studio/frontend/src/components/types/component-templates.ts",
+     "line": 193,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-studio/frontend/src/components/types/component-templates.ts",
+     "line": 207,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-studio/frontend/src/components/types/component-templates.ts",
+     "line": 209,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-studio/frontend/src/components/views/deploy/guides/python.tsx",
+     "line": 46,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/samples/agentchat_chainlit/model_config.yaml",
+     "line": 4,
+     "symbol": "gpt-4o",
+     "kind": "config",
+     "area": "examples"
+    },
+    {
+     "file": "python/samples/agentchat_chainlit/model_config_template.yaml",
+     "line": 4,
+     "symbol": "gpt-4o",
+     "kind": "config",
+     "area": "examples"
+    },
+    {
+     "file": "python/samples/agentchat_chess_game/model_config_template.yaml",
+     "line": 4,
+     "symbol": "gpt-4o",
+     "kind": "config",
+     "area": "examples"
+    },
+    {
+     "file": "python/samples/agentchat_fastapi/model_config_template.yaml",
+     "line": 4,
+     "symbol": "gpt-4o",
+     "kind": "config",
+     "area": "examples"
+    },
+    {
+     "file": "python/samples/agentchat_graphrag/app.py",
+     "line": 55,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "python/samples/agentchat_graphrag/model_config_template.yaml",
+     "line": 4,
+     "symbol": "gpt-4o",
+     "kind": "config",
+     "area": "examples"
+    },
+    {
+     "file": "python/samples/core_async_human_in_the_loop/model_config_template.yml",
+     "line": 4,
+     "symbol": "gpt-4o",
+     "kind": "config",
+     "area": "examples"
+    },
+    {
+     "file": "python/samples/core_chainlit/model_config_template.yaml",
+     "line": 4,
+     "symbol": "gpt-4o",
+     "kind": "config",
+     "area": "examples"
+    },
+    {
+     "file": "python/samples/core_chess_game/model_config_template.yml",
+     "line": 4,
+     "symbol": "gpt-4o",
+     "kind": "config",
+     "area": "examples"
+    },
+    {
+     "file": "python/samples/core_distributed-group-chat/config.yaml",
+     "line": 26,
+     "symbol": "gpt-4o",
+     "kind": "config",
+     "area": "examples"
+    },
+    {
+     "file": "python/samples/core_streaming_handoffs_fastapi/model_config_template.yaml",
+     "line": 4,
+     "symbol": "gpt-4o",
+     "kind": "config",
+     "area": "examples"
+    },
+    {
+     "file": "python/samples/core_streaming_response_fastapi/model_config_template.yaml",
+     "line": 4,
+     "symbol": "gpt-4o",
+     "kind": "config",
+     "area": "examples"
+    },
+    {
+     "file": "python/samples/gitty/src/gitty/_gitty.py",
+     "line": 100,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "python/samples/task_centric_memory/chat_with_teachable_agent.py",
+     "line": 10,
+     "symbol": "gpt-4o-2024-08-06",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "python/samples/task_centric_memory/configs/demonstration.yaml",
+     "line": 7,
+     "symbol": "gpt-4o-2024-08-06",
+     "kind": "config",
+     "area": "examples"
+    },
+    {
+     "file": "python/samples/task_centric_memory/configs/retrieval.yaml",
+     "line": 7,
+     "symbol": "gpt-4o-2024-08-06",
+     "kind": "config",
+     "area": "examples"
+    },
+    {
+     "file": "python/samples/task_centric_memory/configs/self_teaching.yaml",
+     "line": 7,
+     "symbol": "gpt-4o-2024-08-06",
+     "kind": "config",
+     "area": "examples"
+    },
+    {
+     "file": "python/samples/task_centric_memory/configs/teachability.yaml",
+     "line": 7,
+     "symbol": "gpt-4o-2024-08-06",
+     "kind": "config",
+     "area": "examples"
+    }
+   ]
+  },
+  {
+   "id": "cohere-command-r-2024-and-command",
+   "provider": "cohere",
+   "title": "Command R (03-2024), Command R+ (04-2024), Command and Command Light are deprecated",
+   "kind": "deprecation",
+   "sunset": null,
+   "bucket": "no date set",
+   "replacement": "command-r-08-2024, command-r-plus-08-2024 or command-a-03-2025.",
+   "source": "https://docs.cohere.com/docs/deprecations",
+   "notes": "Cohere gives no shutdown date. The bare ID \"command\" isn't searched for: the word is too common in code.",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/ollama/_model_info.py",
+     "line": 37,
+     "symbol": "command-r",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "python/packages/autogen-ext/src/autogen_ext/models/ollama/_model_info.py",
+     "line": 326,
+     "symbol": "command-r",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  }
+ ]
+}

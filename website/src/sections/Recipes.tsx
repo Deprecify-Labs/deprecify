@@ -26,6 +26,19 @@ export function Recipes() {
     setChosen(index);
   };
 
+  // Tabs, as screen readers announce them: arrows move between recipes, Home and End jump,
+  // and only the chosen one is a Tab stop, so one Tab moves past the list.
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const onKeyDown = (event: React.KeyboardEvent) => {
+    const last = RECIPE_DEMOS.length - 1;
+    const next = { ArrowRight: chosen + 1, ArrowDown: chosen + 1, ArrowLeft: chosen - 1, ArrowUp: chosen - 1, Home: 0, End: last }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    const index = (next + last + 1) % (last + 1);
+    choose(index);
+    tabs.current[index]?.focus();
+  };
+
   return (
     <section className="section-pad !pt-6" aria-labelledby="recipes-title">
       <div className="container-page">
@@ -37,13 +50,15 @@ export function Recipes() {
         </Reveal>
 
         <div ref={panel} className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-[270px_minmax(0,1fr)] lg:gap-6">
-          <div role="tablist" aria-label="Recipes" className="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible">
+          <div role="tablist" aria-label="Recipes" onKeyDown={onKeyDown} className="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible">
             {RECIPE_DEMOS.map((recipe, index) => (
               <button
                 key={recipe.id}
                 type="button"
                 role="tab"
+                ref={(button) => { tabs.current[index] = button; }}
                 id={`recipe-${recipe.id}`}
+                tabIndex={index === chosen ? 0 : -1}
                 aria-selected={index === chosen}
                 aria-controls="recipe-panel"
                 onClick={() => choose(index)}

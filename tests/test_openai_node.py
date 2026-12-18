@@ -11,6 +11,7 @@ import pytest
 
 from deprecify.migrate import apply, migrate
 from deprecify.migrate.recipes.treeedits import Edit, apply_edits
+from deprecify.verify.sandbox import TEXT
 
 FIXTURE = Path(__file__).parent / "recipes" / "openai-node-v4" / "chat-app"
 SPEC = os.environ.get("DEPRECIFY_OPENAI_SPEC", "")  # OpenAI's published spec, for the mock
@@ -19,7 +20,7 @@ SPEC = os.environ.get("DEPRECIFY_OPENAI_SPEC", "")  # OpenAI's published spec, f
 def _run(tmp_path: Path, files: dict[str, str]):
     for name, body in files.items():
         (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
-        (tmp_path / name).write_text(body)
+        (tmp_path / name).write_bytes(body.encode("utf-8"))  # these bytes, \n on Windows too
     report = migrate(tmp_path, ["openai-node-v4"])
     return {c.file: c.after for c in report.changes}, [n.message for n in report.notes]
 
@@ -98,7 +99,7 @@ def test_the_migrated_fixture_runs_on_the_new_client(tmp_path):
             "OPENAI_BASE_URL": "http://127.0.0.1:8766/v1",
         }
         out = subprocess.run(["node", "--input-type=module", "-e", script], cwd=work, env=env,
-                             capture_output=True, text=True, timeout=60)  # fmt: skip
+                             capture_output=True, timeout=60, **TEXT)  # fmt: skip
         assert json.loads(out.stdout.strip().splitlines()[-1]) == ["string", True, "string"], (
             out.stderr
         )

@@ -1,9 +1,6 @@
 {
  "url": "https://developers.deepgram.com/changelog",
  "facts": [
-  "date:2026-11-08",
-  "date:2026-11-10",
-  "date:2026-11-12",
   "date:2026-11-13",
   "date:2026-11-16",
   "date:2026-11-17",
@@ -17,8 +14,13 @@
   "date:2026-12-08",
   "date:2026-12-09",
   "date:2026-12-10",
-  "id:release-261110",
+  "date:2026-12-11",
+  "date:2026-12-15",
+  "date:2026-12-16",
+  "date:2026-12-17",
   "id:release-261201-fips",
+  "id:release-261216",
+  "path:/v1/think",
   "path:/v2/speak"
  ]
 }

@@ -11,6 +11,7 @@ from deprecify.known_apis import KnownApi
 from deprecify.models import CallSite
 from deprecify.scanner import java, javascript, python
 from deprecify.scanner.manifests import is_manifest
+from deprecify.scanner.unread import why
 
 SKIP_DIRS = {
     # version control and editors
@@ -71,10 +72,18 @@ def excluded(rel: str, name: str, patterns: tuple[str, ...]) -> bool:
     return any(fnmatch(name, p) or fnmatch(rel, p) for p in patterns)
 
 
-def walk(root: Path, exclude: tuple[str, ...] = ()) -> tuple[list[Path], list[Path]]:
-    """Source files and manifests under `root`, skipping SKIP_DIRS and `exclude` globs."""
+def walk(
+    root: Path, exclude: tuple[str, ...] = (), errors: list[str] | None = None
+) -> tuple[list[Path], list[Path]]:
+    """Source files and manifests under `root`, skipping SKIP_DIRS and `exclude` globs.
+    A folder that can't be opened goes in `errors`, rather than being left out unsaid."""
     sources, manifests = [], []
-    for dirpath, dirnames, filenames in os.walk(root):
+
+    def unopened(exc: OSError) -> None:
+        if errors is not None and exc.filename:
+            errors.append(f"{Path(exc.filename).relative_to(root).as_posix()}/: {why(exc)}")
+
+    for dirpath, dirnames, filenames in os.walk(root, onerror=unopened):
         here = Path(dirpath).relative_to(root).as_posix()
         prefix = "" if here == "." else here + "/"
         dirnames[:] = sorted(

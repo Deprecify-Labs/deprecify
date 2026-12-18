@@ -19,7 +19,7 @@ from deprecify.deprecations import check
 def deprecated_in(code: str) -> list[str]:
     """`deprecify check` on the program alone: each finding's title and lines."""
     with tempfile.TemporaryDirectory(prefix="deprecify-agent-") as temp:
-        (Path(temp) / "solution.py").write_text(code)
+        (Path(temp) / "solution.py").write_text(code, encoding="utf-8")
         report = check(Path(temp))
     found = []
     for finding in report.findings:

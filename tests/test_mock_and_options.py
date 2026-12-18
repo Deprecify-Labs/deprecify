@@ -67,7 +67,7 @@ def test_examples_come_from_the_schema():
 
 def test_the_server_answers_over_http(tmp_path):
     spec = tmp_path / "spec.json"
-    spec.write_text(json.dumps(SPEC))
+    spec.write_text(json.dumps(SPEC), encoding="utf-8")
     server = serve(str(spec), 0)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{server.server_address[1]}/v1"
@@ -96,7 +96,7 @@ def test_mocks_are_placed_in_the_copy(tmp_path):
 
 
 def test_the_options_say_what_they_need(tmp_path, monkeypatch):
-    (tmp_path / "app.py").write_text("import openai\nopenai.Model.list()\n")
+    (tmp_path / "app.py").write_text("import openai\nopenai.Model.list()\n", encoding="utf-8")
     for args, error in [
         (["--allow-llm"], "--allow-llm needs --verify"),
         (["--verify", "--mock", "stripe=spec.json"], "--mock takes PROVIDER=SPEC"),
@@ -170,7 +170,7 @@ def test_allow_llm_builds_a_proposer_with_its_limits(tmp_path, monkeypatch):
     monkeypatch.setattr(model_module, "ClaudeModel", Fake)
     monkeypatch.setenv("DEPRECIFY_MONTHLY_CAP", "7.5")
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "config"))
-    (tmp_path / "app.py").write_text("import openai\n")
+    (tmp_path / "app.py").write_text("import openai\n", encoding="utf-8")
     said = []
     propose = proposer(tmp_path, True, 1.25, None, 3, [], said.append)
     assert callable(propose) and said[0].endswith("at most $1.25 this run")

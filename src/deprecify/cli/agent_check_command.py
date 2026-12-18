@@ -67,7 +67,7 @@ def agent_check(
     source = Path(spec)
     if spec.startswith("https://"):  # saved as a file the agent can read
         source = Path(tempfile.mkdtemp(prefix="deprecify-spec-")) / "openapi.json"
-        source.write_text(json.dumps(document, indent=1))
+        source.write_text(json.dumps(document, indent=1), encoding="utf-8")
     report = run(document, suite, Docs.gather(source, docs), chosen, Docker(cache()),
                  attempts=attempts, timeout=timeout, say=say)  # fmt: skip
     if record:

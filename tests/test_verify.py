@@ -12,6 +12,7 @@ from pathlib import Path
 
 import pytest
 
+from deprecify import textfile
 from deprecify.migrate import FileChange, MigrationReport, migrate
 from deprecify.verify import BROKEN, REVIEW, VERIFIED, Docker, Local, project, results, verify
 from deprecify.verify.lines import MODULE, changed_functions
@@ -40,7 +41,7 @@ def _repo(tmp_path: Path, app: str = APP, test: str = TEST) -> Path:
     for name, text in {"app.py": app, "tests/test_app.py": test,
                        "requirements.txt": "openai==0.28.1\npytest\n"}.items():  # fmt: skip
         (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
-        (tmp_path / name).write_text(text)
+        (tmp_path / name).write_text(text, encoding="utf-8")
     return tmp_path
 
 
@@ -55,7 +56,7 @@ def _spans(text: str, skip: str) -> set[int]:
 
 def judge(tree: Path):
     """The tests fail when the code holds BREAK; every line but `unused*` functions runs."""
-    app = (tree / "app.py").read_text()
+    app = (tree / "app.py").read_text(encoding="utf-8")
     outcome = "failed" if "BREAK" in app or "gpt-6-luna" in app else "passed"
     ran = [n for n in range(1, len(app.splitlines()) + 1) if n not in _spans(app, "unused")]
     return {"tests.test_app::test_ask": outcome}, {"app.py": ran}
@@ -79,11 +80,11 @@ class Fake:
             + "</testcase>"
             for t, r in outcomes.items()
         )
-        (out / "junit.xml").write_text(f"<testsuite>{cases}</testsuite>")
+        (out / "junit.xml").write_text(f"<testsuite>{cases}</testsuite>", encoding="utf-8")
         test = next(iter(outcomes)).replace("::", ".")
         files = {f: {"executed_lines": lines, "contexts": {str(n): [test] for n in lines}}
                  for f, lines in ran.items()}  # fmt: skip
-        (out / "report.json").write_text(json.dumps({"files": files}))
+        (out / "report.json").write_text(json.dumps({"files": files}), encoding="utf-8")
         return Result(0, "")
 
 
@@ -115,7 +116,7 @@ def test_a_recipe_that_breaks_a_test_is_left_out(tmp_path):
 def test_when_every_recipe_breaks_nothing_is_kept(tmp_path):
     def migrated_fails(tree):
         outcomes, ran = judge(tree)
-        broken = "client.chat" in (tree / "app.py").read_text()
+        broken = "client.chat" in (tree / "app.py").read_text(encoding="utf-8")
         return {test: "failed" if broken else r for test, r in outcomes.items()}, ran
 
     report = migrate(_repo(tmp_path), ["openai-python-v1"])
@@ -138,7 +139,7 @@ def test_no_tests_or_tests_that_dont_run_are_reported(tmp_path):
 
 def test_ai_fixes_are_kept_only_when_passing_tests_ran_them(tmp_path):
     repo = _repo(tmp_path, APP + "\n\ndef helper():\n    return 1\n")
-    text = (repo / "app.py").read_text()
+    text = (repo / "app.py").read_text(encoding="utf-8")
 
     def fix(old: str, new: str) -> FileChange:
         return FileChange("app.py", text, text.replace(old, new), ["ai:test-entry"])
@@ -157,17 +158,18 @@ def test_ai_fixes_are_kept_only_when_passing_tests_ran_them(tmp_path):
 def test_project_plans(tmp_path):
     assert project.plan(tmp_path) is None  # no tests
     (tmp_path / "tests").mkdir()
-    (tmp_path / "tests" / "test_x.py").write_text("")
+    (tmp_path / "tests" / "test_x.py").write_text("", encoding="utf-8")
     (tmp_path / "pyproject.toml").write_text(
         '[tool.poetry.dependencies]\npython = "^3.11"\n[project]\nname = "x"\n'
         '[project.optional-dependencies]\ntest = ["pytest"]\n'
-        '[dependency-groups]\ndev = ["ruff"]\n'
+        '[dependency-groups]\ndev = ["ruff"]\n',
+        encoding="utf-8",
     )
-    (tmp_path / "requirements-dev.txt").write_text("pytest\n")
+    (tmp_path / "requirements-dev.txt").write_text("pytest\n", encoding="utf-8")
     found = project.plan(tmp_path)
     assert (found.python, found.groups) == ("3.11", ["dev"])
     assert found.install == ["-e .[test]", "-r requirements-dev.txt", "pytest coverage"]
-    (tmp_path / ".python-version").write_text("3.13.1\n")
+    (tmp_path / ".python-version").write_text("3.13.1\n", encoding="utf-8")
     assert project.plan(tmp_path).python == "3.13"
     assert (
         project.python_for(tmp_path / "none", {"project": {"requires-python": ">=3.12"}}) == "3.12"
@@ -179,21 +181,22 @@ def test_results_count_only_lines_passing_tests_ran(tmp_path):
     junit = tmp_path / "junit.xml"
     junit.write_text('<testsuite><testcase classname="t" name="a"/><testcase classname="t" '
                      'name="b[1]"><failure/></testcase><testcase classname="t" name="c">'
-                     "<skipped/></testcase></testsuite>")  # fmt: skip
+                     "<skipped/></testcase></testsuite>", encoding="utf-8")  # fmt: skip
     found = results.outcomes(junit)
     assert found == {"t::a": "passed", "t::b[1]": "failed", "t::c": "skipped"}
     report = tmp_path / "report.json"
     report.write_text(json.dumps({"files": {"./app.py": {"executed_lines": [1, 2, 3, 4],
         "contexts": {"1": [""], "2": ["t.a"], "3": ["t.b"], "4": ["t.b", "t.a"]}},
-        "lib.py": {"executed_lines": [7]}}}))  # fmt: skip
+        "lib.py": {"executed_lines": [7]}}}), encoding="utf-8")  # fmt: skip
     assert results.executed(report, found) == {"app.py": {1, 2, 4}, "lib.py": {7}}
     renamed = {"pkg.tests.test_app::test_x[2]": "passed", "pkg.tests.test_app::test_y": "failed"}
     report.write_text(json.dumps({"files": {"m.py": {"contexts": {
-        "1": [""], "2": ["test_app.test_x"], "3": ["test_app.test_y"]}}}}))  # fmt: skip
+        "1": [""], "2": ["test_app.test_x"], "3": ["test_app.test_y"]}}}}),
+        encoding="utf-8")  # fmt: skip
     assert results.executed(report, renamed) == {"m.py": {1, 2}}  # coverage's import names
     assert results.executed(report, {"t::a": "failed"}) == {"m.py": set()}  # none passed
     assert results.outcomes(tmp_path / "missing.xml") is None
-    junit.write_text("<not xml")
+    junit.write_text("<not xml", encoding="utf-8")
     assert results.outcomes(junit) is None and results.executed(tmp_path / "none.json") == {}
 
 
@@ -221,12 +224,12 @@ def test_the_copy_leaves_out_secrets_and_environments(tmp_path):
     repo = _repo(tmp_path / "repo")
     for name in (".env", ".env.local", ".env.example", ".git/config", ".venv/x", "node_modules/y"):
         (repo / name).parent.mkdir(parents=True, exist_ok=True)
-        (repo / name).write_text("x")
+        (repo / name).write_text("x", encoding="utf-8")
     tree = copy(repo, tmp_path / "copy", {"app.py": "changed\n", "new/file.py": "new\n"})
     names = {p.relative_to(tree).as_posix() for p in tree.rglob("*") if p.is_file()}
     assert ".env.example" in names and "new/file.py" in names
     assert not names & {".env", ".env.local", ".git/config", ".venv/x", "node_modules/y"}
-    assert (tree / "app.py").read_text() == "changed\n"
+    assert (tree / "app.py").read_text(encoding="utf-8") == "changed\n"
 
 
 def test_a_run_reports_why_it_has_no_results(tmp_path):
@@ -311,12 +314,17 @@ def test_verify_needs_docker_or_a_choice(tmp_path, monkeypatch, args):
 
 def test_ai_fixes_that_break_tests_together_are_all_dropped(tmp_path):
     repo = _repo(tmp_path, APP + "\n\ndef helper():\n    return 1\n")
-    (repo / "lib.py").write_text("def other():\n    return 1\n")
-    app_text, lib_text = (repo / "app.py").read_text(), (repo / "lib.py").read_text()
+    (repo / "lib.py").write_text("def other():\n    return 1\n", encoding="utf-8")
+    app_text, lib_text = (
+        (repo / "app.py").read_text(encoding="utf-8"),
+        (repo / "lib.py").read_text(encoding="utf-8"),
+    )
 
     def together(tree):
         outcomes, ran = judge(tree)
-        both = "FIX_A" in (tree / "app.py").read_text() and "FIX_B" in (tree / "lib.py").read_text()
+        both = "FIX_A" in (tree / "app.py").read_text(encoding="utf-8") and "FIX_B" in (
+            tree / "lib.py"
+        ).read_text(encoding="utf-8")
         ran["lib.py"] = [1, 2]
         return {t: "failed" if both else r for t, r in outcomes.items()}, ran
 
@@ -350,7 +358,7 @@ def test_an_ai_fix_joins_the_recipe_change_to_its_file(tmp_path):
     change = next(c for c in result.kept.changes if c.file == "app.py")
     assert change.recipes == ["openai-python-v1", "ai:x"] and "return 2" in change.after
     assert "client.chat.completions.create" in change.after  # the recipe's change stays
-    assert change.before == (repo / "app.py").read_text()
+    assert change.before == textfile.read(repo / "app.py")  # as on disk: CRLF on Windows
 
 
 def test_the_report_shows_the_migrated_run_and_what_was_kept(tmp_path):
@@ -366,7 +374,7 @@ def test_the_report_shows_the_migrated_run_and_what_was_kept(tmp_path):
 
     def migrated_fails(tree):
         outcomes, ran = judge(tree)
-        broken = "client.chat" in (tree / "app.py").read_text()
+        broken = "client.chat" in (tree / "app.py").read_text(encoding="utf-8")
         return {test: "failed" if broken else r for test, r in outcomes.items()}, ran
 
     none = verify(migrate(_repo(tmp_path / "b"), ["openai-python-v1"]), Fake(migrated_fails))

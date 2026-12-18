@@ -48,8 +48,9 @@ repos:
     rev: v2.4.3
     hooks:
       - id: codespell
-        # Lockfiles contain checksums, not prose; benchmark sheets quote sources verbatim.
-        exclude: ^(uv\.lock|website/package-lock\.json|benchmarks/review/.*\.csv)$
+        # Lockfiles contain checksums, not prose; benchmark sheets quote sources verbatim, and the
+        # Explore reports name other projects' files exactly as they are spelled.
+        exclude: ^(uv\.lock|website/package-lock\.json|benchmarks/review/.*\.csv|website/public/explore/.*\.json)$
 
   # ── Secrets ──────────────────────────────────────────────────────────────────
   - repo: https://github.com/gitleaks/gitleaks

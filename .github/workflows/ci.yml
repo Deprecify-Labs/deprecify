@@ -61,18 +61,32 @@ jobs:
       - name: Scan the whole git history for secrets
         run: uvx pre-commit run gitleaks-history --hook-stage manual --all-files --color always
 
-  # The test suite on the oldest and newest Python that Deprecify supports (3.12+).
-  # The Python scanner parses code with the running interpreter's `ast`, so the ends
-  # of the range are where parsing differences show up.
-  test:
-    runs-on: ubuntu-latest
+  # One job per platform, so each kind of runner is asked for as few times as possible
+  # (macOS runners are often scarce, and a job that waits too long for one is cancelled).
+  # Each job runs the test suite, then, once per operating system, installs the built
+  # wheel the three ways people install it and runs the GitHub Action.
+  #
+  # Python: the scanner parses code with the running interpreter's `ast`, so the oldest
+  # and newest supported versions (3.12, 3.14) both run, on Linux. Windows is where text
+  # encodings, line endings and path separators differ; macOS rounds out the set.
+  platform:
+    name: ${{ matrix.os }}, Python ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     permissions:
       contents: read
       id-token: write # lets Codecov verify the upload comes from this repository: no token
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.12", "3.14"]
+        include:
+          - { os: ubuntu-latest, python-version: "3.12", smoke: false }
+          - { os: ubuntu-latest, python-version: "3.14", smoke: true }
+          - { os: windows-latest, python-version: "3.12", smoke: true }
+          - { os: macos-latest, python-version: "3.14", smoke: true }
+    defaults:
+      run:
+        shell: bash # the same commands on Windows (Git Bash)
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2 # no moving major tag: pin a release (immutable)
@@ -84,6 +98,7 @@ jobs:
       - name: Run the test suite, measuring coverage
         run: uv run pytest -q --cov --cov-report=xml --cov-report=term
       - name: Upload coverage to Codecov
+        if: matrix.os == 'ubuntu-latest' # one coverage report per Python is enough
         uses: codecov/codecov-action@v7
         with:
           use_oidc: true
@@ -91,16 +106,54 @@ jobs:
           flags: python-${{ matrix.python-version }}
           fail_ci_if_error: false # a Codecov outage shouldn't fail the tests
 
-  # The GitHub Action itself (action.yml), in check mode on a recipe fixture.
-  action:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
+      # The built wheel, installed with pip, pipx and uv tool, then used: the dashboard,
+      # check, and migrate --apply. Catches a file missing from the wheel, or something
+      # that only works from the repository. First without the dashboard's extra, to check
+      # its message names the right installer and the command that adds it.
+      - name: Build the wheel
+        if: matrix.smoke
+        run: uv build --wheel --out-dir dist
+      - name: Install it with pip, pipx and uv, without extras and then with the dashboard's
+        if: matrix.smoke
+        run: |
+          wheel=$(ls dist/*.whl)
+          # pipx refuses a home other accounts can change, like the runner's /opt/pipx
+          export PIPX_HOME="$RUNNER_TEMP/pipx" PIPX_BIN_DIR="$RUNNER_TEMP/pipx-bin"
+          uv python install -q 3.12 # uv's own: macOS's system Python is group-writable
+          python=$(uv python find --managed-python 3.12)
+          install() { # $1: the installer, $2: the extras, such as [ui], or nothing
+            case "$1" in
+              pip)
+                [ -d .smoke ] || "$python" -m venv .smoke
+                bin=.smoke/bin; [ -d "$bin" ] || bin=.smoke/Scripts # Windows
+                "$bin/python" -m pip install -q "$wheel$2"
+                exe="$bin/deprecify" ;;
+              pipx) # the same pipx on every runner, run by uv
+                uvx pipx install -q --force --python "$python" "$wheel$2"
+                exe="$(uvx pipx environment --value PIPX_BIN_DIR)/deprecify" ;;
+              uv)
+                uri=$("$python" -c 'import pathlib, sys; print(pathlib.Path(sys.argv[1]).resolve().as_uri())' "$wheel")
+                uv tool install -q --force --python 3.12 "deprecify$2 @ $uri"
+                exe="$(uv tool dir --bin)/deprecify" ;;
+            esac
+          }
+          for installer in pip pipx uv; do
+            echo "::group::$installer"
+            install "$installer" ""
+            "$python" tools/smoke_install.py "$exe" --installer "$installer" --without-ui
+            install "$installer" "[ui]"
+            "$python" tools/smoke_install.py "$exe" --installer "$installer"
+            echo "::endgroup::"
+          done
+
+      # The GitHub Action itself (action.yml), in check mode on a recipe fixture.
       - id: deprecify
+        if: matrix.smoke
         uses: ./
         with:
           path: tests/recipes/openai-python-v1/chat-app/before
           sarif: "false" # this repository's own code scanning shouldn't hold fixture findings
           comment: "false"
       - name: The fixture's deprecations were found
+        if: matrix.smoke
         run: test "${{ steps.deprecify.outputs.findings }}" -ge 1

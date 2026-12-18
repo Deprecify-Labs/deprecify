@@ -20,7 +20,7 @@ HEAD = (
 def _run(tmp_path: Path, body: str, imports: str = ""):
     path = tmp_path / "src" / "main" / "java" / "app" / "A.java"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(HEAD + imports + "\nclass A {\n" + body + "}\n")
+    path.write_text(HEAD + imports + "\nclass A {\n" + body + "}\n", encoding="utf-8")
     report = migrate(tmp_path, ["aws-java-sdk-s3-v2"])
     return (report.changes[0].after if report.changes else None), [n.message for n in report.notes]
 
@@ -85,6 +85,8 @@ def test_the_migrated_fixtures_compile_against_sdk_v2(tmp_path):
     m2.mkdir(parents=True, exist_ok=True)
     command = ["docker", "run", "--rm", "-v", f"{work}:/app", "-v", f"{m2}:/root/.m2", "-w", "/app",
                "maven:3.9-eclipse-temurin-21", "mvn", "-q", "-B", "compile"]  # fmt: skip
-    result = subprocess.run(command, capture_output=True, text=True, timeout=900)
+    result = subprocess.run(
+        command, capture_output=True, text=True, timeout=900, encoding="utf-8", errors="replace"
+    )
     assert result.returncode == 0, result.stdout + result.stderr
     assert (work / "target" / "classes" / "app" / "Store.class").exists()

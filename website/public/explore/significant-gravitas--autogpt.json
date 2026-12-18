@@ -1,0 +1,6005 @@
+{
+ "repo": "Significant-Gravitas/AutoGPT",
+ "about": "A team of AI agents for research, content, sales and operations",
+ "archived": false,
+ "commit": "a7ee8a663d26d6229820df4804235b0e60dd0b30",
+ "committed": "2026-12-18T10:02:00-08:00",
+ "scanned": "2026-12-18",
+ "deprecify": "0.9.4.dev1",
+ "data_from": null,
+ "deprecations_checked": 153,
+ "files_scanned": 10105,
+ "languages": {
+  "Python": 4908,
+  "JavaScript": 46,
+  "TypeScript": 5151
+ },
+ "unread": 0,
+ "findings": [
+  {
+   "id": "openai-models-2024-09-13",
+   "provider": "openai",
+   "title": "The June 2023 and March 2023 GPT-3.5 Turbo snapshots shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2024-09-13",
+   "bucket": "overdue",
+   "replacement": "gpt-3.5-turbo (itself shut down on 23 October 2026).",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 62,
+     "symbol": "gpt-3.5-turbo-0301",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 63,
+     "symbol": "gpt-3.5-turbo-0613",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 64,
+     "symbol": "gpt-3.5-turbo-16k-0613",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2024-12-06",
+   "provider": "openai",
+   "title": "GPT-4 Vision previews shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2024-12-06",
+   "bucket": "overdue",
+   "replacement": "gpt-4o.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 78,
+     "symbol": "gpt-4-1106-vision-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 85,
+     "symbol": "gpt-4-vision-preview",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "groq-2024-12-18-gemma-7b-it",
+   "provider": "groq",
+   "title": "gemma-7b-it shuts down on the Groq API",
+   "kind": "shutdown",
+   "sunset": "2024-12-18",
+   "bucket": "overdue",
+   "replacement": "gemma2-9b-it.",
+   "source": "https://console.groq.com/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "classic/forge/forge/llm/providers/groq.py",
+     "line": 26,
+     "symbol": "gemma-7b-it",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "groq-2025-03-20-mixtral-8x7b-32768",
+   "provider": "groq",
+   "title": "mixtral-8x7b-32768 shuts down on the Groq API",
+   "kind": "shutdown",
+   "sunset": "2025-03-20",
+   "bucket": "overdue",
+   "replacement": "mistral-saba-24b or llama-3.3-70b-versatile.",
+   "source": "https://console.groq.com/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "classic/forge/forge/llm/providers/groq.py",
+     "line": 25,
+     "symbol": "mixtral-8x7b-32768",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2025-06-06",
+   "provider": "openai",
+   "title": "GPT-4 32k shuts down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2025-06-06",
+   "bucket": "overdue",
+   "replacement": "gpt-4o.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 74,
+     "symbol": "gpt-4-32k-0314",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 76,
+     "symbol": "gpt-4-32k-0613",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 82,
+     "symbol": "gpt-4-32k",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-claude-2-and-3-sonnet",
+   "provider": "anthropic",
+   "title": "Claude 2.0, Claude 2.1 and Claude Sonnet 3 retire on the Claude API",
+   "kind": "shutdown",
+   "sunset": "2025-07-21",
+   "bucket": "overdue",
+   "replacement": "claude-opus-4-8 for Claude 2; claude-sonnet-5-5 for Sonnet 3.",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/reasoning_test.py",
+     "line": 274,
+     "symbol": "claude-3-sonnet-20240229",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/anthropic.py",
+     "line": 46,
+     "symbol": "claude-3-sonnet-20240229",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2025-10-27",
+   "provider": "openai",
+   "title": "The text-moderation models and o1-mini shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2025-10-27",
+   "bucket": "overdue",
+   "replacement": "omni-moderation for moderation; o4-mini for o1-mini.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/data/graph_test.py",
+     "line": 4179,
+     "symbol": "o1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/graph_test.py",
+     "line": 4180,
+     "symbol": "o1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 2586,
+     "symbol": "o1-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 83,
+     "symbol": "o1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 155,
+     "symbol": "o1-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 677,
+     "symbol": "o1-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 335,
+     "symbol": "o1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 348,
+     "symbol": "o1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 358,
+     "symbol": "o1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 108,
+     "symbol": "o1-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 109,
+     "symbol": "o1-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 110,
+     "symbol": "o1-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 114,
+     "symbol": "o1-mini",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-claude-3-5-sonnet",
+   "provider": "anthropic",
+   "title": "Claude Sonnet 3.5 retires on the Claude API",
+   "kind": "shutdown",
+   "sunset": "2025-10-28",
+   "bucket": "overdue",
+   "replacement": "claude-sonnet-5-5.",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/api/features/admin/platform_cost_routes_test.py",
+     "line": 213,
+     "symbol": "claude-3-5-sonnet-20241022",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/api/features/admin/platform_cost_routes_test.py",
+     "line": 265,
+     "symbol": "claude-3-5-sonnet-20241022",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/api/features/admin/platform_cost_routes_test.py",
+     "line": 274,
+     "symbol": "claude-3-5-sonnet-20241022",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/reasoning_test.py",
+     "line": 145,
+     "symbol": "claude-3-5-sonnet-20241022",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/reasoning_test.py",
+     "line": 202,
+     "symbol": "claude-3-5-sonnet-20241022",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/reasoning_test.py",
+     "line": 275,
+     "symbol": "claude-3-5-sonnet-20241022",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/service_unit_test.py",
+     "line": 1735,
+     "symbol": "claude-3-5-sonnet-20241022",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/service_unit_test.py",
+     "line": 2559,
+     "symbol": "claude-3-5-sonnet-20241022",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/platform_cost_integration_test.py",
+     "line": 94,
+     "symbol": "claude-3-5-sonnet-20241022",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/anthropic.py",
+     "line": 50,
+     "symbol": "claude-3-5-sonnet-20240620",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/anthropic.py",
+     "line": 51,
+     "symbol": "claude-3-5-sonnet-20241022",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "gemini-2025-11-14-gemini-2-0-flash-preview-image-generation",
+   "provider": "google-genai",
+   "title": "gemini-2.0-flash-preview-image-generation shuts down on the Gemini API",
+   "kind": "shutdown",
+   "sunset": "2025-11-14",
+   "bucket": "overdue",
+   "replacement": "gemini-nano-banana-3.",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/api/features/experts/avatar_generation_test.py",
+     "line": 400,
+     "symbol": "gemini-2.0-flash-preview-image-generation",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "gemini-2025-12-02-gemini-2-5-pro-preview-03-25",
+   "provider": "google-genai",
+   "title": "gemini-2.5-pro-preview-03-25, gemini-2.5-pro-preview-05-06, gemini-2.5-pro-preview-06-05 shut down on the Gemini API",
+   "kind": "shutdown",
+   "sunset": "2025-12-02",
+   "bucket": "overdue",
+   "replacement": "gemini-3.8-flash.",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 686,
+     "symbol": "gemini-2.5-pro-preview-03-25",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-claude-3-opus",
+   "provider": "anthropic",
+   "title": "Claude Opus 3 retires on the Claude API",
+   "kind": "shutdown",
+   "sunset": "2026-01-05",
+   "bucket": "overdue",
+   "replacement": "claude-opus-4-8.",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/reasoning_test.py",
+     "line": 273,
+     "symbol": "claude-3-opus-20240229",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/anthropic.py",
+     "line": 45,
+     "symbol": "claude-3-opus-20240229",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "gemini-2026-01-15-gemini-2-5-flash-image-preview",
+   "provider": "google-genai",
+   "title": "gemini-2.5-flash-image-preview shuts down on the Gemini API",
+   "kind": "shutdown",
+   "sunset": "2026-01-15",
+   "bucket": "overdue",
+   "replacement": "gemini-nano-banana-3.",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/api/features/experts/avatar_generation_test.py",
+     "line": 401,
+     "symbol": "gemini-2.5-flash-image-preview",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-claude-3-5-haiku",
+   "provider": "anthropic",
+   "title": "Claude Haiku 3.5 retires on the Claude API",
+   "kind": "shutdown",
+   "sunset": "2026-02-19",
+   "bucket": "overdue",
+   "replacement": "claude-haiku-4-5-20251001.",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/reasoning_test.py",
+     "line": 276,
+     "symbol": "claude-3-5-haiku-20241022",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-claude-3-7-sonnet",
+   "provider": "anthropic",
+   "title": "Claude Sonnet 3.7 retires on the Claude API",
+   "kind": "shutdown",
+   "sunset": "2026-02-19",
+   "bucket": "overdue",
+   "replacement": "claude-sonnet-5-5.",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/reasoning_test.py",
+     "line": 283,
+     "symbol": "claude-3-7-sonnet-20250219",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-03-26",
+   "provider": "openai",
+   "title": "gpt-4-0314 and the GPT-4 Turbo previews shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-03-26",
+   "bucket": "overdue",
+   "replacement": "gpt-5, or gpt-4.1 for latency-sensitive tasks that don't need reasoning (OpenAI's advice at the time).",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 73,
+     "symbol": "gpt-4-0314",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 79,
+     "symbol": "gpt-4-0125-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 84,
+     "symbol": "gpt-4-turbo-preview",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-claude-3-haiku",
+   "provider": "anthropic",
+   "title": "Claude Haiku 3 retires on the Claude API",
+   "kind": "shutdown",
+   "sunset": "2026-04-20",
+   "bucket": "overdue",
+   "replacement": "claude-haiku-4-5-20251001.",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/reasoning_test.py",
+     "line": 272,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/reasoning_test.py",
+     "line": 277,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 656,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 464,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/anthropic.py",
+     "line": 47,
+     "symbol": "claude-3-haiku-20240307",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-dall-e-2026-05-12",
+   "provider": "openai",
+   "title": "DALL·E 2 and DALL·E 3 shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-05-12",
+   "bucket": "overdue",
+   "replacement": "The GPT Image models (see OpenAI's image generation guide).",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/api/features/experts/avatar_generation_test.py",
+     "line": 391,
+     "symbol": "dall-e-2",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/api/features/experts/avatar_generation_test.py",
+     "line": 392,
+     "symbol": "dall-e-3",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "gemini-2026-05-25-gemini-3-1-flash-lite-preview",
+   "provider": "google-genai",
+   "title": "gemini-3.1-flash-lite-preview shuts down on the Gemini API",
+   "kind": "shutdown",
+   "sunset": "2026-05-25",
+   "bucket": "overdue",
+   "replacement": "gemini-3.1-flash-lite.",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 975,
+     "symbol": "gemini-3.1-flash-lite-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 121,
+     "symbol": "gemini-3.1-flash-lite-preview",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 225,
+     "symbol": "gemini-3.1-flash-lite-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/stored_graph_models_test.py",
+     "line": 66,
+     "symbol": "gemini-3.1-flash-lite-preview",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/providers.py",
+     "line": 226,
+     "symbol": "gemini-3.1-flash-lite-preview",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "gemini-2026-06-01-gemini-2-0-flash",
+   "provider": "google-genai",
+   "title": "gemini-2.0-flash, gemini-2.0-flash-001, gemini-2.0-flash-lite and others shut down on the Gemini API",
+   "kind": "shutdown",
+   "sunset": "2026-06-01",
+   "bucket": "overdue",
+   "replacement": "gemini-3.6-flash for 2.0 Flash; gemini-3.1-flash-lite for 2.0 Flash-Lite.",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 855,
+     "symbol": "gemini-2.0-flash-001",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 871,
+     "symbol": "gemini-2.0-flash-lite-001",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 104,
+     "symbol": "gemini-2.0-flash-001",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 105,
+     "symbol": "gemini-2.0-flash-lite-001",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 224,
+     "symbol": "gemini-2.0-flash-001",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 235,
+     "symbol": "gemini-2.0-flash-lite-001",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/stored_graph_models_test.py",
+     "line": 60,
+     "symbol": "gemini-2.0-flash-001",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/stored_graph_models_test.py",
+     "line": 61,
+     "symbol": "gemini-2.0-flash-lite-001",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-claude-4-2025-05-14",
+   "provider": "anthropic",
+   "title": "Claude Opus 4 and Claude Sonnet 4 retire on the Claude API",
+   "kind": "shutdown",
+   "sunset": "2026-06-15",
+   "bucket": "overdue",
+   "replacement": "claude-opus-4-8 for Opus 4; claude-sonnet-5-5 for Sonnet 4.",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/data/graph_test.py",
+     "line": 4127,
+     "symbol": "claude-sonnet-4-20250514",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 657,
+     "symbol": "claude-opus-4-20250514",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 658,
+     "symbol": "claude-sonnet-4-20250514",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 466,
+     "symbol": "claude-sonnet-4-20250514",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/frontend/src/app/(platform)/admin/platform-costs/__tests__/PlatformCostContent.test.tsx",
+     "line": 378,
+     "symbol": "claude-opus-4-20250514",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/anthropic.py",
+     "line": 54,
+     "symbol": "claude-sonnet-4-20250514",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/anthropic.py",
+     "line": 55,
+     "symbol": "claude-opus-4-20250514",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "gemini-2026-06-25-gemini-3-1-flash-image-preview",
+   "provider": "google-genai",
+   "title": "gemini-3.1-flash-image-preview, gemini-3-pro-image-preview shut down on the Gemini API",
+   "kind": "shutdown",
+   "sunset": "2026-06-25",
+   "bucket": "overdue",
+   "replacement": "gemini-nano-banana-3 for 3.1 Flash Image; gemini-3-pro-image for 3 Pro Image.",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/api/features/experts/avatar_generation_test.py",
+     "line": 402,
+     "symbol": "gemini-3.1-flash-image-preview",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/api/features/experts/avatar_generation_test.py",
+     "line": 403,
+     "symbol": "gemini-3-pro-image-preview",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-07-23",
+   "provider": "openai",
+   "title": "Computer-use, search, Codex, chat-latest and deep-research previews shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-07-23",
+   "bucket": "overdue",
+   "replacement": "gpt-5.6-sol or gpt-5.6-terra; gpt-audio-1.5 and gpt-realtime-2.1-mini for the 2025-10-06 audio and realtime minis.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/blocks/codex.py",
+     "line": 68,
+     "symbol": "gpt-5.1-codex",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/codex_retired_model_test.py",
+     "line": 21,
+     "symbol": "gpt-5.1-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/tools/agent_generator/fixer_switched_off_model_test.py",
+     "line": 307,
+     "symbol": "gpt-5.1-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/tools/agent_generator/fixer_switched_off_model_test.py",
+     "line": 309,
+     "symbol": "gpt-5.1-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/graph_test.py",
+     "line": 4185,
+     "symbol": "gpt-5-chat-latest",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/graph_test.py",
+     "line": 4186,
+     "symbol": "gpt-5-chat-latest",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/graph_test.py",
+     "line": 4187,
+     "symbol": "gpt-5.1-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/graph_test.py",
+     "line": 4188,
+     "symbol": "gpt-5.1-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 2435,
+     "symbol": "gpt-5-chat-latest",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 3019,
+     "symbol": "gpt-5.1-codex",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 79,
+     "symbol": "gpt-5-chat-latest",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 80,
+     "symbol": "gpt-5.1-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 571,
+     "symbol": "gpt-5-chat-latest",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 576,
+     "symbol": "gpt-5.1-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 182,
+     "symbol": "gpt-5.1-codex",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 186,
+     "symbol": "gpt-5-chat-latest",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 681,
+     "symbol": "gpt-5-chat-latest",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 682,
+     "symbol": "gpt-5.1-codex",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 341,
+     "symbol": "gpt-5.1-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 352,
+     "symbol": "gpt-5.1-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 393,
+     "symbol": "gpt-5.1-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 401,
+     "symbol": "gpt-5.1-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 402,
+     "symbol": "gpt-5.1-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 407,
+     "symbol": "gpt-5.1-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 414,
+     "symbol": "gpt-5.1-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 416,
+     "symbol": "gpt-5.1-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 427,
+     "symbol": "gpt-5.1-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 436,
+     "symbol": "gpt-5.1-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 564,
+     "symbol": "gpt-5.1-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 597,
+     "symbol": "gpt-5.1-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 598,
+     "symbol": "gpt-5.1-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 600,
+     "symbol": "gpt-5.1-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 609,
+     "symbol": "gpt-5.1-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/stored_graph_models_test.py",
+     "line": 76,
+     "symbol": "gpt-5-chat-latest",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/stored_graph_models_test.py",
+     "line": 80,
+     "symbol": "gpt-5.1-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/stored_graph_models_test.py",
+     "line": 146,
+     "symbol": "gpt-5.1-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/executor/billing_usage_hold_test.py",
+     "line": 238,
+     "symbol": "gpt-5.1-codex",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-claude-opus-4-1",
+   "provider": "anthropic",
+   "title": "Claude Opus 4.1 retires on the Claude API",
+   "kind": "shutdown",
+   "sunset": "2026-08-05",
+   "bucket": "overdue",
+   "replacement": "claude-opus-4-8.",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 659,
+     "symbol": "claude-opus-4-1-20250805",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 478,
+     "symbol": "claude-opus-4-1-20250805",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 487,
+     "symbol": "claude-opus-4-1-20250805",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/anthropic.py",
+     "line": 56,
+     "symbol": "claude-opus-4-1-20250805",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-08-10",
+   "provider": "openai",
+   "title": "gpt-5.2-chat-latest and gpt-5.3-chat-latest shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-08-10",
+   "bucket": "overdue",
+   "replacement": "gpt-5.6-sol.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/data/graph_test.py",
+     "line": 4189,
+     "symbol": "gpt-5.3-chat-latest",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/graph_test.py",
+     "line": 4190,
+     "symbol": "gpt-5.3-chat-latest",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 2968,
+     "symbol": "gpt-5.3-chat-latest",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 81,
+     "symbol": "gpt-5.3-chat-latest",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 178,
+     "symbol": "gpt-5.3-chat-latest",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 683,
+     "symbol": "gpt-5.3-chat-latest",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "groq-2026-08-16-llama-3-1-8b-instant",
+   "provider": "groq",
+   "title": "llama-3.1-8b-instant, llama-3.3-70b-versatile shut down on the Groq API",
+   "kind": "shutdown",
+   "sunset": "2026-08-16",
+   "bucket": "overdue",
+   "replacement": "openai/gpt-oss-20b for Llama 3.1 8B; openai/gpt-oss-120b or qwen/qwen3.6-27b for Llama 3.3 70B.",
+   "source": "https://console.groq.com/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/blocks/test/test_orchestrator_execution_mode.py",
+     "line": 107,
+     "symbol": "llama-3.3-70b-versatile",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 485,
+     "symbol": "llama-3.1-8b-instant",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 505,
+     "symbol": "llama-3.3-70b-versatile",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 246,
+     "symbol": "llama-3.3-70b-versatile",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 247,
+     "symbol": "llama-3.1-8b-instant",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 209,
+     "symbol": "llama-3.3-70b-versatile",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 210,
+     "symbol": "llama-3.1-8b-instant",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/stored_graph_models_test.py",
+     "line": 85,
+     "symbol": "llama-3.1-8b-instant",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/stored_graph_models_test.py",
+     "line": 86,
+     "symbol": "llama-3.3-70b-versatile",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/request_too_large_test.py",
+     "line": 70,
+     "symbol": "llama-3.3-70b-versatile",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-09-28",
+   "provider": "openai",
+   "title": "gpt-3.5-turbo-instruct, gpt-3.5-turbo-1106, babbage-002 and davinci-002 shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-09-28",
+   "bucket": "overdue",
+   "replacement": "gpt-5.6-terra.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 65,
+     "symbol": "gpt-3.5-turbo-1106",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-gpt-image-1-2026-10-23",
+   "provider": "openai",
+   "title": "gpt-image-1 shuts down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-10-23",
+   "bucket": "overdue",
+   "replacement": "gpt-image-2.5-sunburst or gpt-image-2.5-flare.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/api/features/experts/avatar_generation_test.py",
+     "line": 393,
+     "symbol": "gpt-image-1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "classic/forge/forge/components/image_gen/image_gen.py",
+     "line": 28,
+     "symbol": "gpt-image-1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/components/image_gen/test_image_gen.py",
+     "line": 49,
+     "symbol": "gpt-image-1",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-10-23",
+   "provider": "openai",
+   "title": "GPT-3.5 Turbo, GPT-4, GPT-4 Turbo, GPT-4.1 nano, o1, o3-mini and o4-mini shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-10-23",
+   "bucket": "overdue",
+   "replacement": "gpt-5.6-sol for GPT-4, GPT-4 Turbo, gpt-4o-2024-05-13, o1, o1-pro and o3-mini; gpt-5.6-terra for GPT-3.5 Turbo and o4-mini; gpt-5.6-luna for GPT-4.1 nano.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/api/features/blocks/routes_test.py",
+     "line": 405,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/retired_model_fallback_test.py",
+     "line": 67,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/retired_model_fallback_test.py",
+     "line": 103,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/retired_model_fallback_test.py",
+     "line": 315,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/retired_model_fallback_test.py",
+     "line": 318,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/retired_model_fallback_test.py",
+     "line": 438,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/graphiti/config_test.py",
+     "line": 315,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/graphiti/config_test.py",
+     "line": 318,
+     "symbol": "gpt-4o-2024-05-13",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/graphiti/models.py",
+     "line": 26,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/graphiti/reranker_concurrency_test.py",
+     "line": 47,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/graphiti/reranker_concurrency_test.py",
+     "line": 103,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/graphiti/reranker_concurrency_test.py",
+     "line": 176,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/graphiti/reranker_concurrency_test.py",
+     "line": 232,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/pending_messages_test.py",
+     "line": 920,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/token_tracking_test.py",
+     "line": 406,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/token_tracking_test.py",
+     "line": 415,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/tools/agent_generator/fixer_switched_off_model_test.py",
+     "line": 351,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/tools/agent_generator/fixer_switched_off_model_test.py",
+     "line": 352,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/tools/agent_generator/fixer_switched_off_model_test.py",
+     "line": 364,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/tools/run_block_offered_models_test.py",
+     "line": 12,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/graph_test.py",
+     "line": 1593,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/graph_test.py",
+     "line": 1615,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/graph_test.py",
+     "line": 1620,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/graph_test.py",
+     "line": 4068,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/graph_test.py",
+     "line": 4095,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/graph_test.py",
+     "line": 4106,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/graph_test.py",
+     "line": 4107,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/graph_test.py",
+     "line": 4114,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/graph_test.py",
+     "line": 4175,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/graph_test.py",
+     "line": 4176,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/graph_test.py",
+     "line": 4177,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/graph_test.py",
+     "line": 4178,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/graph_test.py",
+     "line": 4181,
+     "symbol": "o4-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/graph_test.py",
+     "line": 4182,
+     "symbol": "o4-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/graph_test.py",
+     "line": 4183,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/graph_test.py",
+     "line": 4184,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 2529,
+     "symbol": "o4-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 2569,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 3060,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 3101,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 82,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 84,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 85,
+     "symbol": "o4-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 86,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 569,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 144,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 152,
+     "symbol": "o4-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 154,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 184,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 668,
+     "symbol": "gpt-4-turbo",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 676,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 678,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 679,
+     "symbol": "o4-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 680,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models_test.py",
+     "line": 225,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models_test.py",
+     "line": 234,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models_test.py",
+     "line": 247,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 333,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 334,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 346,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 347,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 358,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 446,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 539,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 542,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 549,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 627,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 635,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/stored_graph_models_test.py",
+     "line": 105,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/platform_cost_integration_test.py",
+     "line": 53,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/platform_cost_test.py",
+     "line": 126,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/platform_cost_test.py",
+     "line": 128,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/platform_cost_test.py",
+     "line": 146,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/platform_cost_test.py",
+     "line": 151,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/platform_cost_test.py",
+     "line": 162,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/platform_cost_test.py",
+     "line": 197,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/platform_cost_test.py",
+     "line": 198,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/platform_cost_test.py",
+     "line": 230,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/platform_cost_test.py",
+     "line": 232,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/platform_cost_test.py",
+     "line": 325,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/platform_cost_test.py",
+     "line": 715,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/platform_cost_test.py",
+     "line": 751,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/platform_cost_test.py",
+     "line": 871,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/platform_cost_test.py",
+     "line": 875,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/executor/manager_cost_tracking_test.py",
+     "line": 363,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/executor/manager_cost_tracking_test.py",
+     "line": 376,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/executor/manager_cost_tracking_test.py",
+     "line": 427,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/executor/manager_cost_tracking_test.py",
+     "line": 650,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt.py",
+     "line": 521,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt_test.py",
+     "line": 314,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt_test.py",
+     "line": 315,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/frontend/src/app/(platform)/admin/platform-costs/__tests__/PlatformCostContent.test.tsx",
+     "line": 124,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/frontend/src/app/(platform)/admin/platform-costs/__tests__/PlatformCostContent.test.tsx",
+     "line": 357,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/frontend/src/app/(platform)/settings/integrations/__tests__/main.test.tsx",
+     "line": 101,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/frontend/src/app/(platform)/settings/integrations/__tests__/main.test.tsx",
+     "line": 323,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/frontend/src/components/contextual/IntegrationsPanel/__tests__/helpers.test.ts",
+     "line": 241,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 103,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 104,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 105,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 147,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 153,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 159,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/_openai_base.py",
+     "line": 311,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/_openai_base.py",
+     "line": 323,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/groq.py",
+     "line": 108,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 66,
+     "symbol": "gpt-3.5-turbo-0125",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 67,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 75,
+     "symbol": "gpt-4-0613",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 77,
+     "symbol": "gpt-4-1106-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 80,
+     "symbol": "gpt-4-turbo-2024-04-09",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 81,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 83,
+     "symbol": "gpt-4-turbo",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 90,
+     "symbol": "gpt-4o-2024-05-13",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 105,
+     "symbol": "gpt-4.1-nano-2025-04-14",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 106,
+     "symbol": "gpt-4.1-nano",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 110,
+     "symbol": "o1-2024-12-17",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 111,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 116,
+     "symbol": "o1-pro",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 121,
+     "symbol": "o3-mini-2025-01-31",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 122,
+     "symbol": "o3-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 126,
+     "symbol": "o4-mini-2025-04-16",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 127,
+     "symbol": "o4-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 719,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 725,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 739,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 745,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 747,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/tests/test_llm_schema.py",
+     "line": 244,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "classic/forge/tests/test_llm_schema.py",
+     "line": 250,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "classic/forge/tests/test_llm_schema.py",
+     "line": 257,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "classic/forge/tests/test_llm_schema.py",
+     "line": 258,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "classic/forge/tests/test_llm_schema.py",
+     "line": 263,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "classic/forge/tests/test_multi_operation_sequence.py",
+     "line": 361,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "classic/forge/tests/test_openai_base_provider.py",
+     "line": 44,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "classic/original_autogpt/autogpt/app/settings/validators.py",
+     "line": 70,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/original_autogpt/autogpt/app/settings/validators.py",
+     "line": 72,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "local_executor/tests/test_audit_cut_back.py",
+     "line": 139,
+     "symbol": "o1",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-claude-sonnet-4-5",
+   "provider": "anthropic",
+   "title": "Claude Sonnet 4.5 retires on the Claude API",
+   "kind": "shutdown",
+   "sunset": "2026-11-30",
+   "bucket": "overdue",
+   "replacement": "claude-sonnet-5-5.",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/blocks/stagehand/blocks_test.py",
+     "line": 18,
+     "symbol": "claude-sonnet-4-5-20250929",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/test/test_llm.py",
+     "line": 2254,
+     "symbol": "claude-sonnet-4-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/after_compaction_cli_test.py",
+     "line": 173,
+     "symbol": "claude-sonnet-4-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/cli_prompt_text_test.py",
+     "line": 52,
+     "symbol": "claude-sonnet-4-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/env_test.py",
+     "line": 871,
+     "symbol": "claude-sonnet-4-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/governor_test.py",
+     "line": 319,
+     "symbol": "claude-sonnet-4-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/governor_test.py",
+     "line": 326,
+     "symbol": "claude-sonnet-4-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/usage_meter.py",
+     "line": 40,
+     "symbol": "claude-sonnet-4-5",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/usage_meter_test.py",
+     "line": 120,
+     "symbol": "claude-sonnet-4-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/tools/agent_generator/fixer_switched_off_pins_test.py",
+     "line": 47,
+     "symbol": "claude-sonnet-4-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 305,
+     "symbol": "claude-sonnet-4-5-20250929",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 87,
+     "symbol": "claude-sonnet-4-5-20250929",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 149,
+     "symbol": "claude-sonnet-4-5-20250929",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 193,
+     "symbol": "claude-sonnet-4-5-20250929",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 403,
+     "symbol": "claude-sonnet-4-5",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 300,
+     "symbol": "claude-sonnet-4-5-20250929",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 339,
+     "symbol": "claude-sonnet-4-5-20250929",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 351,
+     "symbol": "claude-sonnet-4-5-20250929",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/stored_graph_models_test.py",
+     "line": 48,
+     "symbol": "claude-sonnet-4-5-20250929",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/anthropic.py",
+     "line": 57,
+     "symbol": "claude-sonnet-4-5-20250929",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "gemini-2026-12-01-gemini-2-5-pro",
+   "provider": "google-genai",
+   "title": "gemini-2.5-pro, gemini-2.5-flash shut down on the Gemini API",
+   "kind": "shutdown",
+   "sunset": "2026-12-01",
+   "bucket": "overdue",
+   "replacement": "gemini-3.8-flash for 2.5 Pro and gemini-3.5-flash-lite for 2.5 Flash (requests route there automatically).",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/blocks/test/test_llm.py",
+     "line": 1472,
+     "symbol": "gemini-2.5-pro",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/reasoning_test.py",
+     "line": 166,
+     "symbol": "gemini-2.5-pro",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/reasoning_test.py",
+     "line": 219,
+     "symbol": "gemini-2.5-pro",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/reasoning_test.py",
+     "line": 259,
+     "symbol": "gemini-2.5-pro",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/service_unit_test.py",
+     "line": 1742,
+     "symbol": "gemini-2.5-pro",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/service_unit_test.py",
+     "line": 2587,
+     "symbol": "gemini-2.5-pro",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/config_test.py",
+     "line": 586,
+     "symbol": "gemini-2.5-flash",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/moonshot_test.py",
+     "line": 41,
+     "symbol": "gemini-2.5-flash",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/moonshot_test.py",
+     "line": 201,
+     "symbol": "gemini-2.5-flash",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/service_helpers_test.py",
+     "line": 492,
+     "symbol": "gemini-2.5-flash",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 887,
+     "symbol": "gemini-2.5-flash",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 920,
+     "symbol": "gemini-2.5-pro",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 97,
+     "symbol": "gemini-2.5-flash",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 98,
+     "symbol": "gemini-2.5-pro",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 156,
+     "symbol": "gemini-2.5-flash",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 157,
+     "symbol": "gemini-2.5-pro",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 220,
+     "symbol": "gemini-2.5-pro",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 223,
+     "symbol": "gemini-2.5-flash",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/stored_graph_models_test.py",
+     "line": 62,
+     "symbol": "gemini-2.5-flash",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/stored_graph_models_test.py",
+     "line": 64,
+     "symbol": "gemini-2.5-pro",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-12-01",
+   "provider": "openai",
+   "title": "gpt-image-1-mini and gpt-image-1.5 shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-12-01",
+   "bucket": "overdue",
+   "replacement": "gpt-image-2.6-sunburst or gpt-image-2.6-flare.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/api/features/experts/avatar_generation_test.py",
+     "line": 394,
+     "symbol": "gpt-image-1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/api/features/experts/avatar_generation_test.py",
+     "line": 395,
+     "symbol": "gpt-image-1.5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/api/features/experts/avatar_generation_test.py",
+     "line": 396,
+     "symbol": "gpt-image-1.5-2025-12-16",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/api/features/experts/avatar_generation_test.py",
+     "line": 397,
+     "symbol": "chatgpt-image-latest",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-12-11",
+   "provider": "openai",
+   "title": "GPT-5, GPT-5 mini, GPT-5 nano, GPT-5 pro, o3 and o3-pro shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-12-11",
+   "bucket": "overdue",
+   "replacement": "gpt-6.2-sol for GPT-5, GPT-5 pro, o3 and o3-pro (reasoning.mode: pro for the pro models); gpt-6.1-terra for GPT-5 mini; gpt-6-luna for GPT-5 nano.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "OpenAI's page still listed these under upcoming deprecations on 13 December 2026.",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/blocks/retired_model_fallback_test.py",
+     "line": 64,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/retired_model_fallback_test.py",
+     "line": 65,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/retired_model_fallback_test.py",
+     "line": 126,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/retired_model_fallback_test.py",
+     "line": 128,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/retired_model_fallback_test.py",
+     "line": 128,
+     "symbol": "o3-2025-04-16",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/retired_model_fallback_test.py",
+     "line": 142,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/retired_model_fallback_test.py",
+     "line": 187,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/retired_model_fallback_test.py",
+     "line": 188,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/retired_model_fallback_test.py",
+     "line": 312,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/retired_model_fallback_test.py",
+     "line": 314,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/retired_model_fallback_test.py",
+     "line": 351,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/retired_model_fallback_test.py",
+     "line": 355,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/retired_model_fallback_test.py",
+     "line": 382,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/retired_model_fallback_test.py",
+     "line": 418,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/stagehand/blocks_test.py",
+     "line": 90,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/stagehand/blocks_test.py",
+     "line": 230,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/service_unit_test.py",
+     "line": 1741,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/config_test.py",
+     "line": 397,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/graphiti/models.py",
+     "line": 26,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/graphiti/models.py",
+     "line": 26,
+     "symbol": "o3",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/pending_messages_test.py",
+     "line": 922,
+     "symbol": "o3",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/price_card_test.py",
+     "line": 140,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/tools/agent_generator/fixer_switched_off_model_test.py",
+     "line": 62,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/tools/agent_generator/fixer_switched_off_model_test.py",
+     "line": 63,
+     "symbol": "o3-2025-04-16",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/tools/test_run_block_details.py",
+     "line": 168,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/tools/test_run_block_details.py",
+     "line": 171,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/tools/test_run_block_details.py",
+     "line": 217,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 2409,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 2454,
+     "symbol": "gpt-5-mini-2025-08-07",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 2474,
+     "symbol": "gpt-5-nano-2025-08-07",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 2548,
+     "symbol": "o3-pro",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 3039,
+     "symbol": "gpt-5-pro",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 3081,
+     "symbol": "o3-2025-04-16",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 88,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 89,
+     "symbol": "gpt-5-pro",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 90,
+     "symbol": "o3-2025-04-16",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 91,
+     "symbol": "o3-pro",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 92,
+     "symbol": "gpt-5-mini-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 93,
+     "symbol": "gpt-5-nano-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 150,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 151,
+     "symbol": "gpt-5-pro",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 152,
+     "symbol": "o3-2025-04-16",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 153,
+     "symbol": "o3-pro",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 154,
+     "symbol": "gpt-5-mini-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 155,
+     "symbol": "gpt-5-nano-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 570,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 572,
+     "symbol": "gpt-5-mini-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 573,
+     "symbol": "gpt-5-nano-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 574,
+     "symbol": "gpt-5-pro",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 145,
+     "symbol": "o3-2025-04-16",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 149,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 150,
+     "symbol": "gpt-5-mini-2025-08-07",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 153,
+     "symbol": "o3-pro",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 183,
+     "symbol": "gpt-5-pro",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 185,
+     "symbol": "gpt-5-nano-2025-08-07",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models_test.py",
+     "line": 224,
+     "symbol": "o3",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 336,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 349,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 626,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/retire_test.py",
+     "line": 631,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/stored_graph_models_test.py",
+     "line": 75,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/stored_graph_models_test.py",
+     "line": 77,
+     "symbol": "gpt-5-mini-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/stored_graph_models_test.py",
+     "line": 78,
+     "symbol": "gpt-5-nano-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/stored_graph_models_test.py",
+     "line": 104,
+     "symbol": "o3-2025-04-16",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/executor/manager_cost_tracking_test.py",
+     "line": 615,
+     "symbol": "gpt-5-mini-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/executor/manager_cost_tracking_test.py",
+     "line": 617,
+     "symbol": "gpt-5-mini-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/executor/manager_cost_tracking_test.py",
+     "line": 764,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/executor/manager_shutdown_midnight_billing_test.py",
+     "line": 107,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/prompt_refusal_test.py",
+     "line": 46,
+     "symbol": "o3",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/providers_test.py",
+     "line": 429,
+     "symbol": "gpt-5-2025-08-07",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/providers_test.py",
+     "line": 2379,
+     "symbol": "o3",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/providers_test.py",
+     "line": 2455,
+     "symbol": "o3",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 95,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 100,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 101,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 165,
+     "symbol": "o3",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 171,
+     "symbol": "o3",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 177,
+     "symbol": "o3",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 183,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 189,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 195,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/_openai_base.py",
+     "line": 312,
+     "symbol": "o3",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/_openai_base.py",
+     "line": 314,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/_openai_base.py",
+     "line": 323,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/_openai_base.py",
+     "line": 323,
+     "symbol": "o3",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 118,
+     "symbol": "o3-2025-04-16",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 119,
+     "symbol": "o3",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 124,
+     "symbol": "o3-pro",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 131,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 139,
+     "symbol": "gpt-5-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 141,
+     "symbol": "gpt-5-nano",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 143,
+     "symbol": "gpt-5-pro",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 718,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 720,
+     "symbol": "o3",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 746,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 748,
+     "symbol": "o3",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/tests/test_multi_operation_sequence.py",
+     "line": 362,
+     "symbol": "o3",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "classic/forge/tests/test_multi_operation_sequence.py",
+     "line": 364,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "classic/original_autogpt/autogpt/app/settings/validators.py",
+     "line": 71,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/original_autogpt/autogpt/app/settings/validators.py",
+     "line": 73,
+     "symbol": "o3",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "local_executor/tests/test_audit_cut_back.py",
+     "line": 139,
+     "symbol": "o3",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "gemini-2026-12-15-gemini-4-argon",
+   "provider": "google-genai",
+   "title": "gemini-4-argon shuts down on the Gemini API",
+   "kind": "shutdown",
+   "sunset": "2026-12-15",
+   "bucket": "overdue",
+   "replacement": "gemini-4-carbon (requests route there automatically).",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 1076,
+     "symbol": "gemini-4-argon",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 887,
+     "symbol": "gemini-4-argon",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 897,
+     "symbol": "gemini-4-argon",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 230,
+     "symbol": "gemini-4-argon",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/providers.py",
+     "line": 184,
+     "symbol": "gemini-4-argon",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/scripts/check_openrouter_prices_test.py",
+     "line": 57,
+     "symbol": "gemini-4-argon",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "mistral-2026-12-31-codestral-2508",
+   "provider": "mistral",
+   "title": "codestral-2508 shuts down on the Mistral API",
+   "kind": "shutdown",
+   "sunset": "2026-12-31",
+   "bucket": "within 30 days",
+   "replacement": "None listed by Mistral.",
+   "source": "https://docs.mistral.ai/models",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 1397,
+     "symbol": "codestral-2508",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 144,
+     "symbol": "codestral-2508",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 168,
+     "symbol": "codestral-2508",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 204,
+     "symbol": "codestral-2508",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 246,
+     "symbol": "codestral-2508",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/stored_graph_models_test.py",
+     "line": 95,
+     "symbol": "codestral-2508",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/providers_test.py",
+     "line": 1047,
+     "symbol": "codestral-2508",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2027-01-06",
+   "provider": "openai",
+   "title": "The TTS models shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2027-01-06",
+   "bucket": "within 30 days",
+   "replacement": "gpt-realtime-2.1-mini.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/copilot/config.py",
+     "line": 1622,
+     "symbol": "gpt-4o-mini-tts",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2027-01-14",
+   "provider": "openai",
+   "title": "GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2027-01-14",
+   "bucket": "within 30 days",
+   "replacement": "gpt-6-luna.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/api/features/admin/execution_analytics_routes.py",
+     "line": 39,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/api/features/onboarding_dump/local_transport_test.py",
+     "line": 228,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/api/features/onboarding_dump/local_transport_test.py",
+     "line": 241,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/stagehand/blocks_test.py",
+     "line": 19,
+     "symbol": "gpt-4.1-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/stagehand/blocks_test.py",
+     "line": 20,
+     "symbol": "gpt-4.1-mini-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/test/test_llm.py",
+     "line": 2538,
+     "symbol": "gpt-4.1-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/test/test_llm.py",
+     "line": 2664,
+     "symbol": "gpt-4.1-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/test/test_orchestrator_execution_mode.py",
+     "line": 102,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/test/test_perplexity.py",
+     "line": 29,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/reasoning_test.py",
+     "line": 165,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/reasoning_test.py",
+     "line": 218,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/reasoning_test.py",
+     "line": 258,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/service_unit_test.py",
+     "line": 846,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/service_unit_test.py",
+     "line": 871,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/service_unit_test.py",
+     "line": 901,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/service_unit_test.py",
+     "line": 1006,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/service_unit_test.py",
+     "line": 1029,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/service_unit_test.py",
+     "line": 1081,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/service_unit_test.py",
+     "line": 1114,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/service_unit_test.py",
+     "line": 1139,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/service_unit_test.py",
+     "line": 1168,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/service_unit_test.py",
+     "line": 1257,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/service_unit_test.py",
+     "line": 1297,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/service_unit_test.py",
+     "line": 1740,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/service_unit_test.py",
+     "line": 1921,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/service_unit_test.py",
+     "line": 2324,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/service_unit_test.py",
+     "line": 2586,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/tool_images_test.py",
+     "line": 55,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/baseline/tool_images_test.py",
+     "line": 90,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/config_test.py",
+     "line": 369,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/config_test.py",
+     "line": 585,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/config_test.py",
+     "line": 1010,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/config_test.py",
+     "line": 1052,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/config_test.py",
+     "line": 1063,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/config_test.py",
+     "line": 1065,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/config_test.py",
+     "line": 1083,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/config_test.py",
+     "line": 1132,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/dream/batch_submit_test.py",
+     "line": 371,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/dream/batch_submit_test.py",
+     "line": 373,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/graphiti/config_test.py",
+     "line": 235,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/graphiti/config_test.py",
+     "line": 235,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/graphiti/config_test.py",
+     "line": 313,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/graphiti/config_test.py",
+     "line": 314,
+     "symbol": "gpt-4.1-mini-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/graphiti/config_test.py",
+     "line": 316,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/graphiti/config_test.py",
+     "line": 317,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/graphiti/extraction_prompts_test.py",
+     "line": 103,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/graphiti/extraction_prompts_test.py",
+     "line": 166,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/graphiti/flex_client_test.py",
+     "line": 18,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/graphiti/flex_client_test.py",
+     "line": 35,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/graphiti/flex_client_test.py",
+     "line": 53,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/graphiti/llm_client_test.py",
+     "line": 29,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/graphiti/models.py",
+     "line": 8,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/graphiti/models.py",
+     "line": 8,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/graphiti/reranker_test.py",
+     "line": 88,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/graphiti/reranker_test.py",
+     "line": 110,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/graphiti/reranker_test.py",
+     "line": 132,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/graphiti/reranker_test.py",
+     "line": 142,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/inference/complete_anthropic_test.py",
+     "line": 142,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/inference/routing_test.py",
+     "line": 261,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/inference/routing_test.py",
+     "line": 333,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/model_normalize_test.py",
+     "line": 70,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/model_normalize_test.py",
+     "line": 104,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/model_normalize_test.py",
+     "line": 114,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/model_normalize_test.py",
+     "line": 157,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/model_normalize_test.py",
+     "line": 161,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/moonshot_test.py",
+     "line": 40,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/moonshot_test.py",
+     "line": 101,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/moonshot_test.py",
+     "line": 200,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/optimize_blocks.py",
+     "line": 30,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/price_card_test.py",
+     "line": 75,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/price_card_test.py",
+     "line": 75,
+     "symbol": "gpt-4.1-mini-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/price_card_test.py",
+     "line": 76,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/price_card_test.py",
+     "line": 76,
+     "symbol": "gpt-4.1-mini-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/compaction_test.py",
+     "line": 803,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/compaction_test.py",
+     "line": 810,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/compaction_test.py",
+     "line": 817,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/compaction_test.py",
+     "line": 823,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/compaction_test.py",
+     "line": 829,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/service_helpers_test.py",
+     "line": 488,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/service_helpers_test.py",
+     "line": 1786,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/service_helpers_test.py",
+     "line": 1795,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/service_helpers_test.py",
+     "line": 1822,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/service_helpers_test.py",
+     "line": 1825,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/service_helpers_test.py",
+     "line": 1831,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/service_helpers_test.py",
+     "line": 1843,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/service_helpers_test.py",
+     "line": 1871,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/service_helpers_test.py",
+     "line": 1882,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/service_helpers_test.py",
+     "line": 1887,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/service_helpers_test.py",
+     "line": 1901,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/service_helpers_test.py",
+     "line": 1913,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/service_helpers_test.py",
+     "line": 1946,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/service_helpers_test.py",
+     "line": 1950,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/service_helpers_test.py",
+     "line": 1962,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/service_helpers_test.py",
+     "line": 1982,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/service_helpers_test.py",
+     "line": 1995,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/service_helpers_test.py",
+     "line": 2011,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/service_helpers_test.py",
+     "line": 2022,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/service_helpers_test.py",
+     "line": 2035,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/service_helpers_test.py",
+     "line": 2049,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/service_helpers_test.py",
+     "line": 2067,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/service_helpers_test.py",
+     "line": 2081,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/service_helpers_test.py",
+     "line": 2099,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/service_helpers_test.py",
+     "line": 2114,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/service_helpers_test.py",
+     "line": 2339,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/service_helpers_test.py",
+     "line": 2342,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/service_helpers_test.py",
+     "line": 2353,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/service_helpers_test.py",
+     "line": 2358,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/service_helpers_test.py",
+     "line": 2359,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/sdk/service_helpers_test.py",
+     "line": 2365,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/service_unit_test.py",
+     "line": 250,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/service_unit_test.py",
+     "line": 271,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/tools/_test_data.py",
+     "line": 251,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/tools/agent_generator/fixer_model_fields_test.py",
+     "line": 89,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/tools/agent_generator/fixer_model_fields_test.py",
+     "line": 91,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/tools/http_credentials_test.py",
+     "line": 117,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/tools/http_credentials_test.py",
+     "line": 125,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/tools/http_credentials_test.py",
+     "line": 692,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/tools/http_credentials_test.py",
+     "line": 719,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/tools/run_block_test.py",
+     "line": 242,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/tools/run_block_test.py",
+     "line": 280,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/tools/run_block_test.py",
+     "line": 346,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/tools/run_block_test.py",
+     "line": 366,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/tools/run_block_test.py",
+     "line": 2053,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/tools/test_dry_run.py",
+     "line": 592,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/tools/test_dry_run.py",
+     "line": 601,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/copilot/tools/test_dry_run.py",
+     "line": 609,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/credit_test.py",
+     "line": 77,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/credit_test.py",
+     "line": 99,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/graph_test.py",
+     "line": 4549,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 2321,
+     "symbol": "gpt-4.1-2025-04-14",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 2341,
+     "symbol": "gpt-4.1-mini-2025-04-14",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 2367,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 2391,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_model_test.py",
+     "line": 20,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_model_test.py",
+     "line": 106,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_model_test.py",
+     "line": 108,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 130,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 131,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 132,
+     "symbol": "gpt-4.1-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 133,
+     "symbol": "gpt-4.1-mini-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 159,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 160,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 161,
+     "symbol": "gpt-4.1-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 162,
+     "symbol": "gpt-4.1-mini-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 567,
+     "symbol": "gpt-4.1-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 568,
+     "symbol": "gpt-4.1-mini-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/internal_model_callers_test.py",
+     "line": 93,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/internal_model_callers_test.py",
+     "line": 114,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 187,
+     "symbol": "gpt-4.1-2025-04-14",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 188,
+     "symbol": "gpt-4.1-mini-2025-04-14",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 189,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 190,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/stored_graph_models_test.py",
+     "line": 71,
+     "symbol": "gpt-4.1-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/stored_graph_models_test.py",
+     "line": 72,
+     "symbol": "gpt-4.1-mini-2025-04-14",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/stored_graph_models_test.py",
+     "line": 73,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/stored_graph_models_test.py",
+     "line": 74,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/executor/activity_status_generator.py",
+     "line": 55,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/executor/activity_status_generator_test.py",
+     "line": 66,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/executor/activity_status_generator_test.py",
+     "line": 502,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/executor/activity_status_generator_test.py",
+     "line": 551,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/executor/activity_status_generator_test.py",
+     "line": 568,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/executor/manager_input_mismatch_test.py",
+     "line": 312,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/executor/manager_input_mismatch_test.py",
+     "line": 516,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/executor/manager_redispatch_billing_test.py",
+     "line": 295,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/executor/simulator_test.py",
+     "line": 180,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/executor/simulator_test.py",
+     "line": 186,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/executor/utils_test.py",
+     "line": 4737,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/http_attempts_test.py",
+     "line": 29,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/http_attempts_test.py",
+     "line": 120,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/http_attempts_test.py",
+     "line": 176,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/prompt_refusal_test.py",
+     "line": 30,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/providers_responses_test.py",
+     "line": 85,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/providers_responses_test.py",
+     "line": 128,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/providers_test.py",
+     "line": 79,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/providers_test.py",
+     "line": 150,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/providers_test.py",
+     "line": 205,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/providers_test.py",
+     "line": 265,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/providers_test.py",
+     "line": 373,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/providers_test.py",
+     "line": 385,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/providers_test.py",
+     "line": 777,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/providers_test.py",
+     "line": 819,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/providers_test.py",
+     "line": 1076,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/providers_test.py",
+     "line": 2414,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/providers_test.py",
+     "line": 2687,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/providers_test.py",
+     "line": 2732,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/providers_test.py",
+     "line": 2749,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/providers_test.py",
+     "line": 2768,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/providers_test.py",
+     "line": 2826,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/providers_test.py",
+     "line": 3289,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/providers_test.py",
+     "line": 3299,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt.py",
+     "line": 357,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt.py",
+     "line": 378,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt.py",
+     "line": 404,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt.py",
+     "line": 523,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt.py",
+     "line": 530,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt.py",
+     "line": 920,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt_images_test.py",
+     "line": 29,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt_responses_api_test.py",
+     "line": 33,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt_responses_api_test.py",
+     "line": 529,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt_test.py",
+     "line": 34,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt_test.py",
+     "line": 271,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt_test.py",
+     "line": 301,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt_test.py",
+     "line": 313,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt_test.py",
+     "line": 319,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt_test.py",
+     "line": 320,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt_test.py",
+     "line": 321,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt_test.py",
+     "line": 325,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt_test.py",
+     "line": 326,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt_test.py",
+     "line": 330,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt_test.py",
+     "line": 331,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt_test.py",
+     "line": 339,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt_test.py",
+     "line": 408,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt_test.py",
+     "line": 770,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt_test.py",
+     "line": 790,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt_test.py",
+     "line": 808,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt_test.py",
+     "line": 842,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt_test.py",
+     "line": 967,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt_test.py",
+     "line": 1143,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt_test.py",
+     "line": 1158,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt_test.py",
+     "line": 1204,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/prompt_test.py",
+     "line": 1210,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/test/agent_generator/test_orchestrator.py",
+     "line": 161,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/test/agent_generator/test_orchestrator.py",
+     "line": 176,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/frontend/src/app/(platform)/library/agents/[id]/__tests__/node-credential-run.test.tsx",
+     "line": 118,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/frontend/src/app/(platform)/library/agents/[id]/__tests__/rerun-deleted-key.test.tsx",
+     "line": 1037,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/frontend/src/components/renderers/InputRenderer/__tests__/CodeGenerationTransport.test.tsx",
+     "line": 522,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/frontend/src/components/renderers/InputRenderer/__tests__/CodeGenerationTransport.test.tsx",
+     "line": 523,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/frontend/src/components/renderers/InputRenderer/__tests__/CodeGenerationTransport.test.tsx",
+     "line": 533,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/frontend/src/components/renderers/InputRenderer/__tests__/CodeGenerationTransport.test.tsx",
+     "line": 559,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/frontend/src/components/renderers/InputRenderer/__tests__/CodeGenerationTransport.test.tsx",
+     "line": 587,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/frontend/src/lib/autogpt-server-api/__tests__/utils.test.ts",
+     "line": 77,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/frontend/src/lib/autogpt-server-api/__tests__/utils.test.ts",
+     "line": 89,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 80,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 81,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 85,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 86,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 90,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 91,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 96,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 106,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 111,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 148,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 154,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 160,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 166,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 172,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 178,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 184,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 190,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/direct_benchmark/direct_benchmark/models.py",
+     "line": 196,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/_openai_base.py",
+     "line": 315,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/_openai_base.py",
+     "line": 316,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 91,
+     "symbol": "gpt-4o-2024-08-06",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 92,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 94,
+     "symbol": "gpt-4o-mini-2024-07-18",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 95,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 99,
+     "symbol": "gpt-4.1-2025-04-14",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 100,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 102,
+     "symbol": "gpt-4.1-mini-2025-04-14",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 103,
+     "symbol": "gpt-4.1-mini",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 716,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 717,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/tests/test_multi_operation_sequence.py",
+     "line": 365,
+     "symbol": "gpt-4.1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "classic/forge/tests/test_multi_operation_sequence.py",
+     "line": 366,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-claude-opus-4-5",
+   "provider": "anthropic",
+   "title": "Claude Opus 4.5 retires on the Claude API",
+   "kind": "shutdown",
+   "sunset": "2027-01-22",
+   "bucket": "within 90 days",
+   "replacement": "claude-opus-5-5.",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/blocks/test/test_llm.py",
+     "line": 2252,
+     "symbol": "claude-opus-4-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 157,
+     "symbol": "claude-opus-4-5-20251101",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 134,
+     "symbol": "claude-opus-4-5-20251101",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 163,
+     "symbol": "claude-opus-4-5-20251101",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 192,
+     "symbol": "claude-opus-4-5-20251101",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 402,
+     "symbol": "claude-opus-4-5",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/stored_graph_models_test.py",
+     "line": 45,
+     "symbol": "claude-opus-4-5-20251101",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/executor/block_usage_cost_test.py",
+     "line": 438,
+     "symbol": "claude-opus-4-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/executor/utils_test.py",
+     "line": 4737,
+     "symbol": "claude-opus-4-5-20251101",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/frontend/src/components/renderers/InputRenderer/__tests__/CodeGenerationTransport.test.tsx",
+     "line": 523,
+     "symbol": "claude-opus-4-5-20251101",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/frontend/src/components/renderers/InputRenderer/__tests__/CodeGenerationTransport.test.tsx",
+     "line": 534,
+     "symbol": "claude-opus-4-5-20251101",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/frontend/src/components/renderers/InputRenderer/__tests__/CodeGenerationTransport.test.tsx",
+     "line": 587,
+     "symbol": "claude-opus-4-5-20251101",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/anthropic.py",
+     "line": 58,
+     "symbol": "claude-opus-4-5-20251101",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2027-02-10",
+   "provider": "openai",
+   "title": "gpt-image-2 shuts down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2027-02-10",
+   "bucket": "within 90 days",
+   "replacement": "gpt-image-2.6-sunburst or gpt-image-2.6-flare.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/api/features/experts/avatar_generation_test.py",
+     "line": 398,
+     "symbol": "gpt-image-2",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/api/features/experts/avatar_generation_test.py",
+     "line": 399,
+     "symbol": "gpt-image-2-2026-04-21",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2027-02-26",
+   "provider": "openai",
+   "title": "Whisper and the GPT-4o transcription models shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2027-02-26",
+   "bucket": "within 90 days",
+   "replacement": "gpt-live-transcribe or gpt-transcribe.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/api/features/onboarding_dump/brain_dump_gate_eval_test.py",
+     "line": 32,
+     "symbol": "gpt-4o-transcribe",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/api/features/onboarding_dump/service_test.py",
+     "line": 314,
+     "symbol": "gpt-4o-transcribe",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/api/features/onboarding_dump/service_test.py",
+     "line": 807,
+     "symbol": "gpt-4o-transcribe",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/api/features/onboarding_dump/service_test.py",
+     "line": 1005,
+     "symbol": "gpt-4o-transcribe",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/api/features/onboarding_dump/service_test.py",
+     "line": 1337,
+     "symbol": "gpt-4o-transcribe",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/frontend/src/app/api/transcribe/__tests__/route.test.ts",
+     "line": 146,
+     "symbol": "whisper-1",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/frontend/src/app/api/transcribe/route.ts",
+     "line": 13,
+     "symbol": "whisper-1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/single-container/tests/test_frontend_environment.py",
+     "line": 53,
+     "symbol": "whisper-1",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "gemini-2027-03-15-gemini-2-5-flash-image",
+   "provider": "google-genai",
+   "title": "gemini-2.5-flash-image shuts down on the Gemini API",
+   "kind": "shutdown",
+   "sunset": "2027-03-15",
+   "bucket": "within 90 days",
+   "replacement": "gemini-3.1-flash-lite-image.",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/api/features/experts/avatar_generation_test.py",
+     "line": 404,
+     "symbol": "gemini-2.5-flash-image",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/stored_graph_models_test.py",
+     "line": 63,
+     "symbol": "gemini-2.5-flash-image",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/stored_graph_models_test.py",
+     "line": 142,
+     "symbol": "gemini-2.5-flash-image",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2027-04-01",
+   "provider": "openai",
+   "title": "GPT-5.1, GPT-5.3-Codex and GPT-5.4 nano shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2027-04-01",
+   "bucket": "later",
+   "replacement": "gpt-6.2-sol for GPT-5.1 and GPT-5.3-Codex; gpt-6-luna for GPT-5.4 nano.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/blocks/codex.py",
+     "line": 69,
+     "symbol": "gpt-5.3-codex",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/codex_retired_model_test.py",
+     "line": 21,
+     "symbol": "gpt-5.3-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 2492,
+     "symbol": "gpt-5.1-2025-11-13",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 2929,
+     "symbol": "gpt-5.4-nano-2026-03-17",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 2987,
+     "symbol": "gpt-5.3-codex",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 137,
+     "symbol": "gpt-5.1-2025-11-13",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 138,
+     "symbol": "gpt-5.4-nano-2026-03-17",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 166,
+     "symbol": "gpt-5.1-2025-11-13",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 167,
+     "symbol": "gpt-5.4-nano-2026-03-17",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 575,
+     "symbol": "gpt-5.1-2025-11-13",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 579,
+     "symbol": "gpt-5.3-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 581,
+     "symbol": "gpt-5.4-nano-2026-03-17",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 148,
+     "symbol": "gpt-5.1-2025-11-13",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 175,
+     "symbol": "gpt-5.4-nano-2026-03-17",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 179,
+     "symbol": "gpt-5.3-codex",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 408,
+     "symbol": "gpt-5.4-nano",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/stored_graph_models_test.py",
+     "line": 79,
+     "symbol": "gpt-5.1-2025-11-13",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/executor/billing_usage_hold_test.py",
+     "line": 238,
+     "symbol": "gpt-5.3-codex",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 133,
+     "symbol": "gpt-5.1",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "classic/forge/forge/llm/providers/openai.py",
+     "line": 155,
+     "symbol": "gpt-5.4-nano",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "mistral-2027-04-30-mistral-large-2512",
+   "provider": "mistral",
+   "title": "mistral-large-2512, mistral-medium-3-5 shut down on the Mistral API",
+   "kind": "shutdown",
+   "sunset": "2027-04-30",
+   "bucket": "later",
+   "replacement": "Mistral Large 4.",
+   "source": "https://docs.mistral.ai/models",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/blocks/retired_model_fallback_test.py",
+     "line": 497,
+     "symbol": "mistral-large-2512",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/retired_model_fallback_test.py",
+     "line": 497,
+     "symbol": "mistral-medium-3-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/retired_model_fallback_test.py",
+     "line": 525,
+     "symbol": "mistral-medium-3-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/retired_model_fallback_test.py",
+     "line": 531,
+     "symbol": "mistral-medium-3-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/blocks/retired_model_fallback_test.py",
+     "line": 533,
+     "symbol": "mistral-medium-3-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 1481,
+     "symbol": "mistral-large-2512",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 1543,
+     "symbol": "mistral-medium-3-5",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 135,
+     "symbol": "mistral-medium-3-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 136,
+     "symbol": "mistral-large-2512",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 164,
+     "symbol": "mistral-medium-3-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 165,
+     "symbol": "mistral-large-2512",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 1477,
+     "symbol": "mistral-medium-3-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 237,
+     "symbol": "mistral-large-2512",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 240,
+     "symbol": "mistral-medium-3-5",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/stored_graph_models_test.py",
+     "line": 96,
+     "symbol": "mistral-large-2512",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/providers_test.py",
+     "line": 1051,
+     "symbol": "mistral-large-2512",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/providers_test.py",
+     "line": 1052,
+     "symbol": "mistral-medium-3-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/scripts/check_openrouter_prices_test.py",
+     "line": 82,
+     "symbol": "mistral-large-2512",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "gemini-2027-05-07-gemini-3-1-flash-lite",
+   "provider": "google-genai",
+   "title": "gemini-3.1-flash-lite shuts down on the Gemini API",
+   "kind": "shutdown",
+   "sunset": "2027-05-07",
+   "bucket": "later",
+   "replacement": "gemini-3.5-flash-lite.",
+   "source": "https://aistudio.google.com/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 881,
+     "symbol": "gemini-3.1-flash-lite",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 955,
+     "symbol": "gemini-3.1-flash-lite",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog.py",
+     "line": 988,
+     "symbol": "gemini-3.1-flash-lite",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 105,
+     "symbol": "gemini-3.1-flash-lite",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 121,
+     "symbol": "gemini-3.1-flash-lite",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 1032,
+     "symbol": "gemini-3.1-flash-lite",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/catalog_test.py",
+     "line": 1042,
+     "symbol": "gemini-3.1-flash-lite",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/data/llm_registry/llm_models.py",
+     "line": 226,
+     "symbol": "gemini-3.1-flash-lite",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "autogpt_platform/backend/backend/util/llm/providers.py",
+     "line": 225,
+     "symbol": "gemini-3.1-flash-lite",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  }
+ ]
+}

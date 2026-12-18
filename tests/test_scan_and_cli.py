@@ -13,12 +13,13 @@ runner = CliRunner()
 def make_repo(root: Path) -> Path:
     (root / "app").mkdir()
     (root / "app" / "billing.py").write_text(
-        "import stripe\n\ndef charge():\n    return stripe.Charge.create(amount=100)\n"
+        "import stripe\n\ndef charge():\n    return stripe.Charge.create(amount=100)\n",
+        encoding="utf-8",
     )
-    (root / "app" / "broken.py").write_text("def oops(:\n")
+    (root / "app" / "broken.py").write_text("def oops(:\n", encoding="utf-8")
     (root / ".venv" / "lib").mkdir(parents=True)
-    (root / ".venv" / "lib" / "ignored.py").write_text("import openai\n")
-    (root / "requirements.txt").write_text("stripe==7.0.0\n")
+    (root / ".venv" / "lib" / "ignored.py").write_text("import openai\n", encoding="utf-8")
+    (root / "requirements.txt").write_text("stripe==7.0.0\n", encoding="utf-8")
     return root
 
 
@@ -57,11 +58,14 @@ def test_cli_scan_missing_dir(tmp_path: Path):
 
 
 def test_lockfile_pins_attach_only_to_apis_in_use(tmp_path: Path):
-    (tmp_path / "app.py").write_text("from openai import OpenAI\nOpenAI().models.list()\n")
-    (tmp_path / "requirements.txt").write_text("openai>=1.0\n")
+    (tmp_path / "app.py").write_text(
+        "from openai import OpenAI\nOpenAI().models.list()\n", encoding="utf-8"
+    )
+    (tmp_path / "requirements.txt").write_text("openai>=1.0\n", encoding="utf-8")
     (tmp_path / "uv.lock").write_text(
         '[[package]]\nname = "openai"\nversion = "1.54.0"\n\n'
-        '[[package]]\nname = "anthropic"\nversion = "0.40.0"\n'  # transitive, unused
+        '[[package]]\nname = "anthropic"\nversion = "0.40.0"\n',  # transitive, unused
+        encoding="utf-8",
     )
     report = scan(tmp_path)
     assert [u.provider for u in report.apis] == ["openai"]
@@ -80,9 +84,10 @@ def test_lockfile_pins_attach_only_to_apis_in_use(tmp_path: Path):
 
 def test_setup_py_is_scanned_as_code_and_read_as_manifest(tmp_path: Path):
     (tmp_path / "setup.py").write_text(
-        "from setuptools import setup\nsetup(install_requires=['stripe==7.0.0'])\n"
+        "from setuptools import setup\nsetup(install_requires=['stripe==7.0.0'])\n",
+        encoding="utf-8",
     )
-    (tmp_path / "pay.py").write_text("import stripe\nstripe.Charge.create()\n")
+    (tmp_path / "pay.py").write_text("import stripe\nstripe.Charge.create()\n", encoding="utf-8")
     report = scan(tmp_path)
     assert report.files_scanned == 2
     assert report.apis[0].declared.source == "setup.py"
@@ -90,35 +95,51 @@ def test_setup_py_is_scanned_as_code_and_read_as_manifest(tmp_path: Path):
 
 def make_polyglot_repo(root: Path) -> Path:
     (root / "api").mkdir()
-    (root / "api" / "chat.py").write_text("from openai import OpenAI\nOpenAI().models.list()\n")
-    (root / "requirements.txt").write_text("openai>=1.0\n")
-    (root / "uv.lock").write_text('[[package]]\nname = "openai"\nversion = "1.54.0"\n')
+    (root / "api" / "chat.py").write_text(
+        "from openai import OpenAI\nOpenAI().models.list()\n", encoding="utf-8"
+    )
+    (root / "requirements.txt").write_text("openai>=1.0\n", encoding="utf-8")
+    (root / "uv.lock").write_text(
+        '[[package]]\nname = "openai"\nversion = "1.54.0"\n', encoding="utf-8"
+    )
 
     (root / "web" / "src").mkdir(parents=True)
     (root / "web" / "src" / "chat.ts").write_text(
-        'import OpenAI from "openai";\nconst c = new OpenAI();\nc.chat.completions.create({});\n'
+        'import OpenAI from "openai";\nconst c = new OpenAI();\nc.chat.completions.create({});\n',
+        encoding="utf-8",
     )
-    (root / "web" / "src" / "types.d.ts").write_text('import OpenAI from "openai";\n')
-    (root / "web" / "src" / "vendor.min.js").write_text('require("stripe")\n')
+    (root / "web" / "src" / "types.d.ts").write_text(
+        'import OpenAI from "openai";\n', encoding="utf-8"
+    )
+    (root / "web" / "src" / "vendor.min.js").write_text('require("stripe")\n', encoding="utf-8")
     (root / "web" / "node_modules" / "openai").mkdir(parents=True)
-    (root / "web" / "node_modules" / "openai" / "index.js").write_text('require("stripe")\n')
-    (root / "web" / "package.json").write_text('{"dependencies": {"openai": "^4.20.0"}}')
+    (root / "web" / "node_modules" / "openai" / "index.js").write_text(
+        'require("stripe")\n', encoding="utf-8"
+    )
+    (root / "web" / "package.json").write_text(
+        '{"dependencies": {"openai": "^4.20.0"}}', encoding="utf-8"
+    )
     (root / "web" / "package-lock.json").write_text(
-        '{"lockfileVersion": 3, "packages": {"node_modules/openai": {"version": "4.20.1"}}}'
+        '{"lockfileVersion": 3, "packages": {"node_modules/openai": {"version": "4.20.1"}}}',
+        encoding="utf-8",
     )
 
     java = root / "billing" / "src" / "main" / "java" / "Pay.java"
     java.parent.mkdir(parents=True)
     java.write_text(
         "import com.stripe.model.Charge;\n"
-        'class Pay { void run() throws Exception { Charge.retrieve("ch_1"); } }\n'
+        'class Pay { void run() throws Exception { Charge.retrieve("ch_1"); } }\n',
+        encoding="utf-8",
     )
     (root / "billing" / "target").mkdir()
-    (root / "billing" / "target" / "Gen.java").write_text("import com.openai.Foo;\n")
+    (root / "billing" / "target" / "Gen.java").write_text(
+        "import com.openai.Foo;\n", encoding="utf-8"
+    )
     (root / "billing" / "pom.xml").write_text(
         "<project><dependencies><dependency><groupId>com.stripe</groupId>"
         "<artifactId>stripe-java</artifactId><version>24.0.0</version>"
-        "</dependency></dependencies></project>"
+        "</dependency></dependencies></project>",
+        encoding="utf-8",
     )
     return root
 
@@ -163,12 +184,14 @@ def test_byte_order_mark_and_coverage_test_folders(tmp_path: Path):
     """Found by the benchmark: BOM files failed to parse, and tests/coverage was skipped."""
     (tmp_path / "tests" / "coverage").mkdir(parents=True)
     (tmp_path / "tests" / "coverage" / "test_x.py").write_text(
-        "import stripe\nstripe.Charge.create()\n"
+        "import stripe\nstripe.Charge.create()\n", encoding="utf-8"
     )
     (tmp_path / "bom.py").write_bytes(b"\xef\xbb\xbfimport openai\nopenai.models.list()\n")
     (tmp_path / "package.json").write_bytes(b'\xef\xbb\xbf{"dependencies": {"stripe": "^14.0.0"}}')
     (tmp_path / "coverage" / "lcov-report").mkdir(parents=True)
-    (tmp_path / "coverage" / "lcov-report" / "x.js").write_text('require("openai")\n')
+    (tmp_path / "coverage" / "lcov-report" / "x.js").write_text(
+        'require("openai")\n', encoding="utf-8"
+    )
     report = scan(tmp_path)
     assert report.errors == []
     found = {(u.provider, u.ecosystem): u for u in report.apis}
@@ -180,12 +203,15 @@ def test_java_packages_the_repo_declares_are_not_sdks(tmp_path: Path):
     """Found by the benchmark: langchain4j-examples puts its own code in dev.langchain4j."""
     own = tmp_path / "src" / "dev" / "langchain4j" / "example"
     own.mkdir(parents=True)
-    (own / "Util.java").write_text("package dev.langchain4j.example;\npublic class Util {}\n")
+    (own / "Util.java").write_text(
+        "package dev.langchain4j.example;\npublic class Util {}\n", encoding="utf-8"
+    )
     (own / "App.java").write_text(
         "package dev.langchain4j.example.app;\n"
         "import dev.langchain4j.example.Util;\n"
         "import dev.langchain4j.data.segment.TextSegment;\n"
-        'class App { void f() { Util.go(); TextSegment.from("x"); } }\n'
+        'class App { void f() { Util.go(); TextSegment.from("x"); } }\n',
+        encoding="utf-8",
     )
     [usage] = scan(tmp_path).apis
     assert [s.symbol for s in usage.call_sites] == [
@@ -196,9 +222,12 @@ def test_java_packages_the_repo_declares_are_not_sdks(tmp_path: Path):
 
 def test_a_stray_package_declaration_does_not_hide_an_sdk(tmp_path: Path):
     """Found by the benchmark: one `package com.twilio;` file hid every Twilio call."""
-    (tmp_path / "Snippet.java").write_text("package com.twilio;\nclass Snippet {}\n")
+    (tmp_path / "Snippet.java").write_text(
+        "package com.twilio;\nclass Snippet {}\n", encoding="utf-8"
+    )
     (tmp_path / "Send.java").write_text(
-        "import com.twilio.Twilio;\nclass Send { void f() { Twilio.init(a, b); } }\n"
+        "import com.twilio.Twilio;\nclass Send { void f() { Twilio.init(a, b); } }\n",
+        encoding="utf-8",
     )
     [usage] = scan(tmp_path).apis
     assert [s.symbol for s in usage.call_sites][-1] == "com.twilio.Twilio.init"

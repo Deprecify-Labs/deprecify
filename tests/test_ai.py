@@ -100,9 +100,12 @@ def test_limits_per_run_and_per_month(tmp_path):
     budget.charge(0.75)
     assert "this run's limit is $1.00" in budget.refuses(0.40)
     assert spent_this_month(ledger) == 0.75
-    ledger.write_text(json.dumps({next(iter(json.loads(ledger.read_text()))): 4.9}))
+    ledger.write_text(
+        json.dumps({next(iter(json.loads(ledger.read_text(encoding="utf-8")))): 4.9}),
+        encoding="utf-8",
+    )
     assert "of this month's $5.00 limit is spent" in Budget(9, 5, path=ledger).refuses(0.2)
-    ledger.write_text("not json")
+    ledger.write_text("not json", encoding="utf-8")
     assert spent_this_month(ledger) == 0.0
 
 
@@ -186,7 +189,7 @@ def _repo(tmp_path: Path) -> Path:
              "old.py": "import openai\nopenai.ChatCompletion.create(model='m', messages=[])\n",
              "requirements.txt": "openai>=1,<2\n"}  # fmt: skip
     for name, text in files.items():
-        (tmp_path / name).write_text(text)
+        (tmp_path / name).write_text(text, encoding="utf-8")
     return tmp_path
 
 

@@ -7,6 +7,7 @@ for `pip freeze > requirements.txt`.
 from __future__ import annotations
 
 import codecs
+import re
 from pathlib import Path
 
 _BOMS = (
@@ -29,11 +30,19 @@ def read(path: Path) -> str:
 
 
 def write(path: Path, text: str, like: bytes) -> None:
-    """Write `text` in the encoding `like` (the file's bytes as read) used."""
+    """Write `text` in the encoding and line endings `like` (the file's bytes as read) used:
+    a recipe adds lines ending in \n, which in a Windows (CRLF) file must end in \r\n."""
     encoding = encoding_of(like)
+    if _crlf(like.decode(encoding, errors="replace")):
+        text = re.sub(r"(?<!\r)\n", "\r\n", text)
     if encoding == "utf-16":  # keep the byte order the file had
         bom = like[:2]
         codec = "utf-16-le" if bom == codecs.BOM_UTF16_LE else "utf-16-be"
         path.write_bytes(bom + text.encode(codec))
     else:
         path.write_bytes(text.encode(encoding))
+
+
+def _crlf(text: str) -> bool:
+    """True for a file whose lines all end in \r\n."""
+    return "\r\n" in text and text.count("\n") == text.count("\r\n")

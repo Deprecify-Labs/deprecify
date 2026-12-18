@@ -30,11 +30,13 @@ def place(tree: Path, mocks: dict[str, dict]) -> str:
     folder = tree / OUT / "mock"
     folder.mkdir(parents=True, exist_ok=True)
     for name in ("server.py", "synth.py", "checks.py"):
-        (folder / name).write_text((resources.files("deprecify.mock") / name).read_text())
+        (folder / name).write_text(
+            (resources.files("deprecify.mock") / name).read_text(encoding="utf-8"), encoding="utf-8"
+        )
     lines = []
     for index, (provider, document) in enumerate(sorted(mocks.items())):
         port, spec = PORT + index, f"{OUT}/mock/{provider}.json"
-        (tree / spec).write_text(json.dumps(document))
+        (tree / spec).write_text(json.dumps(document), encoding="utf-8")
         lines.append(f".venv/bin/python {OUT}/mock/server.py {shlex.quote(spec)} {port} &")
         urls, key = ENV[provider]
         url = shlex.quote(f"http://127.0.0.1:{port}{_base(document)}")

@@ -1,0 +1,11 @@
+{
+ "url": "https://raw.githubusercontent.com/aws/aws-sdk-java/master/README.md",
+ "facts": [
+  "date:2025-12-31",
+  "id:aws-java-sdk-ec2",
+  "id:aws-java-sdk-s3",
+  "id:aws-sdk-for-java-2x",
+  "id:sdk-v2-dev-guide",
+  "id:sdk-v2-getting-started"
+ ]
+}

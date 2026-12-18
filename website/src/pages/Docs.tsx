@@ -50,7 +50,7 @@ function DocHeading({
   return (
     <h2
       id={id}
-      className="group scroll-mt-24 flex items-center gap-2 border-b border-[var(--line)] pb-3 text-[24px] sm:text-[28px] leading-tight tracking-[-0.02em] text-[var(--text)]"
+      className="group flex items-center gap-2 border-b border-[var(--line)] pb-3 text-[24px] sm:text-[28px] leading-tight tracking-[-0.02em] text-[var(--text)]"
       style={{ fontWeight: 650 }}
     >
       <span>{children}</span>
@@ -160,7 +160,7 @@ export default function Docs() {
                 available in every folder.
               </p>
 
-              <h3 id="install-pip" className="type-h3 scroll-mt-24 pt-2 text-[var(--text)]">
+              <h3 id="install-pip" className="type-h3 pt-2 text-[var(--text)]">
                 With pip
               </h3>
               <p>
@@ -170,7 +170,7 @@ export default function Docs() {
               </p>
               <CodeBlock code={PIP_INSTALL} language="bash" />
 
-              <h3 id="install-extras" className="type-h3 scroll-mt-24 pt-2 text-[var(--text)]">
+              <h3 id="install-extras" className="type-h3 pt-2 text-[var(--text)]">
                 Optional extras
               </h3>
               <p>
@@ -206,7 +206,7 @@ export default function Docs() {
                 </table>
               </div>
 
-              <h3 id="install-check" className="type-h3 scroll-mt-24 pt-2 text-[var(--text)]">
+              <h3 id="install-check" className="type-h3 pt-2 text-[var(--text)]">
                 Verify installation
               </h3>
               <p>Check that the CLI is on your path:</p>
@@ -225,12 +225,12 @@ export default function Docs() {
                 upgrade, shows the replacement, and links to the provider&apos;s notice.
               </p>
 
-              <h3 id="check-output" className="type-h3 scroll-mt-24 pt-2 text-[var(--text)]">
+              <h3 id="check-output" className="type-h3 pt-2 text-[var(--text)]">
                 Example output
               </h3>
               <Terminal title="~/my-app" lines={CHECK_TERMINAL_LINES} />
 
-              <h3 id="check-options" className="type-h3 scroll-mt-24 pt-2 text-[var(--text)]">
+              <h3 id="check-options" className="type-h3 pt-2 text-[var(--text)]">
                 Common options
               </h3>
               <ul className="list-disc space-y-2 pl-5">
@@ -284,7 +284,7 @@ export default function Docs() {
                 recipes. Files edited on disk since they were read are skipped safely.
               </p>
 
-              <h3 id="migrate-recipes" className="type-h3 scroll-mt-24 pt-2 text-[var(--text)]">
+              <h3 id="migrate-recipes" className="type-h3 pt-2 text-[var(--text)]">
                 Included recipes
               </h3>
               <div className="overflow-x-auto rounded-[12px] border border-[var(--line)] bg-[var(--surface)]">
@@ -326,7 +326,7 @@ export default function Docs() {
               <DocHeading id="verify">Verify with your tests</DocHeading>
               <CodeBlock code="deprecify migrate . --verify --apply" language="bash" />
 
-              <h3 id="verify-runners" className="type-h3 scroll-mt-24 pt-2 text-[var(--text)]">
+              <h3 id="verify-runners" className="type-h3 pt-2 text-[var(--text)]">
                 Supported test runners
               </h3>
               <p>
@@ -335,7 +335,7 @@ export default function Docs() {
                 Maven and Gradle.
               </p>
 
-              <h3 id="verify-labels" className="type-h3 scroll-mt-24 pt-2 text-[var(--text)]">
+              <h3 id="verify-labels" className="type-h3 pt-2 text-[var(--text)]">
                 Verification labels
               </h3>
               <div className="space-y-3 rounded-[12px] border border-[var(--line)] bg-[var(--surface)] p-5">
@@ -365,7 +365,7 @@ export default function Docs() {
                 </div>
               </div>
 
-              <h3 id="verify-options" className="type-h3 scroll-mt-24 pt-2 text-[var(--text)]">
+              <h3 id="verify-options" className="type-h3 pt-2 text-[var(--text)]">
                 Local sandbox and spec mocks
               </h3>
               <ul className="list-disc space-y-2 pl-5">
@@ -391,7 +391,7 @@ export default function Docs() {
                 behalf.
               </p>
 
-              <h3 id="ai-credentials" className="type-h3 scroll-mt-24 pt-2 text-[var(--text)]">
+              <h3 id="ai-credentials" className="type-h3 pt-2 text-[var(--text)]">
                 Credentials
               </h3>
               <p>
@@ -400,7 +400,7 @@ export default function Docs() {
                 keychain with <code className="inline-code">deprecify key set</code>.
               </p>
 
-              <h3 id="ai-limits" className="type-h3 scroll-mt-24 pt-2 text-[var(--text)]">
+              <h3 id="ai-limits" className="type-h3 pt-2 text-[var(--text)]">
                 Pricing and spending limits
               </h3>
               <p>
@@ -417,7 +417,7 @@ export default function Docs() {
               <DocHeading id="github-action">GitHub Action</DocHeading>
               <h3
                 id="github-action-workflow"
-                className="type-h3 scroll-mt-24 pt-1 text-[var(--text)]"
+                className="type-h3 pt-1 text-[var(--text)]"
               >
                 Workflow example
               </h3>
@@ -425,7 +425,7 @@ export default function Docs() {
 
               <h3
                 id="github-action-inputs"
-                className="type-h3 scroll-mt-24 pt-2 text-[var(--text)]"
+                className="type-h3 pt-2 text-[var(--text)]"
               >
                 Inputs
               </h3>
@@ -473,7 +473,7 @@ export default function Docs() {
                 stdio server runs via <code className="inline-code">deprecify mcp</code>.
               </p>
 
-              <h3 id="mcp-tools" className="type-h3 scroll-mt-24 pt-2 text-[var(--text)]">
+              <h3 id="mcp-tools" className="type-h3 pt-2 text-[var(--text)]">
                 Available tools
               </h3>
               <div className="flex flex-wrap gap-2">
@@ -501,7 +501,7 @@ export default function Docs() {
                 detected API showing exact file locations and lines.
               </p>
 
-              <h3 id="dashboard-security" className="type-h3 scroll-mt-24 pt-2 text-[var(--text)]">
+              <h3 id="dashboard-security" className="type-h3 pt-2 text-[var(--text)]">
                 Local-first security
               </h3>
               <p>
@@ -535,7 +535,7 @@ export default function Docs() {
                 language="bash"
               />
 
-              <h3 id="agent-check-steps" className="type-h3 scroll-mt-24 pt-2 text-[var(--text)]">
+              <h3 id="agent-check-steps" className="type-h3 pt-2 text-[var(--text)]">
                 How a run works
               </h3>
               <ol className="list-decimal space-y-2 pl-5">
@@ -602,7 +602,7 @@ export default function Docs() {
 
               <h3
                 id="commands-exit-codes"
-                className="type-h3 scroll-mt-24 pt-2 text-[var(--text)]"
+                className="type-h3 pt-2 text-[var(--text)]"
               >
                 Exit codes
               </h3>

@@ -80,7 +80,7 @@ def test_a_draft_from_two_specs_loads_as_a_kit(tmp_path):
     assert document["rename"] == [{"deprecation": "stripe-capturecharge",
                                    "url": ["/v1/charges/{charge}/capture",
                                            "/v2/payments/{charge}/capture"]}]  # fmt: skip
-    (tmp_path / "kit.toml").write_text(text)
+    (tmp_path / "kit.toml").write_text(text, encoding="utf-8")
     assert len(load_kit(tmp_path / "kit.toml").entries) == 3
 
 
@@ -114,22 +114,24 @@ RENAME = '[[rename]]\ndeprecation = "stripe-capture-v1"\n'
     (KIT.replace('kind = "shutdown"', 'kind = "gone"'), "kind must be one of"),
 ])  # fmt: skip
 def test_a_kit_that_is_wrong_says_how(tmp_path, bad, message):
-    (tmp_path / "kit.toml").write_text(bad)
+    (tmp_path / "kit.toml").write_text(bad, encoding="utf-8")
     with pytest.raises(KnowledgeBaseError, match=message.replace("[", r"\[")):
         load_kit(tmp_path / "kit.toml")
 
 
 def test_a_kit_cant_reuse_a_shipped_id(tmp_path):
-    (tmp_path / "kit.toml").write_text(KIT.replace("stripe-capture-v1", "stripe-sources-api"))
+    (tmp_path / "kit.toml").write_text(
+        KIT.replace("stripe-capture-v1", "stripe-sources-api"), encoding="utf-8"
+    )
     with pytest.raises(KnowledgeBaseError, match="reuses ids already known"):
         knowledge_base([load_kit(tmp_path / "kit.toml")])
 
 
 def test_check_and_migrate_with_a_kit(tmp_path):
-    (tmp_path / "kit.toml").write_text(KIT)
+    (tmp_path / "kit.toml").write_text(KIT, encoding="utf-8")
     repo = tmp_path / "app"
     repo.mkdir()
-    (repo / "pay.py").write_text(APP)
+    (repo / "pay.py").write_text(APP, encoding="utf-8")
     kit = load_kit(tmp_path / "kit.toml")
     known = knowledge_base([kit])
     found = check(repo, knowledge_base=known)
@@ -147,8 +149,8 @@ SOURCE = "https://stripe.com/docs/upgrades"
 
 
 def test_the_kit_commands(tmp_path):
-    (tmp_path / "old.json").write_text(json.dumps(OLD))
-    (tmp_path / "new.json").write_text(json.dumps(NEW))
+    (tmp_path / "old.json").write_text(json.dumps(OLD), encoding="utf-8")
+    (tmp_path / "new.json").write_text(json.dumps(NEW), encoding="utf-8")
     kit = tmp_path / "kit.toml"
     args = ["kit", "init", str(tmp_path / "old.json"), str(tmp_path / "new.json"),
             "-p", "stripe", "--source", SOURCE, "-o", str(kit)]  # fmt: skip
@@ -161,7 +163,7 @@ def test_the_kit_commands(tmp_path):
     assert "provider-kit" in listed.output and "stripe-capturecharge" in listed.output
     repo = tmp_path / "app"
     repo.mkdir()
-    (repo / "pay.py").write_text(APP)
+    (repo / "pay.py").write_text(APP, encoding="utf-8")
     shown = runner.invoke(app, ["migrate", str(repo), "--kit", str(kit)])
     assert (
         '+    return requests.post(f"https://api.stripe.com/v2/payments/{cid}/capture")'
@@ -169,7 +171,7 @@ def test_the_kit_commands(tmp_path):
     )
     checked = runner.invoke(app, ["check", str(repo), "--kit", str(kit), "--json"])
     assert "stripe-capturecharge" in checked.output
-    (tmp_path / "broken.toml").write_text('provider = "stripe"\n')
+    (tmp_path / "broken.toml").write_text('provider = "stripe"\n', encoding="utf-8")
     assert (
         runner.invoke(app, ["check", str(repo), "--kit", str(tmp_path / "broken.toml")]).exit_code
         == 2
@@ -192,7 +194,7 @@ def test_the_workflow_customers_copy_in(tmp_path):
         ).exit_code
         == 0
     )
-    assert out.read_text().startswith("# Fixes code that uses X's deprecated API")
+    assert out.read_text(encoding="utf-8").startswith("# Fixes code that uses X's deprecated API")
 
 
 @pytest.mark.parametrize(

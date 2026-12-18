@@ -27,7 +27,7 @@ def _month() -> str:
 def spent_this_month(path: Path | None = None) -> float:
     path = path or ledger()
     try:
-        return float(json.loads(path.read_text()).get(_month(), 0.0))
+        return float(json.loads(path.read_text(encoding="utf-8")).get(_month(), 0.0))
     except (OSError, ValueError, AttributeError):
         return 0.0
 
@@ -51,8 +51,8 @@ class Budget:
         self.spent += cost
         self.path.parent.mkdir(parents=True, exist_ok=True)
         try:
-            data = json.loads(self.path.read_text())
+            data = json.loads(self.path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
             data = {}
         data[_month()] = round(float(data.get(_month(), 0.0)) + cost, 6)
-        self.path.write_text(json.dumps(data, indent=2) + "\n")
+        self.path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")

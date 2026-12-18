@@ -1,0 +1,368 @@
+{
+ "repo": "jamesturk/scrapeghost",
+ "about": "An experimental library for scraping websites with OpenAI's GPT API",
+ "archived": false,
+ "commit": "8ac3abda1f4cd39f00c3734784e3a5f846e3fb4f",
+ "committed": "2026-01-14T05:01:38+01:00",
+ "scanned": "2026-12-18",
+ "deprecify": "0.9.4.dev1",
+ "data_from": null,
+ "deprecations_checked": 153,
+ "files_scanned": 37,
+ "languages": {
+  "Python": 37
+ },
+ "unread": 0,
+ "findings": [
+  {
+   "id": "openai-models-2025-06-06",
+   "provider": "openai",
+   "title": "GPT-4 32k shuts down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2025-06-06",
+   "bucket": "overdue",
+   "replacement": "gpt-4o.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "src/scrapeghost/models.py",
+     "line": 21,
+     "symbol": "gpt-4-32k",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-03-26",
+   "provider": "openai",
+   "title": "gpt-4-0314 and the GPT-4 Turbo previews shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-03-26",
+   "bucket": "overdue",
+   "replacement": "gpt-5, or gpt-4.1 for latency-sensitive tasks that don't need reasoning (OpenAI's advice at the time).",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "src/scrapeghost/models.py",
+     "line": 24,
+     "symbol": "gpt-4-turbo-preview",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-09-28",
+   "provider": "openai",
+   "title": "gpt-3.5-turbo-instruct, gpt-3.5-turbo-1106, babbage-002 and davinci-002 shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-09-28",
+   "bucket": "overdue",
+   "replacement": "gpt-5.6-terra.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "src/scrapeghost/models.py",
+     "line": 28,
+     "symbol": "gpt-3.5-turbo-1106",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2026-10-23",
+   "provider": "openai",
+   "title": "GPT-3.5 Turbo, GPT-4, GPT-4 Turbo, GPT-4.1 nano, o1, o3-mini and o4-mini shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2026-10-23",
+   "bucket": "overdue",
+   "replacement": "gpt-5.6-sol for GPT-4, GPT-4 Turbo, gpt-4o-2024-05-13, o1, o1-pro and o3-mini; gpt-5.6-terra for GPT-3.5 Turbo and o4-mini; gpt-5.6-luna for GPT-4.1 nano.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "docs/examples/tutorial/tutorial_final.py",
+     "line": 8,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/ilga.py",
+     "line": 31,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "examples/legislators.py",
+     "line": 6,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "examples"
+    },
+    {
+     "file": "src/scrapeghost/apicall.py",
+     "line": 51,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "src/scrapeghost/apicall.py",
+     "line": 51,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "src/scrapeghost/cli.py",
+     "line": 32,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "src/scrapeghost/cli.py",
+     "line": 32,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "src/scrapeghost/models.py",
+     "line": 20,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "src/scrapeghost/models.py",
+     "line": 22,
+     "symbol": "gpt-4-1106-preview",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "src/scrapeghost/models.py",
+     "line": 23,
+     "symbol": "gpt-4-turbo",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "src/scrapeghost/models.py",
+     "line": 27,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "src/scrapeghost/scrapers.py",
+     "line": 32,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "src/scrapeghost/scrapers.py",
+     "line": 32,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "src/scrapeghost/utils.py",
+     "line": 21,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "tests/live/test_live.py",
+     "line": 88,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_apicall.py",
+     "line": 10,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_apicall.py",
+     "line": 17,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_apicall.py",
+     "line": 23,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_apicall.py",
+     "line": 23,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_apicall.py",
+     "line": 34,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_apicall.py",
+     "line": 44,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_apicall.py",
+     "line": 44,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_apicall.py",
+     "line": 55,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_apicall.py",
+     "line": 60,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_apicall.py",
+     "line": 60,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_apicall.py",
+     "line": 70,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_apicall.py",
+     "line": 87,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_apicall.py",
+     "line": 92,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_scraper.py",
+     "line": 19,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_utils.py",
+     "line": 8,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_utils.py",
+     "line": 9,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_utils.py",
+     "line": 10,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_utils.py",
+     "line": 11,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_utils.py",
+     "line": 20,
+     "symbol": "gpt-3.5-turbo",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "tests/test_utils.py",
+     "line": 21,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    }
+   ]
+  },
+  {
+   "id": "openai-models-2027-01-14",
+   "provider": "openai",
+   "title": "GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini shut down on the OpenAI API",
+   "kind": "shutdown",
+   "sunset": "2027-01-14",
+   "bucket": "within 30 days",
+   "replacement": "gpt-6-luna.",
+   "source": "https://developers.openai.com/api/docs/deprecations",
+   "notes": "",
+   "pinned": {},
+   "sites": [
+    {
+     "file": "src/scrapeghost/models.py",
+     "line": 25,
+     "symbol": "gpt-4o",
+     "kind": "literal",
+     "area": "code"
+    },
+    {
+     "file": "src/scrapeghost/models.py",
+     "line": 26,
+     "symbol": "gpt-4o-mini",
+     "kind": "literal",
+     "area": "code"
+    }
+   ]
+  }
+ ]
+}

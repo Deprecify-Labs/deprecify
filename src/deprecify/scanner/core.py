@@ -10,6 +10,7 @@ from deprecify.models import ScanReport
 from deprecify.scanner import java, javascript
 from deprecify.scanner.dependencies import Usages, attach_dependencies, usage_for
 from deprecify.scanner.files import MAX_FILE_BYTES, language_of, walk
+from deprecify.scanner.unread import why
 
 # Called with (text, path relative to the root, language) for every source file read,
 # so other checks, such as finding retired model names, reuse the same pass.
@@ -31,15 +32,15 @@ def scan(
     if not root_path.is_dir():
         raise NotADirectoryError(f"not a directory: {root}")
 
-    sources, manifests = walk(root_path, tuple(exclude))
     report = ScanReport(root=str(root_path), files_scanned=0)
+    sources, manifests = walk(root_path, tuple(exclude), report.errors)
     java_classes, java_types = java.project_classes(sources)
     js_modules = javascript.project_modules(sources, root_path)
     java_methods = java.project_methods(sources, root_path)
     usages: Usages = {}
 
     for path in sources:
-        rel = str(path.relative_to(root_path))
+        rel = path.relative_to(root_path).as_posix()
         language, scan_source = language_of(path.name)  # type: ignore[misc]
         report.files_scanned += 1  # counted even when the file can't be read
         report.languages[language] = report.languages.get(language, 0) + 1
@@ -57,7 +58,7 @@ def scan(
             else:
                 pairs = scan_source(text, rel)
         except (SyntaxError, UnicodeDecodeError, OSError, RecursionError) as exc:
-            report.errors.append(f"{rel}: {exc.__class__.__name__}: {exc}")
+            report.errors.append(f"{rel}: {why(exc)}")
             continue
         for api, site in pairs:
             usage_for(usages, api).call_sites.append(site)

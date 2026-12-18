@@ -78,7 +78,8 @@ SUITE = tasks.Suite("Notes", [CHAT])
 def test_tasks_from_a_file_or_the_spec(tmp_path):
     (tmp_path / "t.toml").write_text(
         'provider = "notes"\npackages = ["requests"]\n'
-        '[[task]]\nid = "a"\nprompt = "p"\nexpect = ["POST /notes"]\n'
+        '[[task]]\nid = "a"\nprompt = "p"\nexpect = ["POST /notes"]\n',
+        encoding="utf-8",
     )
     suite = tasks.load(tmp_path / "t.toml")
     assert (suite.provider, suite.packages, suite.tasks[0].expect) == (
@@ -86,7 +87,9 @@ def test_tasks_from_a_file_or_the_spec(tmp_path):
         ["requests"],
         ["POST /notes"],
     )
-    (tmp_path / "bad.toml").write_text('[[task]]\nid = "a"\nprompt = "p"\nexpect = ["notes"]\n')
+    (tmp_path / "bad.toml").write_text(
+        '[[task]]\nid = "a"\nprompt = "p"\nexpect = ["notes"]\n', encoding="utf-8"
+    )
     with pytest.raises(ValueError, match="look like 'POST /path'"):
         tasks.load(tmp_path / "bad.toml")
     derived = tasks.derive(SPEC)
@@ -97,9 +100,9 @@ def test_tasks_from_a_file_or_the_spec(tmp_path):
 
 
 def test_docs_come_in_pages(tmp_path):
-    (tmp_path / "spec.json").write_text("x" * (PAGE + 10))
+    (tmp_path / "spec.json").write_text("x" * (PAGE + 10), encoding="utf-8")
     (tmp_path / "docs").mkdir()
-    (tmp_path / "docs" / "guide.md").write_text("# Guide")
+    (tmp_path / "docs" / "guide.md").write_text("# Guide", encoding="utf-8")
     (tmp_path / "docs" / "logo.png").write_bytes(b"\x89PNG")
     docs = Docs.gather(tmp_path / "spec.json", tmp_path / "docs")
     assert set(docs.files) == {"spec.json", "guide.md"}
@@ -203,7 +206,7 @@ def test_claude_stops_on_refusal_budget_and_turns():
 
 
 def test_the_mock_checks_requests_and_logs_them(tmp_path, monkeypatch):
-    (tmp_path / "spec.json").write_text(json.dumps(SPEC))
+    (tmp_path / "spec.json").write_text(json.dumps(SPEC), encoding="utf-8")
     monkeypatch.setenv("DEPRECIFY_MOCK_LOG", str(tmp_path / "log.jsonl"))
     server = serve(str(tmp_path / "spec.json"), 0)
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -229,7 +232,10 @@ def test_the_mock_checks_requests_and_logs_them(tmp_path, monkeypatch):
     finally:
         server.shutdown()
     assert statuses == [400, 200, 400, 200, 200, 404]
-    log = [json.loads(line) for line in (tmp_path / "log.jsonl").read_text().splitlines()]
+    log = [
+        json.loads(line)
+        for line in (tmp_path / "log.jsonl").read_text(encoding="utf-8").splitlines()
+    ]
     assert log[0]["missing"] == ["body field 'text'"] and log[2]["missing"] == [
         "query parameter 'limit'"
     ]
@@ -291,12 +297,12 @@ class FakeSandbox:
     def run(self, work, script, *, network, timeout, image):
         self.scripts.append((network, script))
         for folder in sorted((work / ".deprecify" / "attempts").glob("*")) if not network else ():
-            code = (folder / "solution.py").read_text()
+            code = (folder / "solution.py").read_text(encoding="utf-8")
             status = 200 if "good" in code else 404
             (folder / "log.jsonl").write_text(
-                json.dumps({"operation": "POST /notes", "status": status}) + "\n"
+                json.dumps({"operation": "POST /notes", "status": status}) + "\n", encoding="utf-8"
             )
-            (folder / "exit").write_text("0\n" if status == 200 else "1\n")
+            (folder / "exit").write_text("0\n" if status == 200 else "1\n", encoding="utf-8")
         return SimpleNamespace(code=0, output="")
 
 
@@ -322,7 +328,7 @@ def test_the_engine_and_its_reports(tmp_path):
 
 
 def test_the_command_checks_its_options(tmp_path, monkeypatch):
-    (tmp_path / "spec.json").write_text(json.dumps(SPEC))
+    (tmp_path / "spec.json").write_text(json.dumps(SPEC), encoding="utf-8")
     runner = CliRunner()
     monkeypatch.setattr("deprecify.verify.Docker.available", staticmethod(lambda: False))
     result = runner.invoke(app, ["agent-check", str(tmp_path / "spec.json")])
@@ -350,7 +356,7 @@ def test_recorded_programs_run_against_the_mock_in_docker(tmp_path):
         "Agent",
         [Attempt("note", good), Attempt("note", good.replace("'text'", "'body'"))],
     )
-    (tmp_path / "spec.json").write_text(json.dumps(SPEC))
+    (tmp_path / "spec.json").write_text(json.dumps(SPEC), encoding="utf-8")
     from deprecify.verify import Docker
 
     report = agent_check(

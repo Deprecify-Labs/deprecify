@@ -48,7 +48,7 @@ def test_new_providers_match_in_every_ecosystem():
 
 def test_scan_reports_http_calls_to_new_providers(tmp_path: Path):
     (tmp_path / "a.py").write_text(
-        'import requests\nrequests.post("https://api.deepseek.com/chat")\n'
+        'import requests\nrequests.post("https://api.deepseek.com/chat")\n', encoding="utf-8"
     )
     report = scan(tmp_path)
     assert [(u.provider, u.call_sites[0].symbol) for u in report.apis] == [
@@ -60,6 +60,6 @@ def test_every_source_file_is_at_most_100_lines():
     long = {
         str(path.relative_to(SOURCE)): count
         for path in SOURCE.rglob("*.py")
-        if (count := len(path.read_text().splitlines())) > 100
+        if (count := len(path.read_text(encoding="utf-8").splitlines())) > 100
     }
     assert long == {}, "split these files: keep each Python module under 100 lines"
