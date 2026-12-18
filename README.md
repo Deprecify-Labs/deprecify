@@ -35,7 +35,7 @@ It is *"which lines of **my** code will break, when, and what's the tested fix?"
 
 <br />
 
-**v0.9.0 beta** · Python, JavaScript/TypeScript and Java · 108 API providers · 153 tracked deprecations, every one sourced · 16 manifest and lockfile formats · raw HTTP detection · OpenAPI diff linked to your code · tested migration recipes, verified by your own tests · local dashboard · GitHub Action · MCP server for AI assistants · agent checks and migration kits for API providers · 99% precision on 57 open-source repos · 556 tests · Python 3.12+
+**v0.9.0 beta** · Python, JavaScript/TypeScript and Java · 108 API providers · 153 tracked deprecations, every one sourced · 16 manifest and lockfile formats · raw HTTP detection · OpenAPI diff linked to your code · tested migration recipes, verified by your own tests · local dashboard · GitHub Action · MCP server for AI assistants · agent checks and migration kits for API providers · 99% precision on 57 open-source repos · 576 tests · Python 3.12+
 
 </div>
 
@@ -1035,7 +1035,7 @@ deprecify ui
 |---|---|---|
 | `--format`, `-f` | all | `text` (default), `json`, `markdown`; `html` for `scan` and `check`; `sarif` for `check`; `migrate` takes `text`, `json` or `markdown` (a pull request's description) |
 | `--json` | `scan`, `check`, `diff`, `migrate` | Same as `--format json` |
-| `--apply` | `migrate` | Write the changes. A file edited since the scan read it is skipped |
+| `--apply` | `migrate` | Write the changes: all of them or none. A file edited since the scan read it stops the write; a failed write puts back what it wrote |
 | `--recipe`, `-r` | `migrate` | Run only this recipe. Repeatable. `--list` shows them all |
 | `--verify` | `migrate` | Run the project's tests before and after, and label each change. Only changes that broke no test are shown and written |
 | `--sandbox` | `migrate` | Where `--verify` runs the tests: `docker` (default), or `local`, on this machine, with network and no container |

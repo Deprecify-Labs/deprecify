@@ -7,7 +7,7 @@ import json
 from itertools import groupby
 
 from deprecify.migrate import MigrationReport
-from deprecify.output.labels import plural
+from deprecify.output.labels import plural, unread
 
 
 def unified(change) -> str:
@@ -23,14 +23,17 @@ def unified(change) -> str:
 
 def summary(report: MigrationReport, applied: bool) -> str:
     if not report.changes and not report.notes:
-        return "Nothing to migrate: no recipe applies to this code."
+        where = " that could be read" if report.unread else ""
+        return f"Nothing to migrate: no recipe applies to the code{where}."
     files = plural(len(report.changes), "file")
     if not applied:
         return f"{files} would change. Run again with --apply to write them."
-    text = f"Wrote {plural(len(report.written), 'file')}."
     if report.skipped:
-        text += f" Skipped {', '.join(report.skipped)}: changed on disk since it was read."
-    return text
+        return (
+            f"Wrote nothing: {', '.join(report.skipped)} changed on disk since it was read, and "
+            "the changes only work together. Run again."
+        )
+    return f"Wrote {plural(len(report.written), 'file')}."
 
 
 def render(report: MigrationReport, applied: bool = False, extra=(), after: str = "") -> str:
@@ -46,6 +49,8 @@ def render(report: MigrationReport, applied: bool = False, extra=(), after: str 
             parts.append(f"  {file}\n")
             parts += [f"    {n.line}: {n.message} [{n.recipe}]\n" for n in notes]
     parts += [line + "\n" for line in extra]
+    if missed := unread(report.unread):
+        parts += ["\n", *[line + "\n" for line in missed]]
     closing = summary(report, applied)
     if after:  # verified: an empty report means every change broke a test
         left = "Nothing is left to apply." if not report.changes and not report.notes else closing
@@ -63,6 +68,7 @@ def render_json(report: MigrationReport, verification: dict | None = None) -> st
         "notes": [n.__dict__ for n in report.notes],
         "written": report.written,
         "skipped": report.skipped,
+        "unread": report.unread,
     }
     if verification is not None:
         data["verification"] = verification

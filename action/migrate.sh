@@ -35,7 +35,7 @@ for recipe in $recipes; do
   body="$RUNNER_TEMP/pr-$recipe.md"
   git checkout --quiet -B "$branch" "origin/$base"
   deprecify migrate "$INPUT_PATH" -r "$recipe" ${verify[@]+"${verify[@]}"} --apply -f markdown -o "$body" \
-    || true  # exit 1: a change broke a test; what passed is still applied
+    || [[ $? -eq 1 ]]  # 1: a change broke a test, and what passed is applied; 2: an error
   if [[ -z "$(git status --porcelain)" ]]; then
     echo "::notice::$recipe: nothing to change, or every change broke a test"
     continue

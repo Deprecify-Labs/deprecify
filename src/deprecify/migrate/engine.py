@@ -8,11 +8,13 @@ from pathlib import Path
 
 from deprecify import textfile
 from deprecify.deprecations import KnowledgeBase, check, load
-from deprecify.migrate.model import FileChange, MigrationReport
+from deprecify.migrate.model import FileChange, MigrationReport, Note
 from deprecify.migrate.recipe import Recipe
 from deprecify.migrate.recipes import RECIPES, recipe
 from deprecify.models import CallSite
 from deprecify.scanner.files import walk
+
+LINK = "Not changed: a symbolic link. The file it points to is changed if it's in this repository"
 
 
 def _files(chosen: Recipe, report, sources: list[str], read) -> dict[str, list[CallSite]]:
@@ -53,11 +55,14 @@ def migrate(
             texts[file] = textfile.read(base / file)
         return texts[file]
 
-    out = MigrationReport(str(base), [r.id for r in chosen])
+    out = MigrationReport(str(base), [r.id for r in chosen], unread=list(report.scan.errors))
     originals: dict[str, str] = {}
     changed_by: dict[str, list[str]] = {}
 
     def change(file: str, after: str, by: str) -> None:
+        if (base / file).is_symlink():  # writing through it could reach outside the repo
+            out.notes.append(Note(file, 1, by, LINK))
+            return
         originals.setdefault(file, read(file))
         texts[file] = after
         changed_by.setdefault(file, []).append(by)

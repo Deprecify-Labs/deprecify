@@ -126,7 +126,10 @@ jobs:
       - name: Install it, without extras and then with the dashboard's, and use it
         run: |
           wheel=$(ls dist/*.whl)
-          python=$(uv python find 3.12)
+          # pipx refuses a home other accounts can change, like the runner's /opt/pipx
+          export PIPX_HOME="$RUNNER_TEMP/pipx" PIPX_BIN_DIR="$RUNNER_TEMP/pipx-bin"
+          uv python install -q 3.12 # uv's own: macOS's system Python is group-writable
+          python=$(uv python find --managed-python 3.12)
           install() { # $1: the extras, such as [ui], or nothing
             case "$INSTALLER" in
               pip)
@@ -134,9 +137,9 @@ jobs:
                 bin=.smoke/bin; [ -d "$bin" ] || bin=.smoke/Scripts # Windows
                 "$bin/python" -m pip install -q "$wheel$1"
                 exe="$bin/deprecify" ;;
-              pipx)
-                pipx install -q --force --python "$python" "$wheel$1"
-                exe="$(pipx environment --value PIPX_BIN_DIR)/deprecify" ;;
+              pipx) # the same pipx on every runner, run by uv
+                uvx pipx install -q --force --python "$python" "$wheel$1"
+                exe="$(uvx pipx environment --value PIPX_BIN_DIR)/deprecify" ;;
               uv)
                 uri=$("$python" -c 'import pathlib, sys; print(pathlib.Path(sys.argv[1]).resolve().as_uri())' "$wheel")
                 uv tool install -q --force --python 3.12 "deprecify$1 @ $uri"

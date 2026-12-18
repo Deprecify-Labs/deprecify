@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from deprecify.deprecations import BUCKETS, CheckReport, bucket
 from deprecify.deprecations.freshness import released, stale_note
-from deprecify.output.labels import ICON, deadline, files_line, pinned_lines, plural
+from deprecify.output.labels import ICON, deadline, files_line, pinned_lines, plural, unread
 
 
 def summary(report: CheckReport) -> str:
@@ -46,4 +46,6 @@ def render(report: CheckReport, show_sites: int = 5) -> str:
             if hidden > 0:
                 lines.append(f"      … and {hidden} more (use --all to show)")
     lines += ["", summary(report)]
+    if missed := unread(report.scan.errors):
+        lines += ["", *missed]
     return "\n".join(lines) + "\n"

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from deprecify.deprecations import CheckReport, bucket
 from deprecify.output.check_text import summary
-from deprecify.output.labels import EMOJI, deadline, files_line, pinned_lines, plural
+from deprecify.output.labels import EMOJI, deadline, files_line, pinned_lines, plural, unread
 
 
 def render(report: CheckReport, show_sites: int = 20) -> str:
@@ -15,6 +15,8 @@ def render(report: CheckReport, show_sites: int = 20) -> str:
         f"As of {report.as_of:%d %b %Y} · {files_line(scan.files_scanned, scan.languages)} · "
         f"{plural(report.checked, 'deprecation')} checked",
     ]
+    if missed := unread(report.scan.errors):  # a quote block: this isn't a clean bill
+        lines += ["", f"> ⚠️ {missed[0]}", *[f"> - `{line.strip()}`" for line in missed[1:]]]
     if not report.findings:
         return "\n".join(lines) + "\n"
     lines += ["", "| | Deprecation | Provider | Deadline | Places |", "|---|---|---|---|---|"]

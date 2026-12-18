@@ -79,17 +79,20 @@ def test_replacements_must_come_from_the_entrys_own_text(tmp_path):
             kb(replacement, table)
 
 
-def test_apply_keeps_line_endings_and_skips_files_edited_since(tmp_path):
+def test_apply_keeps_line_endings_and_writes_nothing_if_a_file_was_edited(tmp_path):
     repo = _repo(tmp_path, {
         "a.py": OLD.replace("\n", "\r\n"),
         "b.py": "﻿" + OLD,
         "c.py": OLD,
         "requirements.txt": "openai==0.28.1\n",
     })  # fmt: skip
-    report = migrate(repo, ["openai-python-v1"])
+    stale = migrate(repo, ["openai-python-v1"])
     (repo / "c.py").write_text(OLD + "# edited meanwhile\n", encoding="utf-8")
-    apply(report)
-    assert report.skipped == ["c.py"] and "c.py" not in report.written
+    apply(stale)  # c.py would stay on 0.28 with requirements on 1.x: so nothing is written
+    assert stale.skipped == ["c.py"] and stale.written == []
+    assert (repo / "requirements.txt").read_text(encoding="utf-8") == "openai==0.28.1\n"
+    report = apply(migrate(repo, ["openai-python-v1"]))  # run again: all of it
+    assert report.skipped == [] and "c.py" in report.written
     assert b"client.models.list()\r\n" in (repo / "a.py").read_bytes()
     assert (repo / "b.py").read_bytes().startswith(b"\xef\xbb\xbf")
     assert (repo / "requirements.txt").read_text(encoding="utf-8") == "openai>=1,<2.34\n"
