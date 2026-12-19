@@ -1,11 +1,29 @@
 # Changelog
 
-All notable changes to Deprecify. Versions follow [Semantic Versioning](https://semver.org/);
-until 1.0, a minor version may change command options and output formats.
+All notable changes to Deprecify. Versions follow [Semantic Versioning](https://semver.org/).
+From 1.0.0, what scripts and workflows rely on stays stable until 2.0: the
+[guide](docs/GUIDE.md#what-10-promises) says exactly what that covers.
 
 From 0.9.1, every merge to `main` that changes the package is released automatically, and
 each release's notes are on the [GitHub Releases](https://github.com/Deprecify-Labs/deprecify/releases)
 page. This file keeps the highlights.
+
+## 1.0.0
+
+Deprecify is stable. Nothing that worked in 0.10.0 changes; this release makes promises about it.
+
+- **What 1.0 promises:** commands, options, exit codes, JSON and SARIF fields, the Action's
+  inputs and outputs, and the `--kb` format stay compatible until 2.0. AI fixes,
+  `agent-check --agent claude`, migration kits, `--mock` and the MCP server stay experimental.
+  See [the guide](docs/GUIDE.md#what-10-promises).
+- **Easier to install:** the README, the guide and the website say how to get pipx on macOS,
+  Linux and Windows, or how to run it with `uvx` and nothing installed, and why plain `pip`
+  usually fails outside a virtual environment.
+- `python -m deprecify` works, for when the `deprecify` command isn't on PATH.
+- PyPI now describes it as it is: "Catch API changes before they break your app."
+- The GitHub Action examples pin `@v1.0.0`.
+- CI runs one job per system (6 instead of 20), so a shortage of macOS runners can't hold up a
+  change.
 
 ## 0.10.0
 

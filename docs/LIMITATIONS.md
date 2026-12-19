@@ -18,12 +18,13 @@ something rather than guess: a finding Deprecify reports should be real.
 ## Experimental
 
 These work and are tested, but haven't been used enough for their output or options to be
-promised yet:
+promised yet. They are outside [what 1.0 promises](GUIDE.md#what-10-promises):
 
 - **AI fixes** (`migrate --allow-llm`) and **`agent-check --agent claude`**: tested with a fake
   model and recorded runs; no run against Anthropic's API has been made yet.
 - **Migration kits** (`deprecify kit`, `--kit`): a prototype that fixes renames only.
 - **`--mock`**: Python projects only.
+- **The MCP server's tools** (`deprecify mcp`): their names and answers may still change.
 
 ## Finding code
 

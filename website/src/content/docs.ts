@@ -10,6 +10,7 @@ export const DOCS_GROUPS: DocsGroup[] = [
         title: 'Install',
         group: 'Getting started',
         subsections: [
+          { id: 'install-no-pipx', title: 'No pipx?' },
           { id: 'install-pip', title: 'With pip' },
           { id: 'install-extras', title: 'Optional extras' },
           { id: 'install-check', title: 'Verify installation' },
@@ -146,6 +147,14 @@ export const DOCS_GROUPS: DocsGroup[] = [
   },
 ];
 
+export const GET_PIPX = [
+  { system: 'macOS', command: 'brew install pipx && pipx ensurepath' },
+  { system: 'Ubuntu, Debian', command: 'sudo apt install pipx && pipx ensurepath' },
+  { system: 'Windows', command: 'py -m pip install --user pipx && py -m pipx ensurepath' },
+] as const;
+
+export const UVX_CHECK = 'uvx deprecify check .';
+
 export const PIP_INSTALL = `python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install deprecify`;
@@ -167,14 +176,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: Deprecify-Labs/deprecify@v0.10.0
+      - uses: Deprecify-Labs/deprecify@v1.0.0
         with: {fail-on: overdue}
   migrate:
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: Deprecify-Labs/deprecify@v0.10.0
+      - uses: Deprecify-Labs/deprecify@v1.0.0
         with: {mode: migrate}`;
 
 export const GITHUB_ACTION_INPUTS = [

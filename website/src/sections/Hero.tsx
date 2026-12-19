@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { ArrowRight, Github, RotateCcw, Wand2 } from 'lucide-react';
+import { Link } from 'react-router';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { INSTALL_COMMAND, REPO_URL } from '../config';
 import { Button } from '../components/Button';
@@ -75,7 +76,7 @@ export function Hero() {
             </Button>
           </div>
           <CopyCommand command={INSTALL_COMMAND} className="mt-6 max-w-[360px]" />
-          <p className="mt-3 text-[14px] text-[#46547d]">Free and open source. Public beta for Python, JS/TS and Java.</p>
+          <p className="mt-3 text-[14px] text-[#46547d]">Free and open source, for Python, JS/TS and Java. <Link to="/docs#install-no-pipx" className="underline underline-offset-2">No pipx?</Link></p>
         </div>
 
         <div className="relative">

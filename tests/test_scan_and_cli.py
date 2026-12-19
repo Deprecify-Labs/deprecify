@@ -1,4 +1,6 @@
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 from typer.testing import CliRunner
@@ -38,6 +40,15 @@ def test_cli_version():
     result = runner.invoke(app, ["--version"])
     assert result.exit_code == 0
     assert __version__ in result.output
+
+
+def test_python_dash_m_runs_the_cli():  # for when the `deprecify` command isn't on PATH
+    result = subprocess.run(
+        [sys.executable, "-m", "deprecify", "--version"],
+        capture_output=True, text=True, encoding="utf-8", check=False,
+    )  # fmt: skip
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.strip() == f"deprecify {__version__}"
 
 
 def test_cli_scan_text_and_json(tmp_path: Path):

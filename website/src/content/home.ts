@@ -136,7 +136,7 @@ export const HOME_FAQS = [
   {
     question: 'Is Deprecify available today?',
     answer:
-      'Yes. It is a public beta on PyPI: install it with pipx install deprecify. The command line tool, dashboard, GitHub Action and MCP server are all free and open source, under the Apache 2.0 license. Optional AI fixes use your own Anthropic key, so Anthropic bills those calls to you.',
+      'Yes. Version 1.0 is on PyPI: install it with pipx install deprecify. The command line tool, dashboard, GitHub Action and MCP server are all free and open source, under the Apache 2.0 license. Optional AI fixes use your own Anthropic key, so Anthropic bills those calls to you.',
     linkText: 'See installation instructions',
     linkTo: '/docs#install',
   },

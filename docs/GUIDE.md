@@ -12,7 +12,21 @@ Install from PyPI (Python 3.12 or newer):
 pipx install deprecify        # or: uv tool install deprecify
 ```
 
-Both make `deprecify` available in every folder. With pip, install it inside a virtual
+Both make `deprecify` available in every folder.
+
+**No pipx?** It doesn't come with Python. Install it once, then open a new terminal:
+
+| System | Command |
+|---|---|
+| macOS | `brew install pipx && pipx ensurepath` |
+| Ubuntu, Debian | `sudo apt install pipx && pipx ensurepath` |
+| Windows | `py -m pip install --user pipx && py -m pipx ensurepath` |
+
+Or skip installing with [uv](https://docs.astral.sh/uv/getting-started/installation/), which
+also fetches Python 3.12+ if you don't have it: `uvx deprecify check .`
+
+
+With pip, install it inside a virtual
 environment; outside one, Homebrew, Debian and Ubuntu stop pip with
 `externally-managed-environment`:
 
@@ -358,14 +372,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: Deprecify-Labs/deprecify@v0.10.0   # a release tag: see the Releases page
+      - uses: Deprecify-Labs/deprecify@v1.0.0   # a release tag: see the Releases page
         with: {fail-on: overdue}
   migrate:
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: Deprecify-Labs/deprecify@v0.10.0
+      - uses: Deprecify-Labs/deprecify@v1.0.0
         with: {mode: migrate}
 ```
 
@@ -545,6 +559,30 @@ entry, so `--kit` changes nothing for code that doesn't use your API.
 used but not listed in any manifest. That's often a sign of an unpinned,
 transitive dependency. `locked` is `null` when no lockfile pins it. Locked
 specifiers are always written `==version`, in every ecosystem.
+
+## What 1.0 promises
+
+From 1.0.0, Deprecify follows [Semantic Versioning](https://semver.org/). Until 2.0, these
+won't change in a way that breaks a script or a workflow:
+
+- **Commands and options:** every command and option in the [command reference](#command-reference),
+  and what each one means. New ones may be added.
+- **Exit codes:** `0`, `1` and `2`, as in the table above.
+- **JSON and SARIF:** the fields of `--format json` for `scan`, `check`, `diff` and `migrate`, and
+  the SARIF that `check` writes. Fields may be added, never renamed or removed.
+- **The GitHub Action:** its inputs and outputs.
+- **Knowledge-base files:** the TOML format that `--kb` reads.
+- **Python:** 3.12 stays supported until its end of life, in October 2028.
+
+Not promised, because they're for people rather than scripts, or still new:
+
+- The wording and layout of `text`, `markdown` and `html` output, and of the dashboard.
+- The deprecation data itself: every release adds entries and updates dates.
+- The [experimental features](LIMITATIONS.md#experimental): AI fixes (`--allow-llm`),
+  `agent-check --agent claude`, migration kits (`kit`, `--kit`), `--mock`, and the MCP server's
+  tools.
+
+Fixes and new data come in patch releases (1.0.1), new features in minor ones (1.1.0).
 
 ## Supported APIs
 

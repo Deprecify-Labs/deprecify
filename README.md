@@ -54,6 +54,20 @@ pipx install deprecify        # or: uv tool install deprecify
 deprecify check .
 ```
 
+**No pipx?** It doesn't come with Python. Install it once, then open a new terminal:
+
+| System | Command |
+|---|---|
+| macOS | `brew install pipx && pipx ensurepath` |
+| Ubuntu, Debian | `sudo apt install pipx && pipx ensurepath` |
+| Windows | `py -m pip install --user pipx && py -m pipx ensurepath` |
+
+Or skip installing with [uv](https://docs.astral.sh/uv/getting-started/installation/), which
+also fetches Python 3.12+ if you don't have it: `uvx deprecify check .`
+
+Plain `pip install deprecify` usually fails outside a virtual environment: Homebrew, Debian and
+Ubuntu stop it with `externally-managed-environment`, and macOS's own Python is too old.
+
 That's it. Here it is on a small support bot that still calls OpenAI the 0.x way with `gpt-4o`,
 and uses Claude Sonnet 4.5 (a real run, on 18 December 2026):
 
@@ -284,7 +298,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: Deprecify-Labs/deprecify@v0.10.0
+      - uses: Deprecify-Labs/deprecify@v1.0.0
         with: {fail-on: overdue}
 ```
 

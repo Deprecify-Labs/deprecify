@@ -5,10 +5,8 @@ from __future__ import annotations
 from tree_sitter import Node
 
 from deprecify.scanner.javascript.constants import WRAPPERS
-
-
-def node_text(node: Node | None) -> str:
-    return node.text.decode("utf-8", "replace") if node is not None and node.text else ""
+from deprecify.scanner.tree import node_text as node_text  # shared by both scanners
+from deprecify.scanner.tree import operands as operands
 
 
 def named(node: Node | None) -> list[Node]:
@@ -28,24 +26,6 @@ def string_value(node: Node | None) -> str | None:
     if node is None or node.type != "string":
         return None
     return node_text(node)[1:-1]
-
-
-def operands(node: Node) -> list[Node]:
-    """`a + b + c` -> [a, b, c], walking the left-deep tree in a loop.
-
-    Long concatenations (thousands of terms in generated code) would otherwise
-    exceed Python's recursion limit.
-    """
-    rights = []
-    while (
-        node.type == "binary_expression" and node_text(node.child_by_field_name("operator")) == "+"
-    ):
-        left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
-        if left is None or right is None:
-            break
-        rights.append(right)
-        node = left
-    return [node, *reversed(rights)]
 
 
 def property_name(node: Node) -> str | None:
