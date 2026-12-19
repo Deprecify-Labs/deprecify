@@ -6,29 +6,14 @@ import re
 
 from tree_sitter import Node
 
-
-def node_text(node: Node | None) -> str:
-    return node.text.decode("utf-8", "replace") if node is not None and node.text else ""
+from deprecify.scanner.tree import node_text as node_text  # shared by both scanners
+from deprecify.scanner.tree import operands as operands
 
 
 def named(node: Node | None) -> list[Node]:
     if node is None:
         return []
     return [c for c in node.named_children if c.type not in ("line_comment", "block_comment")]
-
-
-def operands(node: Node) -> list[Node]:
-    """`a + b + c` -> [a, b, c], walking the left-deep tree in a loop (chains can be long)."""
-    rights = []
-    while (
-        node.type == "binary_expression" and node_text(node.child_by_field_name("operator")) == "+"
-    ):
-        left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
-        if left is None or right is None:
-            break
-        rights.append(right)
-        node = left
-    return [node, *reversed(rights)]
 
 
 def dotted_name(node: Node) -> str | None:

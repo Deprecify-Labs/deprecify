@@ -1,4 +1,4 @@
-"""Command-line interface: `scan`, `check`, `diff`, `migrate`, `ui`, `apis`, `deprecations`."""
+"""Command-line interface: every `deprecify` command, registered on one Typer app."""
 
 from __future__ import annotations
 
@@ -42,7 +42,7 @@ def main(
         typer.Option("--version", callback=_version, is_eager=True, help="Show version and exit."),
     ] = None,
 ) -> None:
-    """Deprecify: deprecate your API without breaking your customers."""
+    """Deprecify: catch API changes before they break your app."""
     _utf8()
 
 

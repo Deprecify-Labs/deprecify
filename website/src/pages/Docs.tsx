@@ -8,10 +8,12 @@ import {
   DOCS_GROUPS,
   EXIT_CODES,
   FULL_GITHUB_ACTION_YAML,
+  GET_PIPX,
   GITHUB_ACTION_INPUTS,
   KIT_COMMANDS_BASH,
   OPTIONAL_EXTRAS,
   PIP_INSTALL,
+  UVX_CHECK,
 } from '../content/docs';
 import { CHECK_TERMINAL_LINES, MIGRATION_RECIPES } from '../content/home';
 import { DocsSidebar } from '../components/DocsSidebar';
@@ -140,7 +142,7 @@ export default function Docs() {
         <div className="min-w-0 flex-1 max-w-[760px]">
           <header className="mb-10">
             <Callout tone="info">
-              Deprecify is a public beta, on PyPI as{' '}
+              Deprecify 1.0 is on PyPI as{' '}
               <code className="inline-code">deprecify</code>. Every release is listed on{' '}
               <a href={`${REPO_URL}/releases`} className="underline underline-offset-2">
                 GitHub
@@ -159,6 +161,46 @@ export default function Docs() {
                 <code className="inline-code">uv tool install deprecify</code>. Both make it
                 available in every folder.
               </p>
+
+              <h3 id="install-no-pipx" className="type-h3 pt-2 text-[var(--text)]">
+                No pipx?
+              </h3>
+              <p>
+                pipx doesn&apos;t come with Python. Install it once, then open a new terminal:
+              </p>
+              <div className="overflow-x-auto rounded-[12px] border border-[var(--line)] bg-[var(--surface)]">
+                <table className="w-full min-w-[420px] border-collapse text-left text-[14px]">
+                  <thead>
+                    <tr className="border-b border-[var(--line)] bg-[var(--surface-2)]">
+                      <th scope="col" className="px-4 py-3 font-semibold text-[var(--text)]">
+                        System
+                      </th>
+                      <th scope="col" className="px-4 py-3 font-semibold text-[var(--text)]">
+                        Command
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--line)]">
+                    {GET_PIPX.map((item) => (
+                      <tr key={item.system}>
+                        <td className="px-4 py-3 text-[var(--text)]">{item.system}</td>
+                        <td className="px-4 py-3 font-mono text-[var(--muted)]">{item.command}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                Or skip installing with{' '}
+                <a
+                  href="https://docs.astral.sh/uv/getting-started/installation/"
+                  className="underline underline-offset-2"
+                >
+                  uv
+                </a>
+                , which also fetches Python 3.12 or newer if you don&apos;t have it:
+              </p>
+              <CopyCommand command={UVX_CHECK} />
 
               <h3 id="install-pip" className="type-h3 pt-2 text-[var(--text)]">
                 With pip

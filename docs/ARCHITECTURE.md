@@ -435,6 +435,7 @@ src/deprecify/                 Every Python module is at most 100 lines (a test 
   scanner/
     core.py, files.py          scan(): walk the repo, read each file once, call hooks
     dependencies.py            Attach declared and locked versions to what was found
+    tree.py                    tree-sitter helpers the JavaScript and Java visitors share
     python/                    stdlib ast visitor, built in 7 layers
     javascript/                tree-sitter visitor for JS/TS, built in 12 layers
     java/                      tree-sitter visitor for Java, built in 10 layers
