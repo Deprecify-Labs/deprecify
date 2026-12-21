@@ -2,16 +2,16 @@
  "repo": "openai/openai-agents-js",
  "about": "A lightweight framework for multi-agent workflows and voice agents",
  "archived": false,
- "commit": "3f3d0a6880e666a9232229eb7d3efd54d513e417",
- "committed": "2026-12-17T20:01:46-08:00",
- "scanned": "2026-12-18",
- "deprecify": "0.9.4.dev1",
+ "commit": "e6ecda0cff9cfa2191c1710a637fe093cd0c7d46",
+ "committed": "2026-12-21T22:05:13+09:00",
+ "scanned": "2026-12-21",
+ "deprecify": "0.0.1.dev1",
  "data_from": null,
  "deprecations_checked": 153,
- "files_scanned": 1197,
+ "files_scanned": 1209,
  "languages": {
   "JavaScript": 60,
-  "TypeScript": 1129,
+  "TypeScript": 1141,
   "Python": 8
  },
  "unread": 0,
@@ -30,7 +30,7 @@
    "sites": [
     {
      "file": "packages/agents-realtime/src/openaiRealtimeBase.ts",
-     "line": 55,
+     "line": 60,
      "symbol": "gpt-4o-realtime-preview-2024-10-01",
      "kind": "literal",
      "area": "code"
@@ -72,28 +72,28 @@
    "sites": [
     {
      "file": "packages/agents-realtime/src/openaiRealtimeBase.ts",
-     "line": 54,
+     "line": 59,
      "symbol": "gpt-4o-realtime-preview",
      "kind": "literal",
      "area": "code"
     },
     {
      "file": "packages/agents-realtime/src/openaiRealtimeBase.ts",
-     "line": 56,
+     "line": 61,
      "symbol": "gpt-4o-realtime-preview-2024-12-17",
      "kind": "literal",
      "area": "code"
     },
     {
      "file": "packages/agents-realtime/src/openaiRealtimeBase.ts",
-     "line": 57,
+     "line": 62,
      "symbol": "gpt-4o-realtime-preview-2025-06-03",
      "kind": "literal",
      "area": "code"
     },
     {
      "file": "packages/agents-realtime/src/openaiRealtimeBase.ts",
-     "line": 58,
+     "line": 63,
      "symbol": "gpt-4o-mini-realtime-preview",
      "kind": "literal",
      "area": "code"
@@ -303,7 +303,7 @@
     },
     {
      "file": "packages/agents-realtime/src/openaiRealtimeBase.ts",
-     "line": 61,
+     "line": 66,
      "symbol": "gpt-realtime-mini-2025-10-06",
      "kind": "literal",
      "area": "code"
@@ -435,6 +435,13 @@
    "pinned": {},
    "sites": [
     {
+     "file": "docs/src/scripts/headingAnchors.test.ts",
+     "line": 979,
+     "symbol": "gpt-4",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
      "file": "packages/agents-core/src/sandbox/capabilities/compaction.ts",
      "line": 177,
      "symbol": "gpt-4.1-nano",
@@ -527,7 +534,7 @@
     },
     {
      "file": "packages/agents-realtime/test/openaiRealtimeBase.test.ts",
-     "line": 1727,
+     "line": 1830,
      "symbol": "o1",
      "kind": "literal",
      "area": "tests"
@@ -658,6 +665,13 @@
    "notes": "OpenAI's page still listed these under upcoming deprecations on 13 December 2026.",
    "pinned": {},
    "sites": [
+    {
+     "file": "docs/src/scripts/headingAnchors.test.ts",
+     "line": 978,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
     {
      "file": "packages/agents-core/src/defaultModel.ts",
      "line": 21,
@@ -898,14 +912,14 @@
     },
     {
      "file": "packages/agents-core/test/sandboxRunner.test.ts",
-     "line": 4531,
+     "line": 4538,
      "symbol": "gpt-5-mini",
      "kind": "literal",
      "area": "tests"
     },
     {
      "file": "packages/agents-core/test/sandboxRunner.test.ts",
-     "line": 4548,
+     "line": 4555,
      "symbol": "gpt-5-mini",
      "kind": "literal",
      "area": "tests"
@@ -913,6 +927,13 @@
     {
      "file": "packages/agents-extensions/test/ai-sdk-ui/completedReasoning.test.ts",
      "line": 39,
+     "symbol": "gpt-5",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-extensions/test/ai-sdk-ui/uiMessageStream.test.ts",
+     "line": 751,
      "symbol": "gpt-5",
      "kind": "literal",
      "area": "tests"
@@ -940,14 +961,14 @@
     },
     {
      "file": "packages/agents-openai/test/openaiConversationsSession.test.ts",
-     "line": 1136,
+     "line": 1151,
      "symbol": "gpt-5",
      "kind": "literal",
      "area": "tests"
     },
     {
      "file": "packages/agents-openai/test/openaiResponsesCompactionSession.runner.test.ts",
-     "line": 462,
+     "line": 500,
      "symbol": "gpt-5",
      "kind": "literal",
      "area": "tests"
@@ -975,7 +996,7 @@
     },
     {
      "file": "packages/agents-realtime/test/openaiRealtimeBase.test.ts",
-     "line": 1771,
+     "line": 1874,
      "symbol": "o3",
      "kind": "literal",
      "area": "tests"
@@ -1122,21 +1143,21 @@
     },
     {
      "file": "packages/agents-core/test/sandboxRunner.test.ts",
-     "line": 4567,
+     "line": 4574,
      "symbol": "gpt-4o",
      "kind": "literal",
      "area": "tests"
     },
     {
      "file": "packages/agents-core/test/sandboxRunner.test.ts",
-     "line": 4570,
+     "line": 4577,
      "symbol": "gpt-4o",
      "kind": "literal",
      "area": "tests"
     },
     {
      "file": "packages/agents-core/test/sandboxRunner.test.ts",
-     "line": 4583,
+     "line": 4590,
      "symbol": "gpt-4o",
      "kind": "literal",
      "area": "tests"
@@ -1241,7 +1262,7 @@
     },
     {
      "file": "packages/agents-openai/test/openaiChatCompletionsModel.test.ts",
-     "line": 1983,
+     "line": 1982,
      "symbol": "gpt-4o",
      "kind": "literal",
      "area": "tests"
@@ -1401,7 +1422,7 @@
    "title": "The GPT-4o-era realtime and audio models shut down on the OpenAI API",
    "kind": "shutdown",
    "sunset": "2027-01-20",
-   "bucket": "within 90 days",
+   "bucket": "within 30 days",
    "replacement": "gpt-realtime-2.1 or gpt-realtime-2.1-mini for realtime, gpt-audio-1.5 for audio, gpt-4o-mini-transcribe-2025-12-15 for transcription.",
    "source": "https://developers.openai.com/api/docs/deprecations",
    "notes": "",
@@ -1423,31 +1444,129 @@
     },
     {
      "file": "packages/agents-realtime/src/openaiRealtimeBase.ts",
-     "line": 48,
+     "line": 53,
      "symbol": "gpt-realtime",
      "kind": "literal",
      "area": "code"
     },
     {
      "file": "packages/agents-realtime/src/openaiRealtimeBase.ts",
-     "line": 53,
+     "line": 58,
      "symbol": "gpt-realtime-2025-08-28",
      "kind": "literal",
      "area": "code"
     },
     {
      "file": "packages/agents-realtime/src/openaiRealtimeBase.ts",
-     "line": 60,
+     "line": 65,
      "symbol": "gpt-realtime-mini",
      "kind": "literal",
      "area": "code"
     },
     {
      "file": "packages/agents-realtime/src/openaiRealtimeBase.ts",
-     "line": 62,
+     "line": 67,
      "symbol": "gpt-realtime-mini-2025-12-15",
      "kind": "literal",
      "area": "code"
+    },
+    {
+     "file": "packages/agents-realtime/test/openaiRealtimeWebRtc.test.ts",
+     "line": 508,
+     "symbol": "gpt-realtime",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-realtime/test/openaiRealtimeWebRtc.test.ts",
+     "line": 514,
+     "symbol": "gpt-realtime-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-realtime/test/openaiRealtimeWebRtc.test.ts",
+     "line": 525,
+     "symbol": "gpt-realtime-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-realtime/test/openaiRealtimeWebsocket.test.ts",
+     "line": 142,
+     "symbol": "gpt-realtime-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-realtime/test/openaiRealtimeWebsocket.test.ts",
+     "line": 155,
+     "symbol": "gpt-realtime",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-realtime/test/openaiRealtimeWebsocket.test.ts",
+     "line": 156,
+     "symbol": "gpt-realtime",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-realtime/test/openaiRealtimeWebsocket.test.ts",
+     "line": 157,
+     "symbol": "gpt-realtime",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-realtime/test/openaiRealtimeWebsocket.test.ts",
+     "line": 162,
+     "symbol": "gpt-realtime-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-realtime/test/openaiRealtimeWebsocket.test.ts",
+     "line": 165,
+     "symbol": "gpt-realtime-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-realtime/test/realtimeSession.test.ts",
+     "line": 63,
+     "symbol": "gpt-realtime",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-realtime/test/realtimeSession.test.ts",
+     "line": 72,
+     "symbol": "gpt-realtime-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-realtime/test/realtimeSession.test.ts",
+     "line": 74,
+     "symbol": "gpt-realtime-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-realtime/test/realtimeSession.test.ts",
+     "line": 76,
+     "symbol": "gpt-realtime-mini",
+     "kind": "literal",
+     "area": "tests"
+    },
+    {
+     "file": "packages/agents-realtime/test/realtimeSession.test.ts",
+     "line": 81,
+     "symbol": "gpt-realtime-mini",
+     "kind": "literal",
+     "area": "tests"
     }
    ]
   },
@@ -1598,7 +1717,7 @@
     },
     {
      "file": "packages/agents-openai/test/openaiChatCompletionsModel.test.ts",
-     "line": 1759,
+     "line": 1758,
      "symbol": "gpt-5.1",
      "kind": "literal",
      "area": "tests"
@@ -1619,7 +1738,7 @@
    "sites": [
     {
      "file": "packages/agents-realtime/src/openaiRealtimeBase.ts",
-     "line": 50,
+     "line": 55,
      "symbol": "gpt-realtime-2",
      "kind": "literal",
      "area": "code"

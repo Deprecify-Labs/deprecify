@@ -31,7 +31,7 @@ archived = true
 [[repo]]
 repo = "Significant-Gravitas/AutoGPT"
 about = "A team of AI agents for research, content, sales and operations"
-commit = "a7ee8a663d26d6229820df4804235b0e60dd0b30"
+commit = "4fe1e32e4814e7f5f0984c1188d273627c16398c"
 
 [[repo]]
 repo = "openai/openai-cookbook"
@@ -41,12 +41,12 @@ commit = "e072c7cf5ba84d0a63ca509ecb797e194715c4e9"
 [[repo]]
 repo = "openai/openai-agents-python"
 about = "A lightweight framework for multi-agent workflows"
-commit = "bc66eb31a815c818e1b5c22a712114dfd0e725a2"
+commit = "6861fec7b31b5ac91e1c1e3e90eb0ca5cf9adcdf"
 
 [[repo]]
 repo = "openai/openai-agents-js"
 about = "A lightweight framework for multi-agent workflows and voice agents"
-commit = "3f3d0a6880e666a9232229eb7d3efd54d513e417"
+commit = "e6ecda0cff9cfa2191c1710a637fe093cd0c7d46"
 
 [[repo]]
 repo = "anthropics/anthropic-quickstarts"

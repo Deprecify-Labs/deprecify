@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-21",
  "repos": [
   {
    "repo": "simonw/llm",
@@ -7,7 +7,7 @@
    "archived": false,
    "commit": "57caccaf48cd7cac0db6b8c20d38d2d24bb1e077",
    "committed": "2026-12-14T07:48:15-08:00",
-   "scanned": "2026-12-18",
+   "scanned": "2026-12-21",
    "files_scanned": 61,
    "languages": {
     "Python": 61
@@ -32,7 +32,7 @@
    "archived": false,
    "commit": "de23e66316caa9edbc571427c9d9e617a8abf458",
    "committed": "2026-11-28T02:53:25Z",
-   "scanned": "2026-12-18",
+   "scanned": "2026-12-21",
    "files_scanned": 502,
    "languages": {
     "Python": 251,
@@ -60,7 +60,7 @@
    "archived": false,
    "commit": "81328b61d2a4ab597a7a057be70e785cf756d9f8",
    "committed": "2024-06-22T11:14:46-06:00",
-   "scanned": "2026-12-18",
+   "scanned": "2026-12-21",
    "files_scanned": 262,
    "languages": {
     "JavaScript": 6,
@@ -84,7 +84,7 @@
    "archived": false,
    "commit": "01e71093f862b7a76d83384433f7be3a955da06e",
    "committed": "2026-12-16T16:59:40+05:30",
-   "scanned": "2026-12-18",
+   "scanned": "2026-12-21",
    "files_scanned": 1033,
    "languages": {
     "JavaScript": 30,
@@ -114,7 +114,7 @@
    "archived": true,
    "commit": "8390985108cb1e3881f5f7297765758d8ad2540c",
    "committed": "2026-11-12T10:19:33Z",
-   "scanned": "2026-12-18",
+   "scanned": "2026-12-21",
    "files_scanned": 679,
    "languages": {
     "JavaScript": 9,
@@ -140,14 +140,14 @@
    "repo": "Significant-Gravitas/AutoGPT",
    "about": "A team of AI agents for research, content, sales and operations",
    "archived": false,
-   "commit": "a7ee8a663d26d6229820df4804235b0e60dd0b30",
-   "committed": "2026-12-18T10:02:00-08:00",
-   "scanned": "2026-12-18",
-   "files_scanned": 10105,
+   "commit": "4fe1e32e4814e7f5f0984c1188d273627c16398c",
+   "committed": "2026-12-18T15:12:48-08:00",
+   "scanned": "2026-12-21",
+   "files_scanned": 10121,
    "languages": {
-    "Python": 4908,
+    "Python": 4914,
     "JavaScript": 46,
-    "TypeScript": 5151
+    "TypeScript": 5161
    },
    "slug": "significant-gravitas--autogpt",
    "deprecations": 43,
@@ -170,7 +170,7 @@
    "archived": false,
    "commit": "e072c7cf5ba84d0a63ca509ecb797e194715c4e9",
    "committed": "2026-12-17T13:54:50-08:00",
-   "scanned": "2026-12-18",
+   "scanned": "2026-12-21",
    "files_scanned": 735,
    "languages": {
     "Python": 564,
@@ -182,8 +182,8 @@
    "in_code": 5,
    "buckets": {
     "overdue": 4,
-    "within 30 days": 2,
-    "within 90 days": 2,
+    "within 30 days": 3,
+    "within 90 days": 1,
     "later": 2
    },
    "places": {
@@ -197,12 +197,12 @@
    "repo": "openai/openai-agents-python",
    "about": "A lightweight framework for multi-agent workflows",
    "archived": false,
-   "commit": "bc66eb31a815c818e1b5c22a712114dfd0e725a2",
-   "committed": "2026-12-18T16:57:01Z",
-   "scanned": "2026-12-18",
-   "files_scanned": 1091,
+   "commit": "6861fec7b31b5ac91e1c1e3e90eb0ca5cf9adcdf",
+   "committed": "2026-12-21T13:11:30Z",
+   "scanned": "2026-12-21",
+   "files_scanned": 1122,
    "languages": {
-    "Python": 1086,
+    "Python": 1117,
     "JavaScript": 5
    },
    "slug": "openai--openai-agents-python",
@@ -210,8 +210,8 @@
    "in_code": 12,
    "buckets": {
     "overdue": 13,
-    "within 30 days": 2,
-    "within 90 days": 3,
+    "within 30 days": 3,
+    "within 90 days": 2,
     "later": 2
    },
    "places": {
@@ -225,13 +225,13 @@
    "repo": "openai/openai-agents-js",
    "about": "A lightweight framework for multi-agent workflows and voice agents",
    "archived": false,
-   "commit": "3f3d0a6880e666a9232229eb7d3efd54d513e417",
-   "committed": "2026-12-17T20:01:46-08:00",
-   "scanned": "2026-12-18",
-   "files_scanned": 1197,
+   "commit": "e6ecda0cff9cfa2191c1710a637fe093cd0c7d46",
+   "committed": "2026-12-21T22:05:13+09:00",
+   "scanned": "2026-12-21",
+   "files_scanned": 1209,
    "languages": {
     "JavaScript": 60,
-    "TypeScript": 1129,
+    "TypeScript": 1141,
     "Python": 8
    },
    "slug": "openai--openai-agents-js",
@@ -239,14 +239,14 @@
    "in_code": 14,
    "buckets": {
     "overdue": 12,
-    "within 30 days": 1,
-    "within 90 days": 2,
+    "within 30 days": 2,
+    "within 90 days": 1,
     "later": 2
    },
    "places": {
     "code": 62,
     "examples": 3,
-    "tests": 131
+    "tests": 148
    },
    "next": "2027-01-14"
   },
@@ -256,7 +256,7 @@
    "archived": false,
    "commit": "9089c6a3c9cee90dcc882aacad5a7b79589d890d",
    "committed": "2026-12-17T21:07:50Z",
-   "scanned": "2026-12-18",
+   "scanned": "2026-12-21",
    "files_scanned": 437,
    "languages": {
     "Python": 233,
@@ -282,7 +282,7 @@
    "archived": false,
    "commit": "59263973de368701db0240180d0a0f263bd359ad",
    "committed": "2026-12-11T17:59:44+01:00",
-   "scanned": "2026-12-18",
+   "scanned": "2026-12-21",
    "files_scanned": 303,
    "languages": {
     "Java": 298,
@@ -309,7 +309,7 @@
    "archived": false,
    "commit": "8ac3abda1f4cd39f00c3734784e3a5f846e3fb4f",
    "committed": "2026-01-14T05:01:38+01:00",
-   "scanned": "2026-12-18",
+   "scanned": "2026-12-21",
    "files_scanned": 37,
    "languages": {
     "Python": 37
