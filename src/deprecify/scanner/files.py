@@ -40,11 +40,11 @@ SKIP_DIRS = {
     ".svelte-kit",
     ".turbo",
     ".yarn",
+    ".deprecify",  # saved model answers and comparisons
     "lcov-report",  # generated coverage HTML; a plain "coverage" folder may hold real tests
     # Java
     "target",
     ".gradle",
-    # build output
     "build",
     "dist",
 }

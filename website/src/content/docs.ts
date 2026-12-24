@@ -176,14 +176,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: Deprecify-Labs/deprecify@v1.0.0
+      - uses: Deprecify-Labs/deprecify@v1.1.0
         with: {fail-on: overdue}
   migrate:
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: Deprecify-Labs/deprecify@v1.0.0
+      - uses: Deprecify-Labs/deprecify@v1.1.0
         with: {mode: migrate}`;
 
 export const GITHUB_ACTION_INPUTS = [
@@ -227,6 +227,10 @@ export const COMMAND_REFERENCE = [
     description: 'Fixes as a diff; --apply, --verify, --allow-llm',
   },
   {
+    command: 'deprecify compare PROMPTS --from OLD',
+    description: 'Is the new AI model as good? Experimental',
+  },
+  {
     command: 'deprecify ui [PATH]',
     description: 'The local dashboard',
   },
@@ -258,6 +262,6 @@ export const COMMAND_REFERENCE = [
 
 export const EXIT_CODES = [
   { code: '0', meaning: 'Done.' },
-  { code: '1', meaning: 'A --fail-on threshold matched, or a recipe broke tests.' },
+  { code: '1', meaning: 'A --fail-on threshold matched, a recipe broke tests, or compare did not say safe.' },
   { code: '2', meaning: 'Bad input.' },
 ] as const;

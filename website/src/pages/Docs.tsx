@@ -539,7 +539,7 @@ export default function Docs() {
               <CodeBlock code="deprecify ui ." language="bash" />
               <p>
                 Opens a local web interface on <code className="inline-code">http://127.0.0.1:8787</code>
-                . Includes Overview, Deadlines, and Settings screens, plus a detail page for every
+                . Includes Overview, Deadlines, Model changes, and Settings screens, plus a detail page for every
                 detected API showing exact file locations and lines.
               </p>
 

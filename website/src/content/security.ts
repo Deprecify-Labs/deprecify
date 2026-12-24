@@ -23,7 +23,7 @@ export const SECURITY_SUMMARY_CARDS = [
   },
   {
     title: 'Your key, your bill',
-    description: 'Optional AI features are off by default, priced upfront, capped, and sent directly to Anthropic.',
+    description: 'Optional AI features are off by default, priced upfront, capped, and sent directly to the AI provider.',
   },
 ] as const;
 
@@ -52,6 +52,11 @@ export const WHAT_RUNS_WHERE_ROWS = [
     feature: '--allow-llm / agent-check --agent claude',
     network: "to Anthropic's API only, with your key",
     leavesMachine: 'the function being fixed, or the API docs, sent to Anthropic, never to Deprecify',
+  },
+  {
+    feature: 'compare',
+    network: "to OpenAI, or the server you name, with your key",
+    leavesMachine: 'the prompts you give it, sent to that provider, never to Deprecify',
   },
   {
     feature: 'the GitHub Action',

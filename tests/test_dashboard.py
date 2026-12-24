@@ -303,3 +303,62 @@ def test_the_real_dashboard_opens_within_ten_seconds(tmp_path):
     finally:
         process.terminate()
         process.wait(10)
+
+
+# ---- Model changes ----------------------------------------------------------------
+
+
+NO_TOKEN = {"Authorization": ""}
+
+
+def _saved(root: Path, name: str = "a", **changes) -> dict:
+    from deprecify.compare import example, result, setup
+
+    run = setup.example(root / "answers")
+    run.prompts = example.prompts()[:3]
+    run.name = name
+    found = run.compare() if not changes else {**_saved(root, name), **changes}
+    result.save(found, root)
+    return found
+
+
+def test_comparisons_and_retiring_models_are_listed(tmp_path: Path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "bot.py").write_text('import openai\nX = dict(model="gpt-4o")\n', encoding="utf-8")
+    state = State(_repo(tmp_path), [], run=_run)
+    assert _client(state).get("/api/comparisons").json()["results"] == []
+    state.rescan()
+    _scanned(state)
+    _saved(tmp_path)
+    data = _client(state).get("/api/comparisons").json()
+    assert [r["file"] for r in data["results"]] == ["a--example-old-model--example-new-model"]
+    row = next(r for r in data["switches"] if r["old"] == "gpt-4o")
+    assert row["new"] == "gpt-6-luna" and row["places"] == 1 and row["sunset"] == "2027-01-14"
+
+
+def test_comparisons_need_the_token(tmp_path: Path):
+    assert _client(State(tmp_path, [])).get("/api/comparisons", headers=NO_TOKEN).status_code == 401
+
+
+def test_files_that_are_not_comparisons_are_left_out(tmp_path: Path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    good = _saved(tmp_path)
+    folder = tmp_path / ".deprecify" / "compare"
+    bad = [[], {}, {**good, "version": 99}, {**good, "items": [{"id": 1}]}, {**good, "old": {}}]
+    for number, data in enumerate(bad):
+        (folder / f"bad{number}.json").write_text(json.dumps(data), encoding="utf-8")
+    (folder / "half.json").write_text('{"version": 1', encoding="utf-8")
+    data = _client(State(tmp_path, [])).get("/api/comparisons").json()
+    assert len(data["results"]) == 1
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="links need extra rights on Windows")
+def test_a_link_out_of_the_folder_is_not_followed(tmp_path: Path, monkeypatch):
+    outside, root = tmp_path / "outside", tmp_path / "root"
+    for folder in (outside, root):
+        folder.mkdir()
+    monkeypatch.chdir(outside)
+    _saved(outside)
+    (root / ".deprecify").symlink_to(outside / ".deprecify")
+    data = _client(State(root, [])).get("/api/comparisons").json()
+    assert data["results"] == []
