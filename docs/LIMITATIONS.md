@@ -22,6 +22,8 @@ promised yet. They are outside [what 1.0 promises](GUIDE.md#what-10-promises):
 
 - **AI fixes** (`migrate --allow-llm`) and **`agent-check --agent claude`**: tested with a fake
   model and recorded runs; no run against Anthropic's API has been made yet.
+- **`deprecify compare`**: tested with a server on the same machine and with made-up models; no run
+  against OpenAI has been made yet. [What it can't tell you](COMPARE.md#what-it-cant-tell-you).
 - **Migration kits** (`deprecify kit`, `--kit`): a prototype that fixes renames only.
 - **`--mock`**: Python projects only.
 - **The MCP server's tools** (`deprecify mcp`): their names and answers may still change.

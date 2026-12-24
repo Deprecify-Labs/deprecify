@@ -1,6 +1,8 @@
 // The Deprecify dashboard. Plain JavaScript with no build step and no dependencies.
 // Every value from the scan reaches the page as text (textContent), never as HTML.
 
+import { models } from "./models.js";
+
 const TOKEN = "deprecify-token";
 const BUCKETS = ["overdue", "within 30 days", "within 90 days", "later", "no date set"];
 const CLASS = {
@@ -15,11 +17,11 @@ const view = document.getElementById("view");
 let data = null; // the latest /api/report
 let polling = null;
 
-class NeedToken extends Error {}
+export class NeedToken extends Error {}
 
 // ---- Small helpers ---------------------------------------------------------------
 
-function h(tag, attrs, ...children) {
+export function h(tag, attrs, ...children) {
   const el = document.createElement(tag);
   for (const [key, value] of Object.entries(attrs || {})) {
     if (value === null || value === undefined || value === false) continue;
@@ -40,11 +42,11 @@ function link(url, text) {
   return h("a", { href: url, rel: "noopener noreferrer", target: "_blank" }, text);
 }
 
-const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+export const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const badge = (bucket) =>
   bucket ? h("span", { class: `badge ${CLASS[bucket]}` }, bucket) : h("span", { class: "badge none" }, "no deadline");
 
-function day(iso) {
+export function day(iso) {
   const d = new Date(`${iso}T00:00:00Z`);
   return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 }
@@ -71,7 +73,7 @@ function takeToken() {
   }
 }
 
-async function api(path, options = {}) {
+export async function api(path, options = {}) {
   const headers = { ...(options.headers || {}), Authorization: `Bearer ${sessionStorage.getItem(TOKEN) || ""}` };
   const response = await fetch(path, { ...options, headers, cache: "no-store" });
   if (response.status === 401) throw new NeedToken();
@@ -128,11 +130,11 @@ async function rescan(exclude) {
 
 // ---- Pages -----------------------------------------------------------------------
 
-function render(...nodes) {
+export function render(...nodes) {
   view.replaceChildren(...nodes.flat(Infinity).filter((n) => n !== null && n !== undefined && n !== false));
 }
 
-function login() {
+export function login() {
   const input = h("input", { type: "password", id: "token", autocomplete: "current-password", required: true });
   const form = h(
     "form", { class: "empty", onsubmit: (event) => {
@@ -425,7 +427,7 @@ function aiKeyForm() {
 
 function route() {
   const hash = location.hash || "#/";
-  const page = hash.startsWith("#/api/") ? "overview" : hash.slice(2) || "overview";
+  const page = hash.startsWith("#/api/") ? "overview" : hash.slice(2).split("/")[0] || "overview";
   for (const a of document.querySelectorAll("nav a")) {
     if (a.dataset.page === page) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
@@ -434,6 +436,7 @@ function route() {
   if (hash.startsWith("#/api/")) render(apiDetail(decodeURIComponent(hash.slice(6))));
   else if (page === "deadlines") render(deadlines());
   else if (page === "settings") render(settings());
+  else if (page === "models") models(decodeURIComponent(hash.split("/")[2] || ""));
   else render(overview());
   document.title = `Deprecify · ${page[0].toUpperCase()}${page.slice(1)}`;
 }

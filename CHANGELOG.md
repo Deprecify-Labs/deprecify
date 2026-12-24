@@ -8,6 +8,27 @@ From 0.9.1, every merge to `main` that changes the package is released automatic
 each release's notes are on the [GitHub Releases](https://github.com/Deprecify-Labs/deprecify/releases)
 page. This file keeps the highlights.
 
+## 1.1.0
+
+### Is the new model as good? (experimental)
+- **`deprecify compare`** sends your own prompts to two models, checks every answer, and says
+  **safe**, **not safe** or **not enough data**. Each prompt runs several times, and one that looks
+  broken runs again before it counts, so one unlucky answer isn't called a break.
+  See [the guide](docs/COMPARE.md).
+- Try it with no key and no cost: `deprecify compare --example`. Its models and answers are made up.
+- `--record` saves a model's answers before it retires; `--estimate` shows the most a run can cost and
+  sends nothing. `--max-cost` is a hard limit.
+- Made for OpenAI, and any server that speaks its Chat Completions API, such as one on your own
+  machine. So far it has been tested against a test server, not real models.
+- **The dashboard has a "Model changes" page:** the verdict, and both models' answers side by side.
+- `examples/compare` has 200 made-up invoices to compare on.
+
+### Also
+- A pull request for retired model IDs now says why, with the provider's notice, like the others.
+- The release job reads the pull request's title too, so `[major]` in it is never missed.
+- The Action's Marketplace icon is a sunset, closer to Deprecify's own.
+- The guide links the Action's Marketplace listing.
+
 ## 1.0.0
 
 Deprecify is stable. Nothing that worked in 0.10.0 changes; this release makes promises about it.

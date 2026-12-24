@@ -194,12 +194,15 @@ operation; webhook helpers and endpoints Stripe has since removed stay unlinked.
 
 `deprecify ui` starts a server on `127.0.0.1:8787` and opens your browser. The page
 appears at once and fills in when the scan finishes (a few seconds for a repository
-of 1,000 files). It has four screens:
+of 1,000 files). It has five screens:
 
 - **Overview:** deadline counts and every API, most urgent first.
 - **API detail:** the deprecations that affect one API, and every place your code
   uses it, with the code around each place.
 - **Deadlines:** a timeline of every dated deprecation, with today marked.
+- **Model changes:** the retiring AI models your code uses, and what
+  [`deprecify compare`](COMPARE.md) found, with both models' answers side by side. It
+  never starts a run itself: it gives you the command.
 - **Settings:** folders to ignore, applied with a rescan.
 
 It is built to be safe to leave running:
@@ -323,6 +326,20 @@ reason, never applied.
 - **Nothing without it.** Scanning, checking, recipe fixes and verification all work with
   no key.
 
+## `deprecify compare`: is the new model as good?
+
+When an AI model retires, changing its name is the easy part. `compare` sends your own prompts to the
+old and the new model, checks every answer, and says safe, not safe or not enough data:
+
+```bash
+deprecify compare --example                               # made-up models: no key, no cost
+deprecify compare prompts.jsonl --from gpt-4o --estimate  # the most it can cost; sends nothing
+deprecify compare prompts.jsonl --from gpt-4o             # asks before it spends anything
+```
+
+It's experimental. The prompts file, how it decides and what it can't tell are in
+[Comparing two models](COMPARE.md).
+
 ## Your AI assistant asks first (MCP)
 
 Coding assistants learned APIs from old code, so they still write `openai.ChatCompletion.create`
@@ -372,14 +389,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: Deprecify-Labs/deprecify@v1.0.0   # a release tag: see the Releases page
+      - uses: Deprecify-Labs/deprecify@v1.1.0   # a release tag: see the Releases page
         with: {fail-on: overdue}
   migrate:
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: Deprecify-Labs/deprecify@v1.0.0
+      - uses: Deprecify-Labs/deprecify@v1.1.0
         with: {mode: migrate}
 ```
 
@@ -395,7 +412,7 @@ The same description is available anywhere: `deprecify migrate --verify -f markd
 
 `uses: Deprecify-Labs/deprecify@<tag>` runs the Action from this repository at that release, and
 installs Deprecify from the same checkout, so the Action and the tool are always the same version.
-It isn't listed on the GitHub Marketplace yet.
+It's on the [GitHub Marketplace](https://github.com/marketplace/actions/deprecify).
 
 ## Can AI agents still integrate your API? (`deprecify agent-check`)
 
@@ -482,6 +499,7 @@ entry, so `--kit` changes nothing for code that doesn't use your API.
 | `deprecify apis [NAME]` | The 108 supported providers: SDK packages, API hosts, changelog pages |
 | `deprecify diff OLD NEW` | What changed between two versions of an OpenAPI spec (files or https URLs), for clients. With `--code PATH`, the places each change reaches |
 | `deprecify migrate [PATH]` | Show the fixes the recipes would make, as a diff; `--apply` writes them |
+| `deprecify compare PROMPTS --from OLD` | Send your prompts to two AI models and say whether the change is safe. Experimental |
 | `deprecify ui [PATH]` | Open the dashboard in your browser, served from 127.0.0.1. Needs the `ui` extra |
 | `deprecify mcp` | Run the MCP server over stdio, for AI assistants. Needs the `mcp` extra |
 | `deprecify assistants [CLIENT...]` | Print the MCP setup for Claude Code, Codex, Cursor and Antigravity; `--write` adds it to the project at `--path` |
@@ -493,7 +511,7 @@ entry, so `--kit` changes nothing for code that doesn't use your API.
 
 | Option | Commands | What it does |
 |---|---|---|
-| `--format`, `-f` | all | `text` (default), `json`, `markdown`; `html` for `scan` and `check`; `sarif` for `check`; `migrate` takes `text`, `json` or `markdown` (a pull request's description) |
+| `--format`, `-f` | all | `text` (default), `json`, `markdown`; `html` for `scan` and `check`; `sarif` for `check`; `migrate` takes `text`, `json` or `markdown` (a pull request's description), and `compare` takes `text`, `json` or `html` |
 | `--json` | `scan`, `check`, `diff`, `migrate` | Same as `--format json` |
 | `--apply` | `migrate` | Write the changes: all of them or none. A file edited since the scan read it stops the write; a failed write puts back what it wrote |
 | `--recipe`, `-r` | `migrate` | Run only this recipe. Repeatable. `--list` shows them all |
@@ -502,6 +520,14 @@ entry, so `--kit` changes nothing for code that doesn't use your API.
 | `--mock PROVIDER=SPEC` | `migrate` | During `--verify`, answer `openai` or `anthropic` requests from an OpenAPI spec. Repeatable |
 | `--allow-llm` | `migrate` | With `--verify`: ask Claude to fix what no recipe covers, and keep a fix only when the tests pass and ran it |
 | `--max-cost`, `--monthly-cap`, `--max-fixes` | `migrate` (the first two also `agent-check`) | Limits for AI fixes: dollars this run (default 2), dollars this month (default 20, or `DEPRECIFY_MONTHLY_CAP`), and how many fixes (default 5) |
+| `--from`, `--to` | `compare` | The model your app uses now, and the one to try (default: the replacement its provider names) |
+| `--runs`, `--margin` | `compare` | Times each prompt runs on each model (default 3), and the points the pass rate may drop (default 5) |
+| `--max-cost`, `--monthly-cap` | `compare` | Dollars this run may cost (default 5), and dollars this month, shared with AI fixes |
+| `--estimate`, `--record`, `--example` | `compare` | Show the most it can cost and stop; save the old model's answers and stop; use made-up models |
+| `--old-set`, `--new-set NAME=VALUE` | `compare` | A setting for one of the models, such as `reasoning_effort=none`. `NAME=` leaves one out. Repeatable |
+| `--price MODEL=IN,OUT`, `--max-tokens` | `compare` | Dollars per million tokens; the longest answer when a prompt sets no limit (default 1000) |
+| `--base-url`, `--key-env` | `compare` | Another server that speaks OpenAI's Chat Completions API, and the environment variable that holds its key |
+| `--answers DIR`, `--yes`, `--allow-unsure` | `compare` | Where answers are saved; don't ask before paid calls; exit with 0 when there isn't enough data |
 | `--timeout` | `migrate`, `agent-check` | Seconds each install and test run may take (default 900) |
 | `--output`, `-o FILE` | all | Write the report to a file instead of printing it |
 | `--all` | `scan`, `check` | Show every place instead of the first five |
@@ -527,7 +553,7 @@ entry, so `--kit` changes nothing for code that doesn't use your API.
 | Exit code | Meaning |
 |---|---|
 | `0` | Completed (unreadable files are listed, not fatal) |
-| `1` | `check --fail-on` or `diff --fail-on` matched at least one finding, or `migrate --verify` found a recipe that breaks tests |
+| `1` | `check --fail-on` or `diff --fail-on` matched at least one finding, or `migrate --verify` found a recipe that breaks tests, or `compare` says not safe or not enough data |
 | `2` | Bad input: the path is not a directory, an option is invalid, or a knowledge-base file is malformed |
 
 ### JSON output
@@ -579,8 +605,8 @@ Not promised, because they're for people rather than scripts, or still new:
 - The wording and layout of `text`, `markdown` and `html` output, and of the dashboard.
 - The deprecation data itself: every release adds entries and updates dates.
 - The [experimental features](LIMITATIONS.md#experimental): AI fixes (`--allow-llm`),
-  `agent-check --agent claude`, migration kits (`kit`, `--kit`), `--mock`, and the MCP server's
-  tools.
+  `agent-check --agent claude`, `compare`, migration kits (`kit`, `--kit`), `--mock`, and the MCP
+  server's tools.
 
 Fixes and new data come in patch releases (1.0.1), new features in minor ones (1.1.0).
 

@@ -197,6 +197,7 @@ access token is printed each time it starts.
 | **Fix** | 8 tested recipes, as a diff first; `--apply` writes all of it or none |
 | **Verify** | Your tests before and after in Docker: pytest, Jest, Vitest, Mocha, `node --test`, Maven, Gradle |
 | **Spec changes** | `deprecify diff OLD NEW --code .`: what changed between two OpenAPI specs, and which of your lines it reaches |
+| **Compare models** | `deprecify compare`: your own prompts on the old and the new AI model, and whether the change is safe. [Experimental](https://github.com/Deprecify-Labs/deprecify/blob/main/docs/COMPARE.md) |
 | **Reports** | Text, JSON, Markdown, SARIF for GitHub code scanning, and a self-contained HTML page |
 | **Everywhere you work** | The terminal, a local dashboard, a GitHub Action, and an MCP server for AI coding assistants |
 
@@ -210,6 +211,7 @@ access token is printed each time it starts.
 | Before you upgrade an SDK | `deprecify check .`: says what breaks at the new version |
 | On every pull request | The [GitHub Action](#in-ci), or `deprecify check . --fail-on soon` |
 | You want the fix, not just the list | `deprecify migrate . --verify`, then `--apply` |
+| Your AI model is retiring, and you need to know if the new one is as good | `deprecify compare --example` first, then [your own prompts](https://github.com/Deprecify-Labs/deprecify/blob/main/docs/COMPARE.md) |
 | Your AI assistant is about to write `gpt-4o` | Its [MCP server](#with-ai-coding-assistants) answers "is this retired?" first |
 | An API you call publishes a new spec | `deprecify diff old.yaml new.yaml --code .` |
 | You run an API and are retiring part of it | [`agent-check` and migration kits](#for-api-providers) |
@@ -298,7 +300,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: Deprecify-Labs/deprecify@v1.0.0
+      - uses: Deprecify-Labs/deprecify@v1.1.0
         with: {fail-on: overdue}
 ```
 
@@ -352,6 +354,7 @@ Both are in [the guide](https://github.com/Deprecify-Labs/deprecify/blob/main/do
 | `deprecify scan .` | Which APIs the code uses, with versions, and where |
 | `deprecify check .` | Which deprecations affect it, how soon, and what replaces them |
 | `deprecify migrate . --verify --apply` | Fix what the recipes cover, keep what your tests pass |
+| `deprecify compare PROMPTS --from OLD` | Whether a new AI model answers your prompts as well as the old one |
 | `deprecify ui` | The dashboard, on 127.0.0.1 (the `ui` extra) |
 | `deprecify diff OLD NEW --code .` | What changed between two OpenAPI specs, and where it reaches your code |
 | `deprecify deprecations` | Every deprecation it knows, most urgent first |
@@ -372,6 +375,8 @@ Every option, output format and exit code: [the command reference](https://githu
 - AI fixes (`--allow-llm`) are off by default and use your own Anthropic key, priced before each
   request and capped per run and per month. They go from your machine to Anthropic, never
   through Deprecify.
+- `compare` sends the prompts you give it to OpenAI, or to the server you name, with your own key. It
+  shows the most it can cost and asks first. Answers are saved on your machine, out of Git.
 - No telemetry, anywhere.
 
 ---
@@ -380,6 +385,7 @@ Every option, output format and exit code: [the command reference](https://githu
 
 - **[The guide](https://github.com/Deprecify-Labs/deprecify/blob/main/docs/GUIDE.md)**: every
   command, the dashboard, verification, AI fixes, the Action, the MCP server, and the full lists.
+- **[Comparing two models](https://github.com/Deprecify-Labs/deprecify/blob/main/docs/COMPARE.md)**: the prompts file, how it decides, and what it can't tell.
 - **[Known limitations](https://github.com/Deprecify-Labs/deprecify/blob/main/docs/LIMITATIONS.md)**:
   what it misses, so you know when to look for yourself.
 - **[How it works](https://github.com/Deprecify-Labs/deprecify/blob/main/docs/ARCHITECTURE.md)**:
@@ -405,5 +411,5 @@ Apache 2.0. See [LICENSE](https://github.com/Deprecify-Labs/deprecify/blob/main/
 [NOTICE](https://github.com/Deprecify-Labs/deprecify/blob/main/NOTICE). Copyright 2026 Deprecify Labs.
 
 <p align="center">
-  Made by <a href="https://github.com/shivamshashank">Shivam Shashank</a>, founder of Deprecify Labs.
+  Made by <a href="https://github.com/Deprecify-Labs">Deprecify Labs</a>.
 </p>

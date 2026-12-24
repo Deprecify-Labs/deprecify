@@ -18,11 +18,13 @@ from starlette.responses import JSONResponse, PlainTextResponse, Response
 from starlette.routing import Route
 
 from deprecify.ui.ai_key import ai_key
+from deprecify.ui.comparisons import comparisons
 from deprecify.ui.state import State
 
 ASSETS = {
     "index.html": "text/html; charset=utf-8",
     "app.js": "text/javascript; charset=utf-8",
+    "models.js": "text/javascript; charset=utf-8",
     "app.css": "text/css; charset=utf-8",
     "icon.svg": "image/svg+xml",
 }
@@ -78,12 +80,12 @@ def create_app(state: State, token: str, hosts: set[str] | None) -> Starlette:
         if not valid or not all(isinstance(p, str) and 0 < len(p) <= MAX_PATTERN for p in exclude):
             return JSONResponse({"error": "exclude: up to 100 short patterns"}, status_code=400)
         started = state.rescan([p.strip() for p in exclude if p.strip()])
-        return JSONResponse(state.status(), status_code=202 if started else 409)
+        return JSONResponse(state.status(), 202 if started else 409)
 
     def code(request: Request) -> Response:
         file, line = request.query_params.get("file", ""), request.query_params.get("line", "")
         found = state.snippet(file, int(line)) if line.isdigit() else None
-        return JSONResponse(found) if found else JSONResponse({"error": "not found"}, 404)
+        return JSONResponse(found or {"error": "not found"}, 200 if found else 404)
 
     routes = [
         Route("/", lambda request: _asset("index.html")),
@@ -92,7 +94,7 @@ def create_app(state: State, token: str, hosts: set[str] | None) -> Starlette:
         Route("/api/report", report),
         Route("/api/rescan", rescan, methods=["POST"]),
         Route("/api/code", code),
+        Route("/api/comparisons", comparisons(state)),
         Route("/api/ai-key", ai_key, methods=["GET", "POST", "DELETE"]),
     ]
-    middleware = [Middleware(BaseHTTPMiddleware, dispatch=guard)]
-    return Starlette(routes=routes, middleware=middleware)
+    return Starlette(routes=routes, middleware=[Middleware(BaseHTTPMiddleware, dispatch=guard)])
