@@ -20,6 +20,14 @@ Free, with no account, and your code never leaves your machine.
   once a day: how serious each is, the version that fixes it, which files import the package, what
   brings it in, and whether the upgrade breaks something we know of. Harmful packages are always
   critical. The download says nothing about you or your code, and Settings can turn it off.
+- **Licences**: what each one lets you do and asks of you, for the way your app is used, with your own
+  rules in `deprecify.toml`. `deprecify notices` writes the notices file to ship with an app.
+- **Every package in one chart**: rings with your app in the middle, the packages you chose and what
+  they bring in, coloured by health or by licence. Also as a graph and a list.
+- **Old and unused packages**, and versions of Python, Node.js and Java that get no more security
+  updates.
+- **Will it break?** compares two versions of a package and names the lines of your code that use
+  something the new one no longer has. The packages are read, never run.
 - **Fix it**: one click makes the change on a copy of your last commit, updates the lockfile, runs
   your tests before and after in a container, and shows every file in red and green. Save it to a new
   branch and copy the pull request's title and description. Your own files and branch aren't touched.
@@ -31,6 +39,8 @@ Free, with no account, and your code never leaves your machine.
   `deprecify.toml`, in your repository, so your team shares it.
 - HTML reports have the same look as the dashboard.
 - When a provider names several new models for a retired one, the dashboard lets you choose.
+- The openai 0.x to 1.x recipe writes a client that also starts without an API key, as 0.x did. The
+  newest openai versions refuse an empty one.
 - `migrate` finds requirements with a dash in the name, such as `slack-sdk`, however they are
   spelled. In the AWS SDK for Java recipe, files that share a client move together or not at all. A
   file that isn't UTF-8 text is left alone.

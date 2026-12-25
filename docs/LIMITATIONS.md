@@ -71,6 +71,18 @@ promised yet. They are outside [what 1.0 promises](GUIDE.md#what-10-promises):
 | **Three registries** | PyPI, npm and Maven. Packages from a private registry are matched by name and version, except against harmful packages, where only the name would match. |
 | **Python's import names** | The names that packages are imported by come from a list and from the package's own name. For a rare one, "No import found" can be wrong. |
 
+## Packages and licences
+
+| Limitation | Consequence |
+|---|---|
+| **A guide, not legal advice** | A licence is matched to what it usually asks. How you use a package can change the answer, so ask a lawyer when it matters. |
+| **The licence is what the package says** | It comes from the package's page or its licence file. Code that was copied into a package under other terms isn't seen. Without either, the licence is *Unknown*. |
+| **The guess about who uses your app** | Until you answer the question on the Licences page, the answer is for a website. |
+| **"Never used" is about names** | A package that is loaded by a name built at runtime can look unused. In 30 open-source projects all 76 such answers were right, and your tests check the change. |
+| **Comparing versions looks at names** | It sees that a name is gone. It doesn't see that a function wants other arguments or gives something else back. Packages that load their names at runtime get *We can't tell*. |
+| **Private packages** | A package is skipped when your files say that it comes from a private registry, Git or a folder. A private name that no file marks as private is asked for on the public registry, as your package manager would. |
+| **The first look-up takes longer** | About 20 seconds for 2,500 packages. After that the answers are on your computer. |
+
 ## Not run for real yet
 
 - **MCP setup** is tested in Claude Code. Codex, Cursor and Antigravity read the same server,

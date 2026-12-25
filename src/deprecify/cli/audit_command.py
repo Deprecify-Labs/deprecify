@@ -24,7 +24,7 @@ class Shape(StrEnum):
 RENDER = {Shape.json: audit_json.render, Shape.sarif: audit_sarif.render}
 FormatOption = typer.Option("--format", "-f", help="Output format: text, json or sarif.")
 Offline = typer.Option(
-    "--offline", help="Download nothing. The security list from before is used, if there is one."
+    "--offline", help="Download nothing and ask no registry. What is kept from before is used."
 )
 FailOn = typer.Option(
     "--fail-on",

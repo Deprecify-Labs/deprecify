@@ -52,8 +52,8 @@ class Job:
         self._box = None if self.stopped.is_set() else self._sandbox()
         locking.update(made, self._box, self._work, self.say)
         self.say("Checking the change")
-        self.left = after.left(self.at.tree, made.report.changes, self.problems,
-                               self.skip, self._work)  # fmt: skip
+        self.left = after.left(self.at.tree, made, self.problems, self.skip, self._work,
+                               self.say)  # fmt: skip
         self.tested = self._test(made)
         self.state, self.step = READY, ""
 

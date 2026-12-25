@@ -3,19 +3,15 @@ upgrade usually fixes all that is known about it."""
 
 from __future__ import annotations
 
-from pathlib import Path
-
 from deprecify.advisories import Advisory, SecurityList
 from deprecify.audit.parts import part
 from deprecify.audit.problem import CRITICAL, MEDIUM, SECURITY, Place, Problem
 from deprecify.audit.security_found import Found, look
 from deprecify.audit.security_words import fix, named, title, when, why
+from deprecify.audit.stock import Stock
 from deprecify.deprecations import CheckReport
-from deprecify.packages.lines import Lines
-from deprecify.packages.model import Inventory, Package
-from deprecify.packages.paths import Paths
+from deprecify.packages.model import Package
 from deprecify.packages.upgrade import verdict
-from deprecify.packages.used import Usage
 
 MOST = 30  # imports kept for each package, and lines of lockfiles
 
@@ -25,15 +21,13 @@ def _notice(advisory: Advisory) -> dict:
             "title": advisory.title, "date": advisory.published, "url": advisory.url}  # fmt: skip
 
 
-def _problem(
-    found: Found, imports: list, ways: Paths, lines: Lines, report: CheckReport
-) -> Problem:
+def _problem(found: Found, imports: list, stock: Stock, report: CheckReport) -> Problem:
     first = found.packages[0]
     steps = [(have, to) for have, to in found.fixes.items() if to]
     step = None
     if steps and not found.harmful:
         step = verdict(report, first.ecosystem, first.name, steps, bool(imports))
-    all_ways = [ways.to(package) for package in found.packages]
+    all_ways = [stock.ways.to(package) for package in found.packages]
     way = min(all_ways, key=len)
     places = [
         Place(file, line, f"import {first.name}", part(file)) for file, line in imports[:MOST]
@@ -41,7 +35,7 @@ def _problem(
     for package, path in list(zip(found.packages, all_ways, strict=True))[:MOST]:
         what = f"{first.name} {package.version}".strip()
         where = "code" if found.harmful else _part(package, len(path) > 1)
-        places.append(Place(package.file, lines.of(package), what, where))
+        places.append(Place(package.file, stock.lines.of(package), what, where))
     details = {
         "Your version": ", ".join(v or "not pinned" for v in found.fixes),
         "Fixed in": ", ".join(dict.fromkeys(to for _, to in steps)) or "no version yet",
@@ -76,12 +70,10 @@ def _part(package: Package, inside: bool) -> str:
     return where if where != "code" else "dev" if package.dev else "inside" if inside else "code"
 
 
-def problems(
-    root: Path, packages: Inventory, known: SecurityList, usage: Usage, report: CheckReport
-) -> list[Problem]:
-    ways, lines, found = Paths(packages), Lines(root), []
+def problems(stock: Stock, known: SecurityList, report: CheckReport) -> list[Problem]:
+    packages, found = stock.inventory, []
     for (ecosystem, name), copies in packages.by_name().items():
         about = known.book(ecosystem).about(name) if (ecosystem, name) not in packages.own else []
         if about and (hit := look(copies, about)):
-            found.append(_problem(hit, usage.places(ecosystem, name), ways, lines, report))
+            found.append(_problem(hit, stock.usage.places(ecosystem, name), stock, report))
     return found

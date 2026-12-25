@@ -7,6 +7,10 @@
     reason = "We only use it in an old demo"
     until = 2027-03-25                 # or: unless = "3fa9c1d20b7e", until the problem changes
 
+    [licences]
+    audience = "website"               # who uses the app: "team", "website" or "install"
+    allow = ["MPL-2.0"]                # your own rule for a licence: allow, review or block
+
 The dashboard writes it, and people may too, so an edit (audit/choices_edit.py) changes only
 its own lines and leaves comments and order alone.
 """
@@ -19,6 +23,7 @@ from datetime import date
 from pathlib import Path
 
 from deprecify.audit.problem import Problem
+from deprecify.licences.rules import Rules, read_rules
 
 FILE = "deprecify.toml"
 
@@ -41,6 +46,7 @@ class Ignore:
 class Choices:
     skip: list[str] = field(default_factory=list)
     ignore: list[Ignore] = field(default_factory=list)
+    licences: Rules = field(default_factory=Rules)
     error: str = ""  # why the file couldn't be read: shown, and nothing in it is used
 
     def split(self, problems: list[Problem], today: date) -> tuple[list, list]:
@@ -71,7 +77,8 @@ def parse(text: str) -> Choices:
     skip = data.get("skip", [])
     if not isinstance(skip, list) or not all(isinstance(item, str) for item in skip):
         raise ValueError('skip must be a list such as ["tests/fixtures"]')
-    return Choices(skip, [_ignore(raw) for raw in data.get("ignore", [])])
+    ignore = [_ignore(raw) for raw in data.get("ignore", [])]
+    return Choices(skip, ignore, read_rules(data.get("licences", {})))
 
 
 def read(root: Path) -> Choices:

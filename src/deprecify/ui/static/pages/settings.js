@@ -23,7 +23,8 @@ function toggle(name, title, text) {
 
 function internet() {
   return card("What uses the internet", h("span.muted", "Nothing else does"),
-    toggle("security_list", "Daily security list", "One download a day, about 4 MB, from Deprecify's page on GitHub. It sends nothing about you or your code."));
+    toggle("security_list", "Daily security list", "One download a day, about 4 MB, from Deprecify's page on GitHub. It sends nothing about you or your code."),
+    toggle("lookups", "Newest versions and licences", "Asks PyPI, npm and Maven Central about your packages, by name. Private packages are skipped, and answers are kept on this computer."));
 }
 
 function skipped() {
@@ -54,7 +55,7 @@ function aiKey() {
     try {
       const { ok, body: said } = await call("ai-key", body, method);
       input.value = "";
-      state.textContent = !ok ? said.error : said.saved ? "A key is saved in this computer's keychain." : `No key saved here. They would use ${said.source}.`;
+      state.textContent = !ok ? said.error : said.saved ? "A key is saved in this computer's keychain." : `No key saved here. They would use ${said.source.replaceAll("`", "")}.`;
     } catch {
       state.textContent = "The dashboard has stopped.";
     }

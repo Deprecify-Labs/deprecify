@@ -16,7 +16,7 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse, PlainTextResponse, Response
 from starlette.routing import Route
 
-from deprecify.ui import actions
+from deprecify.ui import actions, built_on
 from deprecify.ui.ai_key import ai_key
 from deprecify.ui.assets import asset
 from deprecify.ui.fixes import Fixes
@@ -73,6 +73,7 @@ def create_app(
         Route("/api/code", code),
         Route("/api/ai-key", ai_key, methods=["GET", "POST", "DELETE"]),
         *actions.routes(state),
+        *built_on.routes(state),
         *fix_routes(fixes or Fixes(state), state),
     ]
     middleware = [Middleware(BaseHTTPMiddleware, dispatch=guard)]

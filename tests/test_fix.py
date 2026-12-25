@@ -237,9 +237,9 @@ def test_tests_that_pass_with_the_change(runs):
 
 
 def test_a_broken_test_is_never_called_passed(runs):
-    after = Run({"t::a": "failed", "t::b": "passed"}, {"app.py": {1}})
+    after = Run({"t::a": "failed", "t::b": "passed"}, {"app.py": {1}}, said="a is wrong")
     told = runs(Run({"t::a": "passed", "t::b": "passed"}), after)
-    assert (told.state, told.broke) == ("broken", ["t::a"])
+    assert (told.state, told.broke, told.output) == ("broken", ["t::a"], "a is wrong")
     assert told.why == "One test that passed before fails now."
     assert "Fails now: `t::a`" in _description(told)
 

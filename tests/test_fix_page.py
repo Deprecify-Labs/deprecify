@@ -20,7 +20,9 @@ GETS, POSTS = ("fix", "fix/patch"), ("fix", "fix/skip-tests", "fix/save", "fix/d
 
 @pytest.fixture
 def page(repo):  # noqa: F811
-    state = State(repo, [], run=lambda root, exclude: audit(root, exclude=exclude, remember=False))
+    state = State(
+        repo, [], run=lambda root, exclude, say: audit(root, exclude=exclude, remember=False)
+    )
     state.rescan()
     _scanned(state)
     fixes = Fixes(state, sandbox=lambda: None)

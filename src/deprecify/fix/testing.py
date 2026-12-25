@@ -69,6 +69,8 @@ def check(
     elif broke:
         count = "One test" if len(broke) == 1 else f"{len(broke)} tests"
         told.state, told.why = BROKEN, f"{count} that passed before {fails(broke)} now."
+    if told.state == BROKEN:
+        told.output = after.said
     elif "passed" not in after.outcomes.values():
         told.state, told.why = NOT, "No test passes, before or after, so they show nothing."
     elif same := _same_version(steps, changed):

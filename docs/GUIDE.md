@@ -242,6 +242,51 @@ are never online, put the release's two files in a folder and set `DEPRECIFY_ADV
 The data comes from [OSV.dev](https://osv.dev): the GitHub Advisory Database, the PyPI Advisory
 Database and OpenSSF's Malicious Packages. It covers PyPI, npm and Maven, from every year.
 
+### Old and unused packages
+
+- **Far behind:** a package you chose whose newest version has another first number (or, before
+  1.0, another second one). That is when packages say that things may break. Smaller steps are shown
+  as *Behind* on the Packages page and aren't a problem.
+- **Old languages:** a version of Python, Node.js or Java that gets no more security updates, or
+  soon won't. Your version comes from files such as `.python-version`, `.nvmrc`,
+  `package.json`, `pom.xml`, a `Dockerfile` and your workflows, and each date comes from that
+  project's own page.
+- **Never used:** a package your manifest asks for that no file imports or names. Tools that you run,
+  plugins, type packages and packages that another one needs beside it are recognised. **Fix it**
+  takes it out, with the same tests as any other change. For Python and JavaScript.
+
+### Licences
+
+Every package comes with terms. The **Licences** page says what each licence lets you do, what it asks
+of you, and one of three answers: *Allowed*, *Needs a look* or *Conflict*. The answer depends on one
+question: **Who uses your app?** Only your team, people on your website, or people who install it. Until
+you answer, Deprecify guesses *people on your website*.
+
+Your answer, and your own rule for a licence (`allow`, `review` or `block`), are saved in
+`deprecify.toml`:
+
+```toml
+[licences]
+audience = "install"               # team, website or install
+
+[licences.rules]
+"MPL-2.0" = "allow"
+```
+
+Packages that are only for development aren't in your app, so their licences are allowed unless your
+own rule says otherwise. A package that names no licence is shown as *Unknown*, never guessed.
+`deprecify notices -o NOTICES.txt` writes the file of names and licence texts that most licences ask you to
+ship with an app; install your packages first, so that the texts are there. **This is a guide, not
+legal advice.**
+
+### What it asks the registries
+
+To know the newest versions and licences, `audit` and the dashboard ask PyPI, npm and Maven Central
+about your packages, **by name and version**, as your package manager does when it installs them.
+Nothing else is sent. Answers are kept on your computer: a version's licence for good, and the newest
+version for a day. Packages from a private registry, a Git address or a folder are never asked for.
+`--offline`, or the switch in Settings, turns this off, and everything else still works.
+
 ## `deprecify ui`: a dashboard on your machine
 
 `deprecify ui` starts a server on `127.0.0.1:8787` and opens your browser. The page appears at
@@ -251,7 +296,11 @@ once and fills in when the scan finishes (a few seconds for a repository of 1,00
 - **Problems:** shutdowns and security problems in one list, with filters by seriousness and type. Click one to see
   what happens and when, the code around each place, what to use instead, and what fixing it does
   to the score.
-- **Packages:** the services your code talks to, what it uses of each, and every deadline in order.
+- **Packages:** everything your app is built on, as rings: your app in the middle, then groups, the
+  packages you chose, and what those bring in. A bigger slice is used by more of your files. Click to
+  zoom in, and colour it by health or by licence. The same packages are there as a graph and as a
+  list. *Services* has what your code talks to, and every deadline in order.
+- **Licences:** what each licence lets you do and asks of you, and your own rules.
 - **Fix plan:** the same problems in the order to fix them: what fails now, the quick fixes, the
   bigger changes, and what a person has to decide, with your score after each step.
 - **History:** the score over 30 days, 90 days or a year, and what moved it: the problems that are
@@ -259,10 +308,17 @@ once and fills in when the scan finishes (a few seconds for a repository of 1,00
 - **Settings:** what may use the internet, folders to skip, ignored problems, your own key for AI fixes, and the colours:
   light, night, or the same as your computer.
 
-⌘K or Ctrl+K searches pages, services, files and problems. The arrow keys move through the list.
+⌘K or Ctrl+K searches pages, services, packages, files and problems. The arrow keys move through the list.
 
 `deprecify ui report.json` opens a report saved as JSON in the same dashboard. Nothing in it can
 change, and it holds file names and line numbers, never code.
+
+### Will it break?
+
+On the page of a problem that needs a newer version, **Compare the two versions** reads the old and
+the new package, and looks for every name that your code uses. The answer is *It breaks 9 lines of
+your code*, with those lines, or *All 7 names your code uses are still there*. The packages are read
+in memory, never installed or run.
 
 ### Fix it
 
@@ -310,6 +366,9 @@ slower after, so every fix raises it. It is 100 only when nothing was found.
 | **Removed from an SDK** | the version you use no longer has it | no version is pinned | the version you pin still has it | |
 | **An SDK that loses support** | | already, or within 30 days | within 90 days | later |
 | **A security problem** | as its public notice says, and every harmful package | as its notice says | as its notice says, or not rated yet | as its notice says |
+| **An old language version** | | support has ended | within 90 days | within 180 days |
+| **A licence** | | *Conflict* | | *Needs a look* |
+| **A package** | | | | far behind, or never used |
 
 ### Ignore a problem
 
@@ -332,7 +391,7 @@ fails today can't be silenced by accident.
 
 Each scan saves the day's score and the names of the problems, never code, so History can show how
 the score moved. They are in `~/.local/share/deprecify` (on Windows, `%LOCALAPPDATA%\deprecify`;
-set `DEPRECIFY_DATA` to move it), with your settings.
+set `DEPRECIFY_DATA` to move it), with your settings and what the registries answered.
 
 It is built to be safe to leave running:
 
@@ -347,8 +406,9 @@ It is built to be safe to leave running:
   settings files, only the matching line is shown, so a key on the next line stays
   hidden.
 - Nothing about you or your code is sent anywhere: no telemetry, no AI calls, no fonts or scripts
-  from the web. The one thing it downloads is the [daily security list](#security-problems), and
-  Settings can turn that off. When you click **Fix it**, your own package manager installs your
+  from the web. It uses the internet for two things, and Settings can turn off each: it downloads the
+  [daily security list](#security-problems), and it
+  [asks the public registries](#what-it-asks-the-registries) about your packages by name. When you click **Fix it**, your own package manager installs your
   packages in a container, from the registries your project uses.
 - Tests run in a container without your settings, keys or `.env` files, and with no internet.
 
@@ -614,7 +674,8 @@ entry, so `--kit` changes nothing for code that doesn't use your API.
 |---|---|
 | `deprecify scan [PATH]` | Which API SDKs a repository uses, and where (default: current directory) |
 | `deprecify check [PATH]` | Which deprecations affect it, how soon, what replaces them, and the source |
-| `deprecify audit [PATH]` | Everything at once: a health score, shutdowns and known security problems, with what fixes each |
+| `deprecify audit [PATH]` | Everything at once: a health score, shutdowns, known security problems, licences, and old and unused packages, with what fixes each |
+| `deprecify notices [PATH]` | The names, licences and licence texts of the packages your app ships, as one file |
 | `deprecify apis [NAME]` | The 108 supported providers: SDK packages, API hosts, changelog pages |
 | `deprecify diff OLD NEW` | What changed between two versions of an OpenAPI spec (files or https URLs), for clients. With `--code PATH`, the places each change reaches |
 | `deprecify migrate [PATH]` | Show the fixes the recipes would make, as a diff; `--apply` writes them |
@@ -643,7 +704,7 @@ entry, so `--kit` changes nothing for code that doesn't use your API.
 | `--all` | `scan`, `check`, `audit` | Show every place instead of the first five |
 | `--ecosystem`, `-e` | `scan`, `check`, `apis` | Only `python`, `js` or `java`. Repeatable |
 | `--provider`, `-p` | `scan`, `check`, `deprecations` | Only this provider, such as `openai`. Repeatable |
-| `--exclude`, `-x GLOB` | `scan`, `check`, `audit`, `migrate`, `ui`, `diff --code` | Skip matching folders or files, such as `tests` or `*.spec.ts`. Repeatable |
+| `--exclude`, `-x GLOB` | `scan`, `check`, `audit`, `notices`, `migrate`, `ui`, `diff --code` | Skip matching folders or files, such as `tests` or `*.spec.ts`. Repeatable |
 | `--code PATH` | `diff` | Scan this repository and list the places each breaking change or deprecation reaches |
 | `--provider`, `-p` | `diff` | Whose API the spec describes, such as `stripe`, when its `servers` don't say. Needed to link SDK calls |
 | `--port` | `ui` | Port to listen on (default 8787, or the next free one) |
@@ -653,7 +714,7 @@ entry, so `--kit` changes nothing for code that doesn't use your API.
 | `--fail-on` | `check` | Exit with code 1 when anything is `overdue`, due within 90 days (`soon`), or at all (`any`) |
 | `--fail-on` | `diff` | Exit with code 1 on `breaking` changes, or on `deprecation`s too. With `--code`, only changes that reach your code count |
 | `--fail-on` | `audit` | Exit with code 1 when a problem is this serious or worse: `critical`, `high`, `medium` or `low` |
-| `--offline` | `audit` | Download nothing. The security list from before is used, if there is one |
+| `--offline` | `audit`, `notices` | Download nothing and ask no registry. What is kept from before is used |
 | `--as-of DATE` | `check` | Judge deadlines on another day, such as your next release date |
 | `--kb PATH` | `check`, `audit`, `deprecations` | Add your own knowledge-base TOML file or folder |
 | `--kit PATH` | `check`, `migrate` | Add a provider's migration kit: its deprecations, and for `migrate` the `provider-kit` recipe |

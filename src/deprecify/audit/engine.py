@@ -3,47 +3,21 @@
 from __future__ import annotations
 
 import os
-from collections.abc import Iterable
-from dataclasses import dataclass, field
+from collections.abc import Callable, Iterable
 from datetime import UTC, date, datetime
+from itertools import count
 from pathlib import Path
 
 from deprecify import advisories, settings
 from deprecify.advisories import SecurityList
-from deprecify.audit import repo, saved, security, shutdowns
-from deprecify.audit.choices import Choices, Ignore, read
-from deprecify.audit.problem import KINDS, SECURITY, SEVERITIES, SHUTDOWN, Problem
-from deprecify.deprecations import CheckReport, KnowledgeBase, check, load
-from deprecify.packages import Inventory
-from deprecify.packages import read as read_packages
+from deprecify.audit import outdated, repo, security, shutdowns, unused
+from deprecify.audit.choices import read
+from deprecify.audit.problem import LICENCE, OUTDATED, SECURITY, SHUTDOWN, UNUSED
+from deprecify.audit.result import Audit
+from deprecify.audit.stock import take
+from deprecify.deprecations import KnowledgeBase, check, load
 from deprecify.packages.imports import ImportFinder
-from deprecify.packages.used import Usage
-from deprecify.scanner.files import walk
-
-
-@dataclass
-class Audit:
-    check: CheckReport
-    repo: dict  # its name, branch, commit and address
-    choices: Choices  # what deprecify.toml says
-    scanned: datetime
-    found: list[Problem] = field(default_factory=list)  # everything, the most urgent first
-    problems: list[Problem] = field(default_factory=list)  # without what the project ignores
-    ignored: list[tuple[Problem, Ignore]] = field(default_factory=list)
-    days: list[dict] = field(default_factory=list)  # saved scans, one a day
-    checked: tuple[str, ...] = (SHUTDOWN,)  # the kinds this audit looked for
-    packages: Inventory = field(default_factory=Inventory)
-    security: SecurityList = field(default_factory=SecurityList)
-
-    def settle(self, choices: Choices, remember: bool) -> None:
-        """Set apart what `choices` ignores, and save the day. Called again when somebody
-        ignores a problem, so the page changes at once, without another scan."""
-        self.choices, day = choices, self.check.as_of
-        self.problems, self.ignored = choices.split(self.found, day)
-        root = Path(self.check.scan.root)
-        self.days = (
-            saved.remember(root, self.problems, day, self.checked) if remember else saved.load(root)
-        )
+from deprecify.registry import web
 
 
 def security_list(offline: bool) -> SecurityList:
@@ -55,17 +29,6 @@ def security_list(offline: bool) -> SecurityList:
     return kept
 
 
-def urgency(problem: Problem) -> tuple:
-    """The most serious first, the app's own code before its tests, the earliest date first."""
-    return (
-        SEVERITIES.index(problem.severity),
-        problem.part != "code",
-        problem.due or "9999",
-        KINDS.index(problem.kind),
-        problem.id,
-    )
-
-
 def audit(
     root: str | os.PathLike[str],
     *,
@@ -75,22 +38,38 @@ def audit(
     knowledge_base: KnowledgeBase | None = None,
     remember: bool = True,
     offline: bool = False,
+    get: Callable = web.get,
+    say: Callable[[str], None] = lambda step: None,
 ) -> Audit:
     """Scan `root`. What deprecify.toml skips is skipped, and what it ignores is set apart.
-    With `remember`, the result is saved on this computer for History. `offline` downloads
-    nothing: the security list from before is used, when there is one."""
+    With `remember`, the result is saved on this computer for History. `offline` asks nobody:
+    the security list and the answers from before are used, when there are any. `get` reads a
+    page of a registry: tests give their own. `say` hears what it's doing."""
     base = Path(root).resolve()
     choices = read(base)
     known = knowledge_base if knowledge_base is not None else load(extra)
     skip = (*exclude, *choices.skip)
     imports = ImportFinder()
-    report = check(base, as_of=as_of, exclude=skip, knowledge_base=known, on_source=imports)
-    packages, listed = read_packages(base, walk(base, skip)[1]), security_list(offline)
+    read_so_far = count(1)
+
+    def on_source(text: str, file: str, language: str) -> None:
+        imports(text, file, language)
+        if (files := next(read_so_far)) % 100 == 0:
+            say(f"Reading the files: {files:,} so far")
+
+    report = check(base, as_of=as_of, exclude=skip, knowledge_base=known, on_source=on_source)
+    listed = security_list(offline)
+    alone = offline or not settings.load().lookups
+    stock = take(base, skip, imports, offline=alone, get=get, say=say)
     found = shutdowns.problems(report, known)
     if listed.made:
-        found += security.problems(base, packages, listed, Usage(imports), report)
-    result = Audit(report, repo.describe(base), choices, datetime.now(UTC))
-    result.found, result.packages, result.security = sorted(found, key=urgency), packages, listed
-    result.checked = (SHUTDOWN, SECURITY) if listed.made else (SHUTDOWN,)
+        found += security.problems(stock, listed, report)
+    found += outdated.languages(stock, report.as_of) + outdated.packages(stock, report)
+    found += unused.problems(stock)
+    kinds = (SHUTDOWN, *([SECURITY] if listed.made else []))
+    if stock.whole:  # else a package that nobody could ask about would look fixed in History
+        kinds += (OUTDATED, LICENCE, UNUSED)
+    result = Audit(report, repo.describe(base), choices, datetime.now(UTC), stock, found)
+    result.security, result.checked = listed, kinds
     result.settle(choices, remember)
     return result
