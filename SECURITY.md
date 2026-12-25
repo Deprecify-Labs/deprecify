@@ -13,6 +13,10 @@ Security fixes go into the latest release. Upgrade with `pipx upgrade deprecify`
 release of this repository. The request says nothing about you or your code, and the file is only used
 when its SHA-256 is right. The [guide](docs/GUIDE.md#security-problems) says how to turn it off.
 
+They also ask PyPI, npm and Maven Central for the newest version and the licence of each public
+package, by name, as a package manager does. When you compare two versions of a package, both are read in
+memory and never run. `--offline` and the dashboard's Settings turn all of this off.
+
 ## What Fix it runs
 
 **Fix it** in the dashboard, and `deprecify migrate --verify`, install your project and run its own

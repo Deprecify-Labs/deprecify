@@ -1,4 +1,4 @@
-"""The words that go with a fix: its title, its commit message and the pull request's text."""
+"""The words that go with a fix: its commit message and the pull request's text."""
 
 from __future__ import annotations
 
@@ -9,38 +9,12 @@ from deprecify.audit.problem import Problem
 from deprecify.fix.diff import rows
 from deprecify.fix.make import Made
 from deprecify.fix.tested import BROKEN, Tested
-from deprecify.migrate import Note, recipe
+from deprecify.fix.titles import title
+from deprecify.migrate import Note
 
 MADE_BY = "Made with [Deprecify](https://github.com/Deprecify-Labs/deprecify). Read the change " \
           "before you merge it."  # fmt: skip
 SHOWN = 30  # files and notes listed
-
-
-def _one(problem: Problem, picked: dict[str, str]) -> str:
-    if problem.remove:
-        return f"Remove {problem.subject}"
-    if problem.recipes and problem.recipes != ["model-ids"]:
-        said = recipe(next(r for r in problem.recipes if r != "model-ids")).title
-        short = said.partition(":")[0]  # "openai 0.x to 1.x", without what that changes
-        return f"Move {short}" if " to " in short else said
-    if problem.upgrade:
-        targets = list(dict.fromkeys(problem.upgrade.values()))
-        return f"Upgrade {problem.subject}" + (f" to {targets[0]}" if len(targets) == 1 else "")
-    moved = [(old, new) for old, new in picked.items() if old in problem.options]
-    if len(moved) == 1:
-        return f"Replace {moved[0][0]} with {moved[0][1]}"
-    return f"Replace retired {problem.subject} models"
-
-
-def title(problems: list[Problem], picked: dict[str, str]) -> str:
-    if len(problems) == 1:
-        return _one(problems[0], picked)
-    if all(p.upgrade and not p.recipes for p in problems):
-        names = sorted({p.subject for p in problems})
-        if len(names) <= 3:
-            return f"Upgrade {', '.join(names[:-1])} and {names[-1]}"
-        return f"Upgrade {len(names)} packages with known security problems"
-    return f"Fix {len(problems)} problems found by Deprecify"
 
 
 def message(problems: list[Problem], picked: dict[str, str], tested: Tested) -> str:

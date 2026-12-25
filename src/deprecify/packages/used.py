@@ -55,11 +55,15 @@ class Usage:
             return module.split(".")[0].lower()
         return ".".join(module.split(".")[:2]) if ecosystem == MAVEN else module
 
-    def places(self, ecosystem: str, name: str) -> list[tuple[str, int]]:
+    def imports(self, ecosystem: str, wanted: str) -> set[tuple[str, int]]:
+        """The places that import this name, or a name under it."""
         found = set()
-        for wanted in modules(ecosystem, name):
-            for module, places in self._by_top.get((ecosystem, self._top(ecosystem, wanted)), ()):
-                same = module.lower() == wanted.lower() if ecosystem == PYPI else module == wanted
-                if same or module.lower().startswith(wanted.lower() + "."):
-                    found.update(places)
-        return sorted(found)
+        for module, places in self._by_top.get((ecosystem, self._top(ecosystem, wanted)), ()):
+            same = module.lower() == wanted.lower() if ecosystem == PYPI else module == wanted
+            if same or module.lower().startswith(wanted.lower() + "."):
+                found.update(places)
+        return found
+
+    def places(self, ecosystem: str, name: str) -> list[tuple[str, int]]:
+        names = modules(ecosystem, name)
+        return sorted(set().union(*(self.imports(ecosystem, wanted) for wanted in names)))

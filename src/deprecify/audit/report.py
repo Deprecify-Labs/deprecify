@@ -4,8 +4,9 @@ saved report, an Explore project and the example on the website in the same way.
 from __future__ import annotations
 
 from deprecify import __version__
-from deprecify.audit.engine import Audit
 from deprecify.audit.history import changes
+from deprecify.audit.packages import licence_table, rows
+from deprecify.audit.result import Audit
 from deprecify.audit.score import LIMIT, cost, points, score
 from deprecify.audit.services import deadlines, services
 from deprecify.deprecations.freshness import released, stale_note
@@ -30,6 +31,8 @@ def _read(audit: Audit) -> dict:
         "packages": len({(p.key, p.version) for p in audit.packages.packages}),
         "unpinned": len({p.key for p in audit.packages.packages if not p.version}),
         "security": _security(audit),
+        "lookups": audit.stock.facts.note,
+        "whole": audit.stock.whole,
     }
 
 
@@ -68,6 +71,8 @@ def to_dict(audit: Audit) -> dict:
         ],
         "services": services(audit.check, audit.problems),
         "deadlines": deadlines(audit.problems),
+        "packages": rows(audit),
+        "licences": licence_table(audit),
         "skip": audit.choices.skip,
         "read": _read(audit),
         "days": changes(audit.days),

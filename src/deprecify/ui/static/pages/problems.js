@@ -1,7 +1,7 @@
 // Every problem in one list, with the details beside it.
 
 import { copyButton, day, dot, h, link, plural, segments } from "../dom.js";
-import { KIND, PART, SEVERITIES, SEVERITY, live, matches, problems, scoreWithout, store } from "../store.js";
+import { KIND, PART, SEVERITIES, SEVERITY, call, live, matches, problems, scoreWithout, store } from "../store.js";
 import { empty, facts, placeList, problemRow, toProblem } from "../parts.js";
 import { askToIgnore } from "../dialogs.js";
 import { toFix } from "./fix.js";
@@ -28,14 +28,37 @@ function filters() {
       (kind) => choose({ kind }), "Type") : null);
 }
 
+const said = (colour, title, text) => h("div.verdict", { style: { "border-color": `var(--${colour})` } }, h("b", title), h("span.muted", text));
+
 function verdict(p) {
   if (!p.breakable) return null;
-  const [colour, title, text] = p.breaks === null
-    ? ["medium", "Will it break? We can't tell", p.effect || "There isn't enough information. A person should check before changing it."]
-    : p.breaks
-      ? [p.severity, p.breaks === 1 ? "1 line of your code uses it" : `${p.breaks} lines of your code use it`, p.effect]
-      : ["ok", "No break found", p.effect || "We found nothing in your code that uses what changed."];
-  return h("div.verdict", { style: { "border-color": `var(--${colour})` } }, h("b", title), h("span.muted", text));
+  if (p.breaks === null) return said("medium", "Will it break? We can't tell", p.effect || "There isn't enough information. A person should check before changing it.");
+  if (p.breaks) return said(p.severity, p.breaks === 1 ? "1 line of your code uses it" : `${p.breaks} lines of your code use it`, p.effect);
+  return said("ok", "No break found", p.effect || "We found nothing in your code that uses what changed.");
+}
+
+// Read the old and the new package, and look for the names that this code uses.
+const compared = new Map(); // "scan problem" -> what was found
+function answer(p, { why, gone, looked, lines, to }) {
+  if (why) return [verdict(p), h("p.muted", why)];
+  if (!gone.length) return [said("ok", looked === 1 ? "The name your code uses is still there" : `All ${looked} names your code uses are still there`, `Compared with ${to}. What ${looked === 1 ? "it does" : "they do"} can still have changed, so read its release notes.`)];
+  return [said("critical", `It breaks ${plural(lines, "line")} of your code`, `${plural(gone.length, "name")} that your code uses ${gone.length === 1 ? "is" : "are"} gone in ${to}.`),
+    h("section", h("h2", "What is gone"), gone.map((one) => [h("p", h("code", one.name)), placeList(one.places, 0)]))];
+}
+function willItBreak(p) {
+  if (!live || !Object.keys(p.upgrade || {}).length) return verdict(p);
+  const key = `${store.report.scanned} ${p.id}`, box = h("div.stack");
+  if (compared.has(key)) return box.append(...answer(p, compared.get(key)).filter(Boolean)), box;
+  const ask = h("button.button", { type: "button", onclick: async () => {
+    ask.disabled = true;
+    ask.textContent = "Comparing…";
+    const { ok, body } = await call("compare", { problem: p.id }).catch(() => ({ ok: false, body: { error: "The dashboard has stopped." } }));
+    const found = ok ? body : { why: body.error };
+    if (ok) compared.set(key, found);
+    box.replaceChildren(...answer(p, found).filter(Boolean));
+  } }, "Compare the two versions");
+  box.append(...[verdict(p), h("div", ask)].filter(Boolean));
+  return box;
 }
 
 // The public notices behind a security problem, the most serious first.
@@ -61,7 +84,7 @@ function inspector(p) {
     h("div.head", dot(p.severity), h("span", SEVERITY[p.severity]), h("span.muted", KIND[p.kind]), h("span.space"),
       h("a.button.quiet.close", { href: "#/problems" }, "Close")),
     h("div.body", { "data-scroll": `inspector:${p.id}` },
-      h("div", h("h1", p.title), h("p.muted", p.why)), verdict(p),
+      h("div", h("h1", p.title), h("p.muted", p.why)), willItBreak(p),
       p.places.length ? h("section", h("h2", "Where"), placeList(p.places)) : null,
       howToFix(p), p.notices?.length ? notices(p.notices) : null,
       facts([["About", p.subject], ["When", p.when], ...Object.entries(p.details), ["Part of the code", PART[p.part]],

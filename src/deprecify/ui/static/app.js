@@ -38,7 +38,7 @@ function top() {
   return h("header.top",
     h("b.name", { title: store.status?.root }, repo.name),
     repo.branch ? h("span.muted.wide", repo.branch) : null,
-    h("span.muted.wide", { role: "status" }, scanning ? "Scanning…" : `Scanned ${ago(scanned)}`),
+    h("span.muted.wide", { role: "status" }, scanning ? store.status.step || "Scanning…" : `Scanned ${ago(scanned)}`),
     store.report.example ? h("span.muted.wide", "Example, with made-up data") : null,
     space(),
     h("button.button.quiet", { type: "button", onclick: () => openSearch(go), "aria-label": "Search everything" },
@@ -93,6 +93,7 @@ export async function load() {
     store.status = now;
     setLive(now.live);
     if (now.state === "scanning") polling = setTimeout(load, 700);
+    if (now.state === "scanning" && store.report) document.querySelector(".top [role=status]")?.replaceChildren(now.step || "Scanning…");
     if (status === 200 && (finished || !store.report)) {
       const again = store.report && now.state === "ready";
       store.report = body;
@@ -101,7 +102,7 @@ export async function load() {
     } else if (status === 200) {
       if (changed) draw();
       if (now.state === "failed" && changed) toast(`The scan failed. ${now.error}`);
-    } else if (status === 202) message("Reading your code", now.root);
+    } else if (status === 202) message("Reading your code", now.root, h("br"), now.step);
     else message("The scan failed", now.error || "No reason was given.");
   } catch (error) {
     if (error instanceof NeedToken) return signIn(app, load);

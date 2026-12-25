@@ -8,11 +8,13 @@ from pathlib import Path
 
 from deprecify import textfile
 from deprecify.audit.choices import FILE, Choices, Ignore, parse
+from deprecify.licences.rules import RULES, Rules
 
 HEADER = """# What this project has decided about Deprecify's findings. Share it with your team.
 # https://deprecify.pages.dev/docs
 """
 _SKIP = re.compile(r"^skip\s*=\s*\[[^\]]*\][^\n]*\n?", re.M)
+_LICENCES = re.compile(r"^\[licences\][^\n]*\n(?:(?!\[)[^\n]*(?:\n|\Z))*", re.M)
 _TABLE = re.compile(r"^\s*\[", re.M)
 
 
@@ -39,6 +41,21 @@ def with_ignore(text: str, item: Ignore) -> str:
     return without_ignore(text, item.problem).rstrip("\n") + "\n\n" + "\n".join(lines) + "\n"
 
 
+def with_licences(text: str, rules: Rules) -> str:
+    """Write the [licences] table again, with the comments that were in it on top."""
+    lines = [f'audience = "{rules.audience}"'] if rules.chosen else []
+    for rule in RULES:
+        if names := sorted(name for name, said in rules.own.items() if said == rule):
+            lines.append(f"{rule} = [{', '.join(map(_string, names))}]")
+    table = "[licences]\n" + "\n".join(lines) + "\n" if lines else ""
+    old = _LICENCES.search(text)
+    if old is None:
+        return text.rstrip("\n") + "\n\n" + table if table else text
+    notes = "".join(f"{line}\n" for line in old[0].splitlines() if line.startswith("#"))
+    table = table.replace("\n", f"\n{notes}", 1) if table else notes
+    return (text[: old.start()] + table + "\n" + text[old.end() :]).rstrip("\n") + "\n"
+
+
 def without_ignore(text: str, problem: str) -> str:
     """Drop the [[ignore]] blocks for `problem`: from their header to the next blank line or
     table. Comments in a block go with it."""
@@ -63,8 +80,10 @@ def without_ignore(text: str, problem: str) -> str:
 
 
 def _facts(choices: Choices) -> tuple:
-    return choices.skip, sorted((i.problem, " ".join(i.reason.split()), str(i.until), i.unless)
-                                for i in choices.ignore)  # fmt: skip
+    rules = choices.licences
+    ignored = [(i.problem, " ".join(i.reason.split()), str(i.until), i.unless)
+               for i in choices.ignore]  # fmt: skip
+    return choices.skip, (rules.audience, rules.chosen, rules.own), sorted(ignored)
 
 
 def save(root: Path, choices: Choices, edit) -> None:

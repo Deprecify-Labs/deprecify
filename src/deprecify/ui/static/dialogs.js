@@ -3,6 +3,8 @@
 import { h, icon, segments, dot } from "./dom.js";
 import { SEVERITY, KIND, matches, problems, setToken, store } from "./store.js";
 import { toProblem } from "./parts.js";
+import { HEALTH, stock, toPackage } from "./stock.js";
+import { toService } from "./pages/services.js";
 import { available } from "./pages.js";
 
 function open(label, ...children) {
@@ -27,10 +29,11 @@ function found(query) {
     .map((p) => row(toProblem(p.id), dot(p.severity), p.title, `${SEVERITY[p.severity]}, ${KIND[p.kind].toLowerCase()}`));
   if (!q) return [...pages, ...trouble.slice(0, 5)];
   const services = store.report.services.filter((s) => has(s.service) || has(s.package))
-    .map((s) => row(`#/packages/${encodeURIComponent(s.id)}`, icon("packages"), s.service, "Service"));
+    .map((s) => row(toService(s.id), icon("packages"), s.service, "Service"));
+  const stocked = stock().filter((p) => has(p.name)).slice(0, 12).map((p) => row(toPackage(p.id), icon("packages"), p.name, HEALTH[p.health][0]));
   const files = [...new Set([...problems(), ...store.report.services].flatMap((p) => p.places.map((s) => s.file)))]
     .filter(has).map((file) => row(`#/problems?file=${encodeURIComponent(file)}`, icon("code"), file, "File"));
-  return [...pages, ...services, ...trouble, ...files].slice(0, MOST);
+  return [...pages, ...services, ...trouble.slice(0, 20), ...stocked, ...files].slice(0, MOST);
 }
 
 export function openSearch(go) {

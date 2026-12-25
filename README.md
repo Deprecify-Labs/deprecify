@@ -365,6 +365,9 @@ Every option, output format and exit code: [the command reference](https://githu
 
 - `scan`, `check` and `migrate` make no network calls. The deprecation data ships inside the
   package.
+- `audit` and the dashboard download a public list of known security problems once a day, and ask
+  PyPI, npm and Maven Central about your packages by name, as your package manager does. Private
+  packages are skipped, and one switch or `--offline` turns each off.
 - The dashboard listens on `127.0.0.1` only, needs a fresh token each run, and loads nothing
   from the web. Code is shown only around the places found; in `.env` files, only the matching line.
 - `--verify` copies your repository without `.git` or secrets files (`.env`, `.netrc`,

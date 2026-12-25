@@ -37,6 +37,18 @@ export async function call(path, body, method = body === undefined ? "GET" : "PO
   return { ok: response.ok, status: response.status, body: await response.json() };
 }
 
+// Save a file that the server makes: download("notices", "NOTICES.txt")
+export async function download(path, name) {
+  const response = await fetch(`/api/${path}`, { headers: { Authorization: `Bearer ${sessionStorage.getItem(TOKEN) || ""}` }, cache: "no-store" });
+  if (!response.ok) return false;
+  const made = document.createElement("a");
+  made.href = URL.createObjectURL(await response.blob());
+  made.download = name;
+  made.click();
+  setTimeout(() => URL.revokeObjectURL(made.href), 1000);
+  return true;
+}
+
 export async function savedReport() {
   if (inside) return JSON.parse(inside.textContent);
   const response = await fetch(file);

@@ -48,7 +48,7 @@ def _repo(tmp_path: Path) -> Path:
     return tmp_path
 
 
-def _run(root, exclude):
+def _run(root, exclude, say=None):
     return audit(root, exclude=exclude, as_of=date(2026, 12, 13))
 
 
@@ -213,7 +213,7 @@ def test_a_saved_report_opens_and_nothing_in_it_changes(tmp_path):
 def test_the_page_waits_while_the_first_scan_runs(tmp_path):
     release = threading.Event()
 
-    def slow(root, exclude):
+    def slow(root, exclude, say):
         release.wait(10)
         return _run(root, exclude)
 
@@ -228,7 +228,7 @@ def test_the_page_waits_while_the_first_scan_runs(tmp_path):
 
 
 def test_a_failed_scan_is_reported(tmp_path):
-    def broken(root, exclude):
+    def broken(root, exclude, say):
         raise RuntimeError("disk on fire")
 
     state = State(tmp_path, [], run=broken)

@@ -18,6 +18,7 @@ from deprecify.cli.diff_command import diff
 from deprecify.cli.key_command import app as key_app
 from deprecify.cli.kit_command import app as kit_app
 from deprecify.cli.migrate_command import migrate_
+from deprecify.cli.notices_command import notices
 from deprecify.cli.scan_command import scan
 from deprecify.cli.ui_command import ui
 
@@ -56,6 +57,7 @@ def _utf8() -> None:
 
 
 app.command()(audit)
+app.command()(notices)
 app.command()(scan)
 app.command()(check)
 app.command()(diff)

@@ -26,7 +26,7 @@ class Tested:
     before: str = ""  # "42 passed"
     after: str = ""
     broke: list[str] = field(default_factory=list)  # tests that passed before and fail now
-    output: str = ""  # what the tools printed, when they couldn't run
+    output: str = ""  # what the tools printed, when something is wrong
 
 
 def counted(found: Run) -> str:

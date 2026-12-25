@@ -45,6 +45,10 @@ def notes(audit: Audit) -> list[str]:
     elif known.old:
         age = plural(known.age(), "day")
         said.append(f"The security list is {age} old, so newer problems are missing.")
+    if audit.stock.facts.note:
+        said.append(audit.stock.facts.note)
+    elif not audit.stock.whole:
+        said.append("Newest versions and licences weren't looked up.")
     if audit.choices.error:
         said.append(audit.choices.error)
     return said

@@ -36,7 +36,7 @@ in a browser.*
 | [1. One theme and the new dashboard](#phase-1-one-theme-and-the-new-dashboard) | One look for everything, health score, one list of problems, deadlines, settings | 31 December 2026 | Built |
 | [2. Security, and what changed](#phase-2-security-and-what-changed) | Known security problems, updated every day, and today against yesterday | 6 January 2027 | Built |
 | [3. Fix it](#phase-3-fix-it) | Every changed file in red and green, tested, on a new branch, and a fix plan | 12 January 2027 | Built |
-| [4. Your packages and licences](#phase-4-your-packages-and-licences) | Old and unused packages, licences, the interactive chart | 24 January 2027 | Planned |
+| [4. Your packages and licences](#phase-4-your-packages-and-licences) | Old and unused packages, licences, the interactive chart | 24 January 2027 | Built |
 | [5. Your code, and every place it runs](#phase-5-your-code-and-every-place-it-runs) | Checks on your own code, code map, shared report, GitHub Actions, AI assistants | 1 February 2027 | Planned |
 | [6. The website, Explore and the release](#phase-6-the-website-explore-and-the-release) | The new website, the 12 Explore reports, a full example to try, 2.0.0 | 10 February 2027 | Planned |
 
@@ -340,7 +340,7 @@ Deprecify never needs access to a GitHub account. One-click opening can come aft
 - [x] Today's 8 recipes, available from the dashboard.
 - [x] A new automatic fix for simple cases: raise a version, in the manifest and the lockfile.
 - [x] Clear words when there is no Docker or there are no tests: *not tested*, never *safe*.
-- [ ] Unused packages are removed automatically, after the same tests.
+- [x] Unused packages are removed automatically, after the same tests.
 - [x] Steps to follow by hand when no recipe exists. AI fixes stay off until you add your own key and
       a spending limit.
 - [x] New recipes, starting with the problems that the benchmark repositories have most often.
@@ -371,29 +371,29 @@ week? What they say can change phases 4 to 6.
 
 **What we build**
 
-- [ ] **Outdated packages:** your version, the newest one, and how far behind that is.
-- [ ] **Old runtimes:** Python, Node.js and Java versions that get no more security updates, with
+- [x] **Outdated packages:** your version, the newest one, and how far behind that is.
+- [x] **Old runtimes:** Python, Node.js and Java versions that get no more security updates, with
       dates from each project's own page.
-- [ ] **Unused packages:** installed, but never imported. Tools that run from the command line or a
+- [x] **Unused packages:** installed, but never imported. Tools that run from the command line or a
       settings file are recognised, so they aren't reported.
-- [ ] **Will it break?** for more packages: compare the old and new package on this computer, and
+- [x] **Will it break?** for more packages: compare the old and new package on this computer, and
       look for the names your code uses. The packages are read, never run.
-- [ ] **Licences:**
+- [x] **Licences:**
   - one question, *Who uses your app?* Only my team, people on our website, or people who install it;
   - for each licence: what you can do, what you must do, and *allowed*, *needs a look* or *conflict*;
   - your own rule for a licence: allow, review or block;
   - licences that come in through another package;
   - a notices file to ship with your app;
   - always marked as a guide, not legal advice.
-- [ ] **Package chart:** a ring chart with your app in the middle, then groups, packages, and what
+- [x] **Package chart:** a ring chart with your app in the middle, then groups, packages, and what
       they bring in. A bigger slice means more of your files use it. Click to zoom, and colour it by
       health or by licence. Also a graph and a list.
 
 **Done when**
 
-- [ ] Licences are right for 100 packages checked by hand, and a missing one says *unknown*.
-- [ ] Unused packages pass the 95 of 100 rule. If they don't, they ship marked as *maybe*.
-- [ ] The chart stays readable with 5 packages and with 500.
+- [x] Licences are right for 100 packages checked by hand, and a missing one says *unknown*.
+- [x] Unused packages pass the 95 of 100 rule. If they don't, they ship marked as *maybe*.
+- [x] The chart stays readable with 5 packages and with 500.
 
 ## Phase 5: your code, and every place it runs
 

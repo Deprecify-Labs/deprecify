@@ -79,7 +79,7 @@ A breaking change becomes a merged fix in five steps:
 
 ## The code
 
-This section documents the code as it is: about 15,000 lines in 241 Python modules, plus about
+This section documents the code as it is: about 22,000 lines in 371 Python modules, plus about
 2,300 lines of knowledge-base data. Every Python module is at most 100 lines, which a test
 enforces, so each file does one job.
 
@@ -366,9 +366,13 @@ duplicate IDs and dates in the wrong order are rejected when the file loads.
 3. `advisories.get()` returns the security list, downloaded first when the last look was before
    today. Each entry is compared by its registry's own version order: `packaging` for PyPI, semver
    for npm, and Maven's rules, which are in `maven_versions.py`.
-4. `shutdowns.py` and `security.py` turn both into `Problem`s: one shape, with a seriousness, the
-   places, what to do, and whether the fix breaks something.
-5. The score is worked out, the day is saved, and the terminal, JSON, SARIF and the dashboard all
+4. `stock.take()` finds what the project is built on. `registry.look_up()` asks PyPI, npm and Maven
+   Central about each public package, 16 at a time, and keeps the answers; `private.py` decides who is
+   never asked for. `packages.unused()` and `runtimes.find()` add unused packages and old languages.
+5. `shutdowns.py`, `security.py`, `outdated.py`, `licences.py` and `unused.py` turn all of it into
+   `Problem`s: one shape, with a seriousness, the places, what to do, and whether the fix breaks
+   something. `packages.py` makes the rows for the chart and the lists.
+6. The score is worked out, the day is saved, and the terminal, JSON, SARIF and the dashboard all
    show the same `Audit`.
 
 ### Fix it, step by step
@@ -385,6 +389,15 @@ duplicate IDs and dates in the wrong order are rejected when the file loads.
    still passes is called *passed*.
 6. `save.to_branch()` writes the commit with Git's own low-level commands: no checkout, no stash, no
    hooks. `save.patch()` does the same for a folder without Git.
+
+**What each licence asks** is in `licences/kinds.toml`: 10 kinds of licence, what each lets you do, and
+the answer for a team, a website and an installed app. `expression.py` reads choices such as
+`MIT OR GPL-2.0`, and the kindest choice counts. `texts.py` tells a licence by the words of its own file
+when a package doesn't name one.
+
+**`compare()`** reads two versions of a package from its registry: a wheel, a tarball or a jar. Only
+the parts it needs are downloaded, and nothing is unpacked to disk. `uses.py` lists the names that the
+code takes from the package, and each language has its own way to see whether a version still has them.
 
 **Where the security list comes from.** Every night, `workflows/advisories.yml` runs
 `tools/advisories/build.py`: it reads OSV.dev's public files for the three registries (about 265,000
@@ -426,7 +439,7 @@ flowchart LR
 | Layer | What it uses |
 |---|---|
 | Language | Python 3.12+. Scans Python, JavaScript/TypeScript and Java |
-| CLI | [Typer](https://typer.tiangolo.com/): `audit`, `scan`, `check`, `diff`, `migrate`, `ui`, `apis`, `deprecations`, `mcp`, `assistants`, `key`, `agent-check`, `kit` |
+| CLI | [Typer](https://typer.tiangolo.com/): `audit`, `notices`, `scan`, `check`, `diff`, `migrate`, `ui`, `apis`, `deprecations`, `mcp`, `assistants`, `key`, `agent-check`, `kit` |
 | Dashboard | [Starlette](https://www.starlette.io/) and [uvicorn](https://www.uvicorn.org/), on 127.0.0.1. The page is plain HTML, CSS and JavaScript: no build step, no Node, nothing loaded from the web. One theme file for it, the HTML reports and the website |
 | Knowledge base | TOML read with the standard library's `tomllib`; 153 entries, each with a source and tested examples. A daily workflow watches 45 providers' deprecation pages and opens a pull request with new dates, model IDs and API paths. API providers' migration kits add their own entries (`--kit`) |
 | Security data | [OSV.dev](https://osv.dev), made into one small file each night by a GitHub Actions job and checked on your computer; versions are ordered by [packaging](https://packaging.pypa.io/) for PyPI, and by code here for npm and Maven |
@@ -476,6 +489,10 @@ src/deprecify/                 Every Python module is at most 100 lines (a test 
   advisories/                  The security list: the daily download, version order, what an entry covers
   packages/                    Every package of a repository: lockfiles, manifests, imports, and what
                                brings each one in
+  registry/                    What PyPI, npm and Maven Central say about a package, and the answers kept
+  licences/                    What each licence asks, the project's rules, and the notices file
+  runtimes/                    Python, Node.js and Java: the version a project uses and when it ends
+  compare/                     compare(): the names your code uses, in the old and the new version
   audit/                       audit(): every problem in one shape, the health score, deprecify.toml,
                                and saved days. The dashboard shows its report and nothing else
   theme/                       The colours, letters and fonts of the dashboard and the reports
