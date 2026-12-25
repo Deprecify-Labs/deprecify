@@ -24,6 +24,7 @@ CENTRAL = "https://repo1.maven.org/maven2/org/jacoco/"
 
 class JavaTools:
     kind, files = "java", (".java",)
+    manifests = ("pom.xml", ".gradle", ".gradle.kts", ".versions.toml", ".lockfile")
 
     def __init__(self, build: str, image: str, cache: Path) -> None:
         self.build, self.image, self.cache = build, image, cache

@@ -54,3 +54,15 @@ def read_replacements(value: Any, models: tuple[str, ...], text: str, where: str
         if new not in text:
             raise KnowledgeBaseError(f"{where}: replacements.{model}: {new!r} isn't in replacement")
     return dict(table)
+
+
+def read_options(value: Any, models: tuple[str, ...], text: str, where: str) -> dict:
+    """Model ID -> the IDs to choose from, each named in the entry's own `replacement` text."""
+    table = read_table(value, set(models), f"{where}: options")
+    found = {}
+    for model, several in table.items():
+        found[model] = read_strings(several, f"{where}: options.{model}")
+        for new in found[model]:
+            if new not in text or new in models:
+                raise KnowledgeBaseError(f"{where}: options.{model}: {new!r} isn't in replacement")
+    return found

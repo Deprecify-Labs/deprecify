@@ -21,7 +21,7 @@ const MOST = 40;
 function found(query) {
   const q = query.trim().toLowerCase(), has = (text) => text.toLowerCase().includes(q);
   const row = (href, mark, title, kind) => ({ href, mark, title, kind });
-  const pages = available().filter(([, p]) => p.title && has(p.title))
+  const pages = available().filter(([, p]) => !p.hidden && has(p.title))
     .map(([id, p]) => row(`#/${id === "overview" ? "" : id}`, icon(p.icon || id), p.title, "Page"));
   const trouble = problems().filter((p) => matches(p, q))
     .map((p) => row(toProblem(p.id), dot(p.severity), p.title, `${SEVERITY[p.severity]}, ${KIND[p.kind].toLowerCase()}`));

@@ -6,7 +6,7 @@ from datetime import date
 
 from deprecify.audit.parts import part
 from deprecify.audit.problem import CRITICAL, HIGH, LOW, MEDIUM, SHUTDOWN, Place, Problem
-from deprecify.audit.replacement import fix, recipes
+from deprecify.audit.replacement import fix, options, recipes
 from deprecify.audit.shutdown_words import effect, removal, when, why
 from deprecify.deprecations import CheckReport, Finding, KnowledgeBase, bucket
 from deprecify.deprecations.deadlines import DAYS_30, DAYS_90, LATER, NO_DATE, OVERDUE
@@ -37,7 +37,7 @@ def problem(finding: Finding, as_of: date, knowledge_base: KnowledgeBase) -> Pro
         source=entry.source, places=places, breakable=stops,
         breaks=len(lines or {(s.file, s.line) for s in finding.sites}) if stops else None,
         effect=effect(finding, as_of) if stops else "",
-        recipes=recipes(finding),
+        recipes=recipes(finding), options=options(finding, knowledge_base),
         due=entry.sunset.isoformat() if entry.sunset else None,
         details={"Your version": "; ".join(pinned_lines(finding)).replace("Your version: ", "")}
         if finding.pinned else {},

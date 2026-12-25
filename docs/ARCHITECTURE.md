@@ -346,6 +346,11 @@ OpenAI().responses.create(model="gpt-4o", input="Hello")
 '''
 ```
 
+For a model, `[deprecation.replacements]` names the one new ID when the provider gives exactly one,
+and `[deprecation.options]` lists them when it gives several for the same use, so that a person can
+choose: `"gpt-image-1" = ["gpt-image-2.5-sunburst", "gpt-image-2.5-flare"]`. Every ID has to be in the
+entry's own `replacement` text.
+
 **Every entry is tested against real code.** The test suite runs each
 `examples` snippet through the real scanner and requires the entry to be found,
 runs each `safe` snippet and requires it not to be, and checks that every listed
@@ -365,6 +370,21 @@ duplicate IDs and dates in the wrong order are rejected when the file loads.
    places, what to do, and whether the fix breaks something.
 5. The score is worked out, the day is saved, and the terminal, JSON, SARIF and the dashboard all
    show the same `Audit`.
+
+### Fix it, step by step
+
+`fix.Job` runs one fix in the background, and the page asks how far it is.
+
+1. `snapshot.take()` writes the last commit to a temporary folder, with an index of its own, so the
+   repository isn't touched. Files with secrets are left out.
+2. `make()` runs the recipes on that copy, then `upgrade/` edits each manifest that asks for the
+   package: in the way the old version was written, and to the closest version that is good.
+3. `locking.update()` runs each lockfile's own package manager in the container.
+4. `after.left()` audits the changed copy, so "fixed" was checked and not assumed.
+5. `testing.check()` runs the tests on both copies. Only a run in which every test that passed before
+   still passes is called *passed*.
+6. `save.to_branch()` writes the commit with Git's own low-level commands: no checkout, no stash, no
+   hooks. `save.patch()` does the same for a folder without Git.
 
 **Where the security list comes from.** Every night, `workflows/advisories.yml` runs
 `tools/advisories/build.py`: it reads OSV.dev's public files for the three registries (about 265,000
@@ -444,6 +464,8 @@ src/deprecify/                 Every Python module is at most 100 lines (a test 
                                openai_node/ and aws_s3/ edit tree-sitter's tree: treeedits.py)
   verify/                      verify(): copy, install, run the tests before and after, label each change;
                                one toolchain each for Python, Node and Java (Maven, Gradle)
+  fix/                         Fix it: the clean copy, the change, the lockfiles, the tests, the branch;
+                               upgrade/ moves a package in every kind of manifest
   ai/                          AI fixes: the model, limits, keys, the prompt, splicing the reply in
   mock/                        A mock API from an OpenAPI spec, standard library only: answers, checks
                                required fields, logs requests

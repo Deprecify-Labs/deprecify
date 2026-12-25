@@ -59,6 +59,8 @@ def _problem(
         effect=step.effect if step else "", recipes=step.recipes if step else [],
         details={name: text for name, text in details.items() if text},
         notices=[_notice(a) for a in found.notices],
+        package={"ecosystem": first.ecosystem, "name": first.name}, upgrade=dict(steps),
+        remove=found.harmful and not steps,
     )  # fmt: skip
 
 

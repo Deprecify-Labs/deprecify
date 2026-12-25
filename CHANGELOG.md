@@ -20,12 +20,20 @@ Free, with no account, and your code never leaves your machine.
   once a day: how serious each is, the version that fixes it, which files import the package, what
   brings it in, and whether the upgrade breaks something we know of. Harmful packages are always
   critical. The download says nothing about you or your code, and Settings can turn it off.
+- **Fix it**: one click makes the change on a copy of your last commit, updates the lockfile, runs
+  your tests before and after in a container, and shows every file in red and green. Save it to a new
+  branch and copy the pull request's title and description. Your own files and branch aren't touched.
+- **Fix plan**: what to fix first, and your score after each step.
 - **`deprecify audit`**: everything the dashboard finds, in the terminal, as JSON or as SARIF, with
   `--fail-on` for CI.
 - **History**: how the score moved, and which problems are new, gone or more serious.
 - **Ignore a problem** for a while or until it changes, with a reason. It is saved in
   `deprecify.toml`, in your repository, so your team shares it.
 - HTML reports have the same look as the dashboard.
+- When a provider names several new models for a retired one, the dashboard lets you choose.
+- `migrate` finds requirements with a dash in the name, such as `slack-sdk`, however they are
+  spelled. In the AWS SDK for Java recipe, files that share a client move together or not at all. A
+  file that isn't UTF-8 text is left alone.
 - `migrate --format markdown` says why again when it replaces a model, and names only what it
   changed.
 

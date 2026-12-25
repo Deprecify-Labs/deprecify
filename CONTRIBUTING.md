@@ -66,7 +66,8 @@ shows a full entry. The rules:
   both through the real scanner.
 - Model IDs that other hosts also serve (`qwen/...`, `meta-llama/...`) need
   `shared_ids = true`, so they only count in files that use the provider.
-
+- When a retired model has one named replacement, add it under `[deprecation.replacements]`. When the
+  provider names several for the same use, list them under `[deprecation.options]`, best match first.
 - When a provider says which SDK release removed something, add
   `removed_in.pypi = "1.0.0"` (or `.npm`, `.maven`): findings then tell users with a
   lockfile whether their code fails now or when they upgrade. `versions.pypi =

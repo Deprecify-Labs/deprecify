@@ -4,6 +4,7 @@ import { copyButton, day, dot, h, link, plural, segments } from "../dom.js";
 import { KIND, PART, SEVERITIES, SEVERITY, live, matches, problems, scoreWithout, store } from "../store.js";
 import { empty, facts, placeList, problemRow, toProblem } from "../parts.js";
 import { askToIgnore } from "../dialogs.js";
+import { toFix } from "./fix.js";
 import { draw, go, save } from "../app.js";
 
 const shown = () => problems().filter((p) => (!store.severity || p.severity === store.severity)
@@ -65,7 +66,8 @@ function inspector(p) {
       howToFix(p), p.notices?.length ? notices(p.notices) : null,
       facts([["About", p.subject], ["When", p.when], ...Object.entries(p.details), ["Part of the code", PART[p.part]],
         ["Score", `${now} to ${scoreWithout([p.id])} once it's fixed`], ["Source", p.source ? link(p.source, new URL(p.source).hostname) : null]])),
-    live ? h("div.act", h("span.space"), h("button.button.quiet", { type: "button", onclick: () => askToIgnore(p, save) }, "Ignore")) : null);
+    live ? h("div.act", store.fixed[p.id] ? h("span.muted", "Fixed on ", h("span.mono", store.fixed[p.id])) : null, h("span.space"), h("button.button.quiet", { type: "button", onclick: () => askToIgnore(p, save) }, "Ignore"),
+      p.fixable ? h("a.button.main", { href: toFix([p.id]) }, "Fix it") : null) : null);
 }
 
 function arrows(event) {

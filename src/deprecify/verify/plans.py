@@ -24,4 +24,11 @@ def choose(root: Path, changed: list[str], cache: Path, kind: str | None = None)
     options = [t for t in found if t is not None and kind in (None, t.kind)]
     if not options:
         return None
-    return max(options, key=lambda tools: sum(file.endswith(tools.files) for file in changed))
+
+    def fits(tools) -> tuple[int, int]:  # with no code changed, whose manifests changed
+        return (
+            sum(file.endswith(tools.files) for file in changed),
+            sum(file.endswith(tools.manifests) for file in changed),
+        )
+
+    return max(options, key=fits)

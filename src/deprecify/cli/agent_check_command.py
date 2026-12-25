@@ -24,8 +24,8 @@ from deprecify.cli.agent_options import (
     TimeoutOption,
 )  # fmt: skip
 from deprecify.cli.common import Format, Output, emit, fail, fmt
-from deprecify.cli.verify_options import cache
 from deprecify.extras import missing
+from deprecify.verify.cache import folder
 
 
 def agent_check(
@@ -68,7 +68,7 @@ def agent_check(
     if spec.startswith("https://"):  # saved as a file the agent can read
         source = Path(tempfile.mkdtemp(prefix="deprecify-spec-")) / "openapi.json"
         source.write_text(json.dumps(document, indent=1), encoding="utf-8")
-    report = run(document, suite, Docs.gather(source, docs), chosen, Docker(cache()),
+    report = run(document, suite, Docs.gather(source, docs), chosen, Docker(folder()),
                  attempts=attempts, timeout=timeout, say=say)  # fmt: skip
     if record:
         agents.save(record, chosen.name, [o.attempt for o in report.outcomes])

@@ -13,6 +13,12 @@ def recipes(finding: Finding) -> list[str]:
     return [r.id for r in RECIPES if r.matches(entry) and (named or r.id != "model-ids")]
 
 
+def options(finding: Finding, knowledge_base: KnowledgeBase) -> dict[str, list[str]]:
+    """Models used here whose provider names several to choose from: {old: [new, ...]}."""
+    used = {s.symbol for s in finding.sites} & set(finding.deprecation.options)
+    return {model: knowledge_base.choices(model) for model in sorted(used)}
+
+
 def fix(finding: Finding, knowledge_base: KnowledgeBase) -> str:
     """The provider's own words. A model whose replacement is retired too gets the last one in
     the line, which is where the recipe moves it, so nobody has to change it twice."""
