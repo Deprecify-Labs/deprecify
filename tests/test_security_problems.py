@@ -113,7 +113,7 @@ def test_removed_lines_and_the_upgrade_are_put_together(tmp_path, security_list)
 def test_without_a_list_nothing_is_said_to_be_checked(shop):
     found = audit(shop())
     report = to_dict(found)
-    assert found.checked == ("shutdown",) and report["read"]["security"]["made"] == ""
+    assert found.checked == ("shutdown", "code") and report["read"]["security"]["made"] == ""
     assert "couldn't be downloaded" in report["read"]["security"]["note"]
 
 

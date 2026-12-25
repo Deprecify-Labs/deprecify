@@ -71,6 +71,17 @@ promised yet. They are outside [what 1.0 promises](GUIDE.md#what-10-promises):
 | **Three registries** | PyPI, npm and Maven. Packages from a private registry are matched by name and version, except against harmful packages, where only the name would match. |
 | **Python's import names** | The names that packages are imported by come from a list and from the package's own name. For a rare one, "No import found" can be wrong. |
 
+## Your own code
+
+| Limitation | Consequence |
+|---|---|
+| **Five checks, not a full security review** | They look for keys, database queries, certificate checks and two mistakes in GitHub workflows. Everything else that can be unsafe isn't looked for. |
+| **Few and right, rather than many** | A database query is only reported when the text from the user reaches it inside one function. When it passes through another function or file first, it's missed. |
+| **Only 21 kinds of key** | Kinds that can be told by their form. A password, or a key of another kind, isn't found. |
+| **Only what Git has now** | A key that was taken out of the file, but is still in an old commit, isn't found. In a folder without Git, every file is read but those that are made to hold keys, such as `.env`. |
+| **Tests are left out** | Except for a key that is real for certain. |
+| **It can't fix these for you** | A key has to be changed where it was made. The page says what to do for each. |
+
 ## Packages and licences
 
 | Limitation | Consequence |
@@ -85,5 +96,7 @@ promised yet. They are outside [what 1.0 promises](GUIDE.md#what-10-promises):
 
 ## Not run for real yet
 
+- **The Action with `audit: true`** is tested with a stand-in for GitHub, and hasn't run in a real pull
+  request yet.
 - **MCP setup** is tested in Claude Code. Codex, Cursor and Antigravity read the same server,
   and their setup follows each client's documented format, but it hasn't been run in them yet.

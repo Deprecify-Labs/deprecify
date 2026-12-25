@@ -20,6 +20,10 @@ Free, with no account, and your code never leaves your machine.
   once a day: how serious each is, the version that fixes it, which files import the package, what
   brings it in, and whether the upgrade breaks something we know of. Harmful packages are always
   critical. The download says nothing about you or your code, and Settings can turn it off.
+- **Your own code**: secret keys written in a file (never shown in full), database queries built from
+  what a user sends, certificate checks that are switched off, and GitHub workflows that strangers can
+  use or that run code which can change. Each check was right at least 95 times in 100 on public code.
+- **Code map**: every file as a box, coloured by its worst problem.
 - **Licences**: what each one lets you do and asks of you, for the way your app is used, with your own
   rules in `deprecify.toml`. `deprecify notices` writes the notices file to ship with an app.
 - **Every package in one chart**: rings with your app in the middle, the packages you chose and what
@@ -32,8 +36,15 @@ Free, with no account, and your code never leaves your machine.
   your tests before and after in a container, and shows every file in red and green. Save it to a new
   branch and copy the pull request's title and description. Your own files and branch aren't touched.
 - **Fix plan**: what to fix first, and your score after each step.
-- **`deprecify audit`**: everything the dashboard finds, in the terminal, as JSON or as SARIF, with
-  `--fail-on` for CI.
+- **`deprecify audit`**: everything the dashboard finds, in the terminal, as JSON, SARIF, Markdown or
+  HTML, with `--fail-on` for CI. `--since` compares with an earlier report and counts only what is new.
+- **Share**: the whole dashboard as one HTML file that opens anywhere and loads nothing from the web,
+  without code in it unless you choose that.
+- **GitHub Action**: `audit: true` checks everything, on every pull request and every morning, with one
+  comment that says what is new and what is fixed. Off unless you ask for it.
+- **AI assistants** can ask for the whole audit (`audit_repository`), and about a package before they add
+  it (`check_package`): whether it exists, is harmful, is unsafe, and its licence.
+- **The Docker image** keeps the history in `/data`.
 - **History**: how the score moved, and which problems are new, gone or more serious.
 - **Ignore a problem** for a while or until it changes, with a reason. It is saved in
   `deprecify.toml`, in your repository, so your team shares it.

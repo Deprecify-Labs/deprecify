@@ -189,6 +189,14 @@ def test_settings_belong_to_the_computer_not_the_project(tmp_path, data_folder):
     assert (data_folder / "settings.json").exists() and not (tmp_path / "deprecify.toml").exists()
 
 
+def test_the_report_can_be_saved_as_one_file(tmp_path):
+    client = _client(_state(tmp_path))
+    plain, full = (client.get("/api/page", params=p) for p in ({}, {"code": "1"}))
+    assert plain.headers["content-type"] == "application/octet-stream"
+    assert plain.text.startswith("<!DOCTYPE html>") and str(tmp_path) not in plain.text
+    assert len(full.text) > len(plain.text) and "import openai" in full.text
+
+
 def test_a_saved_report_opens_and_nothing_in_it_changes(tmp_path):
     (tmp_path / "repo").mkdir()
     data = to_dict(_run(_repo(tmp_path / "repo"), []))

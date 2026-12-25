@@ -8,6 +8,7 @@ from pathlib import Path
 
 from deprecify import textfile
 from deprecify.scanner.files import SKIP_DIRS
+from deprecify.yourcode.keys import mask
 
 OUT = ".deprecify"  # where the run leaves its reports, inside the copy
 SECRETS = (".env", ".netrc", ".pypirc", "credentials.json")  # left out of the copy
@@ -46,7 +47,8 @@ def copy(root: Path, to: Path, changes: dict[str, str]) -> Path:
 
 
 def tail(text: str, lines: int = 25) -> str:
-    return "\n".join(text.strip().splitlines()[-lines:])
+    """The end of what a command printed, with any key in it hidden."""
+    return "\n".join(mask(text).strip().splitlines()[-lines:])
 
 
 def run(tree: Path, tools, sandbox, timeout: int, prefix: str = "") -> Run:

@@ -17,7 +17,9 @@ KIND = {
 
 
 def moved(audit: Audit) -> str:
-    """Today against the last saved day before it."""
+    """Today against the last saved day before it, or against the report that was given."""
+    if audit.since is not None:
+        return f"Against that report: {len(audit.since.new)} new, {len(audit.since.gone)} gone."
     if len(audit.days) < 2:
         return ""
     before, now = changes(audit.days)[-2:]

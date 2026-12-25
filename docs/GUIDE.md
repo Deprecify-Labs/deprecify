@@ -242,6 +242,30 @@ are never online, put the release's two files in a folder and set `DEPRECIFY_ADV
 The data comes from [OSV.dev](https://osv.dev): the GitHub Advisory Database, the PyPI Advisory
 Database and OpenSSF's Malicious Packages. It covers PyPI, npm and Maven, from every year.
 
+### Your own code
+
+Five checks look at the code you wrote. They are few on purpose: a check that was wrong more than 5
+times in 100 on public projects isn't in here.
+
+| What it finds | How serious |
+|---|---|
+| **A secret key written in a file**, of 21 kinds: AWS, GitHub, OpenAI, Anthropic, Stripe, Slack, private keys and more | Critical |
+| **A database query built from what a user sends**, in Python, JavaScript, TypeScript and Java | High |
+| **A GitHub workflow that runs text from anybody**, such as an issue's title, as a command | High |
+| **A certificate check switched off**, such as `verify=False` | Medium |
+| **An action in a workflow that its owner can change**: one that follows a branch, or a tag | Medium, or low for a tag |
+
+- **A key is never shown in full**: not on the page, in a report, in a log, to an assistant, or in a
+  pull request. You see its first letters, the part that every key of its kind shares.
+- Keys are looked for in the files that Git has, so a `.env` that Git ignores is fine. An example key
+  such as `AKIA…EXAMPLE`, and a browser key that is meant to be public, aren't reported.
+- Tests do these things on purpose, so they are left out, except for a key that is real for certain.
+- A setting that somebody can choose, such as `if insecure:`, isn't reported. Neither is a line of code
+  with `# nosec` or `nosemgrep` on it. A secret key is, whatever its line says.
+
+**When you find a key:** make a new one, and switch the old one off, first. Taking it out of the file isn't
+enough, because Git remembers every version of it.
+
 ### Old and unused packages
 
 - **Far behind:** a package you chose whose newest version has another first number (or, before
@@ -293,13 +317,15 @@ version for a day. Packages from a private registry, a Git address or a folder a
 once and fills in when the scan finishes (a few seconds for a repository of 1,000 files).
 
 - **Overview:** a health score out of 100, how it moved, and the first five things to fix.
-- **Problems:** shutdowns and security problems in one list, with filters by seriousness and type. Click one to see
+- **Problems:** shutdowns, security problems, your own code and the rest in one list, with filters by seriousness and type. Click one to see
   what happens and when, the code around each place, what to use instead, and what fixing it does
   to the score.
 - **Packages:** everything your app is built on, as rings: your app in the middle, then groups, the
   packages you chose, and what those bring in. A bigger slice is used by more of your files. Click to
   zoom in, and colour it by health or by licence. The same packages are there as a graph and as a
   list. *Services* has what your code talks to, and every deadline in order.
+- **Code map:** every file as a box. A bigger box has more code, and its colour is the worst problem in
+  it. Click a folder to go in, and a file for its problems.
 - **Licences:** what each licence lets you do and asks of you, and your own rules.
 - **Fix plan:** the same problems in the order to fix them: what fails now, the quick fixes, the
   bigger changes, and what a person has to decide, with your score after each step.
@@ -312,6 +338,11 @@ once and fills in when the scan finishes (a few seconds for a repository of 1,00
 
 `deprecify ui report.json` opens a report saved as JSON in the same dashboard. Nothing in it can
 change, and it holds file names and line numbers, never code.
+
+**Share** saves everything on these pages as one HTML file, for a manager or a customer. It opens in
+any browser and loads nothing from the web. There is no code in it unless you choose *With code*, and
+secret keys stay hidden either way. In the terminal: `deprecify audit -o report.html`, with
+`--with-code` to add the code.
 
 ### Will it break?
 
@@ -366,6 +397,7 @@ slower after, so every fix raises it. It is 100 only when nothing was found.
 | **Removed from an SDK** | the version you use no longer has it | no version is pinned | the version you pin still has it | |
 | **An SDK that loses support** | | already, or within 30 days | within 90 days | later |
 | **A security problem** | as its public notice says, and every harmful package | as its notice says | as its notice says, or not rated yet | as its notice says |
+| **Your own code** | a secret key | a query built from what a user sends, a workflow that runs text from anybody | a certificate check that is off, an action that follows a branch | an action that follows a tag |
 | **An old language version** | | support has ended | within 90 days | within 180 days |
 | **A licence** | | *Conflict* | | *Needs a look* |
 | **A package** | | | | far behind, or never used |
@@ -418,8 +450,13 @@ mounted repository, as a non-root user with the locked dependencies:
 
 ```bash
 docker build -t deprecify .
-docker run --rm -p 127.0.0.1:8787:8787 -e DEPRECIFY_UI_PASSWORD -v "$PWD:/repo:ro" deprecify
+docker run --rm -p 127.0.0.1:8787:8787 -e DEPRECIFY_UI_PASSWORD \
+  -v "$PWD:/repo:ro" -v deprecify-data:/data deprecify
 ```
+
+The repository is read-only there. **Fix it** still shows each change, as a patch to download, and
+to ignore a problem you edit `deprecify.toml` in the repository itself. `/data` keeps the history.
+Everybody uses the same password, so give it only to people who may read the code.
 
 ## `deprecify migrate`: fix it, with tested recipes
 
@@ -527,11 +564,18 @@ and retired model IDs. `deprecify mcp` is an MCP server they can ask before they
 |---|---|---|
 | `is_retired` | Is this model ID, SDK call or endpoint deprecated or retired? When, what replaces it, and the provider's notice | No |
 | `check_code` | What in this repository (or one file) is affected, and where | No |
+| `audit_repository` | Everything that `deprecify audit` finds, or one kind of it, with the health score | No |
+| `check_package` | Before a package is added or upgraded: does it exist, is it harmful, its known security problems, the version to move to, and its licence | No |
 | `list_recipes` | Which migrations Deprecify can make | No |
 | `plan_migration` | The diff a recipe would make, and what to check by hand | No |
 | `apply_migration` | Make it. With `verify`, the project's tests run before and after in Docker, and only changes that broke no test are written | Yes |
 
-It runs on your machine over stdio: no account, no key, nothing sent anywhere. Set it up:
+AI assistants sometimes make up the name of a package, and somebody can register that name to put
+something harmful in it. `check_package` says when a package doesn't exist.
+
+It runs on your machine over stdio, with no account and no key. Nothing about your code is sent
+anywhere: only the last two of the questions ask [the registries](#what-it-asks-the-registries), as
+`deprecify audit` does. Set it up:
 
 ```bash
 pipx install "deprecify[mcp]"
@@ -542,7 +586,8 @@ deprecify assistants cursor --write     # or add it to this project: .cursor/mcp
 `--write` adds the server to the client's project config (`.mcp.json`, `.codex/config.toml`,
 `.cursor/mcp.json`, `.agents/mcp_config.json`), keeps what is already there, leaves a file it
 can't parse alone, and adds one rule to `CLAUDE.md`, `AGENTS.md` or the client's rules folder:
-ask `is_retired` before adding or changing a model ID or SDK call. Running it twice changes nothing.
+ask `is_retired` before adding or changing a model ID or SDK call, and `check_package` before adding
+a package. Running it twice changes nothing.
 For Claude Code alone:
 
 ```bash
@@ -586,7 +631,37 @@ jobs:
   hand. With `verify: true` (the default) a change that breaks a test is left out. **It never
   merges anything.** Repositories must allow Actions to create pull requests (Settings → Actions).
 
-The same description is available anywhere: `deprecify migrate --verify -f markdown -o pr.md`.
+### Everything, on every pull request
+
+`audit: true` looks for everything that the dashboard finds. It is off unless you ask for it, so no
+build starts to fail by itself.
+
+```yaml
+# .github/workflows/audit.yml
+on:
+  pull_request:
+  schedule: [{cron: "0 6 * * *"}]     # and every morning: new problems become known every day
+permissions: {contents: read, pull-requests: write, security-events: write}
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: Deprecify-Labs/deprecify@v2.0.0
+        id: deprecify
+        with: {audit: true, fail-on: high}
+      - uses: actions/upload-artifact@v7
+        with: {name: deprecify-report, path: "${{ steps.deprecify.outputs.report }}"}
+```
+
+- **On a pull request** it also reads the branch that the change goes into, and its one comment says
+  what is new, what is fixed, and the score before and after. `fail-on` (`critical`, `high`,
+  `medium` or `low`) counts only what is new, so old problems don't stop anybody's work.
+- **On a schedule** everything counts, and new findings show up in code scanning.
+- `outputs.report` is the whole dashboard as one HTML file, without code in it. `outputs.score` and
+  `outputs.findings` are numbers for your own steps.
+
+The same description of a fix is available anywhere: `deprecify migrate --verify -f markdown -o pr.md`.
 
 `uses: Deprecify-Labs/deprecify@<tag>` runs the Action from this repository at that release, and
 installs Deprecify from the same checkout, so the Action and the tool are always the same version.
@@ -674,7 +749,7 @@ entry, so `--kit` changes nothing for code that doesn't use your API.
 |---|---|
 | `deprecify scan [PATH]` | Which API SDKs a repository uses, and where (default: current directory) |
 | `deprecify check [PATH]` | Which deprecations affect it, how soon, what replaces them, and the source |
-| `deprecify audit [PATH]` | Everything at once: a health score, shutdowns, known security problems, licences, and old and unused packages, with what fixes each |
+| `deprecify audit [PATH]` | Everything at once: a health score, shutdowns, known security problems, your own code, licences, and old and unused packages, with what fixes each |
 | `deprecify notices [PATH]` | The names, licences and licence texts of the packages your app ships, as one file |
 | `deprecify apis [NAME]` | The 108 supported providers: SDK packages, API hosts, changelog pages |
 | `deprecify diff OLD NEW` | What changed between two versions of an OpenAPI spec (files or https URLs), for clients. With `--code PATH`, the places each change reaches |
@@ -690,8 +765,8 @@ entry, so `--kit` changes nothing for code that doesn't use your API.
 
 | Option | Commands | What it does |
 |---|---|---|
-| `--format`, `-f` | all | `text` (default), `json`, `markdown`; `html` for `scan` and `check`; `sarif` for `check`; `migrate` takes `text`, `json` or `markdown` (a pull request's description) |
-| `--json` | `scan`, `check`, `diff`, `migrate` | Same as `--format json` |
+| `--format`, `-f` | all | `text` (default), `json`, `markdown`; `html` for `scan`, `check` and `audit`; `sarif` for `check` and `audit`; `migrate` takes `text`, `json` or `markdown` (a pull request's description) |
+| `--json` | `scan`, `check`, `audit`, `diff`, `migrate` | Same as `--format json` |
 | `--apply` | `migrate` | Write the changes: all of them or none. A file edited since the scan read it stops the write; a failed write puts back what it wrote |
 | `--recipe`, `-r` | `migrate` | Run only this recipe. Repeatable. `--list` shows them all |
 | `--verify` | `migrate` | Run the project's tests before and after, and label each change. Only changes that broke no test are shown and written |
@@ -700,7 +775,9 @@ entry, so `--kit` changes nothing for code that doesn't use your API.
 | `--allow-llm` | `migrate` | With `--verify`: ask Claude to fix what no recipe covers, and keep a fix only when the tests pass and ran it |
 | `--max-cost`, `--monthly-cap`, `--max-fixes` | `migrate` (the first two also `agent-check`) | Limits for AI fixes: dollars this run (default 2), dollars this month (default 20, or `DEPRECIFY_MONTHLY_CAP`), and how many fixes (default 5) |
 | `--timeout` | `migrate`, `agent-check` | Seconds each install and test run may take (default 900) |
-| `--output`, `-o FILE` | all | Write the report to a file instead of printing it |
+| `--output`, `-o FILE` | all | Write the report to a file instead of printing it. For `audit`: repeatable, and the file's ending says its format |
+| `--since REPORT` | `audit` | Compare with a report saved as JSON: what is new, and what is gone. `--fail-on` then counts only what is new |
+| `--with-code` | `audit` | In an HTML report: the lines around each place, with every key hidden |
 | `--all` | `scan`, `check`, `audit` | Show every place instead of the first five |
 | `--ecosystem`, `-e` | `scan`, `check`, `apis` | Only `python`, `js` or `java`. Repeatable |
 | `--provider`, `-p` | `scan`, `check`, `deprecations` | Only this provider, such as `openai`. Repeatable |
@@ -717,7 +794,7 @@ entry, so `--kit` changes nothing for code that doesn't use your API.
 | `--offline` | `audit`, `notices` | Download nothing and ask no registry. What is kept from before is used |
 | `--as-of DATE` | `check` | Judge deadlines on another day, such as your next release date |
 | `--kb PATH` | `check`, `audit`, `deprecations` | Add your own knowledge-base TOML file or folder |
-| `--kit PATH` | `check`, `migrate` | Add a provider's migration kit: its deprecations, and for `migrate` the `provider-kit` recipe |
+| `--kit PATH` | `check`, `audit`, `migrate` | Add a provider's migration kit: its deprecations, and for `migrate` the `provider-kit` recipe |
 | `--docs`, `--tasks`, `--limit` | `agent-check` | The API's docs folder; your own tasks (TOML), or how many to derive from the spec (default 5) |
 | `--agent`, `--recorded`, `--record` | `agent-check` | `claude` (your key) or `recorded` (replay a saved file); save attempts to replay later |
 | `--attempts` | `agent-check` | Attempts per task (default 3) |

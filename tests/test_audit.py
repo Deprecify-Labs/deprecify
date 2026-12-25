@@ -179,8 +179,7 @@ def test_the_repository_is_described_without_running_git(tmp_path):
         encoding="utf-8",
     )
     assert describe(tmp_path) == {
-        "name": tmp_path.name, "branch": "feat/new", "commit": "a" * 40,
-        "url": "https://github.com/o/n",
+        "name": "n", "branch": "feat/new", "commit": "a" * 40, "url": "https://github.com/o/n",
     }  # fmt: skip
     assert web_address("git@github.com:o/n.git") == "https://github.com/o/n"
     assert web_address("/srv/git/n") == ""

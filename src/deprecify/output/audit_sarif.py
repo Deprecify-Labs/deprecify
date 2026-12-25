@@ -6,6 +6,7 @@ import json
 
 from deprecify import __version__
 from deprecify.audit import Audit, Problem
+from deprecify.audit.problem import CODE, SECURITY
 from deprecify.output.audit_summary import KIND
 from deprecify.output.audit_text import breaks
 from deprecify.output.sarif import SCHEMA
@@ -30,7 +31,7 @@ def _rule(problem: Problem) -> dict:
     }
     if problem.source:
         rule["helpUri"] = problem.source
-    if problem.kind == "security":
+    if problem.kind in (SECURITY, CODE):
         rule["properties"]["security-severity"] = SERIOUS[problem.severity]
         rule["properties"]["tags"].append("security")
     return rule

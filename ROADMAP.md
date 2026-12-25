@@ -37,7 +37,7 @@ in a browser.*
 | [2. Security, and what changed](#phase-2-security-and-what-changed) | Known security problems, updated every day, and today against yesterday | 6 January 2027 | Built |
 | [3. Fix it](#phase-3-fix-it) | Every changed file in red and green, tested, on a new branch, and a fix plan | 12 January 2027 | Built |
 | [4. Your packages and licences](#phase-4-your-packages-and-licences) | Old and unused packages, licences, the interactive chart | 24 January 2027 | Built |
-| [5. Your code, and every place it runs](#phase-5-your-code-and-every-place-it-runs) | Checks on your own code, code map, shared report, GitHub Actions, AI assistants | 1 February 2027 | Planned |
+| [5. Your code, and every place it runs](#phase-5-your-code-and-every-place-it-runs) | Checks on your own code, code map, shared report, GitHub Actions, AI assistants | 1 February 2027 | Built |
 | [6. The website, Explore and the release](#phase-6-the-website-explore-and-the-release) | The new website, the 12 Explore reports, a full example to try, 2.0.0 | 10 February 2027 | Planned |
 
 After phase 3 there is a stop: people outside the project try it before phases 4 to 6 are built.
@@ -402,26 +402,26 @@ GitHub Actions and an AI assistant.
 
 **What we build**
 
-- [ ] **Checks on your own code**, a few that are nearly always right:
+- [x] **Checks on your own code**, a few that are nearly always right:
   - secret keys written in files, which are never shown in full;
   - database queries built from user text;
   - security checks that are switched off, such as `verify=False`;
-  - GitHub workflows that use code which can change.
-- [ ] **Code map:** a bigger box means more code, and the colour shows the worst problem.
-- [ ] **Report:** one HTML file for a manager or a customer, in the same theme, with no code in it
+  - GitHub workflows that use code which can change, or that run text from anybody.
+- [x] **Code map:** a bigger box means more code, and the colour shows the worst problem.
+- [x] **Report:** one HTML file for a manager or a customer, in the same theme, with no code in it
       unless you ask.
-- [ ] **`deprecify audit`** covers every kind of problem, as text, JSON, SARIF and Markdown.
-- [ ] **GitHub Action:** the new checks every day and on each pull request, with one comment. They
+- [x] **`deprecify audit`** covers every kind of problem, as text, JSON, SARIF and Markdown.
+- [x] **GitHub Action:** the new checks every day and on each pull request, with one comment. They
       are off by default, so nobody's build starts to fail.
-- [ ] **AI assistants** can ask about security problems, harmful packages and licences too.
-- [ ] **For a team:** the shared dashboard behind a password, in the same Docker image as today.
+- [x] **AI assistants** can ask about security problems, harmful packages and licences too.
+- [x] **For a team:** the shared dashboard behind a password, in the same Docker image as today.
 
 **Done when**
 
-- [ ] Every check on your own code passes the 95 of 100 rule. One that doesn't isn't shipped.
-- [ ] A secret key found in the code never appears in full: not in the dashboard, a report, a log, an
+- [x] Every check on your own code passes the 95 of 100 rule. One that doesn't isn't shipped.
+- [x] A secret key found in the code never appears in full: not in the dashboard, a report, a log, an
       answer to an assistant, or a pull request.
-- [ ] The dashboard, terminal, report, Action and assistant give the same results for one repository.
+- [x] The dashboard, terminal, report, Action and assistant give the same results for one repository.
 
 ## Phase 6: the website, Explore and the release
 

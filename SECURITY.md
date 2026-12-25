@@ -17,6 +17,12 @@ They also ask PyPI, npm and Maven Central for the newest version and the licence
 package, by name, as a package manager does. When you compare two versions of a package, both are read in
 memory and never run. `--offline` and the dashboard's Settings turn all of this off.
 
+## Secret keys it finds
+
+When Deprecify finds a key in your code, it shows only the first letters, which every key of that kind
+shares. The full key isn't in the dashboard, a report, a log, the saved history, an answer to an
+assistant, or the text for a pull request. It never tries a key out.
+
 ## What Fix it runs
 
 **Fix it** in the dashboard, and `deprecify migrate --verify`, install your project and run its own

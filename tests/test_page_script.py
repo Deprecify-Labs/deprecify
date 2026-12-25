@@ -52,6 +52,16 @@ def test_every_import_names_something_that_is_exported():
             assert not missing, f"{name} imports {missing} from {target}"
 
 
+def test_every_icon_is_drawn():
+    drawn = set(re.findall(r"^  (\w+): \"M", SCRIPTS["dom.js"], re.M))
+    pages = SCRIPTS["pages.js"]
+    asked = set(re.findall(r"icon\(\"(\w+)\"\)", "".join(SCRIPTS.values())))
+    asked |= set(re.findall(r"icon: \"(\w+)\"", pages))
+    shown = [line for line in pages.split("\n") if "title:" in line and "icon:" not in line]
+    asked |= {re.match(r"\s*(\w+):", line)[1] for line in shown if "hidden" not in line}
+    assert len(asked) > 8 and not asked - drawn
+
+
 def test_the_styles_take_every_colour_from_the_theme():
     styles = ASSETS["app.css"].decode()
     tokens = theme.tokens()

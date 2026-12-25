@@ -9,6 +9,7 @@ from deprecify.fix.upgrade.locks import ECOSYSTEM
 from deprecify.migrate import FileChange
 from deprecify.scanner.files import language_of
 from deprecify.scanner.manifests import is_manifest
+from deprecify.yourcode.keys import mask
 
 CONTEXT, MAX_LINE = 3, 400
 MOST = 600  # lines shown for one file; a lockfile can change thousands
@@ -17,7 +18,7 @@ MOST = 600  # lines shown for one file; a lockfile can change thousands
 def rows(change: FileChange) -> dict:
     """{"file", "added", "removed", "lock", "blocks": [[[old, new, text], ...], ...], "more"}.
     A line that was taken out has no new number, and one that was added has no old one."""
-    old, new = change.before.splitlines(), change.after.splitlines()
+    old, new = mask(change.before).splitlines(), mask(change.after).splitlines()
     blocks, added, removed, shown, name = [], 0, 0, 0, Path(change.file)
     # Around a line of a settings file there can be keys: those lines stay off the page
     plain = language_of(name.name) or is_manifest(name) or name.name in ECOSYSTEM

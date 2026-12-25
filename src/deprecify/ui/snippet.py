@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from deprecify.scanner.files import language_of
+from deprecify.yourcode.keys import mask
 
 CONTEXT = 3  # lines shown above and below a place in source code
 MAX_LINE = 300  # characters kept from each line
@@ -23,9 +24,10 @@ def snippet(root: Path, file: str, line: int) -> dict | None:
     if not path.is_relative_to(root) or not path.is_file():
         return None  # a link that leads outside the folder
     try:
-        lines = path.read_text(encoding="utf-8-sig", errors="replace").splitlines()
+        text = path.read_text(encoding="utf-8-sig", errors="replace")
     except OSError:
         return None
+    lines = mask(text).splitlines()
     if not 0 < line <= len(lines):
         return None
     around = CONTEXT if language_of(path.name) else 0

@@ -1,7 +1,7 @@
-// Search, sign-in, and ignoring a problem.
+// Search, sign-in, sharing the report, and ignoring a problem.
 
-import { h, icon, segments, dot } from "./dom.js";
-import { SEVERITY, KIND, matches, problems, setToken, store } from "./store.js";
+import { h, icon, segments, dot, toast } from "./dom.js";
+import { SEVERITY, KIND, download, matches, problems, setToken, store } from "./store.js";
 import { toProblem } from "./parts.js";
 import { HEALTH, stock, toPackage } from "./stock.js";
 import { toService } from "./pages/services.js";
@@ -96,6 +96,27 @@ export function askToIgnore(p, save) {
       h("button.button.quiet", { type: "button", onclick: () => box.close() }, "Cancel"),
       h("button.button.main", { type: "button", onclick: ignore }, "Ignore")));
   reason.focus();
+}
+
+// ---- Share the report ----------------------------------------------------------------
+
+export function openShare() {
+  let code = false;
+  const choice = h("div");
+  const show = () => choice.replaceChildren(segments([[false, "No code"], [true, "With code"]], code, (value) => { code = value; show(); }, "Code in the report"));
+  show();
+  const save = async (event) => {
+    event.target.disabled = true;
+    const name = `${store.report.repo.name}-report.html`;
+    const done = await download(`page${code ? "?code=1" : ""}`, name).catch(() => false);
+    box.close();
+    toast(done ? `Saved as ${name}` : "The report couldn't be made");
+  };
+  const box = open("Share this report", h("div.head", h("h2", "Share this report")),
+    h("p.muted.note", "One HTML file with everything on these pages, for a manager or a customer. It opens in any browser, and loads nothing from the web. Secret keys stay hidden."),
+    h("div.act", choice, h("span.space"),
+      h("button.button.quiet", { type: "button", onclick: () => box.close() }, "Cancel"),
+      h("button.button.main", { type: "button", onclick: save }, "Save the file")));
 }
 
 // ---- Sign in ------------------------------------------------------------------------

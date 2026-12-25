@@ -2,13 +2,13 @@
 //   dom.js      builds elements, and never HTML from strings
 //   store.js    the report, the server's API, and what the person has chosen
 //   parts.js    pieces that several pages share, such as a problem's row
-//   dialogs.js  search, sign-in, and ignoring a problem
+//   dialogs.js  search, sign-in, sharing, and ignoring a problem
 //   charts.js   the drawings
 //   pages/      one file for each page
 
 import { h, icon, space, toast, ago } from "./dom.js";
 import { NeedToken, call, live, problems, savedReport, served, setLive, store, takeToken } from "./store.js";
-import { openSearch, signIn } from "./dialogs.js";
+import { openSearch, openShare, signIn } from "./dialogs.js";
 import { stopDrawing } from "./charts.js";
 import { PAGES, available } from "./pages.js";
 
@@ -43,6 +43,7 @@ function top() {
     space(),
     h("button.button.quiet", { type: "button", onclick: () => openSearch(go), "aria-label": "Search everything" },
       icon("search"), h("span.roomy", "Search"), h("kbd.roomy", /Mac/.test(navigator.platform) ? "⌘K" : "Ctrl K")),
+    live ? h("button.button.quiet", { type: "button", onclick: openShare, "aria-label": "Share this report" }, icon("share"), h("span.roomy", "Share")) : null,
     live ? h("button.button", { type: "button", disabled: scanning, onclick: rescan }, "Scan again") : null);
 }
 

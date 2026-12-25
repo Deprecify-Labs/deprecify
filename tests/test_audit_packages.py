@@ -127,7 +127,7 @@ def test_one_row_for_each_package(shop):
 def test_offline_says_what_it_did_not_look_up(shop, asked):
     asked.clear()
     result = audit(shop, remember=False, offline=True)
-    assert asked == [] and result.checked == ("shutdown",)
+    assert asked == [] and result.checked == ("shutdown", "code")
     said = runner.invoke(app, ["audit", str(shop), "--offline"]).output
     assert "Newest versions and licences weren't looked up." in said
 

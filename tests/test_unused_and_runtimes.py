@@ -82,7 +82,7 @@ def test_nothing_is_called_unused_when_files_are_left_out(shop):
 def test_without_the_registry_nothing_is_called_unused(tmp_path):
     put(tmp_path, requirements_DOT_txt="idle==1.0\n")
     result = audit(tmp_path, as_of=DAY, remember=False)
-    assert not result.problems and result.checked == ("shutdown",)
+    assert not result.problems and result.checked == ("shutdown", "code")
     assert "couldn't be looked up" in result.stock.facts.note
 
 

@@ -3,6 +3,7 @@ settings. A saved report can change nothing."""
 
 from __future__ import annotations
 
+import errno
 from dataclasses import asdict
 
 from starlette.concurrency import run_in_threadpool
@@ -13,6 +14,11 @@ from starlette.routing import Route
 from deprecify import settings
 from deprecify.ui import choosing
 from deprecify.ui.state import State
+
+READ_ONLY = (
+    "This copy of the project is read-only. Change deprecify.toml in the project itself, then scan "
+    "again."
+)
 
 
 def _settings(state: State, body: dict) -> None:
@@ -31,7 +37,9 @@ def _route(path: str, state: State, change) -> Route:
         except (ValueError, TypeError) as exc:
             return JSONResponse({"error": str(exc)}, status_code=400)
         except OSError as exc:  # a read-only folder, or a full disk
-            return JSONResponse({"error": f"couldn't save: {exc.strerror}"}, status_code=409)
+            shut = exc.errno in (errno.EROFS, errno.EACCES) and change is not _settings
+            said = READ_ONLY if shut else f"couldn't save: {exc.strerror}"
+            return JSONResponse({"error": said}, status_code=409)
         if change is not _settings:
             await run_in_threadpool(state.settle)
         return JSONResponse({"ok": True})
