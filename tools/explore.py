@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 import shutil
 import subprocess
 import tempfile
@@ -21,34 +20,12 @@ import tomllib
 from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
 
+from deprecify.audit.parts import part
+
 ROOT = Path(__file__).resolve().parent.parent
 LIST = ROOT / "tools/explore.toml"
 OUT = ROOT / "website/public/explore"
 TEXT = {"text": True, "encoding": "utf-8", "errors": "replace"}
-
-TESTS = re.compile(
-    r"(^|/)([\w-]*[_-])?(tests?|__tests__|spec|specs|testing|e2e)(/|$)"  # a test folder
-    r"|(^|/|[-_.])(tests?|spec)([-_.][^/]*)?$"  # or a test file: test_x.py, x_test.go, x.test.ts
-    r"|(^|/)conftest\.py$"
-)
-JAVA_TEST = re.compile(r"[a-z0-9]Tests?\.(java|kt)$")  # Java's convention: ChatModelTest.java
-EXAMPLES = re.compile(
-    r"(^|/)(examples?|samples?|sample_apps|demos?|cookbooks?|notebooks?"
-    r"|quickstarts?|tutorials?|templates?)(/|$)",
-    re.I,
-)
-DOCS = re.compile(r"(^|/)(docs?|documentation|website|site)(/|$)", re.I)
-
-
-def area(path: str) -> str:
-    """Where a place sits: in the project's own code, its tests, its examples or its docs."""
-    if TESTS.search(path.lower()) or JAVA_TEST.search(path):
-        return "tests"
-    if EXAMPLES.search(path):
-        return "examples"
-    if DOCS.search(path):
-        return "docs"
-    return "code"
 
 
 def git(*args: str, cwd: Path | None = None, tries: int = 1) -> str:
@@ -88,7 +65,7 @@ def check(folder: Path) -> dict:
 def report(entry: dict, commit: str, committed: str, result: dict, version: str) -> dict:
     findings = []
     for f in result["findings"]:
-        sites = [{**s, "area": area(s["file"])} for s in f["sites"]]
+        sites = [{**s, "area": part(s["file"])} for s in f["sites"]]
         keep = (
             "id",
             "provider",
@@ -199,10 +176,12 @@ def main() -> None:
         if not path.exists():
             continue
         data = json.loads(path.read_text(encoding="utf-8"))
-        if args.reindex:  # the rules in area() changed: apply them to the reports as they are
+        if (
+            args.reindex
+        ):  # the rules in deprecify.audit.parts changed: apply them to the reports as they are
             for finding in data["findings"]:
                 for site in finding["sites"]:
-                    site["area"] = area(site["file"])
+                    site["area"] = part(site["file"])
             path.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         cards.append(summary(data))
     index = {"updated": datetime.now(UTC).date().isoformat(), "repos": cards}

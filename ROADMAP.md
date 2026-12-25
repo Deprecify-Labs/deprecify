@@ -229,37 +229,37 @@ Then it helps you open the pull request yourself.
 
 **The theme**
 
-- [ ] The colours, letters and sizes from [One theme everywhere](#one-theme-everywhere) in one file,
-      with the test that keeps the dashboard, the reports and the website the same.
-- [ ] The fonts come with the package, with their licence (SIL Open Font License) in `NOTICE`.
-- [ ] Light first, with night colours, or the same as the computer.
+- [x] The colours, letters and sizes from [One theme everywhere](#one-theme-everywhere) in one file,
+      with the test that keeps the dashboard and the reports the same (the website in phase 6).
+- [x] The fonts come with the package, with their licence (SIL Open Font License) in `NOTICE`.
+- [x] Light first, with night colours, or the same as the computer.
 
 **What we build**
 
-- [ ] One shape for every kind of problem: how serious, what kind, which file and line, why it
+- [x] One shape for every kind of problem: how serious, what kind, which file and line, why it
       matters, what fixes it, and whether it breaks your code. Every later phase fills the same list.
-- [ ] The health score:
+- [x] The health score:
   - a critical problem counts 8 points, a high one 4, medium 2 and low 1;
   - the score is `100 × e^(−points / 100)`: it falls fast at first, then slower. Taking the points
     straight from 100 gave 0 to five of the 12 Explore projects, which helps nobody. This way they
-    get between 8 and 78, and every fix still raises the score;
+    get between 7 and 78, and every fix still raises the score;
   - low and medium problems have a limit, so many small things can't hide one big one;
   - problems in tests, examples and docs count a quarter of problems in the app's own code;
   - shows what to fix to raise it.
-- [ ] **Overview:** the score, critical problems, the first five things to fix, and problems by type.
-- [ ] **Problems:** a list with search, and filters by seriousness and type. Click one to see the
+- [x] **Overview:** the score, critical problems, the first five things to fix, and problems by type.
+- [x] **Problems:** a list with search, and filters by seriousness and type. Click one to see the
       details beside it, with the code around each place. Keys next to it stay hidden.
-- [ ] **Services and deadlines:** what your code talks to and where, and every date in order.
-- [ ] **Search everything** with ⌘K or Ctrl+K: pages, packages, files and problems.
-- [ ] **Ignore** a problem for 30 days, 90 days or until it changes, with a reason. The choice is
+- [x] **Services and deadlines:** what your code talks to and where, and every date in order.
+- [x] **Search everything** with ⌘K or Ctrl+K: pages, packages, files and problems.
+- [x] **Ignore** a problem for 30 days, 90 days or until it changes, with a reason. The choice is
       saved in a small file in the repository, so a team shares it.
-- [ ] **Settings:** what uses the internet, folders to skip, ignored problems, the AI key, and colours.
-- [ ] Every scan is saved on this computer, so History has data from the first day.
-- [ ] **The dashboard can open a saved report.** Explore, the example on the website and the report
+- [x] **Settings:** what uses the internet, folders to skip, ignored problems, the AI key, and colours.
+- [x] Every scan is saved on this computer, so History has data from the first day.
+- [x] **The dashboard can open a saved report.** Explore, the example on the website and the report
       you share are then the real dashboard, not three copies that get old.
-- [ ] `pipx install deprecify` includes the dashboard. `deprecify[ui]` keeps working.
-- [ ] The old dashboard is removed, with its 3D tower and coloured tiles.
-- [ ] The small fixes that were waiting: the pull request title decides the release size, clearer
+- [x] `pipx install deprecify` includes the dashboard. `deprecify[ui]` keeps working.
+- [x] The old dashboard is removed, with its 3D tower and coloured tiles.
+- [x] The small fixes that were waiting: the pull request title decides the release size, clearer
       pull request text, and corrected links in the docs.
 
 **How it behaves**
@@ -270,12 +270,12 @@ Then it helps you open the pull request yourself.
 
 **Done when**
 
-- [ ] The score spreads out sensibly on the 57 benchmark repositories: not all 0, not all 100.
-- [ ] Every page works at desktop, tablet and phone width, in light and in night colours, and all text
+- [x] The score spreads out sensibly on the 57 benchmark repositories: not all 0, not all 100.
+- [x] Every page works at desktop, tablet and phone width, in light and in night colours, and all text
       is easy to read (contrast of at least 4.5 to 1).
-- [ ] Everything the old dashboard could do has a place in the new one.
-- [ ] An empty folder, a folder it can't read and a very large repository all give a clear page.
-- [ ] The 12 Explore projects open in the new dashboard on this computer.
+- [x] Everything the old dashboard could do has a place in the new one.
+- [x] An empty folder, a folder it can't read and a very large repository all give a clear page.
+- [x] The 12 Explore projects open in the new dashboard on this computer.
 
 ## Phase 2: security, and what changed
 

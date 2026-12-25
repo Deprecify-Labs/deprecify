@@ -23,11 +23,13 @@ classifiers = [
 dependencies = [
     "libcst>=1.9.0",
     "pyyaml>=6.0.4",
+    "starlette>=1.10.0", # the dashboard, with uvicorn
     "tree-sitter>=0.24",
     "tree-sitter-java>=0.23",
     "tree-sitter-javascript>=0.23",
     "tree-sitter-typescript>=0.23",
     "typer>=0.12",
+    "uvicorn>=0.57.0",
 ]
 
 [project.urls]
@@ -41,10 +43,7 @@ Issues = "https://github.com/Deprecify-Labs/deprecify/issues"
 deprecify = "deprecify.cli:app"
 
 [project.optional-dependencies]
-ui = [
-    "starlette>=1.10.0",
-    "uvicorn>=0.57.0",
-]
+ui = [] # the dashboard is always there now; `deprecify[ui]` from 1.x still installs
 ai = [
     "anthropic>=2.21.0",
     "keyring>=25.7.0",
@@ -55,7 +54,7 @@ mcp = [
 
 [dependency-groups]
 dev = [
-    "deprecify[ui,ai,mcp]", # the dashboard's and AI fixes' tests need their extras
+    "deprecify[ai,mcp]", # the AI fixes' and MCP server's tests need their extras
     "httpx2>=2.18.1", # Starlette's test client, for the dashboard's tests
     "openai>=1,<2", # runs migrated recipe fixtures against the real 1.x SDK
     "pytest>=8",

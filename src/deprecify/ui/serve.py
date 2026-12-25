@@ -12,8 +12,8 @@ from pathlib import Path
 
 import uvicorn
 
+from deprecify.ui.saved import opened
 from deprecify.ui.server import create_app
-from deprecify.ui.state import State
 
 LOOPBACK = {"127.0.0.1", "localhost", "::1"}
 WILDCARD = {"0.0.0.0", "::"}
@@ -65,11 +65,10 @@ def run(
     say=print,
 ) -> None:
     """Serve the dashboard until Ctrl+C. Without a password, the token is new each time."""
+    state = opened(root, exclude)  # before the port, so a bad file is said at once
     sock = bind(host, port)
     port = sock.getsockname()[1]
     token = password or secrets.token_urlsafe(24)
-    state = State(root, exclude)
-    state.rescan()
     app = create_app(state, token, allowed_hosts(host, port))
     name = f"[{host}]" if ":" in host else host
     url = f"http://{name}:{port}/"
@@ -80,7 +79,8 @@ def run(
     else:
         url += f"#token={token}"
         say(f"Deprecify dashboard: {url}")
-    say("Scanning in the background. Press Ctrl+C to stop.")
+    doing = "Scanning in the background." if state.rescan() else f"Showing {root}, saved earlier."
+    say(f"{doing} Press Ctrl+C to stop.")
     server = uvicorn.Server(uvicorn.Config(app, log_level="warning", access_log=False))
     if open_browser and host not in WILDCARD:
         threading.Thread(target=_open_when_started, args=(server, url), daemon=True).start()

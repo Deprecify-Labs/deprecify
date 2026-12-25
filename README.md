@@ -99,8 +99,8 @@ WITHIN 30 DAYS (1)
 ```
 
 **One install, three languages, every OS.** Python, JavaScript/TypeScript and Java, in one
-repository or many, on macOS, Linux and Windows. Want the dashboard, AI fixes or the MCP server
-too? Name the extras: `pipx install "deprecify[ui,ai,mcp]"`.
+repository or many, on macOS, Linux and Windows. Want AI fixes or the MCP server too? Name
+the extras: `pipx install "deprecify[ai,mcp]"`.
 
 ---
 
@@ -352,7 +352,7 @@ Both are in [the guide](https://github.com/Deprecify-Labs/deprecify/blob/main/do
 | `deprecify scan .` | Which APIs the code uses, with versions, and where |
 | `deprecify check .` | Which deprecations affect it, how soon, and what replaces them |
 | `deprecify migrate . --verify --apply` | Fix what the recipes cover, keep what your tests pass |
-| `deprecify ui` | The dashboard, on 127.0.0.1 (the `ui` extra) |
+| `deprecify ui` | The dashboard: a health score, every problem, and what to fix first |
 | `deprecify diff OLD NEW --code .` | What changed between two OpenAPI specs, and where it reaches your code |
 | `deprecify deprecations` | Every deprecation it knows, most urgent first |
 | `deprecify apis` | The 108 providers it recognises |
@@ -405,5 +405,5 @@ Apache 2.0. See [LICENSE](https://github.com/Deprecify-Labs/deprecify/blob/main/
 [NOTICE](https://github.com/Deprecify-Labs/deprecify/blob/main/NOTICE). Copyright 2026 Deprecify Labs.
 
 <p align="center">
-  Made by <a href="https://github.com/shivamshashank">Shivam Shashank</a>, founder of Deprecify Labs.
+  Made by <a href="https://github.com/Deprecify-Labs">Deprecify Labs</a>.
 </p>

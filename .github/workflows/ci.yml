@@ -108,12 +108,13 @@ jobs:
 
       # The built wheel, installed with pip, pipx and uv tool, then used: the dashboard,
       # check, and migrate --apply. Catches a file missing from the wheel, or something
-      # that only works from the repository. First without the dashboard's extra, to check
-      # its message names the right installer and the command that adds it.
+      # that only works from the repository. Without extras, so it also checks that the MCP
+      # server's message names the right installer and the command that adds its extra. Then
+      # with [ui], which people have from 1.x: it adds nothing now, and must still install.
       - name: Build the wheel
         if: matrix.smoke
         run: uv build --wheel --out-dir dist
-      - name: Install it with pip, pipx and uv, without extras and then with the dashboard's
+      - name: Install it with pip, pipx and uv, then use it
         if: matrix.smoke
         run: |
           wheel=$(ls dist/*.whl)
@@ -140,9 +141,9 @@ jobs:
           for installer in pip pipx uv; do
             echo "::group::$installer"
             install "$installer" ""
-            "$python" tools/smoke_install.py "$exe" --installer "$installer" --without-ui
+            "$python" tools/smoke_install.py "$exe" --installer "$installer" --without-extras
             install "$installer" "[ui]"
-            "$python" tools/smoke_install.py "$exe" --installer "$installer"
+            "$exe" --version
             echo "::endgroup::"
           done
 

@@ -1,0 +1,59 @@
+"""One shape for every kind of problem, so the dashboard, the terminal, a report, the GitHub
+Action and an assistant all show the same list."""
+
+from __future__ import annotations
+
+import hashlib
+from dataclasses import asdict, dataclass, field
+
+CRITICAL, HIGH, MEDIUM, LOW = SEVERITIES = ("critical", "high", "medium", "low")
+
+SHUTDOWN, SECURITY, CODE, OUTDATED, LICENCE, UNUSED = KINDS = (
+    "shutdown", "security", "code", "outdated", "licence", "unused",
+)  # fmt: skip
+
+
+@dataclass(frozen=True)
+class Place:
+    file: str  # relative to the scanned folder
+    line: int
+    what: str = ""  # the call, the model or the package found there
+    part: str = "code"  # "code", "tests", "examples" or "docs" (audit/parts.py)
+
+
+@dataclass
+class Problem:
+    id: str  # stays the same from scan to scan, such as "shutdown:openai-gpt-4-32k"
+    kind: str  # one of KINDS
+    severity: str  # one of SEVERITIES
+    title: str
+    subject: str  # the package, service or file it is about
+    why: str  # why it matters, in a sentence or two
+    when: str = ""  # a few words for the list: "20 days left", "Already off", "Fix ready"
+    fix: str = ""  # what fixes it, in words
+    source: str = ""  # the page that says so
+    places: list[Place] = field(default_factory=list)
+    # Will it break? True: `breaks` counts the lines that do (0: no break found). Then None
+    # means unknown. False: the question doesn't fit this problem.
+    breakable: bool = False
+    breaks: int | None = None
+    effect: str = ""  # what happens to those lines, and when
+    recipes: list[str] = field(default_factory=list)  # fixes Deprecify can make by itself
+    due: str | None = None  # the date something stops, as 2027-01-14
+    details: dict[str, str] = field(default_factory=dict)  # more facts, label -> text
+
+    @property
+    def part(self) -> str:
+        """Where it matters most: the app's own code, if any place is in it."""
+        parts = {place.part for place in self.places} or {"code"}
+        return next(p for p in ("code", "examples", "docs", "tests") if p in parts)
+
+    def state(self) -> str:
+        """Changes when the problem does: worse, in more files, or with another fix. Lines are
+        left out, so editing the code above a place doesn't count as a change."""
+        where = sorted({f"{p.file} {p.what}" for p in self.places})
+        told = "\n".join([self.severity, self.fix, *where])
+        return hashlib.sha256(told.encode()).hexdigest()[:12]
+
+    def to_dict(self) -> dict:
+        return {**asdict(self), "part": self.part, "state": self.state()}

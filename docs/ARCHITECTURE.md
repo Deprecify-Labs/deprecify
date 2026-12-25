@@ -386,7 +386,7 @@ flowchart LR
 |---|---|
 | Language | Python 3.12+. Scans Python, JavaScript/TypeScript and Java |
 | CLI | [Typer](https://typer.tiangolo.com/): `scan`, `check`, `diff`, `migrate`, `ui`, `apis`, `deprecations`, `mcp`, `assistants`, `key`, `agent-check`, `kit` |
-| Dashboard | [Starlette](https://www.starlette.io/) and [uvicorn](https://www.uvicorn.org/), in the optional `ui` extra. The page is plain HTML, CSS and JavaScript: no build step, no Node, nothing loaded from the web |
+| Dashboard | [Starlette](https://www.starlette.io/) and [uvicorn](https://www.uvicorn.org/), on 127.0.0.1. The page is plain HTML, CSS and JavaScript: no build step, no Node, nothing loaded from the web. One theme file for it, the HTML reports and the website |
 | Knowledge base | TOML read with the standard library's `tomllib`; 153 entries, each with a source and tested examples. A daily workflow watches 45 providers' deprecation pages and opens a pull request with new dates, model IDs and API paths. API providers' migration kits add their own entries (`--kit`) |
 | Code analysis | Standard-library `ast` for Python; [tree-sitter](https://tree-sitter.github.io/) with the JavaScript, TypeScript and Java grammars, across files for JavaScript modules and Java's own factory methods; [LibCST](https://github.com/Instagram/LibCST) for Python rewrites, and edits to tree-sitter's tree for JavaScript, TypeScript and Java, both keeping formatting and comments |
 | Manifests | `tomllib`, `json`, `configparser`, `xml.etree`, `ast` and a PEP 508 parser: 16 formats across PyPI, npm and Maven/Gradle, including 7 lockfiles |
@@ -400,10 +400,9 @@ flowchart LR
 | Security | [gitleaks](https://github.com/gitleaks/gitleaks) on every commit and over the whole history in CI, private vulnerability reporting; a project's tests run in a sandbox, without its secrets files |
 | Docs | Markdown in this repository, and [deprecify.pages.dev](https://deprecify.pages.dev): a static React site on Cloudflare Pages |
 
-Runtime dependencies: **Typer**, **PyYAML**, **LibCST** and **tree-sitter** with its JavaScript,
-TypeScript and Java grammars. All ship prebuilt wheels, so nothing is compiled
-on install. The dashboard's server, **Starlette** and **uvicorn**, comes only with the
-`ui` extra. AI fixes need the `ai` extra: the **Anthropic SDK** and **keyring**. The
+Runtime dependencies: **Typer**, **PyYAML**, **LibCST**, **tree-sitter** with its JavaScript,
+TypeScript and Java grammars, and the dashboard's server, **Starlette** and **uvicorn**. All ship
+prebuilt wheels, so nothing is compiled on install. AI fixes need the `ai` extra: the **Anthropic SDK** and **keyring**. The
 Anthropic SDK depends on the OpenTelemetry API package, which records and sends nothing
 unless a program sets up tracing; Deprecify doesn't.
 
@@ -430,7 +429,11 @@ src/deprecify/                 Every Python module is at most 100 lines (a test 
   kit/                         Migration kits: loading, the rename recipe, drafts from two specs, the workflow
   assistants/                  The MCP server, its tools, and setup for each AI assistant
   textfile.py                  Read and write files in their own encoding (UTF-8, UTF-16)
+  audit/                       audit(): every problem in one shape, the health score, deprecify.toml,
+                               and saved days. The dashboard shows its report and nothing else
+  theme/                       The colours, letters and fonts of the dashboard and the reports
   ui/                          deprecify ui: the server, its token check, and the page in static/
+  settings.py, places.py       This computer's settings, and where Deprecify keeps its own files
   dates.py                     Dates written in prose, shared by diff and the watcher
   scanner/
     core.py, files.py          scan(): walk the repo, read each file once, call hooks
@@ -441,7 +444,7 @@ src/deprecify/                 Every Python module is at most 100 lines (a test 
     java/                      tree-sitter visitor for Java, built in 10 layers
     manifests/                 PyPI, npm and Maven/Gradle manifests and lockfiles
 tests/                         One file per area, such as test_python_scanner.py, test_check.py,
-                               test_migrate.py and test_dashboard.py; recipes/ holds a small
+                               test_audit.py and test_dashboard.py; recipes/ holds a small
                                repository before and after each recipe
 .github/
   workflows/ci.yml       Hooks, a history secret scan, tests and installs on Linux, macOS and Windows,
@@ -507,7 +510,7 @@ request cancels the older run.
 | `website` | The website's tests, type-check and build |
 | `pre-commit` | Every commit hook on every file, and secrets anywhere in the git history |
 | `test` (Linux, macOS, Windows × Python 3.12, 3.14) | `uv sync --locked`, then the test suite with coverage (sent to Codecov from Linux) |
-| `install` (Linux, macOS, Windows × pip, pipx, uv) | Builds the wheel, installs it without extras and with the dashboard's, and runs `scan`, `check` and the dashboard from it |
+| `install` (Linux, macOS, Windows × pip, pipx, uv) | Builds the wheel, installs it, and runs `check`, `migrate --apply` and the dashboard from it |
 | `action` (Linux, macOS, Windows) | The GitHub Action in check and migrate mode on a fixture |
 
 The tests run on the two ends of the supported range, 3.12 and 3.14, because the Python scanner

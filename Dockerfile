@@ -18,7 +18,7 @@ COPY src ./src
 # The version to report (`deprecify --version`): the image has no git history to read it from.
 ARG VERSION=0.0.0
 # The exact versions in uv.lock, without the test tools.
-RUN SETUPTOOLS_SCM_PRETEND_VERSION="$VERSION" uv sync --locked --no-dev --extra ui --no-editable \
+RUN SETUPTOOLS_SCM_PRETEND_VERSION="$VERSION" uv sync --locked --no-dev --no-editable \
     && rm -r /usr/local/bin/uv src
 
 RUN useradd --create-home --uid 10001 deprecify
