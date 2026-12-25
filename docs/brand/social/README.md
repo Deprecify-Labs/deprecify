@@ -22,23 +22,25 @@ inside the middle 1546 × 423, the part every device shows.
 
 **Name:** Deprecify. **Company:** Deprecify Labs.
 
-**X bio** (145 of 160 characters):
-> Catch API changes before they break your app. Open-source CLI that finds retired AI models and API calls in your code, and fixes the common ones.
+**X bio** (148 of 160 characters):
+> Know what will break your app, and fix it first. A free, open-source audit of your code, on your own computer: shutdowns, unsafe packages, licences.
 
-**Instagram bio** (132 of 150 characters):
-> Catch API changes before they break your app.
-> Open-source tool that finds retired AI models in your code, and fixes the common ones.
+**Instagram bio** (110 of 150 characters):
+> Know what will break your app, and fix it first.
+> A free, open-source audit of your code, on your own computer.
 
-**LinkedIn tagline** (103 of 120 characters):
-> Catch API changes before they break your app. Open source, for Python, JavaScript, TypeScript and Java.
+**LinkedIn tagline** (106 of 120 characters):
+> Know what will break your app, and fix it first. Open source, for Python, JavaScript, TypeScript and Java.
 
 **About** (LinkedIn page and YouTube channel description):
-> AI models and APIs are retired all the time: OpenAI, Google, Anthropic, Stripe, AWS and others
-> announce shutdown dates, and code that still calls them stops working on that day.
+> Apps break for reasons that somebody announced: an AI model is switched off, a package has a
+> security problem, a version gets no more updates.
 >
-> Deprecify is a free, open-source command-line tool that finds those calls in your code and
-> shows how long you have. For the common cases it rewrites the code and runs your tests to check
-> the change. It knows 153 announced deprecations from 19 providers, and checks offline.
+> Deprecify is a free, open-source tool that finds these in your code and puts the most urgent first.
+> It looks for API shutdowns, unsafe and old packages, licence conflicts, secret keys and risky lines.
+> Click Fix it to see the change in red and green, tested by your own tests, before anything is saved.
+>
+> It runs on your own computer. No account, and your code is never uploaded.
 >
 > pipx install deprecify
 > https://deprecify.pages.dev · https://github.com/Deprecify-Labs/deprecify
@@ -46,5 +48,4 @@ inside the middle 1546 × 423, the part every device shows.
 **LinkedIn page details:** industry Software Development, size 0–1 employees, website
 https://deprecify.pages.dev.
 
-Update the numbers in the About text when they change; the website's are in
-`website/src/config.ts`.
+The texts have no numbers in them, so they stay right when the data grows.

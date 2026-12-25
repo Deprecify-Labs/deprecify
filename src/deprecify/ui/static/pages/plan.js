@@ -1,7 +1,7 @@
 // The order to fix things in: what fails first, then what is quick, then what needs thought.
 
 import { h, plural, space } from "../dom.js";
-import { live, problems, scoreWithout, store } from "../store.js";
+import { canFix, problems, scoreWithout, store } from "../store.js";
 import { empty, problemRow } from "../parts.js";
 import { toFix } from "./fix.js";
 
@@ -38,7 +38,7 @@ function section(step, i, gone) {
   more.addEventListener("click", () => { list.append(...step.list.slice(SHOWN).map((p) => problemRow(p))); more.remove(); });
   return h("li.step", h("span.number", { "aria-hidden": "true" }, i + 1), h("section.card",
     h("div.head", h("h2", step.title), h("span.muted.roomy", work), space(),
-      live && start.length ? h("a.button", { href: toFix(start.map((p) => p.id)), "aria-label": `Start: ${step.title}` }, step.together || ready.length === 1 ? "Start" : "Start with the first") : null),
+      canFix(start.map((p) => p.id)) ? h("a.button", { href: toFix(start.map((p) => p.id)), "aria-label": `Start: ${step.title}` }, step.together || ready.length === 1 ? "Start" : "Start with the first") : null),
     h("p.muted.inside", step.about), list, rest > 0 ? more : null,
     h("div.after", h("span", "Score after"), h("b", after), h("span.meter", h("i", { style: { width: `${after}%` } })))));
 }

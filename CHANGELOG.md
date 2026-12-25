@@ -1,8 +1,8 @@
 # Changelog
 
 All notable changes to Deprecify. Versions follow [Semantic Versioning](https://semver.org/).
-From 1.0.0, what scripts and workflows rely on stays stable until 2.0: the
-[guide](docs/GUIDE.md#what-10-promises) says exactly what that covers.
+What scripts and workflows rely on stays stable until 3.0: the
+[guide](docs/GUIDE.md#what-20-promises) says exactly what that covers.
 
 From 0.9.1, every merge to `main` that changes the package is released automatically, and
 each release's notes are on the [GitHub Releases](https://github.com/Deprecify-Labs/deprecify/releases)
@@ -11,7 +11,8 @@ page. This file keeps the highlights.
 ## 2.0.0
 
 Deprecify now audits your code, and everything it finds is in one dashboard on your own computer.
-Free, with no account, and your code never leaves your machine.
+Free, with no account, and your code never leaves your machine. Nothing that 1.0 promised changes: your
+scripts and workflows keep working.
 
 - **A new dashboard** (`deprecify ui`), now part of every install: a health score out of 100, every
   problem in one list with the code beside it, the services your code talks to, every deadline, and
@@ -49,6 +50,12 @@ Free, with no account, and your code never leaves your machine.
 - **Ignore a problem** for a while or until it changes, with a reason. It is saved in
   `deprecify.toml`, in your repository, so your team shares it.
 - HTML reports have the same look as the dashboard.
+- **A new website**, in the same look: the [whole dashboard on an example](https://deprecify.pages.dev/try)
+  with nothing to install, twelve open-source projects in it, checked every week, and the whole guide.
+- An app without a build system can be tested: only what it needs is installed, as uv does it. Before,
+  `migrate --verify` stopped when such an app had two folders of code.
+- A test run says *Not tested* when it can't reach the change: Python tests for an npm package, or a
+  package that wasn't there while the tests ran.
 - When a provider names several new models for a retired one, the dashboard lets you choose.
 - The openai 0.x to 1.x recipe writes a client that also starts without an API key, as 0.x did. The
   newest openai versions refuse an empty one.
@@ -65,7 +72,7 @@ Deprecify is stable. Nothing that worked in 0.10.0 changes; this release makes p
 - **What 1.0 promises:** commands, options, exit codes, JSON and SARIF fields, the Action's
   inputs and outputs, and the `--kb` format stay compatible until 2.0. AI fixes,
   `agent-check --agent claude`, migration kits, `--mock` and the MCP server stay experimental.
-  See [the guide](docs/GUIDE.md#what-10-promises).
+  See [the guide](docs/GUIDE.md#what-20-promises).
 - **Easier to install:** the README, the guide and the website say how to get pipx on macOS,
   Linux and Windows, or how to run it with `uvx` and nothing installed, and why plain `pip`
   usually fails outside a virtual environment.

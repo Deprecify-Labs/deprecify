@@ -26,16 +26,33 @@ function sky() {
 function summary() {
   const list = problems(), worst = list.filter((p) => p.severity === "critical").length;
   const first = list.slice(0, FIRST), after = scoreWithout(first.map((p) => p.id));
-  const read = h("span.muted.space", { role: "status" });
-  const days = store.report.days;
   return h("section.card.summary", { "aria-label": "Health" },
     h("div", sky(), h("div.ground",
       h("div", h("p", h("b", worst ? plural(worst, "critical problem") : "Nothing critical"),
         h("span.muted", list.length ? ` of ${list.length}` : "")), severityBar(list)),
       first.length ? h("p.muted", first.length < list.length ? `Fixing the first ${first.length} brings it to ${after}.` : `Fixing ${first.length > 1 ? "them" : "it"} brings it to ${after}.`)
         : h("p.muted", "Nothing to fix."))),
-    h("div.inside", h("div.line", h("h2", "Last 90 days"), read, h("a.button.quiet", { href: "#/history" }, "History")),
-      days.length ? scoreLine(days, 90, 190, read, moved) : h("p.muted", "Scores are saved each time you open the dashboard at home.")));
+    store.report.public && store.report.days.length < 2 ? parts(list) : line());
+}
+
+function line() {
+  const { days } = store.report, read = h("span.muted.space", { role: "status" });
+  return h("div.inside", h("div.line", h("h2", "Last 90 days"), read, h("a.button.quiet", { href: "#/history" }, "History")),
+    days.length ? scoreLine(days, 90, 190, read, moved) : h("p.muted", "Scores are saved each time you open the dashboard at home."));
+}
+
+const OF = {
+  code: "In its own code", tests: "Only in tests", examples: "Only in examples", docs: "Only in docs",
+  dev: "Only for development", inside: "Brought in by a package",
+};
+
+// For a public project with no past yet: how much of it is in the project's own code.
+function parts(list) {
+  const rows = Object.keys(OF).map((part) => [part, list.filter((p) => p.part === part).length]).filter(([, n]) => n);
+  const most = Math.max(1, ...rows.map(([, n]) => n));
+  return h("div.inside", h("div.line", h("h2", "Where they are")),
+    h("div.kinds.parts", rows.map(([part, n]) => h("div", h("span", OF[part]), h("i", { style: { width: `${(n / most) * 100}%` } }), h("b", n)))),
+    h("p.muted", "The score measures upkeep on one day. It isn’t a grade: a project may keep old models or old examples on purpose, and a problem in a test counts for a quarter."));
 }
 
 function byKind() {

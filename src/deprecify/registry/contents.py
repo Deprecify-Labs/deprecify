@@ -12,6 +12,7 @@ from deprecify.known_apis import NPM, PYPI
 from deprecify.registry import npm
 from deprecify.registry.archive import wheel
 from deprecify.registry.pypi import Get
+from deprecify.registry.unpack import text
 
 _COMMANDS = ("console_scripts", "gui_scripts")
 
@@ -51,7 +52,7 @@ def _of_wheel(archive: zipfile.ZipFile) -> Contents:
     if points:
         read = configparser.ConfigParser(delimiters=("=",), strict=False, interpolation=None)
         read.optionxform = str
-        read.read_string(archive.read(points).decode("utf-8", "replace"))
+        read.read_string(text(archive, points))
         commands = [name for part in _COMMANDS if read.has_section(part) for name in read[part]]
         plugin = any(part not in _COMMANDS for part in read.sections())
     scripts = [n.rpartition("/")[2] for n in names if ".data/scripts/" in n]

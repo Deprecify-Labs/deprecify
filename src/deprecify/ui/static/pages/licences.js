@@ -4,7 +4,7 @@ import { dot, h, plural, segments, space, toast } from "../dom.js";
 import { download, live, store } from "../store.js";
 import { card, empty, facts } from "../parts.js";
 import { countRing } from "../ring.js";
-import { RESULT, count, stock, toPackage, wayTo } from "../stock.js";
+import { RESULT, count, judged, resultDot, stock, toPackage, wayTo } from "../stock.js";
 import { draw, save } from "../app.js";
 
 const PEOPLE = { team: "Only my team", website: "People on our website", install: "People who install it" };
@@ -33,11 +33,12 @@ const from = (row) => (row.direct ? "You" : wayTo(row)[0].name);
 
 function table(rows, now) {
   const some = rows.filter((row) => (!view.result || row.result === view.result) && `${row.name} ${row.licence}`.toLowerCase().includes(view.find.trim().toLowerCase()));
+  const last = judged() ? h("th", "Result") : null;
   const line = (row) => h("tr", { "aria-current": row.licence === now && row.id === view.row ? "true" : null }, h("td", h("a", { href: toLicence(row.licence), onclick: () => { view.row = row.id; if (row.licence === now) draw(); }, "data-key": `licence:${row.id}` }, h("b", row.name))),
-    h("td", row.licence), h("td.muted.roomy", from(row)), h("td.short", dot(RESULT[row.result][1]), " ", RESULT[row.result][0]));
+    h("td", row.licence), h("td.muted.roomy", from(row)), judged() ? h("td.short", resultDot(row), " ", RESULT[row.result][0]) : null);
   return h("section.card", h("div.inside.filter", h("input.field", { type: "search", value: view.find, placeholder: "Filter by package or licence", "aria-label": "Filter licences", "data-key": "licence-find", oninput: (event) => change({ find: event.target.value, shown: 100 }) }),
-    segments([["", "All"], ...ORDER.map((name) => [name, RESULT[name][0], RESULT[name][1]])], view.result, (result) => change({ result, shown: 100 }), "Result")),
-  some.length ? h("div.scroll", h("table", h("thead", h("tr", h("th", "Package"), h("th", "Licence"), h("th.roomy", "Brought in by"), h("th", "Result"))),
+    judged() ? segments([["", "All"], ...ORDER.map((name) => [name, RESULT[name][0], RESULT[name][1]])], view.result, (result) => change({ result, shown: 100 }), "Result") : null),
+  some.length ? h("div.scroll", h("table", h("thead", h("tr", h("th", "Package"), h("th", "Licence"), h("th.roomy", "Brought in by"), last)),
     h("tbody", some.slice(0, view.shown).map(line)))) : h("p.muted.inside", "Nothing matches."),
   some.length > view.shown ? h("div.act", h("span.muted", `${view.shown} of ${some.length.toLocaleString("en-GB")}`), space(), h("button.button", { type: "button", onclick: () => change({ shown: view.shown + 200 }) }, "Show more")) : null);
 }
@@ -53,7 +54,7 @@ function about(name, rows) {
   if (!says) return null;
   const places = [mine.slice(0, 5).map((row, i) => [i ? ", " : "", h("a", { href: toPackage(row.id) }, row.name)]), mine.length > 5 ? ` and ${(mine.length - 5).toLocaleString("en-GB")} more` : ""];
   const strict = ORDER.find((result) => mine.some((row) => row.result === result)) || says.result;
-  return card(name === "Unknown" ? "No licence found" : name, [dot(RESULT[strict][1]), RESULT[strict][0]], h("div.inside.stack",
+  return card(name === "Unknown" ? "No licence found" : name, judged() ? [dot(RESULT[strict][1]), RESULT[strict][0]] : null, h("div.inside.stack",
     facts([["Kind", says.kind], ["You can", says.can], ["You must", says.must], ["Found in", places]]),
     live ? h("section", h("h2", "Your rule"), segments(Object.entries(RULE), says.rule || "", (rule) => save("licences", { licence: name, rule }, "Saved in deprecify.toml"), "Your rule"))
       : says.rule ? h("p", `Your rule: ${RULE[says.rule]}`) : null));
@@ -61,9 +62,9 @@ function about(name, rows) {
 
 export function licencesPage() {
   const rows = stock().filter((row) => row.licence).sort((a, b) => ORDER.indexOf(a.result) - ORDER.indexOf(b.result)), all = store.report.licences;
-  const title = h("div.title-row", h("h1", "Licences"), h("span.muted", "A guide, not legal advice"), space(), live && rows.length ? h("button.button", { type: "button", onclick: notices }, "Notices file") : null);
+  const title = h("div.title-row", h("h1", "Licences"), h("span.muted", judged() ? "A guide, not legal advice" : "What each package says. A guide, not legal advice"), space(), live && rows.length ? h("button.button", { type: "button", onclick: notices }, "Notices file") : null);
   if (!rows.length) return h("div.page", title, empty("No licences to show", stock().length ? "They haven't been looked up. That's a switch in Settings, and it needs the internet once." : "No file here names a package."));
   const now = all.asks[store.part] ? store.part : rows[0].licence, missed = stock().length - rows.length;
-  return h("div.page", title, question(all), missed ? h("p.notice", `${plural(missed, "package")} couldn't be looked up, so ${missed === 1 ? "it isn't" : "they aren't"} here.`) : null,
-    h("div.two.wide-left", table(rows, now), h("div.stack", summary(rows), about(now, rows))));
+  return h("div.page", title, judged() ? question(all) : null, missed ? h("p.notice", `${plural(missed, "package")} couldn't be looked up, so ${missed === 1 ? "it isn't" : "they aren't"} here.`) : null,
+    h("div.two.wide-left", table(rows, now), h("div.stack", judged() ? summary(rows) : null, about(now, rows))));
 }

@@ -265,6 +265,48 @@ version that npm publishes in place of a harmful package it removed. OSV.dev cal
 Earlier runs of 1,536 random packages, while the check was being written, differed on one: a version
 of an npm package that npm itself can't read (`0.1.99a1`).
 
+## `deprecify audit`: the checks on your own code
+
+**25 December 2026.** A check ships only when at least 95 of 100 of its answers are right. To measure
+that, files were found with GitHub's code search in public projects, the check was run on them, and
+one finding for each project was read by hand.
+
+| Check | Python | JavaScript / TypeScript | Java | All |
+|---|---|---|---|---|
+| **A database query built from what a user sends** | 63 / 64 | 90 / 90 | 57 / 58 | **210 / 212 = 99%** |
+| **A certificate check that is off** | 123 / 127 | 61 / 64 | 47 / 50 | **231 / 241 = 96%** |
+
+| Check | Right |
+|---|---|
+| **A workflow that runs text from anybody** (180 workflow files, 11 projects with a finding) | **11 / 11** |
+| **A package that is never used** (30 projects, their whole code) | **76 / 76** |
+| **What a licence is** (200 packages, against the package's own page or licence file) | **198 / 200**, both fixed |
+
+- These numbers are from before the fixes they led to. One of the wrong queries was checked against a
+  list first. Most of the wrong certificate findings were a setting that somebody chooses, or a line
+  already marked with `# nosec`. All of these are left out now. In Java that check was below 95 of 100
+  until then.
+- One certificate finding in Python and one in JavaScript could be read either way. They count as wrong.
+- The search looks for words such as `verify=False`, so this says how often a finding is right, not how
+  many are missed. The [limitations](../docs/LIMITATIONS.md#your-own-code) say what is missed on purpose.
+- Which projects these are isn't listed, because each finding is a weakness in somebody's code.
+- Secret keys were tried on the 57 benchmark repositories. Everything the filter calls a placeholder is
+  one, and the one key it reports outside tests is real. That is too few to give a percentage.
+
+## `deprecify audit`: speed
+
+**25 December 2026**, on an Apple M1 laptop, one repository after the other, with the security list on
+the computer and `--offline`.
+
+| | |
+|---|---|
+| All 57 repositories, 23,800 source files | 279 seconds |
+| The middle one | 1.9 seconds |
+| The slowest, danny-avila/LibreChat with 5,733 files | 67 seconds |
+
+With the internet, the first audit of a project also asks the registries about its packages: about 20
+seconds for 2,500 of them. After that the answers are on the computer. `deprecify check` alone, on the same files, takes about 100 seconds.
+
 ## Per-repository results
 
 Sites include imports. Errors are files that could not be parsed.

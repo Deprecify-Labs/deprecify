@@ -5,7 +5,7 @@ import { problems, store } from "../store.js";
 import { card, empty, facts, problemRow } from "../parts.js";
 import { ringChart } from "../ring.js";
 import { graph } from "../graph.js";
-import { HEALTH, RESULT, WAYS, count, oneOf, stock, toPackage, wayTo } from "../stock.js";
+import { HEALTH, WAYS, count, judged, oneOf, resultDot, stock, toPackage, wayTo } from "../stock.js";
 import { servicePage, services } from "./services.js";
 import { draw, go } from "../app.js";
 
@@ -69,8 +69,8 @@ function chart(rows, chosen) {
   const back = (n) => change({ zoom: way.slice(0, n) });
   const path = way.length ? h("nav.path", { "aria-label": "Where you are" }, h("button", { type: "button", onclick: () => back(0) }, "Your app"),
     way.map((step, i) => h("button", { type: "button", "aria-current": i === way.length - 1 ? "true" : null, onclick: () => back(i + 1) }, step.label))) : null;
-  return h("section.card", { "aria-label": "Chart" }, h("div.head", h("span.muted.roomy", "Colour by"),
-    segments([["health", "Health"], ["result", "Licence"]], seen.by, (by) => change({ by }), "Colour by"), space(), path),
+  return h("section.card", { "aria-label": "Chart" }, judged() || path ? h("div.head", judged() ? [h("span.muted.roomy", "Colour by"),
+    segments([["health", "Health"], ["result", "Licence"]], seen.by, (by) => change({ by }), "Colour by")] : null, space(), path) : null,
   h("div.inside", ringChart(root, { depth, choose, chosen: chosen?.id, up: way.length ? () => back(way.length - 1) : null,
     name: "Your packages by group. A bigger slice is used by more of your files. The List tab has the same packages." })), legend(rows));
 }
@@ -80,7 +80,7 @@ function chart(rows, chosen) {
 const FEW = 8;
 function kin(title, rows, view) {
   if (!rows.length) return null;
-  const line = (row) => h("a.kin", { href: toPackage(row.id, view) }, h("span", row.name), row.licence ? [dot(RESULT[row.result][1]), h("span.muted", row.licence)] : null);
+  const line = (row) => h("a.kin", { href: toPackage(row.id, view) }, h("span", row.name), row.licence ? [resultDot(row), h("span.muted", row.licence)] : null);
   const box = h("div", rows.slice(0, FEW).map(line)), rest = rows.length - FEW;
   const more = h("button.button.quiet", { type: "button" }, `Show ${rest} more`);
   more.addEventListener("click", () => { box.append(...rows.slice(FEW).map(line)); more.remove(); });
@@ -92,7 +92,7 @@ function details(row, view) {
   return h("section.card", { "aria-label": row.name }, h("div.head", h("h2", row.name), h("span.mono.muted", (row.versions || []).slice(0, 3).join(", "))),
     h("div.inside.stack", facts([["Health", [dot(HEALTH[row.health][1]), " ", HEALTH[row.health][0]]], ["Newest", row.newest],
       ["Used in", row.files ? plural(row.files, "file") : row.direct ? "No file imports it by name" : "Not by your own code"],
-      ["Licence", row.licence ? h("a", { href: `#/licences/${encodeURIComponent(row.licence)}` }, dot(RESULT[row.result][1]), " ", row.licence) : "Not looked up"],
+      ["Licence", row.licence ? h("a", { href: `#/licences/${encodeURIComponent(row.licence)}` }, resultDot(row), " ", row.licence) : "Not looked up"],
       ["You get it from", way.map((one) => one.name).join(", then ")], ["For", row.dev ? "Development only" : ""], ["Version from", row.file], ["Registry", row.private ? "A private one, so it wasn't looked up" : ""]]),
     kin("Brings in", row.kids, view), kin("Needed by", row.by, view)),
     list.length ? list.map((p) => problemRow(p)) : null,

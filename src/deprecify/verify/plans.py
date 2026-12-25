@@ -14,6 +14,19 @@ NONE = (
 )
 
 
+ANY = (".txt", ".in")  # also the names of files that aren't Python's
+
+
+def reaches(tools, file: str) -> bool:
+    """False for code and package files of another language: these tests say nothing on them."""
+
+    def belongs(to) -> bool:
+        return file.endswith((*to.files, *(name for name in to.manifests if name not in ANY)))
+
+    every = (PythonTools, node_tools.NodeTools, java_tools.JavaTools)
+    return belongs(tools) or not any(map(belongs, every))
+
+
 def choose(root: Path, changed: list[str], cache: Path, kind: str | None = None):
     python = project.plan(root)
     found = [

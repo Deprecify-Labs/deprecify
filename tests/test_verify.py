@@ -177,6 +177,26 @@ def test_project_plans(tmp_path):
     assert project.python_for(tmp_path / "none", {"project": {"requires-python": "junk"}}) == "3.12"
 
 
+def test_an_app_that_is_no_package_is_not_built(tmp_path):
+    """uv doesn't build a project without a build system, and a build of two folders fails."""
+    (tmp_path / "tests").mkdir()
+    (tmp_path / "tests" / "test_x.py").write_text("", encoding="utf-8")
+    toml = tmp_path / "pyproject.toml"
+
+    def install(text: str) -> str:
+        toml.write_text(text, encoding="utf-8")
+        return project.plan(tmp_path).install[0]
+
+    app = '[project]\nname = "x"\n[project.optional-dependencies]\ntest = ["pytest"]\n'
+    build = '[build-system]\nrequires = ["hatchling"]\n'
+    assert install(app) == "-r pyproject.toml --extra test"
+    assert install(app + build) == "-e .[test]"
+    assert install(app + build + "[tool.uv]\npackage = false\n") == "-r pyproject.toml --extra test"
+    assert install(app + "[tool.uv]\npackage = true\n") == "-e .[test]"
+    (tmp_path / "src").mkdir()
+    assert install(app) == "-e .[test]"
+
+
 def test_results_count_only_lines_passing_tests_ran(tmp_path):
     junit = tmp_path / "junit.xml"
     junit.write_text('<testsuite><testcase classname="t" name="a"/><testcase classname="t" '

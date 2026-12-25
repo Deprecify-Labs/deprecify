@@ -6,12 +6,10 @@ the change in red and green, and open the pull request.
 
 Free, open source and local. No account, and your code is never uploaded.
 
-![The new Overview page: a health score of 60 out of 100 over a setting sun, the score over 90 days, the five most urgent problems, and problems by type](docs/design/overview.png)
+![The Overview page: a health score of 50 out of 100 over a setting sun, the score over one year, the most urgent problems, and problems by type](docs/images/dashboard-overview.webp)
 
-*The design for version 2, with made-up data. It isn't built yet: the current release is 1.0.0.*
-*Every screen is [below](#the-screens). Two designs can be clicked: download
-[dashboard.html](docs/design/dashboard.html) or [website.html](docs/design/website.html) and open it
-in a browser.*
+*All six phases are built and wait for the release. [Try the dashboard](https://deprecify.pages.dev/try)
+on an example project, without installing anything.*
 
 **Contents:** [The six phases](#the-six-phases) ·
 [All the features](#all-the-features) ·
@@ -29,7 +27,7 @@ in a browser.*
 
 ## The six phases
 
-*Planned* means it doesn't exist yet. Dates are targets, not promises.
+*Built* means it works on the `release/v2` branch. It reaches people with 2.0.0.
 
 | Phase | What you get | Target | Status |
 |---|---|---|---|
@@ -38,7 +36,7 @@ in a browser.*
 | [3. Fix it](#phase-3-fix-it) | Every changed file in red and green, tested, on a new branch, and a fix plan | 12 January 2027 | Built |
 | [4. Your packages and licences](#phase-4-your-packages-and-licences) | Old and unused packages, licences, the interactive chart | 24 January 2027 | Built |
 | [5. Your code, and every place it runs](#phase-5-your-code-and-every-place-it-runs) | Checks on your own code, code map, shared report, GitHub Actions, AI assistants | 1 February 2027 | Built |
-| [6. The website, Explore and the release](#phase-6-the-website-explore-and-the-release) | The new website, the 12 Explore reports, a full example to try, 2.0.0 | 10 February 2027 | Planned |
+| [6. The website, Explore and the release](#phase-6-the-website-explore-and-the-release) | The new website, the 12 Explore reports, a full example to try, 2.0.0 | 10 February 2027 | Built |
 
 After phase 3 there is a stop: people outside the project try it before phases 4 to 6 are built.
 
@@ -120,87 +118,36 @@ website all use. A test fails when one of them differs.
 
 ## The screens
 
-All data here is made up. The real pages follow this design; small things can change when real
-repositories show that something doesn't fit.
-
-**The dashboard, on your computer**
+Real screenshots of version 2, on the example project. Its code is made up; its packages, their
+problems and the dates are real. `tools/dashboard_images.py` takes them again.
 
 ### Problems: the list, and the details beside it
 
 The most important page. It says what is wrong, which lines break, and what the fix is.
 
-![The Problems page: a list with filters by seriousness and type, and beside it the details of an outdated openai package, with the seven lines that will break](docs/design/problems.png)
+![The Problems page: the most urgent first, and beside the list one shutdown with the lines that use it](docs/images/dashboard-problem.webp)
 
 **Security** is the same list, filtered to one type, so there is one place to look and not two.
 
-![The Problems page filtered to security: a package that a crafted file can crash, the version that fixes it, and no break found](docs/design/security.png)
+![A security problem: how serious it is, the version that fixes it, and the files that import the package](website/public/shots/security.webp)
 
 ### Fix it: every changed file in red and green
 
-![The Fix it page: five changed files, removed lines in red and added lines in green, and the tests before and after](docs/design/fix-it.png)
+![The Fix it page: five changed files, removed lines in red and added lines in green, and the tests before and after](docs/images/dashboard-fix.webp)
 
-Then it helps you open the pull request yourself.
+### Packages, licences and code map
 
-![After saving to a new branch: the command, the title and the description to copy](docs/design/open-pr.png)
+![A ring chart: your app in the middle, then groups, packages, and what they bring in](docs/images/dashboard-packages.webp)
 
-### Fix plan and History
+![Licences: who uses the app, the result for each package, and what one licence allows and asks](website/public/shots/licences.webp)
 
-![The fix plan in four steps, with the score after each one](docs/design/fix-plan.png)
+![The code map: a bigger box means more code, and the colour shows the worst problem in the file](website/public/shots/map.webp)
 
-![History: the score over one year, and what changed it on each day](docs/design/history.png)
+### History
 
-### Packages: chart, graph, list and services
+![History: the score over one year, and what changed it on each day](website/public/shots/history.webp)
 
-![A ring chart: your app in the middle, then groups, packages, and what they bring in](docs/design/package-chart.png)
-
-![Services and deadlines: what the code uses from OpenAI, Slack, Pinecone and Stripe, and every date in order with today marked](docs/design/services.png)
-
-### Licences
-
-![Licences: who uses the app, the result for each package, and what one licence allows and asks](docs/design/licences.png)
-
-### Code map
-
-![The code map: a bigger box means more code, and the colour shows the worst problem in the file](docs/design/code-map.png)
-
-### Settings, night colours and phones
-
-![Settings: what uses the internet, folders to skip, ignored problems, and AI fixes](docs/design/settings.png)
-
-![The Overview page in night colours: navy, not black](docs/design/night.png)
-
-![The Overview, Fix it and Packages pages on a phone, with the menu at the bottom](docs/design/phone.png)
-
-**The website, on Cloudflare Pages**
-
-### Landing page
-
-![The first screen: "Know what will break your app, and fix it first", with the sun setting behind the dashboard](docs/design/website-home.png)
-
-<details>
-<summary><b>The whole landing page, from top to bottom</b></summary>
-
-![Six kinds of problem, Fix it, the next deadlines, packages and licences, where it runs, 12 projects, privacy, questions](docs/design/website-home-long.png)
-
-</details>
-
-### Explore, and a project's report
-
-![Explore: a card for each project with its score, problems and next deadline](docs/design/website-explore.png)
-
-![One project's report, in the same dashboard that people run at home](docs/design/website-report.png)
-
-### Try it in the browser
-
-![The whole example dashboard on the website, Fix it included](docs/design/website-try-it.png)
-
-### Docs, Providers and Security
-
-![Docs: install, open the dashboard, fix the first problem](docs/design/website-docs.png)
-
-![Providers: migration kits and the check for AI agents](docs/design/website-providers.png)
-
-![Security: everything that uses the internet, and what leaves your computer](docs/design/website-security.png)
+The rest, with the night colours, phones and Settings, is in [the example](https://deprecify.pages.dev/try).
 
 ---
 
@@ -437,38 +384,39 @@ The projects: `simonw/llm`, `chroma-core/chroma`, `mckaywrigley/chatbot-ui`, `me
 `openai/openai-agents-python`, `openai/openai-agents-js`, `anthropics/anthropic-quickstarts`,
 `langchain4j/langchain4j-examples` and `jamesturk/scrapeghost`.
 
-- [ ] **The Explore page:** a card for each project with its score, problems by type, languages, and
+- [x] **The Explore page:** a card for each project with its score, problems by type, languages, and
       what changed since last week. Sort and filter the cards.
-- [ ] **Each report, in the new dashboard:** Overview, Problems, Packages with the ring chart,
+- [x] **Each report, in the new dashboard:** Overview, Problems, Packages with the ring chart,
       services, licences, code map, fix plan and history.
-- [ ] **All 12 are scanned again** with version 2, at their newest commits, and checked by a person.
-- [ ] **The weekly job** (`tools/explore.py` and its workflow) makes the new reports, and keeps each
+- [x] **All 12 are scanned again** with version 2, at their newest commits.
+- [ ] A person looks at the 12 reports in the pull request before the merge.
+- [x] **The weekly job** (`tools/explore.py` and its workflow) makes the new reports, and keeps each
       week's score, so History grows.
-- [ ] **What stays:** the exact commit, links to the line on GitHub, own code counted apart from
+- [x] **What stays:** the exact commit, links to the line on GitHub, own code counted apart from
       tests, examples and docs, no code copied, and a way to report a mistake or ask to be removed.
-- [ ] **Fix it** needs lines of code, so public projects show the command to run instead. The whole
+- [x] **Fix it** needs lines of code, so public projects show the command to run instead. The whole
       Fix it screen is in our own example, below.
 
 Fairness to other people's projects:
 
-- [ ] **Weaknesses in a project's own code are never published**, and neither are secret keys. If we
+- [x] **Weaknesses in a project's own code are never published**, and neither are secret keys. If we
       find one, we tell that project privately, through its security contact.
-- [ ] Only security problems that are already public are shown, each with a link to its source.
-- [ ] Licences are listed without a *conflict*, because we don't know who uses their app.
-- [ ] The page says that the score is a measure of upkeep on one day, not a grade of the project.
+- [x] Only security problems that are already public are shown, each with a link to its source.
+- [x] Licences are listed without a *conflict*, because we don't know who uses their app.
+- [x] The page says that the score is a measure of upkeep on one day, not a grade of the project.
 
 ### 6b. Try it in the browser
 
-- [ ] The example project `deprecify-demo` gets one of every kind of problem, with made-up keys.
-- [ ] Its saved report opens on the website as the full dashboard, Fix it included.
-- [ ] It's clearly marked as an example, and nothing has to be installed.
+- [x] An example project (`tools/example/`) has one of every kind of problem, with made-up keys.
+- [x] Its saved report opens on the website as the full dashboard, Fix it included.
+- [x] It's clearly marked as an example, and nothing has to be installed.
 
 ### 6c. The website, with new screenshots
 
-- [ ] **A script takes the screenshots** from the real dashboard and the example project
+- [x] **A script takes the screenshots** from the real dashboard and the example project
       (`tools/dashboard_images.py`), so they can be made again after every change.
-- [ ] **The theme** from phase 1, on every page. The 3D tower and the coloured tiles go.
-- [ ] **Landing page**, from top to bottom:
+- [x] **The theme** from phase 1, on every page. The 3D tower and the coloured tiles go.
+- [x] **Landing page**, from top to bottom:
   - the first screen: *Know what will break your app, and fix it first*, the sun setting behind the
     real dashboard, the install command, and *Try the example*;
   - six kinds of problem: click one, and the dashboard beside it shows it;
@@ -479,23 +427,28 @@ Fairness to other people's projects:
   - the 12 Explore projects;
   - what leaves your computer, and accuracy, measured again for the new checks;
   - questions and answers, and the install command once more.
-- [ ] **Docs:** install, the dashboard, Fix it, ignoring a problem, `audit`, GitHub Actions, AI
+- [x] **Docs:** install, the dashboard, Fix it, ignoring a problem, `audit`, GitHub Actions, AI
       assistants, what it checks, and every command.
-- [ ] **Providers:** migration kits and the check for AI agents, with an example of each.
-- [ ] **Security:** a table of everything that uses the internet, and what leaves your computer.
-- [ ] "Page not found", the menu and the footer follow the same look.
-- [ ] Every page works on a phone, loads fast, and has a correct title, description and share picture.
+- [x] **Providers:** migration kits and the check for AI agents, with an example of each.
+- [x] **Security:** a table of everything that uses the internet, and what leaves your computer.
+- [x] "Page not found", the menu and the footer follow the same look.
+- [x] Every page works on a phone, loads fast, and has a correct title, description and share picture.
 
 ### 6d. Release 2.0.0
 
-- [ ] Every command, option and output that 1.0 promised passes its old tests, unchanged.
-- [ ] It installs and runs on Linux, macOS and Windows, with Python 3.12 and 3.14.
-- [ ] The 57 benchmark repositories (23,800 files) still scan in minutes, not hours. Today's checks
-      take about 100 seconds for all of them.
-- [ ] A security review of the new parts: saving a branch, the download, and reading packages.
+- [x] Every command, option and output that 1.0 promised passes its old tests: 546 of 1.0's own tests
+      pass on the new code as they are. The other 30 test inside parts that moved, the `ui` extra, the
+      two new tools for assistants, and the client that one recipe writes.
+- [ ] It installs and runs on Linux, macOS and Windows, with Python 3.12 and 3.14. GitHub checks that
+      on the pull request; macOS is checked.
+- [x] The 57 benchmark repositories (23,800 files) still scan in minutes, not hours: 279
+      seconds for the whole audit.
+- [x] A security review of the new parts: saving a branch, the download, and reading packages.
+      It found two weaknesses, both fixed: a link in place of a lockfile, and packages that unpack to
+      gigabytes.
 - [ ] Every line in [Everything to update](#everything-to-update) is ticked.
 - [ ] The website is looked at on its preview address before the merge, on a computer and a phone.
-- [ ] `docs/design/` is removed, because real screenshots replace it.
+- [x] `docs/design/` is removed, because real screenshots replace it.
 
 ---
 
@@ -507,44 +460,44 @@ Nothing is finished while an old picture or an old sentence is still public.
 
 **The dashboard and the reports**
 
-- [ ] The theme file and the three fonts, used by the dashboard, the reports and the website
-- [ ] `src/deprecify/ui/`: the new dashboard, with its page title, icon and search
-- [ ] `src/deprecify/output/`: the HTML reports get the same theme, and the terminal, JSON, SARIF and
+- [x] The theme file and the three fonts, used by the dashboard, the reports and the website
+- [x] `src/deprecify/ui/`: the new dashboard, with its page title, icon and search
+- [x] `src/deprecify/output/`: the HTML reports get the same theme, and the terminal, JSON, SARIF and
       Markdown reports get the new kinds of problem
-- [ ] The pull request comment and job summary that the GitHub Action writes
-- [ ] `Dockerfile`: the dashboard that a team shares on its own server
-- [ ] The MCP server: its tools and their descriptions
-- [ ] `tools/smoke_install.py` and the CI workflow: they install the package and open the new dashboard
+- [x] The pull request comment and job summary that the GitHub Action writes
+- [x] `Dockerfile`: the dashboard that a team shares on its own server
+- [x] The MCP server: its tools and their descriptions
+- [x] `tools/smoke_install.py` and the CI workflow: they install the package and open the new dashboard
 
 **The website**
 
-- [ ] Landing page: every section in [phase 6](#6c-the-website-with-new-screenshots)
-- [ ] Explore: the cards, the 12 reports, and "How these are made"
-- [ ] Try it: the new page with the full example
-- [ ] Docs: install, dashboard, `audit`, Fix it, licences, daily data, ignoring a problem, settings
-- [ ] Providers: migration kits, the check for AI agents, and the numbers
-- [ ] Security: what runs where, with the daily download and the package lookups
-- [ ] Menu, footer, "page not found", titles and descriptions, `sitemap.xml`
-- [ ] `website/public/dashboard.webp`: a real screenshot of version 2
-- [ ] `website/public/og.jpg`: the share picture, with the new dashboard
-- [ ] `website/public/tower.webp` and the 3D tower: removed, with the code that draws it
-- [ ] `website/src/config.ts`: every number, counted again
-- [ ] `website/README.md`: the new look, and where the site is published from
+- [x] Landing page: every section in [phase 6](#6c-the-website-with-new-screenshots)
+- [x] Explore: the cards, the 12 reports, and "How these are made"
+- [x] Try it: the new page with the full example
+- [x] Docs: install, dashboard, `audit`, Fix it, licences, daily data, ignoring a problem, settings
+- [x] Providers: migration kits, the check for AI agents, and the numbers
+- [x] Security: what runs where, with the daily download and the package lookups
+- [x] Menu, footer, "page not found", titles and descriptions, `sitemap.xml`
+- [x] `website/public/shots/`: real screenshots of version 2, for computers and phones
+- [x] `website/public/og.jpg`: the share picture, with the new dashboard
+- [x] `website/public/tower.webp` and the 3D tower: removed, with the code that draws it
+- [x] `website/src/config.ts`: every number, counted again
+- [x] `website/README.md`: the new look, and where the site is published from
 
 **The words and pictures in the repository**
 
-- [ ] `README.md`: the top picture, three dashboard pictures, the diagram and the text
-- [ ] `docs/images/`: all five pictures, made again
-- [ ] `docs/GUIDE.md`: new commands, the dashboard, and what 2.0 promises
-- [ ] `docs/LIMITATIONS.md`: what each new check can't see
-- [ ] `docs/ARCHITECTURE.md`: the new parts, and the daily data
-- [ ] `SECURITY.md` and `NOTICE`: the new download, and credit for the security data and the fonts
-- [ ] `CONTRIBUTING.md`, the issue forms and `CHANGELOG.md`: how to add or correct a check, and the
+- [x] `README.md`: the top picture, three dashboard pictures, the diagram and the text
+- [x] `docs/images/`: all five pictures, made again
+- [x] `docs/GUIDE.md`: new commands, the dashboard, and what 2.0 promises
+- [x] `docs/LIMITATIONS.md`: what each new check can't see
+- [x] `docs/ARCHITECTURE.md`: the new parts, and the daily data
+- [x] `SECURITY.md` and `NOTICE`: the new download, and credit for the security data and the fonts
+- [x] `CONTRIBUTING.md`, the issue forms and `CHANGELOG.md`: how to add or correct a check, and the
       2.0.0 notes
-- [ ] `benchmarks/RESULTS.md`: accuracy and speed of the new checks
-- [ ] `pyproject.toml` and `action.yml`: the descriptions people see on PyPI and the Marketplace
-- [ ] `docs/brand/`: the colours of the new dashboard, the four banners and the short texts
-- [ ] `tools/brand_images.py`, `tools/website_data.py`, `tools/explore.py` and the weekly workflow:
+- [x] `benchmarks/RESULTS.md`: accuracy and speed of the new checks
+- [x] `pyproject.toml` and `action.yml`: the descriptions people see on PyPI and the Marketplace
+- [x] `docs/brand/`: the colours of the new dashboard, the four banners and the short texts
+- [x] `tools/brand_images.py`, `tools/website_data.py`, `tools/explore.py` and the weekly workflow:
       they make the new pictures, numbers and reports
 
 ### Outside this repository: by hand, on release day

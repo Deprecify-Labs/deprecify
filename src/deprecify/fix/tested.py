@@ -12,6 +12,9 @@ NO_DOCKER = (
     "Your tests only run in a container, so that nothing can touch this computer. Start Docker, "
     "then try again."
 )
+OTHER = (
+    "Your tests run with {runner}, and this change is in another language, so they can't check it."
+)
 SKIPPED = "You stopped the tests."
 NO_TESTS = (
     "No tests were found that Deprecify can run (pytest, Jest, Vitest, Mocha, node --test, "

@@ -3,13 +3,13 @@ name = "deprecify"
 # The version comes from the git tag (v1.0.0 builds 1.0.0): see [tool.hatch.version] and
 # .github/workflows/release.yml, which tags every release.
 dynamic = ["version"]
-description = "Catch API changes before they break your app. Finds retired AI models and deprecated API calls in your code, and rewrites them."
+description = "Know what will break your app, and fix it first. A local, free audit of your code: API shutdowns, unsafe packages, licences and risky lines, with every fix shown before it's made."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.12"
 authors = [{ name = "Deprecify Labs" }]
-keywords = ["api", "breaking-changes", "deprecation", "migration", "codemod", "openapi", "sdk", "javascript", "typescript", "java"]
+keywords = ["audit", "security", "vulnerabilities", "licenses", "dependencies", "deprecation", "api", "breaking-changes", "migration", "codemod", "openapi", "javascript", "typescript", "java"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Environment :: Console",
@@ -18,6 +18,7 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Topic :: Security",
     "Topic :: Software Development :: Quality Assurance",
 ]
 dependencies = [

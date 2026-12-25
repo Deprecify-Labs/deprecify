@@ -188,6 +188,13 @@ def test_an_audit_has_one_problem_for_each_check_and_file(project):
     assert "code:secret-groq:keys.py" in mine  # .env isn't in Git, as far as anybody can tell
 
 
+def test_a_workflow_called_tests_isnt_a_test(project):
+    flows = project / ".github/workflows"
+    (flows / "greet.yml").rename(flows / "tests.yml")
+    found = audit(project, remember=False, offline=True).problems
+    assert {p.part for p in found if p.id.startswith("code:workflow")} == {"code"}
+
+
 def test_a_line_that_somebody_looked_at_is_left_alone(tmp_path):
     code = "import requests\nrequests.get(url, verify=False)  # nosec\n"
     (tmp_path / "app.py").write_text(code, encoding="utf-8")

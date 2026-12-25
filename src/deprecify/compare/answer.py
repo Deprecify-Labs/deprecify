@@ -15,8 +15,8 @@ from deprecify.packages.used import Usage
 from deprecify.registry import web
 from deprecify.registry.archive import wheel
 from deprecify.registry.contents import contents
+from deprecify.registry.unpack import BROKEN
 
-_WRONG = (OSError, ValueError, KeyError, TypeError, AttributeError, RuntimeError)
 MOST = 20  # places shown for each name
 
 
@@ -72,7 +72,7 @@ def compare(
             if new.has(one) is False:
                 shown = [{"file": f, "line": line} for f, line in dict.fromkeys(at[:MOST])]
                 answer.gone.append({"name": one, "places": shown})
-    except _WRONG as exc:
+    except BROKEN as exc:
         answer.why = f"The two versions couldn't be compared: {str(exc) or exc.__class__.__name__}."
     if not answer.looked and not answer.why:
         answer.why = "The old version doesn't say which names it offers."

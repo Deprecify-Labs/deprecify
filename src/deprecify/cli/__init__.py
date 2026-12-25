@@ -44,7 +44,7 @@ def main(
         typer.Option("--version", callback=_version, is_eager=True, help="Show version and exit."),
     ] = None,
 ) -> None:
-    """Deprecify: catch API changes before they break your app."""
+    """Deprecify: know what will break your app, and fix it first."""
     _utf8()
 
 

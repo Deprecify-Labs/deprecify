@@ -1,5 +1,6 @@
 // What the project is built on: every package once, how healthy it is, and what brings it in.
 
+import { dot } from "./dom.js";
 import { store } from "./store.js";
 
 // health -> [its words, its mark, its colour]
@@ -25,6 +26,9 @@ export function stock() {
   }
   return all;
 }
+// A report about somebody else's project doesn't judge its licences: that depends on who uses it.
+export const judged = () => !store.report.public;
+export const resultDot = (row) => (judged() ? dot(RESULT[row.result][1]) : null);
 export const oneOf = (id) => stock().find((row) => row.id === id);
 export const named = (row) => [row.name, ...(row.versions || [])].join(" ");
 export const toPackage = (id, view = "chart") => `#/packages/${view}/${encodeURIComponent(id)}`;

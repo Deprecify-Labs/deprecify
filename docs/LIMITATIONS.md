@@ -10,15 +10,15 @@ something rather than guess: a finding Deprecify reports should be real.
 | **Python** | 3.12, 3.13 and 3.14. CI tests 3.12 and 3.14, the two ends |
 | **Systems** | Linux, macOS and Windows. CI runs the tests on all three, and installs with pip, pipx and uv on each |
 | **Code it reads** | Python, JavaScript, TypeScript and Java, and their manifests and lockfiles |
-| **Needs nothing else** | `scan`, `check`, `ui`, `migrate` (without `--verify`), `diff`, `deprecations`, `apis` |
-| **Needs Docker** | `migrate --verify` (unless `--sandbox local`) and `agent-check` |
+| **Needs nothing else** | `ui`, `audit`, `notices`, `scan`, `check`, `migrate` (without `--verify`), `diff`, `deprecations`, `apis` |
+| **Needs Docker** | Fix it, for lockfiles and tests; `migrate --verify` (unless `--sandbox local`); `agent-check` |
 | **Needs an extra** | AI fixes (`ai`), the MCP server (`mcp`) |
 | **`--sandbox local` on Windows** | needs `sh`, from WSL or Git Bash |
 
 ## Experimental
 
 These work and are tested, but haven't been used enough for their output or options to be
-promised yet. They are outside [what 1.0 promises](GUIDE.md#what-10-promises):
+promised yet. They are outside [what 2.0 promises](GUIDE.md#what-20-promises):
 
 - **AI fixes** (`migrate --allow-llm`) and **`agent-check --agent claude`**: tested with a fake
   model and recorded runs; no run against Anthropic's API has been made yet.
@@ -93,6 +93,14 @@ promised yet. They are outside [what 1.0 promises](GUIDE.md#what-10-promises):
 | **Comparing versions looks at names** | It sees that a name is gone. It doesn't see that a function wants other arguments or gives something else back. Packages that load their names at runtime get *We can't tell*. |
 | **Private packages** | A package is skipped when your files say that it comes from a private registry, Git or a folder. A private name that no file marks as private is asked for on the public registry, as your package manager would. |
 | **The first look-up takes longer** | About 20 seconds for 2,500 packages. After that the answers are on your computer. |
+
+## The website's reports
+
+| Limitation | Consequence |
+|---|---|
+| **A score isn't a grade** | It measures upkeep on one day. A project may keep old models or old examples on purpose. |
+| **Only what is public already** | Reports on other people's projects leave out keys, weaknesses in their own code, and what their licences mean for them. |
+| **The example is made up** | Its code is. Its packages, their problems, the dates and the recorded fixes are real, from the day the report was made. |
 
 ## Not run for real yet
 

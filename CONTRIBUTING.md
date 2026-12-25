@@ -23,7 +23,7 @@ pre-commit install
 `pre-commit install` sets up two hooks:
 
 - **On commit:** whitespace and line-ending fixes; YAML, TOML and JSON checks; merge-conflict markers, large files and private keys; `uv.lock` in sync with `pyproject.toml`; Ruff lint and format; spelling (codespell); secret scanning (gitleaks).
-- **On push:** the test suite, which takes about a second.
+- **On push:** the test suite, which takes about a minute.
 
 To run every hook on every file: `pre-commit run --all-files`. CI runs exactly that on every pull request, plus `pre-commit run gitleaks-history --hook-stage manual --all-files`, which scans the whole git history for secrets (the commit hook only sees what you're committing).
 
@@ -80,6 +80,32 @@ Then update the website's timeline and numbers, which a test keeps equal to the 
 
 ```bash
 uv run python tools/website_data.py    # and the counts in website/src/config.ts
+```
+
+## Add or correct a check
+
+| What it finds | Where it is |
+|---|---|
+| Kinds of secret key | `src/deprecify/yourcode/keys.toml`: how a key of that kind looks, and the page that says how to change it |
+| Queries, certificates, workflows | `src/deprecify/yourcode/`, one module for each language, and the words in `rules.toml` |
+| What a licence allows and asks | `src/deprecify/licences/` |
+| Old versions of Python, Node.js and Java | `src/deprecify/runtimes/`, from each project's own schedule |
+| Groups in the package chart | `src/deprecify/packages/groups.toml` |
+
+A check ships only when at least 95 of 100 of its answers on public code are right, read by hand. Add
+the wrong ones as tests. When it can't be sure, it says nothing, or *unknown*.
+
+**A wrong answer** is as useful as code: use the form *A wrong or missing result*.
+
+## The dashboard and the website
+
+Both use one theme, `src/deprecify/theme/theme.css`. The dashboard has no build step: change a file in
+`src/deprecify/ui/static/`, start `deprecify ui` again, and look. The website is in
+[`website/`](website/README.md). When the dashboard looks different, take its pictures again:
+
+```bash
+uv run tools/dashboard_images.py             # the website's and the README's screenshots
+uv run python tools/brand_images.py          # the top picture, the diagram, the share picture, the banners
 ```
 
 ### Reviewing a changelog-watch pull request

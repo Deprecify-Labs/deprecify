@@ -10,6 +10,7 @@ from deprecify.fix.tested import (
     BROKEN,
     NO_TESTS,
     NOT,
+    OTHER,
     PASSED,
     Tested,
     counted,
@@ -27,9 +28,12 @@ from deprecify.verify.runner import copy, run
 
 
 def _same_version(steps: list[Step], tree: Path) -> str:
-    """A package that should have moved but that the tests still ran with in its old version."""
+    """A package that should have moved but that the tests still ran with in its old version,
+    or that wasn't there at all."""
     for step in steps:
         have = installed(tree, step.ecosystem, step.name)
+        if have is None:
+            return f"The tests ran without {step.name}, so they say nothing about it."
         if have and have in step.fixes:
             return f"The tests ran with {step.name} {have}, not with the new version."
     return ""
@@ -45,6 +49,8 @@ def check(
     plan = plans.choose(tree, files, sandbox.cache)
     if plan is None:
         return Tested(NOT, NO_TESTS)
+    if not any(plans.reaches(plan, file) for file in files):
+        return Tested(NOT, OTHER.format(runner=plan.runner))
     say(f"Running your tests on your last commit, with {plan.runner}")
     before = run(copy(tree, work / "before", {}), plan, sandbox, timeout)
     if before.error:
@@ -77,5 +83,6 @@ def check(
         told.state, told.why = NOT, same
     else:
         labels = [label(change, after, plan.files) for change in changes]
-        told.why = missed([x.file for x in labels if x.label == REVIEW])
+        told.why = missed([x.file for x in labels
+                           if x.label == REVIEW or not plans.reaches(plan, x.file)])  # fmt: skip
     return told
