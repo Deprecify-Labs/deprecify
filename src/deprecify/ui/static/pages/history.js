@@ -43,7 +43,7 @@ export function historyPage() {
   const from = new Date(Date.parse(days.at(-1).date) - store.range * DAY).toISOString().slice(0, 10);
   const shown = days.map((d, i) => [d, days[i - 1]]).filter(([d, before]) => d.date >= from && (!before || moved(d) || d.score !== before.score));
   const read = h("p.muted", { role: "status" });
-  return h("div.page", h("div.title-row", h("h1", "History"), h("span.muted", "Kept on this computer"), h("span.space"),
+  return h("div.page", h("div.title-row", h("h1", "History"), h("span.muted", store.report.example ? "Made up, with real dates" : store.report.public ? "One line for each check" : "Kept on this computer"), h("span.space"),
     segments(RANGES, store.range, (range) => { store.range = range; draw(); }, "How far back")),
   h("section.card.inside", { "aria-label": "Score" }, read, scoreLine(days, store.range, 250, read, moved)),
   h("section.card", { "aria-label": "What changed" }, shown.length ? shown.reverse().map(([d, before]) => row(d, before))

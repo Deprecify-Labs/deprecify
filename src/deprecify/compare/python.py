@@ -6,6 +6,9 @@ from __future__ import annotations
 import ast
 import zipfile
 
+from deprecify.registry.unpack import text as text_of
+
+MOST = 5_000_000  # bytes: a bigger file isn't source that a person wrote
 _LAZY = ("__getattr__", "_LazyModule", "lazy_import", "lazy_loader", "sys.modules[__name__]")
 
 
@@ -28,7 +31,7 @@ class Wheel:
 
     def _tree(self, file: str) -> tuple[ast.Module | None, str]:
         if file not in self._trees:
-            text = self._archive.read(file).decode("utf-8", "replace")
+            text = text_of(self._archive, file, MOST)
             try:
                 self._trees[file] = ast.parse(text), text
             except (SyntaxError, ValueError, RecursionError):

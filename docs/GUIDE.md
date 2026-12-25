@@ -1,6 +1,7 @@
 # The Deprecify guide
 
-How to use every command. To start, the [README](../README.md) has a 30-second example; how it
+How to use every command. To start, the [README](../README.md) has a 30-second example, and the
+[website](https://deprecify.pages.dev/try) has the whole dashboard on an example project. How it
 works inside is in [ARCHITECTURE.md](ARCHITECTURE.md), and what it can't do yet in
 [LIMITATIONS.md](LIMITATIONS.md).
 
@@ -23,11 +24,9 @@ Both make `deprecify` available in every folder.
 | Windows | `py -m pip install --user pipx && py -m pipx ensurepath` |
 
 Or skip installing with [uv](https://docs.astral.sh/uv/getting-started/installation/), which
-also fetches Python 3.12+ if you don't have it: `uvx deprecify check .`
+also fetches Python 3.12+ if you don't have it: `uvx deprecify ui`
 
-
-With pip, install it inside a virtual
-environment; outside one, Homebrew, Debian and Ubuntu stop pip with
+With pip, install it inside a virtual environment; outside one, Homebrew, Debian and Ubuntu stop pip with
 `externally-managed-environment`:
 
 ```bash
@@ -317,8 +316,8 @@ version for a day. Packages from a private registry, a Git address or a folder a
 once and fills in when the scan finishes (a few seconds for a repository of 1,000 files).
 
 - **Overview:** a health score out of 100, how it moved, and the first five things to fix.
-- **Problems:** shutdowns, security problems, your own code and the rest in one list, with filters by seriousness and type. Click one to see
-  what happens and when, the code around each place, what to use instead, and what fixing it does
+- **Problems:** shutdowns, security problems, your own code and the rest in one list, with filters by
+  seriousness and type. Click one to see what happens and when, the code around each place, what to use instead, and what fixing it does
   to the score.
 - **Packages:** everything your app is built on, as rings: your app in the middle, then groups, the
   packages you chose, and what those bring in. A bigger slice is used by more of your files. Click to
@@ -331,8 +330,8 @@ once and fills in when the scan finishes (a few seconds for a repository of 1,00
   bigger changes, and what a person has to decide, with your score after each step.
 - **History:** the score over 30 days, 90 days or a year, and what moved it: the problems that are
   new, that went away, or that became more serious. Open a day to see its list.
-- **Settings:** what may use the internet, folders to skip, ignored problems, your own key for AI fixes, and the colours:
-  light, night, or the same as your computer.
+- **Settings:** what may use the internet, folders to skip, ignored problems, your own key for AI
+  fixes, and the colours: light, night, or the same as your computer.
 
 ⌘K or Ctrl+K searches pages, services, packages, files and problems. The arrow keys move through the list.
 
@@ -366,7 +365,8 @@ changed file with the added lines in green and the removed ones in red.
    places, is named under *For you to do*.
 4. **It runs your tests** before and after, in the container and with no internet. There are three
    answers: *Your tests pass*, *It breaks your tests*, with the names of the tests, and *Not tested*,
-   with the reason. It never says that a change is safe.
+   with the reason: no Docker, no tests, or tests that can't reach the change, such as Python tests
+   for an npm package. It never says that a change is safe.
 5. **Save to a new branch** adds one commit on a branch such as `deprecify/upgrade-jinja2-to-3-1-6`.
    Your own hooks don't run. Then the page gives you the command to push it, a title and a
    description, and you open the pull request yourself. In a folder without Git you get a patch for
@@ -612,14 +612,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: Deprecify-Labs/deprecify@v1.0.0   # a release tag: see the Releases page
+      - uses: Deprecify-Labs/deprecify@v2.0.0   # a release tag: see the Releases page
         with: {fail-on: overdue}
   migrate:
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: Deprecify-Labs/deprecify@v1.0.0
+      - uses: Deprecify-Labs/deprecify@v2.0.0
         with: {mode: migrate}
 ```
 
@@ -665,7 +665,7 @@ The same description of a fix is available anywhere: `deprecify migrate --verify
 
 `uses: Deprecify-Labs/deprecify@<tag>` runs the Action from this repository at that release, and
 installs Deprecify from the same checkout, so the Action and the tool are always the same version.
-It isn't listed on the GitHub Marketplace yet.
+It is on the [GitHub Marketplace](https://github.com/marketplace/actions/deprecify) too.
 
 ## Can AI agents still integrate your API? (`deprecify agent-check`)
 
@@ -836,29 +836,34 @@ used but not listed in any manifest. That's often a sign of an unpinned,
 transitive dependency. `locked` is `null` when no lockfile pins it. Locked
 specifiers are always written `==version`, in every ecosystem.
 
-## What 1.0 promises
+## What 2.0 promises
 
-From 1.0.0, Deprecify follows [Semantic Versioning](https://semver.org/). Until 2.0, these
-won't change in a way that breaks a script or a workflow:
+Deprecify follows [Semantic Versioning](https://semver.org/). Everything that 1.0 promised still holds in
+2.0: no script or workflow has to change. Until 3.0, these won't change in a way that breaks one:
 
 - **Commands and options:** every command and option in the [command reference](#command-reference),
   and what each one means. New ones may be added.
 - **Exit codes:** `0`, `1` and `2`, as in the table above.
-- **JSON and SARIF:** the fields of `--format json` for `scan`, `check`, `diff` and `migrate`, and
-  the SARIF that `check` writes. Fields may be added, never renamed or removed.
+- **JSON and SARIF:** the fields of `--format json` for `scan`, `check`, `diff`, `migrate` and, from
+  2.0, `audit`, and the SARIF that `check` and `audit` write. Fields may be added, never renamed or
+  removed. The names of problems, such as `security:pypi:jinja2`, stay the same from scan to scan.
 - **The GitHub Action:** its inputs and outputs.
-- **Knowledge-base files:** the TOML format that `--kb` reads.
+- **Files you write:** the TOML that `--kb` reads and, from 2.0, `deprecify.toml`.
 - **Python:** 3.12 stays supported until its end of life, in October 2028.
 
 Not promised, because they're for people rather than scripts, or still new:
 
 - The wording and layout of `text`, `markdown` and `html` output, and of the dashboard.
-- The deprecation data itself: every release adds entries and updates dates.
+- The deprecation data, the security list and the health score: new problems become known, so the same
+  code can get another score tomorrow.
 - The [experimental features](LIMITATIONS.md#experimental): AI fixes (`--allow-llm`),
   `agent-check --agent claude`, migration kits (`kit`, `--kit`), `--mock`, and the MCP server's
   tools.
 
-Fixes and new data come in patch releases (1.0.1), new features in minor ones (1.1.0).
+Fixes and new data come in patch releases (2.0.1), new features in minor ones (2.1.0).
+
+Two things look different from 1.x: `deprecify ui` is a new dashboard, and `pipx install deprecify`
+includes it. `deprecify[ui]` still installs.
 
 ## Supported APIs
 
@@ -932,7 +937,18 @@ TypeScript ([details](../benchmarks/RESULTS.md#typescript-and-java-at-scale-15-d
 | Import recall | 100% | 100% | 100% |
 | Recall of uses (estimated) | 92.9% | 99.1% | 97.3% |
 
-The benchmark found 13 problems, now fixed and covered by tests, and led to Java lambda
+The checks that are new in 2.0 were read by hand too, on other public code
+([details](../benchmarks/RESULTS.md#deprecify-audit-the-checks-on-your-own-code)):
+
+| Check | Right |
+|---|---|
+| Database queries built from what a user sends | 210 of 212 |
+| Certificate checks that are off | 231 of 241 |
+| Workflows that run text from anybody | 11 of 11 |
+| Unused packages | 76 of 76 |
+| Known security problems, against OSV.dev's own answers | 5,459 of 5,460 packages |
+
+The scanner's benchmark found 13 problems, now fixed and covered by tests, and led to Java lambda
 parameters being followed. Method, confidence
 intervals, every reviewed row and the per-repository results:
 **[benchmarks/RESULTS.md](../benchmarks/RESULTS.md)**. To rerun it:

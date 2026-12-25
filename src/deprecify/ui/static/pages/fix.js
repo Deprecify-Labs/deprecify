@@ -2,7 +2,7 @@
 // The server makes the change on a copy. This page asks how far it is, and draws what it has.
 
 import { copyButton, dot, h, link, plural, segments, space, toast } from "../dom.js";
-import { NeedToken, call, live, problem, store } from "../store.js";
+import { NeedToken, call, canFix, live, problem, recorded, store } from "../store.js";
 import { card, empty, toProblem } from "../parts.js";
 import { diffCard } from "../diff.js";
 import { openPullRequest } from "./pull-request.js";
@@ -17,8 +17,15 @@ let timer;
 
 const working = () => now?.state === "working";
 
+// The example on the website: the same answers, from when its fixes were made.
+function answered(path) {
+  const made = recorded(asked.split(" "));
+  return path === "fix" ? made : path === "fix/save" ? { ...made, saved: made.save } : {};
+}
+
 // Send something to /api/fix. Shows what went wrong, and gives null then.
 async function send(path, body) {
+  if (!live) return answered(path);
   try {
     const { ok, body: said } = await call(path, body);
     if (ok) return said;
@@ -164,11 +171,11 @@ function bottom() {
 
 export function fixPage() {
   const ids = store.part.split(" ").filter(problem);
-  if (!live) return h("div.page", empty("Fix it works on your own computer", "Run ", h("code", "deprecify ui"), " in your project to use it."));
+  if (!canFix(ids) && !live) return h("div.page", empty("Fix it works on your own computer", "Run ", h("code", "deprecify ui"), " in your project to use it."));
   if (!ids.length) return h("div.page", empty("Nothing to fix here", "The last scan has no problem like this. ", h("a", { href: "#/problems" }, "See all problems")));
   if (asked !== ids.join(" ")) {
     now = null;
-    const choices = ids.map(problem).flatMap((p) => Object.entries(p.options || {}).map(([old, several]) => [old, several, p.subject]));
+    const choices = !live ? [] : ids.map(problem).flatMap((p) => Object.entries(p.options || {}).map(([old, several]) => [old, several, p.subject]));
     if (choices.length) return choose(ids, choices);
     setTimeout(() => open(ids));
   }

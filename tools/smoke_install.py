@@ -5,9 +5,9 @@
 CI installs the built wheel with pip, pipx and uv tool on Linux, macOS and Windows, then
 runs this against the command that install put on disk. It checks what the test suite,
 which runs from the repository, can't: that the wheel carries every file it needs (the
-knowledge base, the dashboard's page and scripts), that the command starts, and that
-output piped to a file is UTF-8. --without-extras also checks that the
-MCP server, with its extra missing, names the right installer and the command that adds it.
+knowledge base, the tables of the audit, the dashboard's page and scripts), that the command
+starts, and that output piped to a file is UTF-8. --without-extras also checks that the MCP
+server, with its extra missing, names the right installer and the command that adds it.
 """
 
 from __future__ import annotations
@@ -49,6 +49,16 @@ def check_and_fix(exe: str, work: Path) -> None:
     run(exe, "migrate", str(work), "--apply", ok=(0, 1))
     assert (work / "app.py").read_bytes() != before, "migrate --apply changed nothing"
     print(f"check: {len(report['findings'])} findings; migrate --apply rewrote app.py")
+
+
+def audit(exe: str, work: Path) -> None:
+    """Everything at once, offline, and as one page."""
+    found = json.loads(run(exe, "audit", str(work), "--offline", "--format", "json").stdout)
+    assert found["problems"], "the audit found nothing in the sample app"
+    page = work.parent / "report.html"
+    run(exe, "audit", str(work), "--offline", "--format", "html", "-o", str(page))
+    assert "<html" in page.read_text(encoding="utf-8")[:200].lower(), "the report isn't a page"
+    print(f"audit: {len(found['problems'])} problems, a score of {found['score']['now']}")
 
 
 def without_extras(exe: str, installer: str) -> None:
@@ -130,6 +140,7 @@ def main() -> None:
         if args.without_extras:
             without_extras(exe, args.installer)
         dashboard(exe, work)
+        audit(exe, work)
         check_and_fix(exe, work)
 
 

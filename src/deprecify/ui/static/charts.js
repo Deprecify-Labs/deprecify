@@ -30,7 +30,7 @@ export function scoreLine(days, range, height, read, events = () => "") {
   const box = h("div.chart"), end = time(days.at(-1).date), first = time(days[0].date);
   const from = Math.max(end - range * DAY, Math.min(first, end - 14 * DAY));
   const at = (ms) => days.findLast((d) => time(d.date) <= ms) || null;
-  const rest = "Move over the line to read a day";
+  const rest = matchMedia("(hover: none)").matches ? "Touch the line to read a day" : "Move over the line to read a day";
   read.textContent = days.length > 1 ? rest : "It starts today";
   return whenSized(box, (width) => {
     const left = 30, right = width - 8, low = height - 26, shown = days.filter((d) => time(d.date) >= from);

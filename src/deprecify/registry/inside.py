@@ -8,8 +8,7 @@ from datetime import date
 from deprecify.known_apis import NPM, PYPI
 from deprecify.registry.contents import Contents, contents
 from deprecify.registry.kept import Kept
-
-_WRONG = (OSError, ValueError, KeyError, TypeError, AttributeError)
+from deprecify.registry.unpack import BROKEN
 
 
 class Inside:
@@ -25,7 +24,7 @@ class Inside:
             return Contents(tuple(found[0]), tuple(found[1]), found[2]) if found else None
         try:
             found = contents(self._get, ecosystem, name, version)
-        except _WRONG:
+        except BROKEN:
             return None  # asked again the next time
         said = [found.modules, found.commands, found.plugin] if found else None
         kept.keep_inside(name, version, said)

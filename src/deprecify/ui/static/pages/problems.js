@@ -1,7 +1,7 @@
 // Every problem in one list, with the details beside it.
 
 import { copyButton, day, dot, h, link, plural, segments } from "../dom.js";
-import { KIND, PART, SEVERITIES, SEVERITY, call, live, matches, problems, scoreWithout, store } from "../store.js";
+import { KIND, PART, SEVERITIES, SEVERITY, call, canFix, live, matches, problems, scoreWithout, store } from "../store.js";
 import { empty, facts, placeList, problemRow, toProblem } from "../parts.js";
 import { askToIgnore } from "../dialogs.js";
 import { toFix } from "./fix.js";
@@ -46,6 +46,8 @@ function answer(p, { why, gone, looked, lines, to }) {
     h("section", h("h2", "What is gone"), gone.map((one) => [h("p", h("code", one.name)), placeList(one.places, 0)]))];
 }
 function willItBreak(p) {
+  const known = store.report.compared?.[p.id]; // the example's answers
+  if (known) return h("div.stack", answer(p, known));
   if (!live || !Object.keys(p.upgrade || {}).length) return verdict(p);
   const key = `${store.report.scanned} ${p.id}`, box = h("div.stack");
   if (compared.has(key)) return box.append(...answer(p, compared.get(key)).filter(Boolean)), box;
@@ -73,7 +75,7 @@ function notices(list) {
 }
 
 export function howToFix(p) {
-  const command = p.recipes.length ? `deprecify migrate --recipe ${p.recipes[0]}` : "";
+  const command = p.recipes.length ? `deprecify migrate --recipe ${p.recipes[0]}` : !live && p.fixable && !canFix([p.id]) ? "deprecify ui" : "";
   return p.fix || command ? h("section", h("h2", "Fix"), p.fix ? h("p", p.fix) : null, command ? h("div.command",
     h("code", command), copyButton(command)) : null) : null;
 }
@@ -89,7 +91,7 @@ function inspector(p) {
       howToFix(p), p.notices?.length ? notices(p.notices) : null,
       facts([["About", p.subject], ["When", p.when], ...Object.entries(p.details), ["Part of the code", PART[p.part]],
         ["Score", `${now} to ${scoreWithout([p.id])} once it's fixed`], ["Source", p.source ? link(p.source, new URL(p.source).hostname) : null]])),
-    live ? h("div.act", store.fixed[p.id] ? h("span.muted", "Fixed on ", h("span.mono", store.fixed[p.id])) : null, h("span.space"), h("button.button.quiet", { type: "button", onclick: () => askToIgnore(p, save) }, "Ignore"),
+    live || canFix([p.id]) ? h("div.act", store.fixed[p.id] ? h("span.muted", "Fixed on ", h("span.mono", store.fixed[p.id])) : null, h("span.space"), live ? h("button.button.quiet", { type: "button", onclick: () => askToIgnore(p, save) }, "Ignore") : null,
       p.fixable ? h("a.button.main", { href: toFix([p.id]) }, "Fix it") : null) : null);
 }
 

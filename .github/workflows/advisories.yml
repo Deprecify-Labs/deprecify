@@ -12,6 +12,9 @@ name: Publish the security list
 on:
   schedule:
     - cron: "41 2 * * *" # every night, 02:41 UTC
+  push: # and when the way it's made changes: so the first list is there minutes after the merge
+    branches: [main]
+    paths: ["tools/advisories/**", ".github/workflows/advisories.yml"]
   workflow_dispatch:
 
 permissions:

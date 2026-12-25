@@ -2,6 +2,7 @@
 
 import re
 from itertools import pairwise
+from pathlib import Path
 
 import pytest
 
@@ -61,3 +62,19 @@ def test_a_report_carries_the_same_theme_with_its_fonts_inside():
     assert all(theme.font(name)[:4] == b"wOF2" for name in theme.FONTS)
     with pytest.raises(KeyError):
         theme.font("../theme.css")
+
+
+def test_the_website_wears_the_same_theme():
+    """Its style sheet imports the theme, and has colours of its own only at the top."""
+    site = Path(__file__).parent.parent / "website"
+    styles = (site / "src/site.css").read_text(encoding="utf-8")
+    assert "@import '../../src/deprecify/theme/theme.css';" in styles
+    rest = re.search(r":root \{.*?\n\}\n(.*)", styles, re.S)[1]
+    assert not re.search(r"#[0-9a-f]{3,8}\b|\brgba?\(|\bhsla?\(", rest)
+    named = set(re.findall(r"var\((--[\w-]+)", styles))
+    given = set(re.findall(r"^\s*(--[\w-]+):|[;{] (--[\w-]+):", styles, re.M))
+    known = {name for pair in given for name in pair if name} | set(theme.tokens())
+    assert named <= known, named - known
+    for page in (site / "src").rglob("*.tsx"):
+        text = page.read_text(encoding="utf-8")
+        assert "style=" not in text and not re.search(r"['\"]#[0-9a-f]{6}", text), page.name

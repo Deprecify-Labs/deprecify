@@ -39,7 +39,7 @@ function top() {
     h("b.name", { title: store.status?.root }, repo.name),
     repo.branch ? h("span.muted.wide", repo.branch) : null,
     h("span.muted.wide", { role: "status" }, scanning ? store.status.step || "Scanning…" : `Scanned ${ago(scanned)}`),
-    store.report.example ? h("span.muted.wide", "Example, with made-up data") : null,
+    store.report.example ? h("span.muted.wide", { title: "The code is made up. The packages, their problems and the dates are real." }, "Example project") : null,
     space(),
     h("button.button.quiet", { type: "button", onclick: () => openSearch(go), "aria-label": "Search everything" },
       icon("search"), h("span.roomy", "Search"), h("kbd.roomy", /Mac/.test(navigator.platform) ? "⌘K" : "Ctrl K")),

@@ -30,13 +30,13 @@ jobs:
       - name: Install website dependencies
         run: npm ci
         working-directory: website
-      - name: Test website utilities
+      - name: Test what the pages work out
         run: npm test
         working-directory: website
       - name: Type-check website
         run: npm run lint
         working-directory: website
-      - name: Build website
+      - name: Build every page, and check every link
         run: npm run build
         working-directory: website
 

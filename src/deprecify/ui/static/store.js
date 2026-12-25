@@ -75,6 +75,9 @@ export function isNew(p) {
   const last = store.report.days.at(-1);
   return last?.date === store.report.as_of && (last.new || []).some((n) => n.id === p.id);
 }
+// The website's example carries fixes that were made before: { "problem ids": the fix }.
+export const recorded = (ids) => (live ? null : store.report.fixes?.[ids.join(" ")]);
+export const canFix = (ids) => (live || Boolean(recorded(ids))) && ids.length > 0;
 export const problem = (id) => problems().find((p) => p.id === id);
 
 // The score with some problems gone: the same sum as deprecify/audit/score.py.

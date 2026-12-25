@@ -38,14 +38,24 @@ def update(made: Made, sandbox, work: Path, say: Callable[[str], None]) -> None:
     shutil.rmtree(tree, ignore_errors=True)
 
 
+def _own(tree: Path, path: Path) -> bool:
+    """A real file inside the copy. What runs in the container can put a link in its place, to a
+    file of this computer, and reading that would put it in the change."""
+    return (
+        path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(tree.resolve())
+    )
+
+
 def _run(made: Made, sandbox, original: Path, tree: Path, plan: Lock) -> bool:
     path, folder = tree / plan.file, (tree / plan.file).parent
+    if not _own(tree, path):
+        return False
     if path.name == "yarn.lock":
         path.write_text(forget(textfile.read(path), made.steps), encoding="utf-8")
     done = sandbox.run(tree, f"cd {_quoted(folder, tree)} && {plan.script}", network=True,
                        timeout=TIMEOUT, image=plan.image)  # fmt: skip
     shutil.rmtree(tree / OUT, ignore_errors=True)
-    if done.code != 0:
+    if done.code != 0 or not _own(tree, path):
         made.locked_out[plan.file] = tail(done.output, 12)
         return False
     before, now = textfile.read(original / plan.file), textfile.read(path)

@@ -15,6 +15,7 @@ from deprecify.fix.snapshot import take
 from deprecify.fix.tested import NO_DOCKER, NO_TESTS
 from deprecify.fix.tested import Tested as Verdict
 from deprecify.migrate import FileChange
+from deprecify.verify.installed import installed
 from deprecify.verify.runner import Run
 from tests.conftest import known
 
@@ -234,6 +235,29 @@ GREEN = Run({"t::a": "passed"}, {"app.py": {1}})
 def test_tests_that_pass_with_the_change(runs):
     told = runs(GREEN, GREEN)
     assert (told.state, told.before, told.after) == ("passed", "1 passed", "1 passed")
+
+
+def test_tests_for_another_language_say_nothing(runs):
+    web = FileChange("web/package.json", '{"a": 1}', '{"a": 2}', ["upgrade"])
+    told = runs(GREEN, GREEN, [web])
+    assert (told.state, told.before) == ("not tested", "")
+    assert told.why.startswith("Your tests run with pytest, and this change is in another")
+    both = runs(GREEN, GREEN, [*CHANGE, web])
+    assert (
+        both.state == "passed" and "No test runs all of the change in web/package.json" in both.why
+    )
+
+
+def test_a_package_that_the_tests_ran_without(tmp_path):
+    assert installed(tmp_path, "pypi", "requests") == ""  # nothing is installed: it can't tell
+    (tmp_path / ".venv/lib/python3.12/site-packages/PyYAML-6.0.1.dist-info").mkdir(parents=True)
+    (tmp_path / "node_modules/axios").mkdir(parents=True)
+    (tmp_path / "node_modules/axios/package.json").write_text(
+        '{"version": "1.6.7"}', encoding="utf-8"
+    )
+    assert installed(tmp_path, "pypi", "pyyaml") == "6.0.1"
+    assert installed(tmp_path, "npm", "axios") == "1.6.7"
+    assert installed(tmp_path, "pypi", "requests") is installed(tmp_path, "npm", "vite") is None
 
 
 def test_a_broken_test_is_never_called_passed(runs):

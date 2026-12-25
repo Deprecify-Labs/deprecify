@@ -1,6 +1,6 @@
 # Deprecify as a GitHub Action. Docs: README, "GitHub Action".
 name: Deprecify
-description: Find deprecated APIs and retired AI models in your code, and open pull requests that fix them, checked by your tests.
+description: Find API shutdowns, unsafe packages, licence conflicts and risky code, and open pull requests with tested fixes.
 author: Deprecify Labs
 branding: # GitHub allows only a Feather icon and a set color here, not an image
   icon: sunset

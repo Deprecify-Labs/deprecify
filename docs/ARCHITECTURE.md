@@ -79,8 +79,8 @@ A breaking change becomes a merged fix in five steps:
 
 ## The code
 
-This section documents the code as it is: about 24,000 lines in 396 Python modules, plus about
-2,300 lines of knowledge-base data. Every Python module is at most 100 lines, which a test
+This section documents the code as it is: about 24,000 lines in 397 Python modules, plus about
+2,400 lines of knowledge-base data. Every Python module is at most 100 lines, which a test
 enforces, so each file does one job.
 
 ### Repo flow
@@ -410,6 +410,21 @@ needs, and publishes one 3.5 MB file with its SHA-256 as the files of a release.
 more than a tenth isn't published. `benchmarks/security.py` compares Deprecify's answers with
 OSV.dev's own.
 
+### The reports on the website
+
+The website shows the real dashboard, from the same files, on reports saved as JSON.
+
+- **Explore:** `tools/explore.py` audits twelve public projects at exact commits. `public()` then takes
+  out what isn't public already: weaknesses in the project's own code, keys, and what its licences
+  mean for it. A test reads the written files again. A workflow makes them every Monday, and a person
+  reviews the pull request.
+- **The example:** `tools/example/project.toml` is a small app with one of every kind of problem.
+  `make.py` writes it out with lockfiles from the day it names, audits it, works out one year of
+  history from the dates of the public notices, and runs every fix and its tests in Docker. The page
+  plays those answers back, so Fix it works without a server.
+- **The pages** are React, rendered to HTML when the site is built. `docs/GUIDE.md` becomes a page too,
+  so the guide exists once. The build checks every link and every `#section`.
+
 ## Tech stack
 
 ```mermaid
@@ -457,7 +472,7 @@ flowchart LR
 | Quality | [Ruff](https://docs.astral.sh/ruff/) lint + format, [pytest](https://pytest.org/) with coverage on [Codecov](https://codecov.io/gh/Deprecify-Labs/deprecify), [codespell](https://github.com/codespell-project/codespell), [pre-commit](https://pre-commit.com/) hooks (tests on push), [accuracy benchmark](https://github.com/Deprecify-Labs/deprecify/blob/main/benchmarks/RESULTS.md) on 57 open-source repos |
 | CI | GitHub Actions: every pre-commit hook plus a secret scan of the whole git history; one job per system: tests on Python 3.12 and 3.14 on Linux, 3.12 on Windows and 3.14 on macOS, then the built wheel installed with pip, pipx and uv and the Action run on each; the website's tests and build |
 | Security | [gitleaks](https://github.com/gitleaks/gitleaks) on every commit and over the whole history in CI, private vulnerability reporting; a project's tests run in a sandbox, without its secrets files |
-| Docs | Markdown in this repository, and [deprecify.pages.dev](https://deprecify.pages.dev): a static React site on Cloudflare Pages |
+| Docs | Markdown in this repository, and [deprecify.pages.dev](https://deprecify.pages.dev): plain pages made from React when the site is built, on Cloudflare Pages, with no script, font or picture from another site |
 
 Runtime dependencies: **Typer**, **PyYAML**, **LibCST**, **packaging**, **tree-sitter** with its JavaScript,
 TypeScript and Java grammars, and the dashboard's server, **Starlette** and **uvicorn**. All ship
@@ -520,15 +535,17 @@ tests/                         One file per area, such as test_python_scanner.py
   workflows/ci.yml       Hooks, a history secret scan, tests and installs on Linux, macOS and Windows,
                          the Action on all three, the website
   workflows/release.yml  Build and publish to PyPI (trusted publishing) after a merge to main
-  workflows/advisories.yml  Nightly: make the security list from OSV.dev, publish it as a release
-  workflows/explore.yml  Weekly: recheck the Explore page's projects, open a pull request
+  workflows/advisories.yml  Nightly, and when it changes: make the security list, publish it as a release
+  workflows/explore.yml  Weekly: make the reports on the website again, open a pull request
   workflows/watch-changelogs.yml  Daily: compare providers' deprecation pages, open a PR
   ISSUE_TEMPLATE/        Bug report and API request forms
 tools/changelog_watch/   Read deprecation pages, keep their facts, report what's new
 tools/advisories/        Make the nightly security list from OSV.dev's data
 tools/                   Also: release.py (version bumps), smoke_install.py (CI's install check),
-                         website_data.py (the site's numbers), brand_images.py (README and social
-                         pictures), explore.py and explore.toml (the website's Explore page)
+                         website_data.py (the site's dates), explore.py and explore.toml (the reports
+                         on public projects), example/ (the example project and its recorded fixes),
+                         dashboard_images.py (screenshots), brand_images.py (README, share picture
+                         and banners)
 watch/facts/             Dates, model IDs and API paths last seen on each page
 benchmarks/
   corpus.toml            57 repositories pinned to exact commits
@@ -542,7 +559,8 @@ action.yml, action/        The GitHub Action: check or audit (SARIF, summary, co
                          requests)
 Dockerfile               The dashboard for a team server (password required)
 docs/                    The guide, the architecture, known limitations, and brand/
-website/                 deprecify.pages.dev: React, Vite and Tailwind
+website/                 deprecify.pages.dev: plain pages made from React, the guide, and the dashboard
+                         on saved reports
 CONTRIBUTING.md          Setup, adding an API, pre-PR checks
 SECURITY.md              Private vulnerability reporting
 CODE_OF_CONDUCT.md       How we treat each other, and how to report a problem
@@ -558,7 +576,7 @@ uv sync
 uv run pytest
 ```
 
-The suite has 581 tests, 9 of which you opt into (they need Docker or Node.js): the scanners,
+The suite has about 1,160 tests, 11 of which you opt into (they need Docker or Node.js): the scanners,
 the manifests, every knowledge-base entry run against real code, the spec diff and its links to
 code, every recipe against its fixtures, `migrate --apply` failing safely, the dashboard
 (including a real server), the CLI and its formats, UTF-8 everywhere so Windows behaves like
@@ -581,7 +599,7 @@ request cancels the older run.
 
 | Job | What it checks |
 |---|---|
-| `website` | The website's tests, type-check and build |
+| `website` | The website's tests, types and build, which fails on a link that leads nowhere |
 | `pre-commit` | Every commit hook on every file, and secrets anywhere in the git history |
 | `test` (Linux, macOS, Windows × Python 3.12, 3.14) | `uv sync --locked`, then the test suite with coverage (sent to Codecov from Linux) |
 | `install` (Linux, macOS, Windows × pip, pipx, uv) | Builds the wheel, installs it, and runs `check`, `migrate --apply` and the dashboard from it |

@@ -3,12 +3,11 @@ none of them is gone for certain; which file it's imported from isn't checked.""
 
 from __future__ import annotations
 
-import io
 import re
-import tarfile
 
 from deprecify.registry import npm
 from deprecify.registry.pypi import Get
+from deprecify.registry.unpack import tarred
 
 MOST = 60_000_000  # bytes of source read
 _SAID = re.compile(
@@ -37,18 +36,12 @@ class Tarball:
     def __init__(self, body: bytes) -> None:
         self.offers: set[str] = set()
         types, sources, read = set(), set(), 0
-        with tarfile.open(fileobj=io.BytesIO(body), mode="r:gz") as archive:
-            for member in archive:  # read in memory: nothing is written to the disk
-                name = member.name
-                if not member.isfile() or not name.endswith(
-                    (".js", ".cjs", ".mjs", ".ts", ".mts", ".cts")
-                ):
-                    continue
-                read += member.size
-                if read > MOST:
-                    raise ValueError("the package is too big to compare")
-                text = archive.extractfile(member).read().decode("utf-8", "replace")
-                (types if ".d." in name else sources).update(_names(text))
+        code = (".js", ".cjs", ".mjs", ".ts", ".mts", ".cts")
+        for name, text in tarred(body, lambda name: name.endswith(code), MOST):
+            read += len(text)
+            if read > MOST:
+                raise ValueError("the package is too big to compare")
+            (types if ".d." in name else sources).update(_names(text))
         self.offers = types | sources
 
     def has(self, name: str) -> bool | None:

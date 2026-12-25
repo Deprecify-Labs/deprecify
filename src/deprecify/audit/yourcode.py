@@ -26,8 +26,9 @@ def _problem(rule: str, file: str, hits: list[Hit]) -> Problem:
     if secret:
         key = keys.kinds()[rule.removeprefix("secret-")]
         says |= {"title": says["title"].format(name=key.title), "source": key.page}
-    places = sorted({Place(h.file, h.line, h.what, part(h.file)) for h in hits},
-                    key=lambda place: (place.file, place.line))  # fmt: skip
+    # A workflow runs with the project's own rights, also the one that is called tests.yml
+    places = [Place(h.file, h.line, h.what, "code" if rule.startswith("workflow") else part(h.file))
+              for h in sorted(set(hits), key=lambda hit: (hit.file, hit.line))]  # fmt: skip
     return Problem(
         id=f"code:{rule}" + (f":{file}" if file else ""),
         kind=CODE,

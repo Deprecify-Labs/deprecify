@@ -21,7 +21,14 @@ from deprecify.cli import app
 ROOT = Path(__file__).parent.parent
 TEXT_CALLS = {"read_text", "write_text", "open"}
 COMMANDS = {"run", "check_output", "Popen"}
-NOT_FILES = {"webbrowser", "tarfile", "zipfile", "opener"}  # their open() isn't a file
+NOT_FILES = {
+    "webbrowser",
+    "tarfile",
+    "zipfile",
+    "archive",
+    "opener",
+    "Image",
+}  # their open() isn't a file
 
 
 def _no_encoding(call: ast.Call) -> bool:
