@@ -1,8 +1,10 @@
 """The health score, out of 100.
 
 Every problem costs points: 8 when it's critical, 4 high, 2 medium, 1 low, and a quarter of
-that when it's only in tests, examples or docs. Then `100 * e^(-points / 100)`: it falls fast
-at first and slower after, so a project with many problems still sees each fix raise it.
+that when it can't stop the app by itself: it's only in tests, examples or docs, or in a
+package that is only for development or that another package brings in. Then
+`100 * e^(-points / 100)`: it falls fast at first and slower after, so a project with many
+problems still sees each fix raise it.
 Medium and low problems can only cost so much together, so many small things never hide
 (or outweigh) one big one.
 """
@@ -16,7 +18,7 @@ from deprecify.audit.problem import CRITICAL, HIGH, LOW, MEDIUM, SEVERITIES, Pro
 
 COST = {CRITICAL: 8.0, HIGH: 4.0, MEDIUM: 2.0, LOW: 1.0}
 LIMIT = {MEDIUM: 40.0, LOW: 10.0}  # the most that all problems of this kind cost together
-ELSEWHERE = 0.25  # tests, examples and docs
+ELSEWHERE = 0.25  # every part but "code"
 
 
 def cost(problem: Problem) -> float:

@@ -16,6 +16,13 @@ Free, with no account, and your code never leaves your machine.
 - **A new dashboard** (`deprecify ui`), now part of every install: a health score out of 100, every
   problem in one list with the code beside it, the services your code talks to, every deadline, and
   search with ⌘K. Light and night colours.
+- **Security problems** in your packages, checked on your computer against a list that is downloaded
+  once a day: how serious each is, the version that fixes it, which files import the package, what
+  brings it in, and whether the upgrade breaks something we know of. Harmful packages are always
+  critical. The download says nothing about you or your code, and Settings can turn it off.
+- **`deprecify audit`**: everything the dashboard finds, in the terminal, as JSON or as SARIF, with
+  `--fail-on` for CI.
+- **History**: how the score moved, and which problems are new, gone or more serious.
 - **Ignore a problem** for a while or until it changes, with a reason. It is saved in
   `deprecify.toml`, in your repository, so your team shares it.
 - HTML reports have the same look as the dashboard.

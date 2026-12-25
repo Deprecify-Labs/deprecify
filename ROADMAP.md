@@ -244,7 +244,8 @@ Then it helps you open the pull request yourself.
     straight from 100 gave 0 to five of the 12 Explore projects, which helps nobody. This way they
     get between 7 and 78, and every fix still raises the score;
   - low and medium problems have a limit, so many small things can't hide one big one;
-  - problems in tests, examples and docs count a quarter of problems in the app's own code;
+  - problems in tests, examples and docs count a quarter of problems in the app's own code, and so
+    do packages that are only for development or that another package brings in (phase 2);
   - shows what to fix to raise it.
 - [x] **Overview:** the score, critical problems, the first five things to fix, and problems by type.
 - [x] **Problems:** a list with search, and filters by seriousness and type. Click one to see the
@@ -300,24 +301,24 @@ flowchart LR
 
 **What we build**
 
-- [ ] The nightly job, and the download with its checksum. If the data is more than three days old,
-      the dashboard says so.
-- [ ] **Security problems:** each package with a known problem, how serious it is, and the lowest
+- [x] The nightly job, and the download with its checksum. If the data is more than three days old,
+      the dashboard says so. (The job runs, and the download works, once this is on `main`.)
+- [x] **Security problems:** each package with a known problem, how serious it is, and the lowest
       version that fixes it. It covers packages that your packages bring in, when a lockfile lists them.
-- [ ] **Harmful packages** are always critical.
-- [ ] **Where it's used:** the files that import the package. The public data almost never names the
+- [x] **Harmful packages** are always critical.
+- [x] **Where it's used:** the files that import the package. The public data almost never names the
       unsafe function (6 of 14,526 Python entries), so we say "used in 2 places", never "you are in
       danger".
-- [ ] **Will it break?** for each fix: *these lines break*, *no break found* or *unknown*.
-- [ ] **History:** today against yesterday, the score for 30 days, 90 days or a year, and what
+- [x] **Will it break?** for each fix: *these lines break*, *no break found* or *unknown*.
+- [x] **History:** today against yesterday, the score for 30 days, 90 days or a year, and what
       moved it. Click a day to see why.
-- [ ] `deprecify audit`: the same results in the terminal, as JSON and as SARIF.
+- [x] `deprecify audit`: the same results in the terminal, as JSON and as SARIF.
 
 **Done when**
 
-- [ ] On 100 packages picked at random, the results match what OSV.dev answers for the same versions.
-- [ ] It works offline with yesterday's file, and refuses a file whose checksum is wrong.
-- [ ] A test proves that the download sends nothing about the repository.
+- [x] On 100 packages picked at random, the results match what OSV.dev answers for the same versions.
+- [x] It works offline with yesterday's file, and refuses a file whose checksum is wrong.
+- [x] A test proves that the download sends nothing about the repository.
 
 ## Phase 3: Fix it
 

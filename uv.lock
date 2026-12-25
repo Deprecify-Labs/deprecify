@@ -368,6 +368,7 @@ name = "deprecify"
 source = { editable = "." }
 dependencies = [
     { name = "libcst" },
+    { name = "packaging" },
     { name = "pyyaml" },
     { name = "starlette" },
     { name = "tree-sitter" },
@@ -403,6 +404,7 @@ requires-dist = [
     { name = "keyring", marker = "extra == 'ai'", specifier = ">=25.7.0" },
     { name = "libcst", specifier = ">=1.9.0" },
     { name = "mcp", marker = "extra == 'mcp'", specifier = ">=2.3.0" },
+    { name = "packaging", specifier = ">=24.0" },
     { name = "pyyaml", specifier = ">=6.0.4" },
     { name = "starlette", specifier = ">=1.10.0" },
     { name = "tree-sitter", specifier = ">=0.24" },

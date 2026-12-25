@@ -37,11 +37,11 @@ def when(finding: Finding, as_of: date) -> str:
 def effect(finding: Finding, as_of: date) -> str:
     """What happens to the lines that use it."""
     return {
-        "Already off": "They fail when they run.",
-        "Fails now": "They fail when they run.",
-        "Breaks on upgrade": "They work with the version you pin, and fail once you upgrade.",
-        "No date yet": "They still work. No end date has been announced.",
-    }.get(when(finding, as_of), "They work until the day it goes.")
+        "Already off": "Calls to it fail.",
+        "Fails now": "Calls to it fail.",
+        "Breaks on upgrade": "That works with the version you pin, and fails once you upgrade.",
+        "No date yet": "That still works. No end date has been announced.",
+    }.get(when(finding, as_of), "That works until the day it goes.")
 
 
 def why(finding: Finding, as_of: date) -> str:

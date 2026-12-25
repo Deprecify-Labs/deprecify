@@ -1,14 +1,29 @@
 // What is skipped, ignored and allowed, and how the dashboard looks.
 
-import { copyButton, day, h, segments } from "../dom.js";
+import { copyButton, day, h, segments, toast } from "../dom.js";
 import { call, store } from "../store.js";
 import { card } from "../parts.js";
 import { draw, save } from "../app.js";
 
 const row = (title, text, ...side) => h("div.setting", h("div", title ? h("b", title) : null, text ? h("p.muted", text) : null), side);
 
+// A setting of this computer that is on or off.
+function toggle(name, title, text) {
+  const button = h("button.switch", { type: "button", role: "switch", "aria-label": title, "aria-checked": String(store.settings[name] !== false), "data-key": name,
+    onclick: async () => {
+      const on = store.settings[name] === false;
+      const { ok } = await call("settings", { [name]: on }).catch(() => ({ ok: false }));
+      if (!ok) return toast("That couldn't be saved");
+      store.settings[name] = on;
+      draw();
+      toast(`${title}: ${on ? "on" : "off"}. Scan again to use this.`);
+    } }, h("i"));
+  return row(title, text, button);
+}
+
 function internet() {
-  return card("What uses the internet", null, row("Nothing", "The dashboard reads your files and the list of shutdowns that came with it. It sends nothing."));
+  return card("What uses the internet", h("span.muted", "Nothing else does"),
+    toggle("security_list", "Daily security list", "One download a day, about 4 MB, from Deprecify's page on GitHub. It sends nothing about you or your code."));
 }
 
 function skipped() {
@@ -59,7 +74,7 @@ async function colours(value) {
 }
 
 export function settingsPage() {
-  return h("div.page.narrow", h("h1", "Settings"), internet(), skipped(), ignored(), aiKey(),
+  return h("div.page.narrow", h("div.title-row", h("h1", "Settings"), h("span.muted", "Kept on this computer")), internet(), skipped(), ignored(), aiKey(),
     card("Look", null, h("div.setting", h("span", "Colours"),
       segments([["light", "Light"], ["dark", "Night"], ["auto", "Same as my computer"]], store.settings.colours, colours, "Colours"))));
 }

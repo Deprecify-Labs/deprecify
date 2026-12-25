@@ -27,6 +27,20 @@ def _read(audit: Audit) -> dict:
         "shutdowns": audit.check.checked,
         "shutdowns_from": when.isoformat() if when else "",
         "stale": stale_note() or "",
+        "packages": len({(p.key, p.version) for p in audit.packages.packages}),
+        "unpinned": len({p.key for p in audit.packages.packages if not p.version}),
+        "security": _security(audit),
+    }
+
+
+def _security(audit: Audit) -> dict:
+    """How old the security list is: "nothing known" is only true on the day it was made."""
+    known = audit.security
+    return {
+        "made": known.made.isoformat(timespec="seconds") if known.made else "",
+        "entries": sum(sum(numbers) for numbers in known.counts.values()),
+        "old": known.old,
+        "note": known.note,
     }
 
 

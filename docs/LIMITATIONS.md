@@ -57,6 +57,17 @@ promised yet. They are outside [what 1.0 promises](GUIDE.md#what-10-promises):
 | **AI fixes are narrow on purpose** | One function per file per run, Python only, never for model retirements (choosing the next model is yours), and only kept when passing tests ran the change |
 | **The knowledge base is curated** | 153 entries from 19 providers, each checked by hand. A provider notice that isn't in it isn't reported; `--kb` adds your own. |
 
+## Security problems
+
+| Limitation | Consequence |
+|---|---|
+| **An exact version is needed** | A package without one, in a lockfile or a manifest, isn't checked. The dashboard says how many there are. Maven has no lockfile, so for a `pom.xml` only the versions written in it are checked, not what those packages bring in. |
+| **"Used" isn't "in danger"** | Deprecify says which files import a package. The public data names the weak function for almost no entry (6 of 14,526 for Python), so it can't say whether your code reaches it. |
+| **"No break found" isn't "safe"** | It rests on the version number and on the removals Deprecify knows. Packages do break things in small releases. |
+| **Some entries have no rating** | An entry that only has a CVSS 4 score, or none, is shown as "not rated yet" and counts as medium. |
+| **Three registries** | PyPI, npm and Maven. Packages from a private registry are matched by name and version, except against harmful packages, where only the name would match. |
+| **Python's import names** | The names that packages are imported by come from a list and from the package's own name. For a rare one, "No import found" can be wrong. |
+
 ## Not run for real yet
 
 - **MCP setup** is tested in Claude Code. Codex, Cursor and Antigravity read the same server,
