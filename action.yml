@@ -2,8 +2,8 @@
 name: Deprecify
 description: Find deprecated APIs and retired AI models in your code, and open pull requests that fix them, checked by your tests.
 author: Deprecify Labs
-branding:
-  icon: refresh-cw
+branding: # GitHub allows only a Feather icon and a set color here, not an image
+  icon: sunset
   color: blue
 
 inputs:

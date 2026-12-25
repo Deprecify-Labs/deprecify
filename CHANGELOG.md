@@ -8,6 +8,20 @@ From 0.9.1, every merge to `main` that changes the package is released automatic
 each release's notes are on the [GitHub Releases](https://github.com/Deprecify-Labs/deprecify/releases)
 page. This file keeps the highlights.
 
+## 2.0.0
+
+Deprecify now audits your code, and everything it finds is in one dashboard on your own computer.
+Free, with no account, and your code never leaves your machine.
+
+- **A new dashboard** (`deprecify ui`), now part of every install: a health score out of 100, every
+  problem in one list with the code beside it, the services your code talks to, every deadline, and
+  search with ⌘K. Light and night colours.
+- **Ignore a problem** for a while or until it changes, with a reason. It is saved in
+  `deprecify.toml`, in your repository, so your team shares it.
+- HTML reports have the same look as the dashboard.
+- `migrate --format markdown` says why again when it replaces a model, and names only what it
+  changed.
+
 ## 1.0.0
 
 Deprecify is stable. Nothing that worked in 0.10.0 changes; this release makes promises about it.

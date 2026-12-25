@@ -9,7 +9,6 @@ always https://deprecify.pages.dev. Remake the banners with `python tools/brand_
 |---|---|---|
 | X | `../png/deprecify-avatar-400.png` | `x-header-1500x500.png` (Header) |
 | LinkedIn company page | `../png/deprecify-avatar-400.png` (Logo) | `linkedin-page-cover-1128x191.png` (Cover image) |
-| Your own LinkedIn profile | your photo | `linkedin-profile-banner-1584x396.png` (Background photo) |
 | YouTube | `../png/deprecify-avatar-1024.png` | `youtube-banner-2560x1440.jpg` (Banner image) |
 | Instagram | `../png/deprecify-avatar-1024.png` | none |
 | Email (Outlook or Gmail), Product Hunt | `../png/deprecify-avatar-400.png` | none |

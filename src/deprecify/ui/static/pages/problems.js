@@ -1,0 +1,77 @@
+// Every problem in one list, with the details beside it.
+
+import { copyButton, dot, h, link, segments } from "../dom.js";
+import { KIND, PART, SEVERITIES, SEVERITY, live, matches, problems, scoreWithout, store } from "../store.js";
+import { empty, facts, placeList, problemRow, toProblem } from "../parts.js";
+import { askToIgnore } from "../dialogs.js";
+import { draw, go, save } from "../app.js";
+
+const shown = () => problems().filter((p) => (!store.severity || p.severity === store.severity)
+  && (!store.kind || p.kind === store.kind) && (!store.query || matches(p, store.query)));
+
+function choose(change) {
+  Object.assign(store, change);
+  draw();
+}
+
+function filters() {
+  const kinds = Object.keys(KIND).filter((kind) => problems().some((p) => p.kind === kind));
+  return h("div.filters",
+    h("input.field", {
+      type: "search", value: store.query, placeholder: "Filter by package, file or problem", "data-key": "filter",
+      "aria-label": "Filter problems", oninput: (event) => choose({ query: event.target.value }),
+    }),
+    segments([["", "All"], ...SEVERITIES.map((name) => [name, SEVERITY[name], name])], store.severity,
+      (severity) => choose({ severity }), "Seriousness"),
+    kinds.length > 1 || store.kind ? segments([["", "All types"], ...kinds.map((kind) => [kind, KIND[kind]])], store.kind,
+      (kind) => choose({ kind }), "Type") : null);
+}
+
+function verdict(p) {
+  if (!p.breakable) return null;
+  const [colour, title, text] = p.breaks === null
+    ? ["medium", "Will it break? We can't tell", "There isn't enough information. A person should check before changing it."]
+    : p.breaks
+      ? [p.severity, p.breaks === 1 ? "1 line of your code uses it" : `${p.breaks} lines of your code use it`, p.effect]
+      : ["ok", "No break found", "We found nothing in your code that uses what changed."];
+  return h("div.verdict", { style: { "border-color": `var(--${colour})` } }, h("b", title), h("span.muted", text));
+}
+
+export function howToFix(p) {
+  const command = p.recipes.length ? `deprecify migrate --recipe ${p.recipes[0]}` : "";
+  return p.fix || command ? h("section", h("h2", "Fix"), p.fix ? h("p", p.fix) : null, command ? h("div.command",
+    h("code", command), copyButton(command)) : null) : null;
+}
+
+function inspector(p) {
+  const { now } = store.report.score;
+  return h("aside.inspector", { "aria-label": p.title },
+    h("div.head", dot(p.severity), h("span", SEVERITY[p.severity]), h("span.muted", KIND[p.kind]), h("span.space"),
+      h("a.button.quiet.close", { href: "#/problems" }, "Close")),
+    h("div.body", { "data-scroll": `inspector:${p.id}` },
+      h("div", h("h1", p.title), h("p.muted", p.why)), verdict(p),
+      p.places.length ? h("section", h("h2", "Where"), placeList(p.places)) : null,
+      howToFix(p),
+      facts([["About", p.subject], ["When", p.when], ...Object.entries(p.details), ["Part of the code", PART[p.part]],
+        ["Score", `${now} to ${scoreWithout([p.id])} once it's fixed`], ["Source", p.source ? link(p.source, new URL(p.source).hostname) : null]])),
+    live ? h("div.act", h("span.space"), h("button.button.quiet", { type: "button", onclick: () => askToIgnore(p, save) }, "Ignore")) : null);
+}
+
+function arrows(event) {
+  const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+  const next = step && event.target.closest(".row")?.[step > 0 ? "nextElementSibling" : "previousElementSibling"];
+  if (next) next.focus(), next.click(), event.preventDefault();
+}
+
+export function problemsPage() {
+  const list = shown(), open = problems().find((p) => p.id === store.part), now = open || list[0];
+  if (!problems().length) return h("div.page", empty("No problems found", "Nothing that Deprecify checks is wrong in the files it read."));
+  return h("div.split", { class: `split${open ? " open" : ""}`, onkeydown: (event) => {
+    if (event.key === "Escape" && open) go("#/problems");
+  } },
+  h("div.list", { "data-scroll": "problems" }, filters(), h("div", { onkeydown: arrows },
+    list.length ? list.map((p) => problemRow(p, p === now)) : h("p.muted.inside", "Nothing matches."))),
+  now ? inspector(now) : null);
+}
+
+export { toProblem };

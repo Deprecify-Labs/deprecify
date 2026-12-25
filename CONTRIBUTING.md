@@ -125,8 +125,9 @@ Every merge to `main` that changes the package is released to PyPI on its own
   patch number (0.9.1 → 0.9.2), tests and builds that version, publishes it to PyPI, then
   creates the tag and a GitHub Release listing the merged pull requests.
 - Put `[minor]` or `[major]` in the pull request's title for a bigger step (0.9.2 → 0.10.0, or
-  → 1.0.0), or `[skip release]` for none. Merges that change only the website, docs or
-  benchmarks are not released: what counts as the package is `SHIPPED` in `tools/release.py`.
+  → 1.0.0), or `[skip release]` for none. The merged commit's message counts too. Merges that
+  change only the website, docs or benchmarks are not released: what counts as the package is
+  `SHIPPED` in `tools/release.py`.
 - To release by hand, use **Actions → Release → Run workflow** and choose the step.
 - The website deploys from `main` through Cloudflare Pages, separately.
 

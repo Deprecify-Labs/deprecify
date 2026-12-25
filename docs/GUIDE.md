@@ -36,14 +36,16 @@ source .venv/bin/activate
 python -m pip install deprecify
 ```
 
-The dashboard (`ui`), AI fixes (`ai`) and the MCP server (`mcp`) are optional extras. Name every
-one you want, because uv and pipx replace the whole install:
+AI fixes (`ai`) and the MCP server (`mcp`) are optional extras. Name every one you want, because
+uv and pipx replace the whole install:
 
 ```bash
-uv tool install "deprecify[ui,ai,mcp]"
-pipx install --force "deprecify[ui,ai,mcp]"        # --force: if it's already installed
-python -m pip install "deprecify[ui,ai,mcp]"       # in the virtual environment
+uv tool install "deprecify[ai,mcp]"
+pipx install --force "deprecify[ai,mcp]"        # --force: if it's already installed
+python -m pip install "deprecify[ai,mcp]"       # in the virtual environment
 ```
+
+The dashboard needs no extra. `deprecify[ui]`, from 1.x, still installs, and adds nothing.
 
 ## `deprecify scan`: which APIs your code uses
 
@@ -192,15 +194,57 @@ operation; webhook helpers and endpoints Stripe has since removed stay unlinked.
 
 ## `deprecify ui`: a dashboard on your machine
 
-`deprecify ui` starts a server on `127.0.0.1:8787` and opens your browser. The page
-appears at once and fills in when the scan finishes (a few seconds for a repository
-of 1,000 files). It has four screens:
+`deprecify ui` starts a server on `127.0.0.1:8787` and opens your browser. The page appears at
+once and fills in when the scan finishes (a few seconds for a repository of 1,000 files).
 
-- **Overview:** deadline counts and every API, most urgent first.
-- **API detail:** the deprecations that affect one API, and every place your code
-  uses it, with the code around each place.
-- **Deadlines:** a timeline of every dated deprecation, with today marked.
-- **Settings:** folders to ignore, applied with a rescan.
+- **Overview:** a health score out of 100, how it moved, and the first five things to fix.
+- **Problems:** every problem in one list, with filters by seriousness and type. Click one to see
+  what happens and when, the code around each place, what to use instead, and what fixing it does
+  to the score.
+- **Packages:** the services your code talks to, what it uses of each, and every deadline in order.
+- **Settings:** folders to skip, ignored problems, your own key for AI fixes, and the colours:
+  light, night, or the same as your computer.
+
+⌘K or Ctrl+K searches pages, services, files and problems. The arrow keys move through the list.
+
+`deprecify ui report.json` opens a report saved as JSON in the same dashboard. Nothing in it can
+change, and it holds file names and line numbers, never code.
+
+### The health score
+
+A critical problem costs 8 points, a high one 4, a medium one 2 and a low one 1, and a quarter of
+that when it is only in tests, examples or docs. All medium problems together cost at most 40, and
+all low ones at most 10. The score is `100 × e^(−points / 100)`, rounded: it falls fast at first and
+slower after, so every fix raises it. It is 100 only when nothing was found.
+
+| | Critical | High | Medium | Low |
+|---|---|---|---|---|
+| **A shutdown** | already off, or within 30 days | within 90 days | later | no date yet |
+| **Removed from an SDK** | the version you use no longer has it | no version is pinned | the version you pin still has it | |
+| **An SDK that loses support** | | already, or within 30 days | within 90 days | later |
+
+### Ignore a problem
+
+**Ignore** hides a problem for 30 days, 90 days or until it changes, with your reason. It is written
+to `deprecify.toml` in the repository, so your team shares it, and you can edit that file yourself:
+
+```toml
+skip = ["tests/fixtures"]          # folders and files the dashboard doesn't read
+
+[[ignore]]
+problem = "shutdown:openai-models-2027-01-14"
+reason = "We replace it in January"
+until = 2027-01-10
+```
+
+The dashboard follows this file. `deprecify check` and the GitHub Action don't, so a check that
+fails today can't be silenced by accident.
+
+### What stays on your computer
+
+Each scan saves the day's score and the names of the problems, never code, so the dashboard can show
+how the score moved. They are in `~/.local/share/deprecify` (on Windows, `%LOCALAPPDATA%\deprecify`;
+set `DEPRECIFY_DATA` to move it), with your settings.
 
 It is built to be safe to leave running:
 
@@ -482,7 +526,7 @@ entry, so `--kit` changes nothing for code that doesn't use your API.
 | `deprecify apis [NAME]` | The 108 supported providers: SDK packages, API hosts, changelog pages |
 | `deprecify diff OLD NEW` | What changed between two versions of an OpenAPI spec (files or https URLs), for clients. With `--code PATH`, the places each change reaches |
 | `deprecify migrate [PATH]` | Show the fixes the recipes would make, as a diff; `--apply` writes them |
-| `deprecify ui [PATH]` | Open the dashboard in your browser, served from 127.0.0.1. Needs the `ui` extra |
+| `deprecify ui [PATH]` | Open the dashboard in your browser, served from 127.0.0.1: a repository, or a report saved as JSON |
 | `deprecify mcp` | Run the MCP server over stdio, for AI assistants. Needs the `mcp` extra |
 | `deprecify assistants [CLIENT...]` | Print the MCP setup for Claude Code, Codex, Cursor and Antigravity; `--write` adds it to the project at `--path` |
 | `deprecify agent-check SPEC` | Ask an AI agent to integrate the API from its docs, run the programs against a mock in Docker, and score them |

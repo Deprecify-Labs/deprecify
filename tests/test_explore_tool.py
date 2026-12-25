@@ -7,6 +7,8 @@ from pathlib import Path
 
 import pytest
 
+from deprecify.audit.parts import part
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import explore  # noqa: E402
 
@@ -32,7 +34,7 @@ import explore  # noqa: E402
     ],
 )
 def test_area(path, area):
-    assert explore.area(path) == area
+    assert part(path) == area
 
 
 def test_summary_counts_deadlines_and_own_code():

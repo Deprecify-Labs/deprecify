@@ -9,7 +9,8 @@ from importlib.util import find_spec
 from pathlib import Path
 
 # Each extra in pyproject.toml, and the modules it brings.
-EXTRAS = {"ui": ("starlette", "uvicorn"), "ai": ("anthropic", "keyring"), "mcp": ("mcp",)}
+# The dashboard is always there: `deprecify[ui]`, from 1.x, still installs and adds nothing.
+EXTRAS = {"ai": ("anthropic", "keyring"), "mcp": ("mcp",)}
 
 
 def installed(extra: str) -> bool:
@@ -47,7 +48,7 @@ def command(extra: str) -> str:
 
 
 def missing(feature: str, extra: str, error: ImportError | None = None) -> str:
-    """The message for a `feature` that needs `extra`, such as ("the dashboard", "ui")."""
+    """The message for a `feature` that needs `extra`, such as ("the MCP server", "mcp")."""
     if error is not None and installed(extra):  # it's there, so installing it won't help
         return f"{feature} couldn't start: {error}\n  in {sys.prefix}"
     how = installer(Path(sys.prefix))

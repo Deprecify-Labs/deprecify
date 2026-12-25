@@ -10,9 +10,9 @@ something rather than guess: a finding Deprecify reports should be real.
 | **Python** | 3.12, 3.13 and 3.14. CI tests 3.12 and 3.14, the two ends |
 | **Systems** | Linux, macOS and Windows. CI runs the tests on all three, and installs with pip, pipx and uv on each |
 | **Code it reads** | Python, JavaScript, TypeScript and Java, and their manifests and lockfiles |
-| **Needs nothing else** | `scan`, `check`, `migrate` (without `--verify`), `diff`, `deprecations`, `apis` |
+| **Needs nothing else** | `scan`, `check`, `ui`, `migrate` (without `--verify`), `diff`, `deprecations`, `apis` |
 | **Needs Docker** | `migrate --verify` (unless `--sandbox local`) and `agent-check` |
-| **Needs an extra** | the dashboard (`ui`), AI fixes (`ai`), the MCP server (`mcp`) |
+| **Needs an extra** | AI fixes (`ai`), the MCP server (`mcp`) |
 | **`--sandbox local` on Windows** | needs `sh`, from WSL or Git Bash |
 
 ## Experimental
