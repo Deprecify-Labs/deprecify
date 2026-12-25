@@ -11,6 +11,7 @@ from deprecify.fix.make import Made
 from deprecify.fix.tested import BROKEN, Tested
 from deprecify.fix.titles import title
 from deprecify.migrate import Note
+from deprecify.output.labels import unmentioned
 
 MADE_BY = "Made with [Deprecify](https://github.com/Deprecify-Labs/deprecify). Read the change " \
           "before you merge it."  # fmt: skip
@@ -43,7 +44,7 @@ def description(problems: list[Problem], made: Made, tested: Tested) -> str:
     lines = []
     for problem in problems[:SHOWN]:
         source = f" ([source]({problem.source}))" if problem.source else ""
-        said = f"**{problem.title}.** {problem.why} {problem.fix}"
+        said = unmentioned(f"**{problem.title}.** {problem.why} {problem.fix}")
         lines.append(re.sub(r"(?<!\.)\.\.(?!\.)", ".", said) + source)  # one full stop, not two
         lines.append("")
     lines += ["### What changed", ""]
@@ -57,7 +58,7 @@ def description(problems: list[Problem], made: Made, tested: Tested) -> str:
     said = notes(made.report.notes)
     for note in said[:SHOWN]:
         more = f" and {note['more']} more" if note["more"] else ""
-        todo.append(f"- `{note['file']}:{note['line']}`{more}: {note['message']}")
+        todo.append(f"- `{note['file']}:{note['line']}`{more}: {unmentioned(note['message'])}")
     if todo:
         lines += ["", "### To do by hand", "", *todo, *_more(len(said))]
     return "\n".join([*lines, "", "---", MADE_BY]) + "\n"

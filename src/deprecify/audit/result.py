@@ -10,6 +10,7 @@ from deprecify.advisories import SecurityList
 from deprecify.audit import licences, saved
 from deprecify.audit.choices import Choices, Ignore
 from deprecify.audit.problem import KINDS, LICENCE, SEVERITIES, SHUTDOWN, Problem
+from deprecify.audit.since import Since
 from deprecify.audit.stock import Stock
 from deprecify.deprecations import CheckReport
 from deprecify.packages import Inventory
@@ -39,6 +40,8 @@ class Audit:
     days: list[dict] = field(default_factory=list)  # saved scans, one a day
     checked: tuple[str, ...] = (SHUTDOWN,)  # the kinds this audit looked for, all the way
     security: SecurityList = field(default_factory=SecurityList)
+    since: Since | None = None  # what is new, when it is compared with an earlier report
+    lines: dict[str, int] = field(default_factory=dict)  # of each file: the Code map's boxes
 
     @property
     def packages(self) -> Inventory:

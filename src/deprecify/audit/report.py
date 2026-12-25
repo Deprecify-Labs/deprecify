@@ -4,6 +4,7 @@ saved report, an Explore project and the example on the website in the same way.
 from __future__ import annotations
 
 from deprecify import __version__
+from deprecify.audit.codemap import tree
 from deprecify.audit.history import changes
 from deprecify.audit.packages import licence_table, rows
 from deprecify.audit.result import Audit
@@ -73,6 +74,7 @@ def to_dict(audit: Audit) -> dict:
         "deadlines": deadlines(audit.problems),
         "packages": rows(audit),
         "licences": licence_table(audit),
+        "map": tree(audit.lines),
         "skip": audit.choices.skip,
         "read": _read(audit),
         "days": changes(audit.days),

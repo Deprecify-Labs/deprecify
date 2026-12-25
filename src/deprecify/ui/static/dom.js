@@ -29,7 +29,9 @@ export const svg = (name, attrs, ...children) =>
 const PATHS = {
   overview: "M3 10a7 7 0 1 1 14 0M10 10l3-3M5 15h10",
   problems: "M10 3 18 16.5H2zM10 8v4M10 14.4v.1",
-  code: "M3 3h8v14H3zM11 3h6v6h-6zM11 9h6v8h-6z",
+  map: "M3 3h8v14H3zM11 3h6v6h-6zM11 9h6v8h-6z",
+  code: "M7 5.5 2.5 10 7 14.5M13 5.5l4.5 4.5-4.5 4.5",
+  share: "M10 12.5V3M6.5 6.5 10 3l3.5 3.5M4 11v6h12v-6",
   packages: "M10 2.5 17 6v8l-7 3.5L3 14V6zM3 6l7 3.5L17 6M10 9.5v8",
   licences: "M5 2.5h7l3.5 3.5v11.5H5zM12 2.5V6h3.5M7.5 10h5M7.5 13h5",
   plan: "M4 5l1.5 1.5L8 4M4 11l1.5 1.5L8 10M11 5.5h6M11 11.5h6M11 16.5h6M4.5 16.5h2",

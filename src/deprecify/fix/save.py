@@ -16,6 +16,7 @@ from deprecify import textfile
 from deprecify.fix.git import GitError, git
 from deprecify.fix.snapshot import Snapshot
 from deprecify.migrate import FileChange
+from deprecify.yourcode.keys import mask
 
 
 def branch_name(root: Path, wanted: str) -> str:
@@ -73,4 +74,7 @@ def patch(changes: list[FileChange]) -> str:
         lines.append(f"diff --git {old} {new}\n")
         for line in difflib.unified_diff(_lines(change.before), _lines(change.after), old, new):
             lines.append(line if line.endswith("\n") else f"{line}\n\\ No newline at end of file\n")
-    return "".join(lines)
+    text = "".join(lines)
+    if mask(text) != text:
+        raise ValueError("A secret key stands beside the change, so it can't go in a patch.")
+    return text

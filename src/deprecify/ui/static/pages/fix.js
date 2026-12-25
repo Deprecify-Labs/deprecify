@@ -114,8 +114,8 @@ function counts(file) {
 const VERDICT = { passed: ["ok", "Your tests pass"], broken: ["critical", "It breaks your tests"], "not tested": ["medium", "Not tested"] };
 
 function tests() {
-  const { state, why, before, after, broke, output } = now.tests, [colour, title] = VERDICT[state];
   if (working()) return h("div.tests", { role: "status" }, h("b", h("i.spin", { "aria-hidden": "true" }), now.step), h("p.muted", "This can take a few minutes the first time."));
+  const { state, why, before, after, broke, output } = now.tests, [colour, title] = VERDICT[state];
   const row = (name, text) => text ? h("div.line-row", h("span.muted", name), h("span", text)) : null;
   return h("div.tests", { role: "status" }, h("b", dot(colour), title), row("Before", before), row("After", after), h("p.muted", why),
     broke.length ? h("details", h("summary", plural(broke.length, "test")), h("ul", broke.slice(0, 50).map((name) => h("li.mono", name)))) : null,

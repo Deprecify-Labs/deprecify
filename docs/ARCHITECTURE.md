@@ -79,7 +79,7 @@ A breaking change becomes a merged fix in five steps:
 
 ## The code
 
-This section documents the code as it is: about 22,000 lines in 371 Python modules, plus about
+This section documents the code as it is: about 24,000 lines in 396 Python modules, plus about
 2,300 lines of knowledge-base data. Every Python module is at most 100 lines, which a test
 enforces, so each file does one job.
 
@@ -91,7 +91,7 @@ through the scanner, matches it against the knowledge base and renders a report.
 ```mermaid
 flowchart TB
     CLI["<b>cli/</b><br/>Typer app, one file per command<br/><small>scan, check, apis, deprecations</small>"]
-    OUT["<b>output/</b><br/><small>text, Markdown, JSON, SARIF</small>"]
+    OUT["<b>output/</b><br/><small>text, Markdown, JSON, SARIF, HTML</small>"]
     CHK["<b>deprecations/</b><br/><small>check(), loader, validation,<br/>pattern and model-ID matching, deadlines</small>"]
     DATA[("<b>deprecations/data/*.toml</b><br/><small>153 entries, each with a source</small>")]
     SCAN["<b>scanner/</b><br/><small>core.scan, files.walk, dependencies</small>"]
@@ -369,11 +369,15 @@ duplicate IDs and dates in the wrong order are rejected when the file loads.
 4. `stock.take()` finds what the project is built on. `registry.look_up()` asks PyPI, npm and Maven
    Central about each public package, 16 at a time, and keeps the answers; `private.py` decides who is
    never asked for. `packages.unused()` and `runtimes.find()` add unused packages and old languages.
-5. `shutdowns.py`, `security.py`, `outdated.py`, `licences.py` and `unused.py` turn all of it into
+5. `yourcode/` looks at your own code, in the files that Git has: `keys.py` for keys, `flow.py` for text
+   that goes from a user to a database query, and `workflows.py`. `keys.mask()` hides a key in every line
+   of code that leaves this step.
+6. `shutdowns.py`, `security.py`, `own_code.py`, `outdated.py`, `licences.py` and `unused.py` turn all of it into
    `Problem`s: one shape, with a seriousness, the places, what to do, and whether the fix breaks
-   something. `packages.py` makes the rows for the chart and the lists.
-6. The score is worked out, the day is saved, and the terminal, JSON, SARIF and the dashboard all
-   show the same `Audit`.
+   something. `packages.py` makes the rows for the chart and the lists, `codemap.py` the boxes.
+7. The score is worked out, the day is saved, and the terminal, JSON, SARIF, Markdown, the one-file
+   report, the Action, the assistants and the dashboard all show the same `Audit`. `since()` compares it
+   with an earlier one: only a kind of problem that was looked for before can be new.
 
 ### Fix it, step by step
 
@@ -467,7 +471,7 @@ unless a program sets up tracing; Deprecify doesn't.
 src/deprecify/                 Every Python module is at most 100 lines (a test checks)
   models.py                    ScanReport, ApiUsage, Dependency, CallSite
   cli/                         Typer app: one file per command, plus shared options
-  output/                      Text, Markdown, JSON and SARIF renderers
+  output/                      Text, Markdown, JSON, SARIF and HTML renderers
   known_apis/                  108 providers: model.py, one file per category, matching
   deprecations/                check(), loader, validation, matching, deadlines
     data/*.toml                153 knowledge-base entries, one file per provider
@@ -492,11 +496,13 @@ src/deprecify/                 Every Python module is at most 100 lines (a test 
   registry/                    What PyPI, npm and Maven Central say about a package, and the answers kept
   licences/                    What each licence asks, the project's rules, and the notices file
   runtimes/                    Python, Node.js and Java: the version a project uses and when it ends
+  yourcode/                    Checks on your own code: keys, unsafe queries, certificates, workflows
   compare/                     compare(): the names your code uses, in the old and the new version
   audit/                       audit(): every problem in one shape, the health score, deprecify.toml,
                                and saved days. The dashboard shows its report and nothing else
   theme/                       The colours, letters and fonts of the dashboard and the reports
-  ui/                          deprecify ui: the server, its token check, and the page in static/
+  ui/                          deprecify ui: the server, its token check, and the page in static/;
+                               onefile.py puts the whole page in one HTML file
   settings.py, places.py       This computer's settings, and where Deprecify keeps its own files
   dates.py                     Dates written in prose, shared by diff and the watcher
   scanner/
@@ -532,7 +538,8 @@ benchmarks/
   security.py            Our answers about known security problems against OSV.dev's
   spec_links.py          Calls in four pinned repos linked to OpenAI's and Stripe's specs
   migrate_real.py        scrapeghost migrated from openai 0.x to 1.x, its tests run before and after
-action.yml, action/        The GitHub Action: check (SARIF, summary, comment) and migrate (pull requests)
+action.yml, action/        The GitHub Action: check or audit (SARIF, summary, comment) and migrate (pull
+                         requests)
 Dockerfile               The dashboard for a team server (password required)
 docs/                    The guide, the architecture, known limitations, and brand/
 website/                 deprecify.pages.dev: React, Vite and Tailwind

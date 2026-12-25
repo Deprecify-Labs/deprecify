@@ -306,6 +306,9 @@ jobs:
   one comment on the pull request up to date. `fail-on` (`overdue`, `soon`, `any`) fails the job.
 - **`mode: migrate`**, on a schedule, opens one pull request per fix, with the test results before
   and after in its description. **It never merges anything.**
+- **`audit: true`** looks for everything the dashboard finds: security problems, secret keys, licences
+  and more. On a pull request, only what is new counts, so old problems stop nobody.
+  [An example for every morning and every pull request](https://github.com/Deprecify-Labs/deprecify/blob/main/docs/GUIDE.md#everything-on-every-pull-request).
 
 Any other CI: `deprecify check . --fail-on soon --format sarif --output deprecify.sarif`.
 
@@ -315,7 +318,7 @@ Any other CI: `deprecify check . --fail-on soon --format sarif --output deprecif
 
 Assistants learned APIs from old code, so they still write `openai.ChatCompletion.create` and
 retired model IDs. `deprecify mcp` is an MCP server they can ask first. It runs on your machine
-over stdio: no account, no key, nothing sent anywhere.
+over stdio, with no account and no key, and your code is sent nowhere.
 
 ```bash
 pipx install "deprecify[mcp]"
@@ -327,6 +330,8 @@ deprecify assistants cursor --write    # or adds it to this project, with a rule
 |---|---|---|
 | `is_retired` | Is this model ID, SDK call or endpoint deprecated? When, what replaces it, and the notice | No |
 | `check_code` | What in this repository, or one file, is affected, and where | No |
+| `audit_repository` | Everything that `deprecify audit` finds, with the health score | No |
+| `check_package` | Before a package is added: does it exist, is it harmful, its security problems and its licence | No |
 | `list_recipes` | Which migrations Deprecify can make | No |
 | `plan_migration` | The diff a recipe would make, and what to check by hand | No |
 | `apply_migration` | Make it; with `verify`, only changes that broke no test are written | Yes |
@@ -351,6 +356,7 @@ Both are in [the guide](https://github.com/Deprecify-Labs/deprecify/blob/main/do
 |---|---|
 | `deprecify scan .` | Which APIs the code uses, with versions, and where |
 | `deprecify check .` | Which deprecations affect it, how soon, and what replaces them |
+| `deprecify audit .` | Everything at once: shutdowns, security, your own code, licences, old and unused packages, and a health score |
 | `deprecify migrate . --verify --apply` | Fix what the recipes cover, keep what your tests pass |
 | `deprecify ui` | The dashboard: a health score, every problem, and what to fix first |
 | `deprecify diff OLD NEW --code .` | What changed between two OpenAPI specs, and where it reaches your code |

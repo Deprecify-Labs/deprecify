@@ -7,6 +7,7 @@ from dataclasses import asdict
 from deprecify.fix import words
 from deprecify.fix.diff import rows
 from deprecify.fix.job import Job
+from deprecify.yourcode.keys import mask
 
 
 def view(job: Job) -> dict:
@@ -29,5 +30,5 @@ def view(job: Job) -> dict:
         "unsaved": len(at.unsaved) if at else 0,
         "saved": job.saved,
         "stopped": job.stopped.is_set(),
-        "description": words.description(job.solved(), made, job.tested) if made else "",
+        "description": mask(words.description(job.solved(), made, job.tested)) if made else "",
     }

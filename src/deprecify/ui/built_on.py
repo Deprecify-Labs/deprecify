@@ -1,4 +1,5 @@
-"""What the page asks about packages: a comparison of two versions, and the notices file."""
+"""What the page asks for beside the report: a comparison of two versions of a package, the
+notices file, and the whole report as one file to share."""
 
 from __future__ import annotations
 
@@ -13,6 +14,7 @@ from deprecify import settings
 from deprecify.advisories.data import normal
 from deprecify.audit.notices import notices_file
 from deprecify.compare import compare
+from deprecify.output import audit_html
 from deprecify.ui.state import State
 
 OFF = "Newest versions and licences are turned off in Settings, so nothing can be asked."
@@ -48,4 +50,15 @@ def routes(state: State) -> list[Route]:
             return JSONResponse({"error": "there is no scan yet"}, status_code=409)
         return PlainTextResponse(notices_file(state.audit))
 
-    return [Route("/api/compare", ask, methods=["POST"]), Route("/api/notices", file)]
+    async def page(request: Request) -> Response:
+        if state.audit is None:
+            return JSONResponse({"error": "there is no scan yet"}, status_code=409)
+        code = request.query_params.get("code") == "1"
+        made = await run_in_threadpool(audit_html.render, state.audit, code)
+        return Response(made, media_type="application/octet-stream")  # to save, not to open here
+
+    return [
+        Route("/api/page", page),
+        Route("/api/compare", ask, methods=["POST"]),
+        Route("/api/notices", file),
+    ]

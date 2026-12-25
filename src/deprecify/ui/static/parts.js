@@ -38,6 +38,7 @@ const kept = new Map(); // code already asked for: "scan file line" -> snippet
 
 async function snippet(place) {
   const key = `${store.report.scanned} ${place.file} ${place.line}`;
+  if (store.report.code) return store.report.code[`${place.file}:${place.line}`];
   if (!kept.has(key)) {
     const query = new URLSearchParams({ file: place.file, line: String(place.line) });
     const { ok, body } = await call(`code?${query}`);
@@ -54,7 +55,7 @@ const lines = (found) => h("pre.code", { tabindex: "0", "aria-label": `Code in $
 function placeRow(place, open) {
   const name = h("span.mono", `${place.file}:${place.line}`), url = placeLink(place);
   const what = place.what && !place.file.endsWith(place.what) ? h("code.muted", place.what) : null;
-  if (!live) return h("div.place", url ? link(url, name) : name, what);
+  if (!live && !store.report.code?.[`${place.file}:${place.line}`]) return h("div.place", url ? link(url, name) : name, what);
   const box = h("details.place", { open }, h("summary", name, what));
   const show = async () => {
     if (!box.open || box.dataset.asked) return;

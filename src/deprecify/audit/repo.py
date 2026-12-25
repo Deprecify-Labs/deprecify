@@ -67,4 +67,6 @@ def describe(root: Path) -> dict:
         about |= {"branch": ref.removeprefix("refs/heads/"), "commit": _commit(git, common, ref)}
     else:
         about["commit"] = head
-    return about | {"url": web_address(_remote(common))}
+    if url := web_address(_remote(common)):  # its folder can have any name, such as /repo
+        about |= {"url": url, "name": url.rpartition("/")[2]}
+    return about

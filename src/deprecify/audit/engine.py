@@ -10,9 +10,10 @@ from pathlib import Path
 
 from deprecify import advisories, settings
 from deprecify.advisories import SecurityList
-from deprecify.audit import outdated, repo, security, shutdowns, unused
+from deprecify.audit import codemap, outdated, repo, security, shutdowns, unused, yourcode
 from deprecify.audit.choices import read
-from deprecify.audit.problem import LICENCE, OUTDATED, SECURITY, SHUTDOWN, UNUSED
+from deprecify.audit.own_code import Checks
+from deprecify.audit.problem import CODE, LICENCE, OUTDATED, SECURITY, SHUTDOWN, UNUSED
 from deprecify.audit.result import Audit
 from deprecify.audit.stock import take
 from deprecify.deprecations import KnowledgeBase, check, load
@@ -49,27 +50,32 @@ def audit(
     choices = read(base)
     known = knowledge_base if knowledge_base is not None else load(extra)
     skip = (*exclude, *choices.skip)
-    imports = ImportFinder()
+    imports, own = ImportFinder(), Checks()
     read_so_far = count(1)
 
     def on_source(text: str, file: str, language: str) -> None:
         imports(text, file, language)
+        own(text, file, language)
         if (files := next(read_so_far)) % 100 == 0:
             say(f"Reading the files: {files:,} so far")
 
     report = check(base, as_of=as_of, exclude=skip, knowledge_base=known, on_source=on_source)
     listed = security_list(offline)
+    about = repo.describe(base)
+    say("Looking for keys in the files")
+    mine = own.rest(base, skip, about["url"].split("/")[-2] if about["url"] else "")
     alone = offline or not settings.load().lookups
     stock = take(base, skip, imports, offline=alone, get=get, say=say)
     found = shutdowns.problems(report, known)
     if listed.made:
         found += security.problems(stock, listed, report)
     found += outdated.languages(stock, report.as_of) + outdated.packages(stock, report)
-    found += unused.problems(stock)
-    kinds = (SHUTDOWN, *([SECURITY] if listed.made else []))
+    found += unused.problems(stock) + yourcode.problems(mine)
+    kinds = (SHUTDOWN, CODE, *([SECURITY] if listed.made else []))
     if stock.whole:  # else a package that nobody could ask about would look fixed in History
         kinds += (OUTDATED, LICENCE, UNUSED)
-    result = Audit(report, repo.describe(base), choices, datetime.now(UTC), stock, found)
+    result = Audit(report, about, choices, datetime.now(UTC), stock, found)
     result.security, result.checked = listed, kinds
+    result.lines = codemap.with_places(base, own.lines, found)
     result.settle(choices, remember)
     return result

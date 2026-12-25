@@ -189,6 +189,19 @@ div.place { display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .day li a:hover { color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
 .day > p { padding: 0 16px 14px 56px; }
 
+/* ---- The code map -------------------------------------------------------------------------- */
+
+.map { overflow: hidden; }
+.boxes { position: relative; margin: 2px; }
+.box { position: absolute; display: grid; align-content: center; gap: 2px; padding: 0 10px; border: 0; border-radius: 3px; background: var(--soft); color: var(--ink); font: inherit; font-size: 14px; line-height: 1.35; text-align: left; overflow: hidden; }
+.box span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.box.folder { align-content: start; padding: 3px 9px; background: var(--page); box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); }
+.box.bare { padding: 0; }
+.box:hover { filter: brightness(0.95); }
+:root[data-theme="dark"] .box:hover { filter: brightness(1.15); }
+.box[aria-pressed="true"] { z-index: 1; box-shadow: inset 0 0 0 2px var(--ink); }
+.box:focus-visible { z-index: 2; outline: 3px solid var(--brand); outline-offset: -2px; }
+
 /* ---- Packages and licences ----------------------------------------------------------------- */
 
 .dot.none { background: var(--soft); border: 1.5px solid var(--low); }
@@ -213,8 +226,8 @@ svg .big { font-size: 25px; }
 .legend a { display: flex; gap: 7px; align-items: center; padding: 4px 0; }
 .legend a:hover { color: var(--brand); }
 .path { display: flex; flex-wrap: wrap; }
-.path button { max-width: 180px; padding: 3px 0; border: 0; background: none; color: var(--brand); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.path button + button::before { content: "/"; margin: 0 8px; color: var(--muted); }
+.path > * { max-width: 180px; padding: 3px 0; border: 0; background: none; color: var(--brand); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.path > * + *::before { content: "/"; margin: 0 8px; color: var(--muted); }
 .path [aria-current] { color: var(--ink); }
 .stack h2 { margin-bottom: 6px; }
 .inside + .row { border-top: 1px solid var(--line); }
@@ -362,6 +375,8 @@ del { color: var(--critical); }
   .last { display: flex; flex: 1; margin: 0; }
   .entry { flex: 1; padding: 12px 0; }
   .top { padding: 9px 14px; }
+  dialog .act .space { flex-basis: 100%; }
+  dialog .act .space + .button { margin-left: auto; }
   .page { padding: 16px 14px 90px; }
   .list { padding-bottom: 70px; }
   .page:has(> .bottom) { padding-bottom: 68px; }
