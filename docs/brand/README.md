@@ -17,9 +17,10 @@ through the website, the dashboard and the reports: a sunset sky, and red for wh
 | `deprecify-avatar.svg`, `png/deprecify-avatar-1024.png` | Profile pictures (GitHub, X, LinkedIn, YouTube), which are cut into a circle |
 | `deprecify-mark-mono.svg` | One colour, when colour isn't possible |
 | `deprecify-mark-white.svg`, `deprecify-mark-ink.svg` | The D alone, white or ink, on photos or plain backgrounds |
-| `png/deprecify-icon-*.png` | The icon from 16 to 1024 px |
-| `favicon.ico` | Old browsers' tab icon (16 and 32 px) |
-| `social/` | Banners for X, LinkedIn and YouTube, and the bios: [the profile kit](social/README.md) |
+| `png/deprecify-icon-*.png` | The icon at 256, 512 and 1024 px |
+
+The website and the dashboard have their own small icons, for browser tabs and home screens, in
+`website/public/` and `src/deprecify/ui/static/`.
 
 ## Colours
 

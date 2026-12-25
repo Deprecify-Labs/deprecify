@@ -104,8 +104,8 @@ Both use one theme, `src/deprecify/theme/theme.css`. The dashboard has no build 
 [`website/`](website/README.md). When the dashboard looks different, take its pictures again:
 
 ```bash
-uv run tools/dashboard_images.py             # the website's and the README's screenshots
-uv run python tools/brand_images.py          # the top picture, the diagram, the share picture, the banners
+uv run tools/dashboard_images.py             # every screenshot, in website/public/shots/
+uv run python tools/brand_images.py          # the README's top picture and diagram, and the share picture
 ```
 
 ### Reviewing a changelog-watch pull request
@@ -128,10 +128,10 @@ pass it with `deprecify check --kb my-deprecations.toml`.
 
 ## Code layout
 
-Each Python module in `src/` stays at or under **100 lines**, and a test
-enforces this. When a module grows past that, split it by responsibility. The
-language scanners show the pattern: one visitor class built in layers, one per
-file, where each layer only calls the layers below it.
+Each Python module in `src/` stays at or under **100 lines**, which a test checks, and no function has more
+than 10 branches, which Ruff checks. When a module grows past that, split it by what it does. The language
+scanners show the pattern: one visitor class built in layers, one per file, where each layer only calls the
+layers below it.
 
 ## Before opening a pull request
 
@@ -149,13 +149,13 @@ Every merge to `main` that changes the package is released to PyPI on its own
 (`.github/workflows/release.yml`). Nobody edits a version number:
 
 - The version comes from git tags. The workflow takes the newest `vX.Y.Z` tag and raises the
-  patch number (0.9.1 → 0.9.2), tests and builds that version, publishes it to PyPI, then
+  patch number (2.0.0 → 2.0.1), tests and builds that version, publishes it to PyPI, then
   creates the tag and a GitHub Release listing the merged pull requests.
-- Put `[minor]` or `[major]` in the pull request's title for a bigger step (0.9.2 → 0.10.0, or
-  → 1.0.0), or `[skip release]` for none. The merged commit's message counts too. Merges that
+- Put `[minor]` or `[major]` in the pull request's title for a bigger step (2.0.1 → 2.1.0, or
+  → 3.0.0), or `[skip release]` for none. The merged commit's message counts too. Merges that
   change only the website, docs or benchmarks are not released: what counts as the package is
   `SHIPPED` in `tools/release.py`.
 - To release by hand, use **Actions → Release → Run workflow** and choose the step.
 - The website deploys from `main` through Cloudflare Pages, separately.
 
-Between releases, a local build reports a development version such as `0.9.2.dev3`.
+Between releases, a local build reports a development version such as `2.0.1.dev3`.

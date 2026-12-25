@@ -31,9 +31,10 @@ if [[ $code -gt 1 ]]; then exit "$code"; fi  # 2: bad input, not a finding
 echo "$code" > "$out/deprecify-exit"
 
 cat "$out/deprecify.md" >> "$GITHUB_STEP_SUMMARY"
+# The path has forward slashes on Windows too: a later Bash step would lose the other kind
 {
   echo "findings=$(jq '.problems | length' "$out/deprecify.json")"
   echo "score=$(jq '.score.now' "$out/deprecify.json")"
-  echo "report=$out/deprecify.html"
+  echo "report=${out//\\//}/deprecify.html"
 } >> "$GITHUB_OUTPUT"
 keep_one_comment "$out/deprecify.md"

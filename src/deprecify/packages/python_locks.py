@@ -42,7 +42,7 @@ def uv(text: str, file: str) -> Lock:
                     requires=[*requires, *(i for group in extras for i in ids(group))],
                     public=str(source.get("registry", "")).startswith(_PYPI))
         )  # fmt: skip
-    lock.roots = [root for root in dict.fromkeys(lock.roots)]
+    lock.roots = list(dict.fromkeys(lock.roots))
     return lock
 
 

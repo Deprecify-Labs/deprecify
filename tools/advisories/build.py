@@ -32,7 +32,7 @@ LOSS = 0.9  # a list that shrinks by more than a tenth in a night is a mistake s
 
 def _download(ecosystem: str, folder: Path) -> None:
     with (
-        urllib.request.urlopen(SOURCE.format(REGISTRIES[ecosystem]), timeout=300) as response,  # noqa: S310
+        urllib.request.urlopen(SOURCE.format(REGISTRIES[ecosystem]), timeout=300) as response,
         (folder / f"{ecosystem}.zip").open("wb") as file,
     ):
         shutil.copyfileobj(response, file)

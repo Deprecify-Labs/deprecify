@@ -32,7 +32,7 @@ def _unpacked(body: bytes, how: str | None) -> bytes:
 def _through_proxy(host: str, path: str, headers: dict) -> bytes | None:
     request = urllib.request.Request(f"https://{host}{path}", headers=headers)
     try:
-        with urllib.request.urlopen(request, timeout=TIMEOUT) as answer:  # noqa: S310
+        with urllib.request.urlopen(request, timeout=TIMEOUT) as answer:
             return _unpacked(answer.read(MOST + 1), answer.headers.get("Content-Encoding"))
     except HTTPError as exc:
         if exc.code in _GONE:

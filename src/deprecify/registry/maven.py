@@ -20,8 +20,7 @@ PARENTS = 6  # as far up as a licence is looked for
 def _tree(body: bytes) -> ElementTree.Element:
     if b"<!ENTITY" in body or b"<!DOCTYPE" in body:
         raise ValueError("not a plain POM")
-    root = ElementTree.fromstring(re.sub(rb'\sxmlns="[^"]*"', b"", body, count=1))
-    return root
+    return ElementTree.fromstring(re.sub(rb'\sxmlns="[^"]*"', b"", body, count=1))
 
 
 def folder(name: str) -> str:

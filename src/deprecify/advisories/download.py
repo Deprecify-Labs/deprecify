@@ -38,7 +38,7 @@ def fetch(address: str) -> bytes:
     if not address.startswith("https://"):
         return Path(address).read_bytes()
     request = urllib.request.Request(address, headers={"User-Agent": "deprecify"})
-    with urllib.request.urlopen(request, timeout=TIMEOUT) as response:  # noqa: S310
+    with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
         if not response.url.startswith("https://"):
             raise ValueError("the address led to one that isn't https")
         body = response.read(MOST + 1)

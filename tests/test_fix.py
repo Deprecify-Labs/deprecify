@@ -2,7 +2,7 @@
 and saving it can't touch the files, the branch or the staged work of whoever uses it."""
 
 import subprocess
-import time
+import tempfile
 from pathlib import Path
 
 import pytest
@@ -222,8 +222,7 @@ def runs(monkeypatch, tmp_path):
     def check(before: Run, after: Run, change=CHANGE) -> Verdict:
         left = iter([before, after])
         monkeypatch.setattr(testing, "run", lambda *_: next(left))
-        work = tmp_path / f"work{time.monotonic_ns()}"
-        work.mkdir()
+        work = Path(tempfile.mkdtemp(prefix="work", dir=tmp_path))
         return testing.check(tmp_path / "tree", [], change, Box(), work, lambda _: None)
 
     return check

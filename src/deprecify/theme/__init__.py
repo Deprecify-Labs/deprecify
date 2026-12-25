@@ -13,8 +13,6 @@ from functools import cache
 from importlib import resources
 
 FONTS = ("funnel-display.woff2", "funnel-sans.woff2", "jetbrains-mono.woff2")
-# The same four levels in the terminal, as ANSI colours close to the theme's.
-ANSI = {"critical": 31, "high": 33, "medium": 93, "low": 90, "ok": 32}
 _URL = re.compile(r'url\("fonts/([\w-]+\.woff2)"\)')
 
 
@@ -37,8 +35,3 @@ def inline() -> str:
         return f'url("data:font/woff2;base64,{b64encode(font(found[1])).decode()}")'
 
     return _URL.sub(data, css())
-
-
-def tokens() -> dict[str, str]:
-    """Every custom property and its value, such as "--page" -> "light-dark(...)"."""
-    return dict(re.findall(r"^  (--[\w-]+): (.+?);", css(), re.M))

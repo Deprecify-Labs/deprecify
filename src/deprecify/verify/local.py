@@ -17,7 +17,6 @@ NO_SH = (
 
 class Local:
     name = "this machine, without a container: the tests can reach the network"
-    isolated = False
 
     def __init__(self, cache: Path) -> None:
         self.cache = cache
@@ -29,7 +28,7 @@ class Local:
             done = subprocess.run(["sh", "-c", script], cwd=work, env=env, capture_output=True,
                                   timeout=timeout, **TEXT)  # fmt: skip
         except subprocess.TimeoutExpired:
-            return Result(124, f"timed out after {timeout} s", timed_out=True)
+            return Result(124, f"timed out after {timeout} s")
         except FileNotFoundError:  # Windows has no sh outside Git Bash and WSL
             return Result(127, NO_SH)
         return Result(done.returncode, done.stdout + done.stderr)

@@ -2,17 +2,15 @@
 
 import json
 import re
-import sys
 from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "tools/example"))
-import make  # noqa: E402
+from deprecify.audit.problem import Problem
+from deprecify.ui.saved import read
+from tools.example import make
 
-from deprecify.audit.problem import Problem  # noqa: E402
-from deprecify.ui.saved import read  # noqa: E402
+ROOT = Path(__file__).resolve().parent.parent
 
 
 @pytest.fixture(scope="module")

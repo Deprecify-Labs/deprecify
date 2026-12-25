@@ -1,13 +1,14 @@
 // What the website takes from the rest of the repository, so that nothing is written twice:
 // the guide (docs/GUIDE.md), and the dashboard itself, which runs here on saved reports.
 
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { Marked, type Tokens } from 'marked';
 import type { Plugin } from 'vite';
 import { fill } from './fill.mjs';
 
 const REPO = path.resolve(import.meta.dirname, '../..');
+const PUBLIC = path.join(REPO, 'website/public');
 const ON_GITHUB = 'https://github.com/Deprecify-Labs/deprecify/blob/main/';
 
 /** A heading's address, made the way GitHub makes it: the guide's own links use those. */
@@ -23,6 +24,15 @@ export function address(href: string): string {
   return new URL(href, `${ON_GITHUB}docs/`).href;
 }
 
+/** One of the dashboard's pictures, as Shot draws it. A WebP file says its size at byte 26, and
+ *  ours are twice as big as they are shown. */
+export function picture(href: string, alt: string): string {
+  const file = path.join(REPO, 'docs', href), name = path.relative(PUBLIC, file), phone = name.replace('.webp', '-phone.webp');
+  const size = readFileSync(file).subarray(26, 30), [width, height] = [size.readUInt16LE(0) / 2, size.readUInt16LE(2) / 2];
+  const small = existsSync(path.join(PUBLIC, phone)) ? `<source media="(max-width: 640px)" srcset="/${phone}" width="390" height="640">` : '';
+  return `<picture class="shot">${small}<img src="/${name}" alt="${escape(alt)}" width="${width}" height="${height}" loading="lazy" decoding="async"></picture>`;
+}
+
 export function guideHtml(markdown: string): { html: string; sections: [string, string][] } {
   const sections: [string, string][] = [];
   const marked = new Marked({
@@ -35,6 +45,9 @@ export function guideHtml(markdown: string): { html: string; sections: [string, 
       },
       link({ href, tokens }: Tokens.Link) {
         return `<a href="${escape(address(href))}">${this.parser.parseInline(tokens)}</a>`;
+      },
+      image({ href, text }: Tokens.Image) {
+        return picture(href, text);
       },
       code({ text }: Tokens.Code) {
         return `<pre tabindex="0"><code>${escape(text)}</code></pre>\n`;

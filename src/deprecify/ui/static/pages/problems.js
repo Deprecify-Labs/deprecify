@@ -74,7 +74,7 @@ function notices(list) {
   return h("section", h("h2", list.length === 1 ? "The public notice" : `${list.length} public notices`), box, list.length > FIRST ? more : null);
 }
 
-export function howToFix(p) {
+function howToFix(p) {
   const command = p.recipes.length ? `deprecify migrate --recipe ${p.recipes[0]}` : !live && p.fixable && !canFix([p.id]) ? "deprecify ui" : "";
   return p.fix || command ? h("section", h("h2", "Fix"), p.fix ? h("p", p.fix) : null, command ? h("div.command",
     h("code", command), copyButton(command)) : null) : null;
@@ -111,5 +111,3 @@ export function problemsPage() {
     list.length ? list.map((p) => problemRow(p, p === now)) : h("p.muted.inside", "Nothing matches."))),
   now ? inspector(now) : null);
 }
-
-export { toProblem };

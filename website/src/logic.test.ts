@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { address, anchor, guideHtml } from '../scripts/plugins.ts';
+import { address, anchor, guideHtml, picture } from '../scripts/plugins.ts';
 import { daysTo, find, headline, left, upcoming, what, type Deadline, type Project } from './logic.ts';
 
 const read = (name: string) => JSON.parse(readFileSync(new URL(name, import.meta.url), 'utf8'));
@@ -45,5 +45,12 @@ test('the guide becomes a page with GitHub’s own addresses', () => {
   const { html, sections } = guideHtml(readFileSync(new URL('../../docs/GUIDE.md', import.meta.url), 'utf8'));
   assert.ok(sections.length > 10 && !/<h1/.test(html));
   for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes(`id="${id}"`), id);
-  assert.ok(!html.includes('href="../') && !/<script/i.test(html));
+  assert.ok(!html.includes('href="../') && !html.includes('src="../') && !/<script/i.test(html));
+});
+
+test('the guide’s pictures are the website’s own, at their right size', () => {
+  const wide = picture('../website/public/shots/overview.webp', 'The "Overview"');
+  assert.match(wide, /<source [^>]*srcset="\/shots\/overview-phone\.webp"/);
+  assert.match(wide, /<img src="\/shots\/overview\.webp" alt="The &quot;Overview&quot;" width="1280" height="760"/);
+  assert.ok(!picture('../website/public/shots/night.webp', '').includes('<source'));
 });

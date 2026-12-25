@@ -1,10 +1,9 @@
 [project]
 name = "deprecify"
-# The version comes from the git tag (v1.0.0 builds 1.0.0): see [tool.hatch.version] and
-# .github/workflows/release.yml, which tags every release.
-dynamic = ["version"]
+# The version comes from the git tag (v2.0.0 builds 2.0.0): see [tool.hatch.version] and
+# .github/workflows/release.yml, which tags every release. The README comes from hatch_build.py.
+dynamic = ["version", "readme"]
 description = "Know what will break your app, and fix it first. A local, free audit of your code: API shutdowns, unsafe packages, licences and risky lines, with every fix shown before it's made."
-readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.12"
@@ -45,7 +44,7 @@ Issues = "https://github.com/Deprecify-Labs/deprecify/issues"
 deprecify = "deprecify.cli:app"
 
 [project.optional-dependencies]
-ui = [] # the dashboard is always there now; `deprecify[ui]` from 1.x still installs
+ui = [] # the dashboard is always there; `deprecify[ui]` still installs
 ai = [
     "anthropic>=2.21.0",
     "keyring>=25.7.0",
@@ -75,10 +74,12 @@ artifacts = ["src/deprecify/deprecations/data/RELEASED"]
 [tool.hatch.build.targets.wheel]
 packages = ["src/deprecify"]
 
+[tool.hatch.metadata.hooks.custom] # hatch_build.py: the README, with whole addresses for PyPI
+
 [tool.hatch.version]
 source = "vcs"
 
-# PyPI refuses "+local" versions, so a build between tags is 0.9.2.dev3, not 0.9.2.dev3+gabc123.
+# PyPI refuses "+local" versions, so a build between tags is 2.0.1.dev3, not 2.0.1.dev3+gabc123.
 # With no git history at all (the GitHub Action's download, the Docker image) it is 0.0.0,
 # unless SETUPTOOLS_SCM_PRETEND_VERSION says otherwise.
 [tool.hatch.version.raw-options]
@@ -92,7 +93,10 @@ target-version = "py312"
 extend-exclude = ["tests/recipes/*/*/before", "tests/recipes/*/*/after"]
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "B", "UP", "SIM"]
+select = ["E", "F", "I", "B", "UP", "SIM", "C901", "RUF100"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10 # a function with more paths than this is split
 
 [tool.coverage.run]
 source = ["deprecify", "tools"]

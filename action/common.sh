@@ -1,7 +1,7 @@
 # shellcheck shell=bash
 # What the Action's scripts share: how Deprecify is started, a provider's kit, and the comment.
 
-# Pinned to a release tag (@v1.0.0), the Action's own copy has no git history to read its
+# Pinned to a release tag (@v2.0.0), the Action's own copy has no git history to read its
 # version from, so the tag gives it.
 if [[ "${ACTION_REF:-}" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
   export SETUPTOOLS_SCM_PRETEND_VERSION="${BASH_REMATCH[1]}"

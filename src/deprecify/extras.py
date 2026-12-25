@@ -8,8 +8,8 @@ import sys
 from importlib.util import find_spec
 from pathlib import Path
 
-# Each extra in pyproject.toml, and the modules it brings.
-# The dashboard is always there: `deprecify[ui]`, from 1.x, still installs and adds nothing.
+# Each extra in pyproject.toml, and the modules it brings. `ui` brings none: the dashboard is
+# always there, and `deprecify[ui]` still installs.
 EXTRAS = {"ai": ("anthropic", "keyring"), "mcp": ("mcp",)}
 
 

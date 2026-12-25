@@ -84,7 +84,7 @@ function message(title, ...text) {
   store.report || app.replaceChildren(h("div.starting", h("h1", title), h("p", text)));
 }
 
-export async function load() {
+async function load() {
   clearTimeout(polling);
   try {
     const { status, body } = await call("report");

@@ -35,7 +35,7 @@ def texts(folder: Path | None) -> list[str]:
     found = []
     for path in sorted([*folder.glob("*"), *folder.glob("licenses/**/*")]):
         if path.is_file() and _FILES.match(path.name):
-            text = textfile.read(path).strip()[:MOST]
+            text = re.sub(r"\r\n?", "\n", textfile.read(path)).strip()[:MOST]
             if text and text not in found:
                 found.append(text)
     return found

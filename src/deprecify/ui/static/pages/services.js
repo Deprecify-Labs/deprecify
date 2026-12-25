@@ -8,7 +8,7 @@ const COUNT = (n) => (n === 0 ? "today" : n > 0 ? `${plural(n, "day")} left` : `
 const daysTo = (date) => Math.round((Date.parse(date) - Date.parse(store.report.as_of)) / 86400000);
 export const toService = (id) => `#/packages/services/${encodeURIComponent(id)}`;
 
-export const shortName = (call) => call.replace(/^(GET|POST|PUT|PATCH|DELETE|HTTP) https?:\/\//, "").split(".").slice(-2).join(".");
+const shortName = (call) => call.replace(/^(GET|POST|PUT|PATCH|DELETE|HTTP) https?:\/\//, "").split(".").slice(-2).join(".");
 
 function serviceTable(rows) {
   return h("table", h("thead", h("tr", h("th", "Service"), h("th.roomy", "Used for"), h("th.roomy", "Your code uses"),
@@ -19,7 +19,7 @@ function serviceTable(rows) {
     h("td", dot(row.worst || "ok"), " ", row.next ? day(row.next) : row.worst ? "Already past" : "None announced")))));
 }
 
-export function deadlines() {
+function deadlines() {
   const { deadlines: all, as_of: today } = store.report;
   const line = (d) => h("li", h("span.when", day(d.date)), dot(d.severity), h("a", { href: toProblem(d.problem) }, d.title),
     h("span.muted", COUNT(daysTo(d.date))));

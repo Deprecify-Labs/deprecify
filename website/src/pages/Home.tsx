@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { LIMITATIONS, RESULTS, STATS, INSTALL } from '../config.ts';
+import { CHANGELOG, LIMITATIONS, RESULTS, STATS, INSTALL } from '../config.ts';
 import deadlines from '../content/deadlines.json';
 import projects from '../content/explore.json';
 import { day, daysTo, headline, left, nameOf, plural, upcoming, what, type Project } from '../logic.ts';
@@ -14,7 +14,10 @@ function Hero() {
     <section className="hero">
       <div className="wide">
         <div className="top">
-          <h1>Know what will break your app, and fix it first.</h1>
+          <div>
+            <a className="new" href={`${CHANGELOG}#200`}>Version 2: see what’s new</a>
+            <h1>Know what will break your app, and fix it first.</h1>
+          </div>
           <div>
             <p>Deprecify checks your code for API shutdowns, unsafe packages, licence conflicts and risky lines. It runs on your own computer, and shows you every fix before anything changes.</p>
             <Start />
@@ -105,8 +108,10 @@ function Dates({ built }: { built: string }) {
 
 const PARTS = [
   ['packages', 'Packages', 'Your app in the middle, the packages you chose, and what they bring in. Click one to see how old it is and where it’s used.', 'A ring chart of packages, coloured by health'],
+  ['graph', 'Graph', 'What needs a package, and what it needs. The red ones have a known security problem.', 'The graph of one package: what needs it on the left, what it needs on the right'],
   ['licences', 'Licences', 'Say who uses your app. See what each licence lets you do, what it asks for, and which ones conflict. A guide, not legal advice.', 'Licences, with what each one allows and asks'],
   ['map', 'Code map', 'Every file at once. Bigger means more code, and the colour shows its worst problem.', 'The code map: every file as a box'],
+  ['plan', 'Fix plan', 'What to do first, which fixes are ready, and your score after each step.', 'The fix plan: what to do first, with the score after each step'],
   ['history', 'History', 'What changed since the last scan, and why the score moved. New security problems become known every day.', 'The score over one year, and what changed it'],
 ] as const;
 
