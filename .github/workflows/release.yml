@@ -4,7 +4,7 @@ name: Release
 # from the newest vX.Y.Z tag (tools/release.py), tested, built, published to PyPI, then tagged
 # with a GitHub Release whose notes list the merged pull requests.
 #
-#   - a patch release by default (0.9.1 -> 0.9.2);
+#   - a patch release by default (2.0.0 -> 2.0.1);
 #   - "[minor]" or "[major]" in the pull request's title for a bigger step (or in the merged
 #     commit's message: a one-commit squash merge uses the commit's message, not the title);
 #   - "[skip release]" for none; merges that change only the website, docs or benchmarks

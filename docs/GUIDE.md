@@ -1,13 +1,17 @@
 # The Deprecify guide
 
-How to use every command. To start, the [README](../README.md) has a 30-second example, and the
-[website](https://deprecify.pages.dev/try) has the whole dashboard on an example project. How it
-works inside is in [ARCHITECTURE.md](ARCHITECTURE.md), and what it can't do yet in
-[LIMITATIONS.md](LIMITATIONS.md).
+All of version 2: the dashboard, what it finds, and every command. To start, the
+[README](../README.md) has a 30-second example, and the [website](https://deprecify.pages.dev/try) has
+the dashboard on an example project. How it works inside is in [ARCHITECTURE.md](ARCHITECTURE.md), and
+what it can't do yet in [LIMITATIONS.md](LIMITATIONS.md).
+
+The pictures and most of the output here are of that example, a small support bot with every kind of
+problem. Its packages, their problems and all the dates are real. Its code, its company and its key are
+made up.
 
 ## Install
 
-Install from PyPI (Python 3.12 or newer):
+You need Python 3.12 or newer, and pipx or uv:
 
 ```bash
 pipx install deprecify        # or: uv tool install deprecify
@@ -44,316 +48,72 @@ pipx install --force "deprecify[ai,mcp]"        # --force: if it's already insta
 python -m pip install "deprecify[ai,mcp]"       # in the virtual environment
 ```
 
-The dashboard needs no extra. `deprecify[ui]`, from 1.x, still installs, and adds nothing.
+Everything else comes with every install, the dashboard too.
 
-## `deprecify scan`: which APIs your code uses
+## The dashboard: `deprecify ui`
 
-The examples on this page are real runs on a small support bot: one file that calls OpenAI the
-0.x way with `gpt-4o`, one that calls Claude Sonnet 4.5, and a `requirements.txt` that pins
-`openai==0.28.1` and `anthropic==0.40.0`.
+In your project's folder:
 
 ```bash
-deprecify scan .
+deprecify ui
 ```
 
-```text
-Scanned 2 files (2 Python) in /home/you/support-bot
+It starts a server on `127.0.0.1:8787`, which answers only to your computer, and opens your browser. The
+page appears at once and fills in when the scan finishes: a few seconds for a repository of 1,000 files.
 
-● anthropic (Python)  [anthropic==0.40.0 (requirements.txt)]  2 uses
-    app/summary.py:1  from anthropic import Anthropic
-    app/summary.py:3  anthropic.Anthropic
-    app/summary.py:7  anthropic.Anthropic().messages.create
-● openai (Python)  [openai==0.28.1 (requirements.txt)]  1 use
-    app/reply.py:1  import openai
-    app/reply.py:5  openai.ChatCompletion.create
-```
+![The Overview: a score of 50 out of 100, how it moved in the last 90 days, and the first problems to fix](../website/public/shots/overview.webp)
 
-Each API is listed with the version your manifest declares (and the one your lockfile pins, if
-there is one) and every place your code uses it. Imports are listed but not counted as uses. A
-repository can mix Python, JavaScript/TypeScript and Java; each language's use of an API is
-listed on its own, because each SDK has its own versions and deprecations.
+The **Overview** has a health score out of 100, how it moved, and the first five things to fix. ⌘K or
+Ctrl+K searches pages, services, packages, files and problems, and the arrow keys move through a list.
 
-## `deprecify check`: what is being retired
+### Problems
 
-```bash
-deprecify check .
-```
+Shutdowns, security problems, your own code and the rest are in one list, the most urgent first, with
+filters by seriousness and type. Click one to see what happens and when, the code around each place, what
+to use instead, and what fixing it does to the score.
 
-```text
-Checked 2 files (2 Python) in /home/you/support-bot
-against 153 deprecations, as of 18 Dec 2026.
+![The Problems page: GPT-4o shuts down, with the three lines that use it, the replacement and a Fix it button](../website/public/shots/shutdown.webp)
 
-OVERDUE (2)
-  ✖ Module-level API classes such as openai.ChatCompletion were removed in openai 1.0
-    openai · removed 6 Nov 2023 (1138 days ago)
-    Your version: openai 0.28.1 (requirements.txt): works with the version you pin, and breaks when you upgrade to 1.0.0 or later
-    Replace with: Create a client and call its resources: client = OpenAI(); client.chat.completions.create(...).
-    Source: https://github.com/openai/openai-python/discussions/742
-      app/reply.py:5  openai.ChatCompletion.create
-  ✖ Claude Sonnet 4.5 retires on the Claude API
-    anthropic · shutdown 30 Nov 2026 (18 days ago)
-    Replace with: claude-sonnet-5-5.
-    Source: https://platform.claude.com/docs/en/about-claude/model-deprecations
-      app/summary.py:8  claude-sonnet-4-5
+### Packages
 
-WITHIN 30 DAYS (1)
-  ▲ GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini shut down on the OpenAI API
-    openai · shutdown 14 Jan 2027 (in 27 days)
-    Replace with: gpt-6-luna.
-    Source: https://developers.openai.com/api/docs/deprecations
-      app/reply.py:6  gpt-4o
+Everything your app is built on, as rings: your app in the middle, then groups, the packages you chose,
+and what those bring in. A bigger slice is used by more of your files. Click to zoom in, and colour it by
+health or by licence.
 
-3 deprecations affect this code: 2 overdue, 1 within 30 days.
-```
+![The Packages page as rings: the app in the middle, then the packages it chose, then what they bring in](../website/public/shots/packages.webp)
 
-In CI, fail the build and upload the results to GitHub code scanning:
+The same packages are there as a list, and as a graph that shows what needs a package and what it needs.
+*Services* has what your code talks to, and every deadline in order.
 
-```bash
-deprecify check . --fail-on soon --format sarif --output deprecify.sarif
-```
+![The graph of requests: three packages need it, and it needs four, three of them with a security problem](../website/public/shots/graph.webp)
 
-## `deprecify diff`: what changed between two spec versions
+### Code map
 
-`deprecify diff old.yaml new.yaml` compares two OpenAPI 3.0 or 3.1 documents (JSON or
-YAML files, or https URLs) operation by operation, from a client's side:
+Every file as a box. A bigger box has more code, and its colour is the worst problem in it. Click a folder
+to go in, and a file for its problems.
 
-- **Requests break** when they stop accepting something they used to: a removed
-  property, parameter or enum value, a newly required field, a narrower type, a
-  removed `oneOf` variant, a body that is now required.
-- **Responses break** when they stop providing something: a removed property or
-  success status, a property that may now be missing or `null`.
-- **Deprecations** are operations, parameters or properties newly marked
-  `deprecated: true`. The removal date is read from an `x-sunset` extension, a
-  declared `Sunset` header, or a sentence in the description ("scheduled the
-  shutdown ... for November 30, 2026").
-- **Safe** changes are additions and relaxations. Renaming a path parameter or
-  spelling `enum: [x]` as `const: x` isn't a change.
+![The code map: every file as a box, coloured by its worst problem](../website/public/shots/map.webp)
 
-Checked against real history ([`benchmarks/openapi_history.py`](../benchmarks/openapi_history.py)):
-diffing commits of OpenAI's published spec reports the Evals API deprecation as 12
-deprecated operations dated 30 November 2026 (the date on OpenAI's deprecations
-page), the Local Shell removal as 33 requests that no longer accept it, a rewrite of
-`enum` as `const` as no change, and the new Agents API as 49 safe additions.
+### Fix plan
 
-### `deprecify diff --code`: which lines a spec change reaches
+The same problems in the order to fix them: what fails now, the quick fixes, the bigger changes, and what
+a person has to decide, with your score after each step.
 
-`deprecify diff old.json new.json --code .` scans the repository too, and lists the
-places each breaking change or deprecation reaches. Given this `billing.py`:
+![The Fix plan: stop what is failing, then take the quick fixes, with the score after each step](../website/public/shots/plan.webp)
 
-```python
-import stripe
+### History
 
+The score over 30 days, 90 days or a year, and what moved it: the problems that are new, that went away, or
+that became more serious. Open a day to see its list.
 
-def sign_up(email):
-    return stripe.Customer.create(email=email, legacy_flag=True)
-
-
-def guest():
-    return stripe.Customer.create(description="guest")
-
-
-def everyone(**filters):
-    return stripe.Customer.list(**filters)
-```
-
-and a spec version that removes `legacy_flag`, makes `email` required and deprecates
-listing customers, the end of the report reads:
-
-```text
-YOUR CODE: 3 changes reach 3 places in your code
-  /home/you/shop
-  POST /v1/customers
-    ✖ request body: email: Now required.
-        billing.py:9  doesn't send it
-    ✖ request body: legacy_flag: Removed: requests that still send it may be rejected.
-        billing.py:5  sends it
-  GET /v1/customers
-    △ operation: Marked deprecated.
-        billing.py:13  calls it
-  Linked 3 of 3 calls (stripe SDK and HTTP calls) to operations in the specs.
-```
-
-- **Raw HTTP calls** are matched by method and URL to a path template, after taking
-  off the spec's server path (`https://api.openai.com/v1`).
-- **SDK calls** are matched by name, which generated SDKs share with their paths:
-  `client.chat.completions.create` is `POST /chat/completions`,
-  `stripe.Customer.retrieve` is `GET /v1/customers/{customer}`, and
-  `PaymentIntent.confirm` is `POST /v1/payment_intents/{intent}/confirm`. A call is
-  linked only when exactly one operation fits. Whose SDK to look at comes from the
-  spec's `servers`, or `--provider`.
-- **Fields** are read from what the call writes out: keyword arguments, `json={...}`,
-  object literals and `JSON.stringify({...})`. A removed field points at the calls
-  that send it; a newly required one at those that don't. When part of a request is
-  built elsewhere, the place is reported as "may send it" rather than skipped.
-
-Checked on real code ([`benchmarks/spec_links.py`](../benchmarks/spec_links.py)): four
-pinned repositories, in Python, JavaScript and Java, against pinned versions of
-OpenAI's and Stripe's published specs. Each SDK method linked goes to the right
-operation; webhook helpers and endpoints Stripe has since removed stay unlinked.
-
-## `deprecify audit`: everything at once
-
-`deprecify audit` finds what the dashboard finds, in the terminal: a health score out of 100, then
-every problem with the most urgent first.
-
-```text
-Health score: 63 of 100. Since 2026-12-24: 1 new, 0 gone, score 65 to 63.
-
-CRITICAL (2)
-  ✖ GPT-4 32k shuts down on the OpenAI API
-    shutdown · OpenAI · Already off
-  ✖ 56 known security problems in pillow
-    security · pillow · Partly fixable
-    The most serious: Heap buffer overflow in _tiffWriteProc when saving TIFF to BytesIO (rated critical).
-    Will it break? Unknown. It's a big step, and a new first number often changes how a package is used.
-    Upgrade pillow to 13.0.0 or later. No version fixes CVE-2026-137940 yet.
-```
-
-(Shortened.) `--fail-on high` ends with exit code 1 when a problem is that serious or worse, for a
-check in CI. `--json` writes the report that `deprecify ui report.json` opens, and `--format sarif`
-is for GitHub code scanning. `scan` and `check` stay as they are: quick, and always offline.
-
-### Security problems
-
-For every package with a known security problem you see how serious it is, the version that fixes
-it, the files that import it, and what brings it in when you didn't ask for it yourself. Versions
-come from your lockfiles: `uv.lock`, `poetry.lock`, `Pipfile.lock`, `package-lock.json`,
-`npm-shrinkwrap.json`, `yarn.lock`, `pnpm-lock.yaml` and Gradle's `gradle.lockfile`. Without one, only
-packages that a manifest pins to one exact version can be checked, and the dashboard says how many
-couldn't be.
-
-- **Harmful packages**, which were published to attack whoever installs them, are always critical.
-- **Will it break?** has three answers. *Lines that use it*: the upgrade passes a removal that
-  Deprecify knows, and your code uses what was removed. *No break found*: it is a small step by its
-  version number, and it passes no removal that we know of. *We can't tell*: anything else. It never
-  says that an upgrade is safe: only your tests can.
-- **Used in your code** means that a file imports the package. It doesn't mean that your code
-  reaches the weak part: the public data almost never says which part that is.
-
-The list of known problems is downloaded once a day, about 4 MB, from
-[a release of this repository](https://github.com/Deprecify-Labs/deprecify/releases/tag/advisories),
-and the check runs on your computer. **The download is the same for everybody, and says nothing
-about you, your code or your packages.** Its SHA-256 is checked before it is used. Without the
-internet, the list from before is used, and after three days Deprecify says how old it is.
-`--offline`, or the switch in the dashboard's Settings, turns the download off. For computers that
-are never online, put the release's two files in a folder and set `DEPRECIFY_ADVISORIES` to it.
-
-The data comes from [OSV.dev](https://osv.dev): the GitHub Advisory Database, the PyPI Advisory
-Database and OpenSSF's Malicious Packages. It covers PyPI, npm and Maven, from every year.
-
-### Your own code
-
-Five checks look at the code you wrote. They are few on purpose: a check that was wrong more than 5
-times in 100 on public projects isn't in here.
-
-| What it finds | How serious |
-|---|---|
-| **A secret key written in a file**, of 21 kinds: AWS, GitHub, OpenAI, Anthropic, Stripe, Slack, private keys and more | Critical |
-| **A database query built from what a user sends**, in Python, JavaScript, TypeScript and Java | High |
-| **A GitHub workflow that runs text from anybody**, such as an issue's title, as a command | High |
-| **A certificate check switched off**, such as `verify=False` | Medium |
-| **An action in a workflow that its owner can change**: one that follows a branch, or a tag | Medium, or low for a tag |
-
-- **A key is never shown in full**: not on the page, in a report, in a log, to an assistant, or in a
-  pull request. You see its first letters, the part that every key of its kind shares.
-- Keys are looked for in the files that Git has, so a `.env` that Git ignores is fine. An example key
-  such as `AKIA…EXAMPLE`, and a browser key that is meant to be public, aren't reported.
-- Tests do these things on purpose, so they are left out, except for a key that is real for certain.
-- A setting that somebody can choose, such as `if insecure:`, isn't reported. Neither is a line of code
-  with `# nosec` or `nosemgrep` on it. A secret key is, whatever its line says.
-
-**When you find a key:** make a new one, and switch the old one off, first. Taking it out of the file isn't
-enough, because Git remembers every version of it.
-
-### Old and unused packages
-
-- **Far behind:** a package you chose whose newest version has another first number (or, before
-  1.0, another second one). That is when packages say that things may break. Smaller steps are shown
-  as *Behind* on the Packages page and aren't a problem.
-- **Old languages:** a version of Python, Node.js or Java that gets no more security updates, or
-  soon won't. Your version comes from files such as `.python-version`, `.nvmrc`,
-  `package.json`, `pom.xml`, a `Dockerfile` and your workflows, and each date comes from that
-  project's own page.
-- **Never used:** a package your manifest asks for that no file imports or names. Tools that you run,
-  plugins, type packages and packages that another one needs beside it are recognised. **Fix it**
-  takes it out, with the same tests as any other change. For Python and JavaScript.
-
-### Licences
-
-Every package comes with terms. The **Licences** page says what each licence lets you do, what it asks
-of you, and one of three answers: *Allowed*, *Needs a look* or *Conflict*. The answer depends on one
-question: **Who uses your app?** Only your team, people on your website, or people who install it. Until
-you answer, Deprecify guesses *people on your website*.
-
-Your answer, and your own rule for a licence (`allow`, `review` or `block`), are saved in
-`deprecify.toml`:
-
-```toml
-[licences]
-audience = "install"               # team, website or install
-
-[licences.rules]
-"MPL-2.0" = "allow"
-```
-
-Packages that are only for development aren't in your app, so their licences are allowed unless your
-own rule says otherwise. A package that names no licence is shown as *Unknown*, never guessed.
-`deprecify notices -o NOTICES.txt` writes the file of names and licence texts that most licences ask you to
-ship with an app; install your packages first, so that the texts are there. **This is a guide, not
-legal advice.**
-
-### What it asks the registries
-
-To know the newest versions and licences, `audit` and the dashboard ask PyPI, npm and Maven Central
-about your packages, **by name and version**, as your package manager does when it installs them.
-Nothing else is sent. Answers are kept on your computer: a version's licence for good, and the newest
-version for a day. Packages from a private registry, a Git address or a folder are never asked for.
-`--offline`, or the switch in Settings, turns this off, and everything else still works.
-
-## `deprecify ui`: a dashboard on your machine
-
-`deprecify ui` starts a server on `127.0.0.1:8787` and opens your browser. The page appears at
-once and fills in when the scan finishes (a few seconds for a repository of 1,000 files).
-
-- **Overview:** a health score out of 100, how it moved, and the first five things to fix.
-- **Problems:** shutdowns, security problems, your own code and the rest in one list, with filters by
-  seriousness and type. Click one to see what happens and when, the code around each place, what to use instead, and what fixing it does
-  to the score.
-- **Packages:** everything your app is built on, as rings: your app in the middle, then groups, the
-  packages you chose, and what those bring in. A bigger slice is used by more of your files. Click to
-  zoom in, and colour it by health or by licence. The same packages are there as a graph and as a
-  list. *Services* has what your code talks to, and every deadline in order.
-- **Code map:** every file as a box. A bigger box has more code, and its colour is the worst problem in
-  it. Click a folder to go in, and a file for its problems.
-- **Licences:** what each licence lets you do and asks of you, and your own rules.
-- **Fix plan:** the same problems in the order to fix them: what fails now, the quick fixes, the
-  bigger changes, and what a person has to decide, with your score after each step.
-- **History:** the score over 30 days, 90 days or a year, and what moved it: the problems that are
-  new, that went away, or that became more serious. Open a day to see its list.
-- **Settings:** what may use the internet, folders to skip, ignored problems, your own key for AI
-  fixes, and the colours: light, night, or the same as your computer.
-
-⌘K or Ctrl+K searches pages, services, packages, files and problems. The arrow keys move through the list.
-
-`deprecify ui report.json` opens a report saved as JSON in the same dashboard. Nothing in it can
-change, and it holds file names and line numbers, never code.
-
-**Share** saves everything on these pages as one HTML file, for a manager or a customer. It opens in
-any browser and loads nothing from the web. There is no code in it unless you choose *With code*, and
-secret keys stay hidden either way. In the terminal: `deprecify audit -o report.html`, with
-`--with-code` to add the code.
-
-### Will it break?
-
-On the page of a problem that needs a newer version, **Compare the two versions** reads the old and
-the new package, and looks for every name that your code uses. The answer is *It breaks 9 lines of
-your code*, with those lines, or *All 7 names your code uses are still there*. The packages are read
-in memory, never installed or run.
+![The History page: the score over a year, and the days when it changed](../website/public/shots/history.webp)
 
 ### Fix it
 
-**Fix it** makes the change for a problem, or for a whole step of the Fix plan, and shows every
+**Fix it** makes the change for a problem, or for a whole step of the fix plan, and shows every
 changed file with the added lines in green and the removed ones in red.
+
+![The Fix it page: five changed files in red and green, and the example's own 11 tests passing before and after](../website/public/shots/fix.webp)
 
 1. **It works on a copy of your last commit.** Your files, your branch and your staged work are never
    touched, and unsaved work isn't part of the change: the page says how many files that is.
@@ -379,17 +139,24 @@ changed file with the added lines in green and the removed ones in red.
 | **Code** | What the eight recipes cover, and any retired model with a named replacement |
 
 Lockfiles and tests need [Docker](https://www.docker.com/) to be running, or
-[OrbStack](https://orbstack.dev/) on a Mac. Without it you still get the change, marked *Not tested*, and the command for the lockfile. Your package manager uses the
-internet to install packages, as it does when you run it yourself. The tests never do. Install scripts
-are off while a lockfile is updated.
+[OrbStack](https://orbstack.dev/) on a Mac. Without it you still get the change, marked *Not tested*,
+and the command for the lockfile. Your package manager uses the internet to install packages, as it
+does when you run it yourself. The tests never do. Install scripts are off while a lockfile is updated.
+
+### Will it break?
+
+On the page of a problem that needs a newer version, **Compare the two versions** reads the old and
+the new package, and looks for every name that your code uses. The answer is *It breaks 9 lines of
+your code*, with those lines, or *All 7 names your code uses are still there*. The packages are read
+in memory, never installed or run.
 
 ### The health score
 
 A critical problem costs 8 points, a high one 4, a medium one 2 and a low one 1. It costs a quarter
 of that when it is only in tests, examples or docs, in a package that is only for development, or in
-one that another package brings in. A harmful package always costs all of it. All medium problems together cost at most 40, and
-all low ones at most 10. The score is `100 × e^(−points / 100)`, rounded: it falls fast at first and
-slower after, so every fix raises it. It is 100 only when nothing was found.
+one that another package brings in. A harmful package always costs all of it. All medium problems
+together cost at most 40, and all low ones at most 10. The score is `100 × e^(−points / 100)`, rounded:
+it falls fast at first and slower after, so every fix raises it. It is 100 only when nothing was found.
 
 | | Critical | High | Medium | Low |
 |---|---|---|---|---|
@@ -419,6 +186,23 @@ until = 2027-01-10
 The dashboard follows this file. `deprecify check` and the GitHub Action don't, so a check that
 fails today can't be silenced by accident.
 
+### Settings
+
+What may use the internet, folders to skip, ignored problems, your own key for AI fixes, and the colours:
+light, night, or the same as your computer.
+
+![The Overview in its night colours](../website/public/shots/night.webp)
+
+### Share it
+
+**Share** saves everything on these pages as one HTML file, for a manager or a customer. It opens in any
+browser and loads nothing from the web. There is no code in it unless you choose *With code*, and secret
+keys stay hidden either way. In the terminal: `deprecify audit -o report.html`, with `--with-code` to add
+the code.
+
+`deprecify ui report.json` opens a report saved as JSON in the same dashboard. Nothing in it can change, and
+it holds file names and line numbers, never code.
+
 ### What stays on your computer
 
 Each scan saves the day's score and the names of the problems, never code, so History can show how
@@ -440,11 +224,14 @@ It is built to be safe to leave running:
 - Nothing about you or your code is sent anywhere: no telemetry, no AI calls, no fonts or scripts
   from the web. It uses the internet for two things, and Settings can turn off each: it downloads the
   [daily security list](#security-problems), and it
-  [asks the public registries](#what-it-asks-the-registries) about your packages by name. When you click **Fix it**, your own package manager installs your
-  packages in a container, from the registries your project uses.
+  [asks the public registries](#what-it-asks-the-registries) about your packages by name. When you
+  click **Fix it**, your own package manager installs your packages in a container, from the registries
+  your project uses.
 - Tests run in a container without your settings, keys or `.env` files, and with no internet.
 
-To share it with your team, run it with `--host 0.0.0.0` and a password of 12
+### For a team
+
+To share the dashboard with your team, run it with `--host 0.0.0.0` and a password of 12
 characters or more, behind HTTPS. The [`Dockerfile`](../Dockerfile) does this for a
 mounted repository, as a non-root user with the locked dependencies:
 
@@ -457,6 +244,241 @@ docker run --rm -p 127.0.0.1:8787:8787 -e DEPRECIFY_UI_PASSWORD \
 The repository is read-only there. **Fix it** still shows each change, as a patch to download, and
 to ignore a problem you edit `deprecify.toml` in the repository itself. `/data` keeps the history.
 Everybody uses the same password, so give it only to people who may read the code.
+
+## What it finds
+
+Six kinds of problem. They are the same in the dashboard, in `deprecify audit`, in the GitHub Action, and
+for your AI assistant.
+
+### API shutdowns
+
+Calls, endpoints and AI models that have stopped, or have a date when they will. The 153 that Deprecify
+knows [come with it](#what-deprecify-check-knows), each with a link to the provider's own notice. They are
+looked for in your code, and in settings files such as `.env` and `config.yaml`. You can
+[add your own](#what-deprecify-check-knows).
+
+### Security problems
+
+For every package with a known security problem you see how serious it is, the version that fixes
+it, the files that import it, and what brings it in when you didn't ask for it yourself.
+
+![A security problem: 32 known problems in axios, the version that fixes them, and whether the upgrade breaks something](../website/public/shots/security.webp)
+
+Versions come from your lockfiles: `uv.lock`, `poetry.lock`, `Pipfile.lock`, `package-lock.json`,
+`npm-shrinkwrap.json`, `yarn.lock`, `pnpm-lock.yaml` and Gradle's `gradle.lockfile`. Without one, only
+packages that a manifest pins to one exact version can be checked, and the dashboard says how many
+couldn't be.
+
+- **Harmful packages**, which were published to attack whoever installs them, are always critical.
+- **Will it break?** has three answers. *Lines that use it*: the upgrade passes a removal that
+  Deprecify knows, and your code uses what was removed. *No break found*: it is a small step by its
+  version number, and it passes no removal that we know of. *We can't tell*: anything else. It never
+  says that an upgrade is safe: only your tests can.
+- **Used in your code** means that a file imports the package. It doesn't mean that your code
+  reaches the weak part: the public data almost never says which part that is.
+
+The list of known problems is downloaded once a day, about 4 MB, from
+[a release of this repository](https://github.com/Deprecify-Labs/deprecify/releases/tag/advisories),
+and the check runs on your computer. **The download is the same for everybody, and says nothing
+about you, your code or your packages.** Its SHA-256 is checked before it is used. Without the
+internet, the list from before is used, and after three days Deprecify says how old it is.
+`--offline`, or the switch in the dashboard's Settings, turns the download off. For computers that
+are never online, put the release's two files in a folder and set `DEPRECIFY_ADVISORIES` to it.
+
+The data comes from [OSV.dev](https://osv.dev): the GitHub Advisory Database, the PyPI Advisory
+Database and OpenSSF's Malicious Packages. It covers PyPI, npm and Maven, from every year.
+
+### Your own code
+
+Five checks look at the code you wrote. They are few on purpose: a check that was wrong more than 5
+times in 100 on public projects isn't in here.
+
+![A problem in your own code: a database query built from what a user sends, with the line, what can happen and how to write it instead](../website/public/shots/code.webp)
+
+| What it finds | How serious |
+|---|---|
+| **A secret key written in a file**, of 21 kinds: AWS, GitHub, OpenAI, Anthropic, Stripe, Slack, private keys and more | Critical |
+| **A database query built from what a user sends**, in Python, JavaScript, TypeScript and Java | High |
+| **A GitHub workflow that runs text from anybody**, such as an issue's title, as a command | High |
+| **A certificate check switched off**, such as `verify=False` | Medium |
+| **An action in a workflow that its owner can change**: one that follows a branch, or a tag | Medium, or low for a tag |
+
+- **A key is never shown in full**: not on the page, in a report, in a log, to an assistant, or in a
+  pull request. You see its first letters, the part that every key of its kind shares.
+- Keys are looked for in the files that Git has, so a `.env` that Git ignores is fine. An example key
+  such as `AKIA…EXAMPLE`, and a browser key that is meant to be public, aren't reported.
+- Tests do these things on purpose, so they are left out, except for a key that is real for certain.
+- A setting that somebody can choose, such as `if insecure:`, isn't reported. Neither is a line of code
+  with `# nosec` or `nosemgrep` on it. A secret key is, whatever its line says.
+
+**When you find a key:** make a new one, and switch the old one off, first. Taking it out of the file isn't
+enough, because Git remembers every version of it.
+
+### Old and unused packages
+
+![An old package: openai is three main versions behind, with the lines that an upgrade breaks](../website/public/shots/outdated.webp)
+
+- **Far behind:** a package you chose whose newest version has another first number (or, before
+  1.0, another second one). That is when packages say that things may break. Smaller steps are shown
+  as *Behind* on the Packages page and aren't a problem.
+- **Old languages:** a version of Python, Node.js or Java that gets no more security updates, or
+  soon won't. Your version comes from files such as `.python-version`, `.nvmrc`,
+  `package.json`, `pom.xml`, a `Dockerfile` and your workflows, and each date comes from that
+  project's own page.
+- **Never used:** a package your manifest asks for that no file imports or names. Tools that you run,
+  plugins, type packages and packages that another one needs beside it are recognised. **Fix it**
+  takes it out, with the same tests as any other change. For Python and JavaScript.
+
+### Licences
+
+Every package comes with terms. The **Licences** page says what each licence lets you do, what it asks
+of you, and one of three answers: *Allowed*, *Needs a look* or *Conflict*. The answer depends on one
+question: **Who uses your app?** Only your team, people on your website, or people who install it. Until
+you answer, Deprecify guesses *people on your website*.
+
+![The Licences page: who uses your app, and each package with its licence, what brought it in, and the answer](../website/public/shots/licences.webp)
+
+Your answer, and your own rule for a licence (`allow`, `review` or `block`), are saved in
+`deprecify.toml`:
+
+```toml
+[licences]
+audience = "install"               # team, website or install
+
+[licences.rules]
+"MPL-2.0" = "allow"
+```
+
+Packages that are only for development aren't in your app, so their licences are allowed unless your
+own rule says otherwise. A package that names no licence is shown as *Unknown*, never guessed.
+`deprecify notices -o NOTICES.txt` writes the file of names and licence texts that most licences ask you to
+ship with an app; install your packages first, so that the texts are there. **This is a guide, not
+legal advice.**
+
+### What it asks the registries
+
+To know the newest versions and licences, `audit` and the dashboard ask PyPI, npm and Maven Central
+about your packages, **by name and version**, as your package manager does when it installs them.
+Nothing else is sent. Answers are kept on your computer: a version's licence for good, and the newest
+version for a day. Packages from a private registry, a Git address or a folder are never asked for.
+`--offline`, or the switch in Settings, turns this off, and everything else still works.
+
+## `deprecify audit`: everything, in the terminal
+
+`deprecify audit` finds what the dashboard finds: a health score out of 100, then every problem with the
+most urgent first.
+
+```text
+Read 16 files (14 Python, 2 TypeScript) in /home/you/support-bot
+
+Health score: 50 of 100.
+
+CRITICAL (5)
+  ✖ GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini shut down on the OpenAI API
+    shutdown · OpenAI · 20 days left
+    After 14 January 2027, these calls stop working.
+    3 lines use it. That works until the day it goes.
+    Use instead: gpt-6-luna.
+    Source: https://developers.openai.com/api/docs/deprecations
+      config.yaml:2  gpt-4o
+      config.yaml:5  gpt-4o-mini
+      support_bot/answers.py:22  gpt-4o
+
+HIGH (7)
+  ▲ 32 known security problems in axios
+    security · axios · Fix ready
+    The most serious: axios Vulnerable to Full Man-in-the-Middle via Prototype Pollution Gadget in config.proxy (rated high).
+    No break found. It's a small step by its version number, and it passes no removal that we know of. Your tests can say more.
+    Upgrade axios to 1.22.0 or later.
+    Your version: 1.6.7
+    Fixed in: 1.22.0
+    Used in your code: 1 file imports it
+      web/src/api.ts:1  import axios
+      web/package-lock.json:26  axios 1.6.7
+```
+
+(Shortened.) `--fail-on high` ends with exit code 1 when a problem is that serious or worse, for a check in
+CI. `-o report.html` saves the whole dashboard as one page, `--json` writes the report that
+`deprecify ui report.json` opens, and `--format sarif` is for GitHub code scanning. `--since` compares with an
+earlier report and says what is new.
+
+## `deprecify check`: only API shutdowns
+
+Quick, and always offline:
+
+```bash
+deprecify check .
+```
+
+```text
+Checked 16 files (14 Python, 2 TypeScript) in /home/you/support-bot
+against 153 deprecations, as of 25 Dec 2026.
+
+OVERDUE (2)
+  ✖ Module-level API classes such as openai.ChatCompletion were removed in openai 1.0
+    openai · removed 6 Nov 2023 (1145 days ago)
+    Your version: openai 0.28.1 (uv.lock): works with the version you pin, and breaks when you upgrade to 1.0.0 or later
+    Replace with: Create a client and call its resources: client = OpenAI(); client.chat.completions.create(...).
+    Source: https://github.com/openai/openai-python/discussions/742
+      support_bot/answers.py:12  openai.ChatCompletion.create
+      support_bot/answers.py:21  openai.ChatCompletion.create
+      support_bot/triage.py:11  openai.ChatCompletion.create
+      support_bot/triage.py:21  openai.Embedding.create
+  ✖ Slack's files.upload method is sunset
+    slack · shutdown 12 Nov 2025 (408 days ago)
+    Your version: slack-sdk 3.27.1 (uv.lock)
+    Replace with: files.getUploadURLExternal and files.completeUploadExternal: files_upload_v2 (Python), uploadV2 (Node.js), FilesUploadV2Request (Java).
+    Source: https://docs.slack.dev/changelog/2024-04-a-better-way-to-upload-files-is-here-to-stay
+      support_bot/notify.py:10  slack_sdk.WebClient().files_upload
+
+WITHIN 30 DAYS (1)
+  ▲ GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini shut down on the OpenAI API
+    openai · shutdown 14 Jan 2027 (in 20 days)
+    Replace with: gpt-6-luna.
+    Source: https://developers.openai.com/api/docs/deprecations
+      config.yaml:2  gpt-4o
+      config.yaml:5  gpt-4o-mini
+      support_bot/answers.py:22  gpt-4o
+
+3 deprecations affect this code: 2 overdue, 1 within 30 days.
+```
+
+In CI, fail the build and upload the results to GitHub code scanning:
+
+```bash
+deprecify check . --fail-on soon --format sarif --output deprecify.sarif
+```
+
+## `deprecify scan`: which APIs your code uses
+
+```bash
+deprecify scan .
+```
+
+```text
+Scanned 16 files (14 Python, 2 TypeScript) in /home/you/support-bot
+
+● openai (Python)  [openai==0.28.1 (pyproject.toml), locked 0.28.1 (uv.lock)]  4 uses
+    support_bot/answers.py:3  import openai
+    support_bot/answers.py:12  openai.ChatCompletion.create
+    support_bot/answers.py:21  openai.ChatCompletion.create
+    support_bot/triage.py:3  import openai
+    support_bot/triage.py:11  openai.ChatCompletion.create
+    … and 1 more (use --all to show)
+● slack (Python)  [slack-sdk==3.27.1 (pyproject.toml), locked 3.27.1 (uv.lock)]  2 uses
+    support_bot/notify.py:5  from slack_sdk import WebClient
+    support_bot/notify.py:9  slack_sdk.WebClient
+    support_bot/notify.py:10  slack_sdk.WebClient().files_upload
+● stripe (Python)  [stripe==9.5.0 (pyproject.toml), locked 9.5.0 (uv.lock)]  2 uses
+    support_bot/refunds.py:3  import stripe
+    support_bot/refunds.py:5  stripe.api_key
+    support_bot/refunds.py:11  stripe.Refund.create
+```
+
+Each API is listed with the version your manifest declares (and the one your lockfile pins, if
+there is one) and every place your code uses it. Imports are listed but not counted as uses. A
+repository can mix Python, JavaScript/TypeScript and Java; each language's use of an API is
+listed on its own, because each SDK has its own versions and deprecations.
 
 ## `deprecify migrate`: fix it, with tested recipes
 
@@ -555,6 +577,156 @@ reason, never applied.
 - **Nothing without it.** Scanning, checking, recipe fixes and verification all work with
   no key.
 
+## `deprecify diff`: what changed between two spec versions
+
+`deprecify diff old.yaml new.yaml` compares two OpenAPI 3.0 or 3.1 documents (JSON or
+YAML files, or https URLs) operation by operation, from a client's side:
+
+- **Requests break** when they stop accepting something they used to: a removed
+  property, parameter or enum value, a newly required field, a narrower type, a
+  removed `oneOf` variant, a body that is now required.
+- **Responses break** when they stop providing something: a removed property or
+  success status, a property that may now be missing or `null`.
+- **Deprecations** are operations, parameters or properties newly marked
+  `deprecated: true`. The removal date is read from an `x-sunset` extension, a
+  declared `Sunset` header, or a sentence in the description ("scheduled the
+  shutdown ... for November 30, 2026").
+- **Safe** changes are additions and relaxations. Renaming a path parameter or
+  spelling `enum: [x]` as `const: x` isn't a change.
+
+Checked against real history ([`benchmarks/openapi_history.py`](../benchmarks/openapi_history.py)):
+diffing commits of OpenAI's published spec reports the Evals API deprecation as 12
+deprecated operations dated 30 November 2026 (the date on OpenAI's deprecations
+page), the Local Shell removal as 33 requests that no longer accept it, a rewrite of
+`enum` as `const` as no change, and the new Agents API as 49 safe additions.
+
+### `deprecify diff --code`: which lines a spec change reaches
+
+`deprecify diff old.json new.json --code .` scans the repository too, and lists the
+places each breaking change or deprecation reaches. Given this `billing.py`:
+
+```python
+import stripe
+
+
+def sign_up(email):
+    return stripe.Customer.create(email=email, legacy_flag=True)
+
+
+def guest():
+    return stripe.Customer.create(description="guest")
+
+
+def everyone(**filters):
+    return stripe.Customer.list(**filters)
+```
+
+and a spec version that removes `legacy_flag`, makes `email` required and deprecates
+listing customers, the end of the report reads:
+
+```text
+YOUR CODE: 3 changes reach 3 places in your code
+  /home/you/shop
+  POST /v1/customers
+    ✖ request body: email: Now required.
+        billing.py:9  doesn't send it
+    ✖ request body: legacy_flag: Removed: requests that still send it may be rejected.
+        billing.py:5  sends it
+  GET /v1/customers
+    △ operation: Marked deprecated.
+        billing.py:13  calls it
+  Linked 3 of 3 calls (stripe SDK and HTTP calls) to operations in the specs.
+```
+
+- **Raw HTTP calls** are matched by method and URL to a path template, after taking
+  off the spec's server path (`https://api.openai.com/v1`).
+- **SDK calls** are matched by name, which generated SDKs share with their paths:
+  `client.chat.completions.create` is `POST /chat/completions`,
+  `stripe.Customer.retrieve` is `GET /v1/customers/{customer}`, and
+  `PaymentIntent.confirm` is `POST /v1/payment_intents/{intent}/confirm`. A call is
+  linked only when exactly one operation fits. Whose SDK to look at comes from the
+  spec's `servers`, or `--provider`.
+- **Fields** are read from what the call writes out: keyword arguments, `json={...}`,
+  object literals and `JSON.stringify({...})`. A removed field points at the calls
+  that send it; a newly required one at those that don't. When part of a request is
+  built elsewhere, the place is reported as "may send it" rather than skipped.
+
+Checked on real code ([`benchmarks/spec_links.py`](../benchmarks/spec_links.py)): four
+pinned repositories, in Python, JavaScript and Java, against pinned versions of
+OpenAI's and Stripe's published specs. Each SDK method linked goes to the right
+operation; webhook helpers and endpoints Stripe has since removed stay unlinked.
+
+## Pull requests from CI (GitHub Action)
+
+The same checks as in the dashboard, on every pull request and every morning:
+
+```yaml
+# .github/workflows/deprecify.yml
+on:
+  pull_request:
+  schedule: [{cron: "17 6 * * *"}]    # and every morning: new problems become known every day
+permissions: {contents: read, pull-requests: write, security-events: write}
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: Deprecify-Labs/deprecify@v2.0.0   # a release tag: see the Releases page
+        id: deprecify
+        with: {audit: true, fail-on: high}
+      - uses: actions/upload-artifact@v7
+        with: {name: deprecify-report, path: "${{ steps.deprecify.outputs.report }}"}
+```
+
+- **On a pull request** it also reads the branch that the change goes into, and its one comment says
+  what is new, what is fixed, and the score before and after. `fail-on` (`critical`, `high`,
+  `medium` or `low`) counts only what is new, so old problems don't stop anybody's work.
+- **On a schedule** everything counts, and new findings show up in code scanning.
+- `outputs.report` is the whole dashboard as one HTML file, without code in it. `outputs.score` and
+  `outputs.findings` are numbers for your own steps.
+
+`uses: Deprecify-Labs/deprecify@<tag>` runs the Action from this repository at that release, and
+installs Deprecify from the same checkout, so the Action and the tool are always the same version.
+It is on the [GitHub Marketplace](https://github.com/marketplace/actions/deprecify) too.
+
+### Only API shutdowns, and a pull request for each fix
+
+Without `audit: true`, the Action checks API shutdowns alone, and it can open the pull requests that fix
+them:
+
+```yaml
+# .github/workflows/shutdowns.yml
+on:
+  pull_request:
+  schedule: [{cron: "23 6 * * 1"}]    # Mondays: open migration pull requests
+permissions: {contents: write, pull-requests: write, security-events: write}
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: Deprecify-Labs/deprecify@v2.0.0
+        with: {fail-on: overdue}
+  migrate:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: Deprecify-Labs/deprecify@v2.0.0
+        with: {mode: migrate}
+```
+
+- **`mode: check`** (default) uploads SARIF to code scanning, writes a job summary, and keeps one
+  comment on the pull request up to date. `fail-on` (`overdue`, `soon`, `any`) fails the job.
+- **`mode: migrate`** opens one pull request per recipe, on a `deprecify/<recipe>` branch, and
+  updates it on the next run. The description comes from `deprecify migrate --format markdown`:
+  what changed, the provider's notice, the test results before and after, and what to check by
+  hand. With `verify: true` (the default) a change that breaks a test is left out. **It never
+  merges anything.** Repositories must allow Actions to create pull requests (Settings → Actions).
+
+The same description of a fix is available anywhere: `deprecify migrate --verify -f markdown -o pr.md`.
+
 ## Your AI assistant asks first (MCP)
 
 Coding assistants learned APIs from old code, so they still write `openai.ChatCompletion.create`
@@ -597,75 +769,6 @@ claude mcp add --scope project deprecify -- uvx --from "deprecify[mcp]" deprecif
 Tested with the MCP SDK's own client in the test suite, and in Claude Code (`claude mcp list`:
 connected). Codex, Cursor and Antigravity read the same server; their setup follows each
 client's documented format but hasn't been run in those clients yet.
-
-## Pull requests from CI (GitHub Action)
-
-```yaml
-# .github/workflows/deprecify.yml
-on:
-  pull_request:
-  schedule: [{cron: "0 6 * * 1"}]     # Mondays: open migration pull requests
-permissions: {contents: write, pull-requests: write, security-events: write}
-jobs:
-  check:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: Deprecify-Labs/deprecify@v2.0.0   # a release tag: see the Releases page
-        with: {fail-on: overdue}
-  migrate:
-    if: github.event_name == 'schedule'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: Deprecify-Labs/deprecify@v2.0.0
-        with: {mode: migrate}
-```
-
-- **`mode: check`** (default) uploads SARIF to code scanning, writes a job summary, and keeps one
-  comment on the pull request up to date. `fail-on` (`overdue`, `soon`, `any`) fails the job.
-- **`mode: migrate`** opens one pull request per recipe, on a `deprecify/<recipe>` branch, and
-  updates it on the next run. The description comes from `deprecify migrate --format markdown`:
-  what changed, the provider's notice, the test results before and after, and what to check by
-  hand. With `verify: true` (the default) a change that breaks a test is left out. **It never
-  merges anything.** Repositories must allow Actions to create pull requests (Settings → Actions).
-
-### Everything, on every pull request
-
-`audit: true` looks for everything that the dashboard finds. It is off unless you ask for it, so no
-build starts to fail by itself.
-
-```yaml
-# .github/workflows/audit.yml
-on:
-  pull_request:
-  schedule: [{cron: "0 6 * * *"}]     # and every morning: new problems become known every day
-permissions: {contents: read, pull-requests: write, security-events: write}
-jobs:
-  audit:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: Deprecify-Labs/deprecify@v2.0.0
-        id: deprecify
-        with: {audit: true, fail-on: high}
-      - uses: actions/upload-artifact@v7
-        with: {name: deprecify-report, path: "${{ steps.deprecify.outputs.report }}"}
-```
-
-- **On a pull request** it also reads the branch that the change goes into, and its one comment says
-  what is new, what is fixed, and the score before and after. `fail-on` (`critical`, `high`,
-  `medium` or `low`) counts only what is new, so old problems don't stop anybody's work.
-- **On a schedule** everything counts, and new findings show up in code scanning.
-- `outputs.report` is the whole dashboard as one HTML file, without code in it. `outputs.score` and
-  `outputs.findings` are numbers for your own steps.
-
-The same description of a fix is available anywhere: `deprecify migrate --verify -f markdown -o pr.md`.
-
-`uses: Deprecify-Labs/deprecify@<tag>` runs the Action from this repository at that release, and
-installs Deprecify from the same checkout, so the Action and the tool are always the same version.
-It is on the [GitHub Marketplace](https://github.com/marketplace/actions/deprecify) too.
 
 ## Can AI agents still integrate your API? (`deprecify agent-check`)
 
@@ -838,17 +941,17 @@ specifiers are always written `==version`, in every ecosystem.
 
 ## What 2.0 promises
 
-Deprecify follows [Semantic Versioning](https://semver.org/). Everything that 1.0 promised still holds in
-2.0: no script or workflow has to change. Until 3.0, these won't change in a way that breaks one:
+Deprecify follows [Semantic Versioning](https://semver.org/). Until 3.0, these won't change in a way that
+breaks a script or a workflow:
 
 - **Commands and options:** every command and option in the [command reference](#command-reference),
   and what each one means. New ones may be added.
 - **Exit codes:** `0`, `1` and `2`, as in the table above.
-- **JSON and SARIF:** the fields of `--format json` for `scan`, `check`, `diff`, `migrate` and, from
-  2.0, `audit`, and the SARIF that `check` and `audit` write. Fields may be added, never renamed or
-  removed. The names of problems, such as `security:pypi:jinja2`, stay the same from scan to scan.
+- **JSON and SARIF:** the fields of `--format json` for `scan`, `check`, `audit`, `diff` and `migrate`,
+  and the SARIF that `check` and `audit` write. Fields may be added, never renamed or removed. The names
+  of problems, such as `security:pypi:jinja2`, stay the same from scan to scan.
 - **The GitHub Action:** its inputs and outputs.
-- **Files you write:** the TOML that `--kb` reads and, from 2.0, `deprecify.toml`.
+- **Files you write:** `deprecify.toml`, and the TOML that `--kb` reads.
 - **Python:** 3.12 stays supported until its end of life, in October 2028.
 
 Not promised, because they're for people rather than scripts, or still new:
@@ -862,8 +965,11 @@ Not promised, because they're for people rather than scripts, or still new:
 
 Fixes and new data come in patch releases (2.0.1), new features in minor ones (2.1.0).
 
-Two things look different from 1.x: `deprecify ui` is a new dashboard, and `pipx install deprecify`
-includes it. `deprecify[ui]` still installs.
+### Coming from version 1
+
+Nothing has to change: every command, option, workflow and file of version 1 works in version 2. Two
+things look different. `deprecify ui` is a new dashboard, and every install has it, so `deprecify[ui]` still
+installs but adds nothing.
 
 ## Supported APIs
 
@@ -923,42 +1029,22 @@ the fixes, as a [migration kit](#migration-kits-for-api-providers) (`--kit`).
 
 ## Accuracy
 
-Measured on 38 open-source repositories (20,810 files) pinned to exact commits:
-LibreChat, AnythingLLM, pydantic-ai, the OpenAI Agents SDK, Netflix Dispatch, Saleor,
-Home Assistant, and the official AWS, Google Cloud, Azure, Stripe, Twilio, OpenAI,
-Anthropic and LangChain4j samples. On 15 December, 19 more were added, so 25 are mainly
-TypeScript or JavaScript and 15 mainly Java (57 in all, 23,800 files): precision on them
-was 40 of 40 for Java and, after a fix the sample led to, 39 of 40 for JavaScript and
-TypeScript ([details](../benchmarks/RESULTS.md#typescript-and-java-at-scale-15-december-2026)).
-
-| | Python | JavaScript / TypeScript | Java |
-|---|---|---|---|
-| Precision (sampled uses that are real SDK uses) | 99 / 100 | 80 / 80 | 79 / 80 |
-| Import recall | 100% | 100% | 100% |
-| Recall of uses (estimated) | 92.9% | 99.1% | 97.3% |
-
-The checks that are new in 2.0 were read by hand too, on other public code
-([details](../benchmarks/RESULTS.md#deprecify-audit-the-checks-on-your-own-code)):
+Every check was tried on public code, and what it found was read by hand:
 
 | Check | Right |
 |---|---|
+| Uses of an API that the scanner finds, on 57 projects (23,800 files) | **337 of 340 (99.1%)** |
+| API shutdowns that reach the code | 39 of 40 |
 | Database queries built from what a user sends | 210 of 212 |
 | Certificate checks that are off | 231 of 241 |
 | Workflows that run text from anybody | 11 of 11 |
 | Unused packages | 76 of 76 |
 | Known security problems, against OSV.dev's own answers | 5,459 of 5,460 packages |
 
-The scanner's benchmark found 13 problems, now fixed and covered by tests, and led to Java lambda
-parameters being followed. Method, confidence
-intervals, every reviewed row and the per-repository results:
-**[benchmarks/RESULTS.md](../benchmarks/RESULTS.md)**. To rerun it:
-`uv run python benchmarks/run.py --workdir ~/deprecify-bench`.
+The scanner finds every file that imports an SDK, if the file can be read, and an estimated 93% (Python) to
+97% (JavaScript, TypeScript and Java) of the uses in them. What it passes over is in the
+[limitations](LIMITATIONS.md).
 
-`deprecify check` on the same 38 repositories (as of 13 December 2026) found
-**347 deprecations affecting 24 of them**, at 11,255 places, in about a minute in all.
-In a random sample of 40 places, **39 were real uses** of a retired model or a
-deprecated API. The other was a model name inside a Python docstring, which is now skipped. Three of the 39 are in
-Azure OpenAI configuration, where Azure's own retirement dates apply rather than
-OpenAI's. In configuration files it found 17 places, all real settings, such as
-`langchain4j.open-ai.chat-model.model-name=gpt-4o-mini` and `MEM0_DEFAULT_LLM_MODEL=gpt-5-mini`.
-Details are in [benchmarks/RESULTS.md](../benchmarks/RESULTS.md#deprecify-check-on-the-corpus).
+On the same 57 projects, `deprecify check` found **570 shutdowns in 33 of them**, at 13,992 places (as of 25
+December 2026). How each number was measured, every row that was read, and how to run it again:
+**[benchmarks/RESULTS.md](../benchmarks/RESULTS.md)**.

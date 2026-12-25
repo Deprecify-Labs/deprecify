@@ -1,6 +1,5 @@
 """The website's numbers, dates and pictures come from the code, not from memory."""
 
-import importlib.util
 import re
 from pathlib import Path
 
@@ -9,11 +8,9 @@ import pytest
 from deprecify.cli import app
 from deprecify.deprecations import load
 from deprecify.migrate import RECIPES
+from tools import website_data
 
 ROOT = Path(__file__).parent.parent
-spec = importlib.util.spec_from_file_location("website_data", ROOT / "tools" / "website_data.py")
-website_data = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(website_data)
 
 
 def test_the_timeline_matches_the_knowledge_base():
@@ -41,16 +38,19 @@ def test_every_command_in_the_docs_exists():
     assert shown == commands
 
 
+PICTURE = re.compile(r"website/public/shots/([a-z]+)\.webp")
 SHOT = re.compile(r"<Shot (?:key=\S+ )?name=(?:\"([a-z]+)\"|\{)")
 
 
-def test_every_picture_is_there_for_a_wide_window_and_a_phone():
+def test_every_picture_is_used_and_the_website_has_each_for_a_phone_too():
     pages = [p.read_text(encoding="utf-8") for p in (ROOT / "website/src/pages").glob("*.tsx")]
     named = {name for page in pages for name in SHOT.findall(page) if name}
     home = (ROOT / "website/src/pages/Home.tsx").read_text(encoding="utf-8")
     named |= set(re.findall(r"^  \['([a-z]+)', '", home, re.M))  # the two lists
     there = {path.stem for path in (ROOT / "website/public/shots").glob("*.webp")}
-    assert len(named) == 12 and there == named | {f"{name}-phone" for name in named}
+    pages = (ROOT / "README.md", ROOT / "docs/GUIDE.md")
+    more = {name for page in pages for name in PICTURE.findall(page.read_text(encoding="utf-8"))}
+    assert len(named) == 14 and there == named | {f"{name}-phone" for name in named} | more
 
 
 @pytest.mark.parametrize("folder", ["docs/images", "website/public/shots"])

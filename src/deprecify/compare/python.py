@@ -12,6 +12,18 @@ MOST = 5_000_000  # bytes: a bigger file isn't source that a person wrote
 _LAZY = ("__getattr__", "_LazyModule", "lazy_import", "lazy_loader", "sys.modules[__name__]")
 
 
+def _given(node: ast.AST) -> set[str]:
+    """The names that one statement gives to a module."""
+    match node:
+        case ast.FunctionDef(name=name) | ast.AsyncFunctionDef(name=name) | ast.ClassDef(name=name):
+            return {name}
+        case ast.Name(id=name, ctx=ast.Store()):
+            return {name}
+        case ast.Import(names=names) | ast.ImportFrom(names=names):
+            return {item.asname or item.name.partition(".")[0] for item in names}
+    return set()
+
+
 class Wheel:
     def __init__(self, archive: zipfile.ZipFile) -> None:
         self._archive, self._names = archive, set(archive.namelist())
@@ -59,20 +71,14 @@ class Wheel:
         unsure = any(word in text for word in _LAZY)
         package = module if "/__init__.py" in file else module.rpartition(".")[0]
         for node in ast.walk(tree):
-            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
-                if node.name == name:
-                    return True
-            elif isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store) and node.id == name:
+            names = _given(node)
+            if name in names:
                 return True
-            elif isinstance(node, (ast.Import, ast.ImportFrom)):
-                for item in node.names:
-                    if (item.asname or item.name.partition(".")[0]) == name:
-                        return True
-                    if item.name == "*":
-                        there = self._star(node, package, name, depth)
-                        if there:
-                            return True
-                        unsure = unsure or there is None
+            if "*" in names:
+                there = self._star(node, package, name, depth)
+                if there:
+                    return True
+                unsure = unsure or there is None
         return None if unsure else False
 
     def _star(self, node: ast.ImportFrom, package: str, name: str, depth: int) -> bool | None:

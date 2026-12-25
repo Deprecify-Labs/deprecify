@@ -15,7 +15,7 @@ ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never \
     PATH="/app/.venv/bin:$PATH" PYTHONUNBUFFERED=1
 
 WORKDIR /app
-COPY pyproject.toml uv.lock README.md LICENSE NOTICE ./
+COPY pyproject.toml hatch_build.py uv.lock README.md LICENSE NOTICE ./
 COPY src ./src
 # The version to report (`deprecify --version`): the image has no git history to read it from.
 ARG VERSION=0.0.0

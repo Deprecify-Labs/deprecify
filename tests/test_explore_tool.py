@@ -4,18 +4,14 @@ from __future__ import annotations
 
 import json
 import re
-import sys
 import tomllib
-from pathlib import Path
 
 import pytest
 from made_up_keys import KEYS, seen
 
 from deprecify.audit import audit
 from deprecify.audit.parts import part
-
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
-import explore  # noqa: E402
+from tools import explore
 
 
 @pytest.mark.parametrize(

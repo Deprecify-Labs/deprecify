@@ -9,7 +9,7 @@ export interface Project {
   since: { date: string; score: number; new: number; gone: number } | null;
 }
 export const SEVERITIES = ['critical', 'high', 'medium', 'low'] as const;
-export type Severity = (typeof SEVERITIES)[number];
+type Severity = (typeof SEVERITIES)[number];
 
 const DAY = 86_400_000;
 /** Whole days from one date to another, as 2027-01-14. */
@@ -45,7 +45,7 @@ export function headline(all: Deadline[], today: string): { title: string; text:
 }
 
 export const nameOf = (project: Project) => project.repo.split('/')[1];
-export const languagesOf = (project: Project) =>
+const languagesOf = (project: Project) =>
   Object.entries(project.languages).sort((a, b) => b[1]! - a[1]!).map(([name]) => name);
 
 /** The two that a card names, and that the filter looks at. */

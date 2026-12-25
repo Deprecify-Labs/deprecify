@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://deprecify.pages.dev"><img src="https://raw.githubusercontent.com/Deprecify-Labs/deprecify/main/docs/brand/png/deprecify-logo.png" alt="Deprecify" height="64"></a>
+  <a href="https://deprecify.pages.dev"><img src="docs/brand/png/deprecify-logo.png" alt="Deprecify" height="64"></a>
 </p>
 
 <p align="center">
@@ -7,27 +7,28 @@
   <a href="https://codecov.io/gh/Deprecify-Labs/deprecify"><img src="https://img.shields.io/codecov/c/github/Deprecify-Labs/deprecify" alt="Coverage"></a>
   <a href="https://pypi.org/project/deprecify/"><img src="https://img.shields.io/pypi/v/deprecify" alt="PyPI"></a>
   <a href="https://pypi.org/project/deprecify/"><img src="https://img.shields.io/pypi/pyversions/deprecify" alt="Python versions"></a>
-  <a href="https://github.com/Deprecify-Labs/deprecify/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue" alt="License: Apache 2.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue" alt="License: Apache 2.0"></a>
   <a href="https://deprecify.pages.dev"><img src="https://img.shields.io/badge/Website-deprecify.pages.dev-2b59ff" alt="Website"></a>
 </p>
 
 <p align="center">
   <b>Know what will break your app, and fix it first.</b>
   <br/>
-  Deprecify checks your code for API shutdowns, unsafe packages, licence conflicts and risky lines.
+  Deprecify 2 checks your code for API shutdowns, unsafe packages, licence conflicts and risky lines.
   It runs on your own computer, and shows you every fix before anything changes.
 </p>
 
 <p align="center">
   <a href="#get-started-in-30-seconds"><b>Get started</b></a> &nbsp;&middot;&nbsp;
+  <a href="#whats-new-in-version-2">What's new in version 2</a> &nbsp;&middot;&nbsp;
   <a href="https://deprecify.pages.dev/try">Try it in your browser</a> &nbsp;&middot;&nbsp;
-  <a href="https://github.com/Deprecify-Labs/deprecify/blob/main/docs/GUIDE.md">Guide</a> &nbsp;&middot;&nbsp;
-  <a href="https://github.com/Deprecify-Labs/deprecify/blob/main/docs/LIMITATIONS.md">Limitations</a> &nbsp;&middot;&nbsp;
-  <a href="https://github.com/Deprecify-Labs/deprecify/blob/main/CHANGELOG.md">Changelog</a>
+  <a href="docs/GUIDE.md">Guide</a> &nbsp;&middot;&nbsp;
+  <a href="docs/LIMITATIONS.md">Limitations</a> &nbsp;&middot;&nbsp;
+  <a href="CHANGELOG.md">Changelog</a>
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Deprecify-Labs/deprecify/main/docs/images/readme-hero.jpg" alt="Know what will break your app, and fix it first. The Deprecify dashboard at sunset, with a health score of 50 out of 100" width="900">
+  <img src="docs/images/readme-hero.jpg" alt="Deprecify, version 2: know what will break your app, and fix it first. The dashboard at sunset, with a health score of 50 out of 100" width="900">
 </p>
 
 ---
@@ -47,6 +48,28 @@ Deprecify finds them in your repository, puts the most urgent first, and helps y
   says so.
 - **You see every fix first.** It is made on a copy, tested with your own tests, and shown line by
   line. Then you decide.
+
+---
+
+## What's new in version 2
+
+Version 1 told you which API shutdowns reach your code. Version 2 checks everything your app is
+built on, shows it in one dashboard on your own computer, and helps you fix it.
+
+| New | What you get |
+|---|---|
+| **One dashboard** | A health score out of 100, every problem in one list, and a page for each question you may have. It comes with every install |
+| **Security problems** | In the packages you install, checked against a public list that is new every day |
+| **Your own code** | Secret keys, unsafe database queries, switched-off certificate checks, and GitHub workflows that strangers can use |
+| **Licences** | What each one lets you do, what it asks for, and which ones don't fit the way your app is used |
+| **Old and unused packages** | And which of your lines an upgrade breaks, before you make it |
+| **Fix it** | The change is made on a copy, tested with your tests, shown in red and green, and saved to a new branch |
+| **Fix plan and history** | What to do first, the score after each step, and what changed since the last scan |
+| **Pull requests and AI assistants** | The same checks in the GitHub Action, and for Claude Code, Codex, Cursor and Antigravity |
+
+**Coming from version 1?** Run `pipx upgrade deprecify`, or `uv tool upgrade deprecify`. Every command,
+option and workflow from version 1 [works as before](docs/GUIDE.md#coming-from-version-1). All the changes
+are in the [changelog](CHANGELOG.md#200).
 
 ---
 
@@ -98,7 +121,7 @@ Windows. For AI fixes or your AI assistant, name the extras: `pipx install "depr
 | **Unused packages** | Installed, but your code never uses them, so you can take them out |
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Deprecify-Labs/deprecify/main/docs/images/dashboard-problem.webp" alt="The Problems page: a list with the most urgent first, and beside it one problem, GPT-4o shutting down, with the lines that use it, the replacement and a Fix it button" width="900">
+  <img src="website/public/shots/shutdown.webp" alt="The Problems page: a list with the most urgent first, and beside it one problem, GPT-4o shutting down, with the lines that use it, the replacement and a Fix it button" width="900">
   <br/><em>One list, the most urgent first. Each problem shows the lines, the deadline and the fix.</em>
 </p>
 
@@ -110,7 +133,7 @@ Click **Fix it**. Deprecify changes a copy of your last commit, updates the lock
 before and after, and shows every changed file: removed lines in red, added lines in green.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Deprecify-Labs/deprecify/main/docs/images/dashboard-fix.webp" alt="The Fix it page for openai 0.x to 1.x: five changed files in red and green, and the project's 11 tests passing before and after" width="900">
+  <img src="website/public/shots/fix.webp" alt="The Fix it page for openai 0.x to 1.x: five changed files in red and green, and the project's 11 tests passing before and after" width="900">
   <br/><em>A real fix of the example project: five files, and its own 11 tests pass before and after.</em>
 </p>
 
@@ -143,25 +166,42 @@ at its last openai 0.x commit, `migrate` moved it to openai 1.x with no edits by
 
 ---
 
-## Everything your app is built on
+## The dashboard, page by page
+
+`deprecify ui` opens it in your browser. It answers only to your computer.
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="website/public/shots/packages.webp" alt="The Packages page as a ring chart: the app in the middle, the packages it chose and what they bring in, coloured by health"><br/><b>Packages.</b> Your app in the middle, the packages you chose, and what they bring in. Click one to go deeper.</td>
+    <td width="50%" valign="top"><img src="website/public/shots/graph.webp" alt="The graph of one package, requests: what needs it on the left, and what it needs on the right"><br/><b>Graph.</b> What needs a package, and what it needs. The red ones have a known security problem.</td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="website/public/shots/map.webp" alt="The code map: every file as a box, bigger for more code, coloured by its worst problem"><br/><b>Code map.</b> Every file as a box. Bigger means more code, and the colour is its worst problem.</td>
+    <td valign="top"><img src="website/public/shots/licences.webp" alt="The Licences page: what each licence allows and asks for, and how many packages have it"><br/><b>Licences.</b> Say who uses your app, and see what each licence allows, asks for, or doesn't fit.</td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="website/public/shots/plan.webp" alt="The Fix plan: first what is failing, then the quick fixes, with the score after each step"><br/><b>Fix plan.</b> What to do first, what is ready to fix, and your score after each step.</td>
+    <td valign="top"><img src="website/public/shots/history.webp" alt="The History page: the score over a year, and what changed it"><br/><b>History.</b> How the score moved, and why: what is new, what is gone, and what got worse.</td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="website/public/shots/code.webp" alt="A problem in the project's own code: a database query built from what a user sends, with the line and how to write it"><br/><b>Problems.</b> The line itself, why it matters, and how to write it instead.</td>
+    <td valign="top"><img src="website/public/shots/night.webp" alt="The Overview at night: the same page in dark blue"><br/><b>Overview, at night.</b> Light, night, or the same as your computer.</td>
+  </tr>
+</table>
+
+One score out of 100 says how healthy the project is, and
+[how it is counted](docs/GUIDE.md#the-health-score) is written down. **Share** makes the whole
+dashboard into one HTML file that opens anywhere, without your code in it unless you choose that.
+
+### See it on real projects
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Deprecify-Labs/deprecify/main/docs/images/dashboard-packages.webp" alt="The Packages page: a ring chart with the app in the middle, the packages it chose and what they bring in, coloured by health" width="900">
-  <br/><em>Your app in the middle, the packages you chose, and what they bring in.</em>
+  <a href="https://deprecify.pages.dev/explore"><img src="website/public/shots/explore.webp" alt="The Explore page of the website: twelve open-source projects with their scores, problems and next deadlines" width="900"></a>
+  <br/><em>Twelve open-source AI projects, checked every week. Each opens in the same dashboard.</em>
 </p>
 
-| Page | What it answers |
-|---|---|
-| **Overview** | How healthy is this project, and what is first? One score out of 100, with [how it is counted](https://github.com/Deprecify-Labs/deprecify/blob/main/docs/GUIDE.md#the-health-score) |
-| **Problems** | What is wrong, where, and what fixes it? |
-| **Code map** | Which files have the problems? Every file as a box, coloured by its worst one |
-| **Packages** | What do we use, what does it bring in, and how old is it? As a chart, a graph or a list |
-| **Licences** | What may we do with each package, and what do we owe? |
-| **Fix plan** | In which order, and what is the score after each step? |
-| **History** | What changed since the last scan, and why did the score move? |
-
-**Share it:** one button makes the whole dashboard into one HTML file that opens anywhere, without
-your code in it unless you choose that.
+[Explore them](https://deprecify.pages.dev/explore), or [try the example](https://deprecify.pages.dev/try)
+that is in these pictures. Nothing to install.
 
 ---
 
@@ -204,7 +244,7 @@ CRITICAL (5)
 | `deprecify notices .` | The file of licences and copyrights to ship with your app |
 | `deprecify diff OLD NEW --code .` | What changed between two OpenAPI specs, and where it reaches your code |
 
-Every option, output format and exit code: [the command reference](https://github.com/Deprecify-Labs/deprecify/blob/main/docs/GUIDE.md#command-reference).
+Every option, output format and exit code: [the command reference](docs/GUIDE.md#command-reference).
 
 ---
 
@@ -227,8 +267,8 @@ jobs:
 
 One comment says what is new, what is fixed and how the score moves. `fail-on` counts only what the
 pull request adds, so old problems stop nobody's work. Without `audit: true`, the Action checks API
-shutdowns alone, as in version 1, and `mode: migrate` opens one pull request for each fix.
-**It never merges anything.** More: [the guide](https://github.com/Deprecify-Labs/deprecify/blob/main/docs/GUIDE.md#pull-requests-from-ci-github-action).
+shutdowns alone. With `mode: migrate`, it opens one pull request for each fix.
+**It never merges anything.** More: [the guide](docs/GUIDE.md#pull-requests-from-ci-github-action).
 
 Any other CI: `deprecify audit . --fail-on high`, or `deprecify check . --fail-on soon`.
 
@@ -261,16 +301,16 @@ deprecify assistants cursor --write    # or add it to this project, with a rule 
 ## How it works
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Deprecify-Labs/deprecify/main/docs/images/how-it-works.png" alt="How Deprecify works: your code, your packages and public data are read on your computer, in five steps (read, check, fix, test, save), and the results appear in the dashboard, the terminal, the GitHub Action and AI assistants" width="900">
+  <img src="docs/images/how-it-works.png" alt="How Deprecify works: your code, your packages and public data are read on your computer, in five steps (read, check, fix, test, save), and the results appear in the dashboard, the terminal, the GitHub Action and AI assistants" width="900">
 </p>
 
 1. **Read.** Each file becomes a syntax tree (Python's own `ast`, tree-sitter for JavaScript,
    TypeScript and Java), and every name is followed to the SDK it stands for. A name it can't
    resolve is skipped, never guessed. Versions come from 16 manifest and lockfile formats.
 2. **Check.** What was found is compared with public data on your computer: the
-   [deprecation data](https://github.com/Deprecify-Labs/deprecify/tree/main/src/deprecify/deprecations/data)
-   that ships with Deprecify, a security list made every night from [OSV.dev](https://osv.dev), and
-   what the package registries say about versions and licences.
+   [deprecation data](src/deprecify/deprecations/data) that ships with Deprecify, a security list
+   made every night from [OSV.dev](https://osv.dev), and what the package registries say about
+   versions and licences.
 3. **Fix.** Recipes rewrite code through [LibCST](https://github.com/Instagram/LibCST) and
    tree-sitter, so formatting and comments stay. For a package, the manifest and lockfile are
    updated by your own package manager.
@@ -287,7 +327,7 @@ deprecify assistants cursor --write    # or add it to this project, with a rule 
 | **A person merges** | It never pushes to a default branch and never merges |
 | **Every deprecation cites a source** | No entry loads without a link to the provider's own notice |
 
-More: [docs/ARCHITECTURE.md](https://github.com/Deprecify-Labs/deprecify/blob/main/docs/ARCHITECTURE.md).
+More: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ---
 
@@ -306,7 +346,7 @@ how old its data is.
 
 Run `deprecify deprecations` for all of them. Your own, such as an internal API's sunset, go in a
 TOML file passed with `--kb`. The full table, and the 108 providers `scan` recognises, are in
-[the guide](https://github.com/Deprecify-Labs/deprecify/blob/main/docs/GUIDE.md#what-deprecify-check-knows).
+[the guide](docs/GUIDE.md#what-deprecify-check-knows).
 
 ---
 
@@ -321,7 +361,7 @@ TOML file passed with `--kb`. The full table, and the 108 providers `scan` recog
 | Known security problems, against OSV.dev's own answers | 5,459 of 5,460 packages |
 
 The wrong ones led to fixes, so today's numbers are a little better. Method, every reviewed row and
-how to run it again: **[benchmarks/RESULTS.md](https://github.com/Deprecify-Labs/deprecify/blob/main/benchmarks/RESULTS.md)**.
+how to run it again: **[benchmarks/RESULTS.md](benchmarks/RESULTS.md)**.
 
 ---
 
@@ -336,7 +376,7 @@ how to run it again: **[benchmarks/RESULTS.md](https://github.com/Deprecify-Labs
 
 The dashboard answers only on `127.0.0.1`, with a new key each time it starts, and loads nothing from
 the web. A secret key found in your code is never shown in full, saved in a report, or sent. No
-telemetry, anywhere. The details: [SECURITY.md](https://github.com/Deprecify-Labs/deprecify/blob/main/SECURITY.md).
+telemetry, anywhere. The details: [SECURITY.md](SECURITY.md).
 
 ---
 
@@ -348,16 +388,15 @@ telemetry, anywhere. The details: [SECURITY.md](https://github.com/Deprecify-Lab
 - **Migration kits** (a prototype) package your deprecations with the renames that fix them, so
   your customers' `deprecify migrate --kit` opens the fix as a pull request.
 
-Both are in [the guide](https://github.com/Deprecify-Labs/deprecify/blob/main/docs/GUIDE.md#can-ai-agents-still-integrate-your-api-deprecify-agent-check).
+Both are in [the guide](docs/GUIDE.md#can-ai-agents-still-integrate-your-api-deprecify-agent-check).
 
 ---
 
 ## Learn more
 
-- **[The guide](https://github.com/Deprecify-Labs/deprecify/blob/main/docs/GUIDE.md)**: every command, the dashboard, licences, the Action,
-  assistants, and the full lists.
-- **[Known limitations](https://github.com/Deprecify-Labs/deprecify/blob/main/docs/LIMITATIONS.md)**: what it misses, so you know when to look for
-  yourself.
+- **[The guide](docs/GUIDE.md)**: the dashboard, every command, licences, the Action, assistants,
+  and the full lists.
+- **[Known limitations](docs/LIMITATIONS.md)**: what it misses, so you know when to look for yourself.
 - **[The website](https://deprecify.pages.dev)**: the example dashboard, and what stops next.
 - **[Explore](https://deprecify.pages.dev/explore)**: the dashboard on twelve open-source AI projects,
   such as AutoGPT, mem0 and LLM, with every place linked to its line on GitHub.
@@ -368,15 +407,13 @@ Both are in [the guide](https://github.com/Deprecify-Labs/deprecify/blob/main/do
 
 The most useful contribution is telling us **which API change broke your code**:
 [request an API or a deprecation](https://github.com/Deprecify-Labs/deprecify/issues/new?template=api_request.yml)
-with a link to the provider's notice. To work on the code, see
-[CONTRIBUTING.md](https://github.com/Deprecify-Labs/deprecify/blob/main/CONTRIBUTING.md); everyone
-here follows the [code of conduct](https://github.com/Deprecify-Labs/deprecify/blob/main/CODE_OF_CONDUCT.md).
-Report security problems privately: [SECURITY.md](https://github.com/Deprecify-Labs/deprecify/blob/main/SECURITY.md).
+with a link to the provider's notice. To work on the code, see [CONTRIBUTING.md](CONTRIBUTING.md);
+everyone here follows the [code of conduct](CODE_OF_CONDUCT.md). Report security problems privately:
+[SECURITY.md](SECURITY.md).
 
 ## License
 
-Apache 2.0. See [LICENSE](https://github.com/Deprecify-Labs/deprecify/blob/main/LICENSE) and
-[NOTICE](https://github.com/Deprecify-Labs/deprecify/blob/main/NOTICE). Copyright 2026 Deprecify Labs.
+Apache 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE). Copyright 2026 Deprecify Labs.
 
 <p align="center">
   Made by <a href="https://github.com/Deprecify-Labs">Deprecify Labs</a>.

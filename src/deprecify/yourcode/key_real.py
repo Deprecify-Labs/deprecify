@@ -8,7 +8,7 @@ import re
 import zlib
 from collections import Counter
 
-NEAR = 300  # characters around a key that say what it's for
+NEAR = 300  # characters around a key that say what it's for, or hold an AWS key's other half
 _PRETEND = re.compile(
     r"example|xxxx|x-x-x|your|fake|dummy|placeholder|sample|redact|change|secret|insert|notreal"
     r"|test|mock|12345678|87654321|abcdefgh|01234567|00000000|aaaaaa|\.\.\.\.|\*\*\*|devstore",

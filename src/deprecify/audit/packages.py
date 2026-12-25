@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 
-from deprecify.advisories.versions import key
+from deprecify.advisories.versions import in_order
 from deprecify.audit.licences import licence
 from deprecify.audit.outdated import BEHIND, FAR, NEW, step
 from deprecify.audit.problem import SECURITY, Problem
@@ -38,12 +38,10 @@ def _row(audit: Audit, at: tuple[str, str], copies: list[Package], about: list[P
     said = [found for p in copies if (found := licence(stock, p))]
     results = [judge(one, audit.choices.licences, ecosystem=ecosystem, dev=dev)[0] for one in said]
     worst = max(range(len(said)), key=lambda i: RESULTS.index(results[i]), default=None)
-    versions = sorted(
-        {p.version for p in copies if p.version}, key=lambda v: str(key(ecosystem, v))
-    )
     row = {
         "id": f"{ecosystem}:{name}", "name": copies[0].name, "ecosystem": ecosystem,
-        "versions": versions, "newest": stock.facts.newest.get(at, ""),
+        "versions": in_order(ecosystem, {p.version for p in copies if p.version}),
+        "newest": stock.facts.newest.get(at, ""),
         "step": _step(copies, stock.facts.newest.get(at, "")),
         "direct": any(p.direct for p in copies), "dev": dev, "group": group(name),
         "files": len({file for file, _ in stock.usage.places(ecosystem, name)}),

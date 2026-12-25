@@ -18,9 +18,14 @@ PAIRS = [  # (text, what it stands on, the least contrast)
 ]
 
 
+def tokens() -> dict[str, str]:
+    """Every custom property and its value, such as "--page" -> "light-dark(...)"."""
+    return dict(re.findall(r"^  (--[\w-]+): (.+?);", theme.css(), re.M))
+
+
 def _colours(night: bool) -> dict[str, str]:
     found = {}
-    for name, value in theme.tokens().items():
+    for name, value in tokens().items():
         pair = re.fullmatch(r"light-dark\((#\w{6}), (#\w{6})\)", value)
         if pair:
             found[name.removeprefix("--")] = pair[2 if night else 1]
@@ -73,7 +78,7 @@ def test_the_website_wears_the_same_theme():
     assert not re.search(r"#[0-9a-f]{3,8}\b|\brgba?\(|\bhsla?\(", rest)
     named = set(re.findall(r"var\((--[\w-]+)", styles))
     given = set(re.findall(r"^\s*(--[\w-]+):|[;{] (--[\w-]+):", styles, re.M))
-    known = {name for pair in given for name in pair if name} | set(theme.tokens())
+    known = {name for pair in given for name in pair if name} | set(tokens())
     assert named <= known, named - known
     for page in (site / "src").rglob("*.tsx"):
         text = page.read_text(encoding="utf-8")

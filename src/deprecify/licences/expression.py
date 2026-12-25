@@ -4,6 +4,7 @@ Classpath-exception-2.0". Read into nested tuples: ("OR", left, right), or a lic
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 
 _PARTS = re.compile(r"\(|\)|[^\s()]+")
 _LATER = re.compile(r"(-only|-or-later|\+)$", re.I)
@@ -16,51 +17,57 @@ def base(name: str) -> str:
     return _LATER.sub("", name)
 
 
-def parse(text: str) -> Tree | None:
-    """None when it isn't an expression. AND binds tighter than OR, and WITH tighter still."""
-    parts, at = _PARTS.findall(text), 0
+class _Reader:
+    """Reads an expression from left to right. AND binds tighter than OR, and WITH tighter still."""
 
-    def peek() -> str:
-        return parts[at].upper() if at < len(parts) else ""
+    def __init__(self, text: str) -> None:
+        self.parts, self.at = _PARTS.findall(text), 0
 
-    def take() -> str:
-        nonlocal at
-        at += 1
-        return parts[at - 1]
+    def next(self) -> str:
+        return self.parts[self.at].upper() if self.at < len(self.parts) else ""
 
-    def one() -> Tree:
-        if peek() == "(":
-            take()
-            inside = either()
-            if peek() != ")":
-                raise ValueError(text)
-            take()
+    def take(self) -> str:
+        self.at += 1
+        return self.parts[self.at - 1]
+
+    def name(self) -> str:
+        if self.next() in ("", "(", ")", "AND", "OR", "WITH"):
+            raise ValueError("a licence's name is missing")
+        return self.take()
+
+    def one(self) -> Tree:
+        if self.next() == "(":
+            self.take()
+            inside = self.either()
+            if self.next() != ")":
+                raise ValueError("a bracket isn't closed")
+            self.take()
             return inside
-        if peek() in ("", ")", "AND", "OR", "WITH"):
-            raise ValueError(text)
-        name = take()
-        if peek() == "WITH":
-            take()
-            if peek() in ("", "(", ")", "AND", "OR", "WITH"):
-                raise ValueError(text)
-            return f"{name} WITH {take()}"
-        return name
+        name = self.name()
+        if self.next() != "WITH":
+            return name
+        self.take()
+        return f"{name} WITH {self.name()}"
 
-    def joined(word: str, inner) -> Tree:
+    def joined(self, word: str, inner: Callable[[], Tree]) -> Tree:
         left = inner()
-        while peek() == word:
-            take()
+        while self.next() == word:
+            self.take()
             left = (word, left, inner())
         return left
 
-    def either() -> Tree:
-        return joined("OR", lambda: joined("AND", one))
+    def either(self) -> Tree:
+        return self.joined("OR", lambda: self.joined("AND", self.one))
 
+
+def parse(text: str) -> Tree | None:
+    """None when it isn't an expression."""
+    reader = _Reader(text)
     try:
-        tree = either()
+        tree = reader.either()
     except (ValueError, RecursionError):
         return None
-    return tree if at == len(parts) else None
+    return tree if not reader.next() else None
 
 
 def leaves(tree: Tree) -> list[str]:

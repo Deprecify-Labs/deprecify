@@ -1,4 +1,4 @@
-# Deprecify as a GitHub Action. Docs: README, "GitHub Action".
+# Deprecify as a GitHub Action. Docs: docs/GUIDE.md, "Pull requests from CI (GitHub Action)".
 name: Deprecify
 description: Find API shutdowns, unsafe packages, licence conflicts and risky code, and open pull requests with tested fixes.
 author: Deprecify Labs

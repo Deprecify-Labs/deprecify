@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from datetime import date, datetime
 from typing import Any
 
@@ -35,6 +36,14 @@ def read_table(value: Any, keys: set[str], where: str) -> dict[str, Any]:
     if unknown:
         raise KnowledgeBaseError(f"{where}: unknown keys {sorted(unknown)}, allowed {sorted(keys)}")
     return value
+
+
+def read_versions(value: Any, valid: Callable, like: str, where: str) -> dict[str, str]:
+    """Ecosystem -> a version, or a range of them. `like` says how the text should look."""
+    table = read_table(value, set(ECOSYSTEMS), where)
+    if not all(isinstance(version, str) and valid(version) for version in table.values()):
+        raise KnowledgeBaseError(f"{where} values {like}")
+    return dict(table)
 
 
 def read_code(value: Any, where: str) -> dict[str, str]:

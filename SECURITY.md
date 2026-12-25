@@ -4,8 +4,12 @@ Please **do not** open a public issue for security problems.
 
 Report vulnerabilities privately through GitHub: go to the **Security** tab of this repository and choose **Report a vulnerability**. We aim to reply within 3 working days.
 
-Security fixes go into the latest release. Upgrade with `pipx upgrade deprecify` or
-`uv tool upgrade deprecify`.
+## Which versions get fixes
+
+| Version | Security fixes |
+|---|---|
+| 2.x | Yes, in the newest release. Upgrade with `pipx upgrade deprecify` or `uv tool upgrade deprecify` |
+| 1.x and older | No. Move to version 2: [nothing that 1.0 promised has changed](docs/GUIDE.md#coming-from-version-1) |
 
 ## What Deprecify downloads
 

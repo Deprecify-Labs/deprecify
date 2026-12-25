@@ -3,7 +3,7 @@
 import projects from './content/explore.json';
 import { plural } from './logic.ts';
 
-export interface Page { path: string; title: string; about: string }
+interface Page { path: string; title: string; about: string }
 
 export const PAGES: Page[] = [
   {

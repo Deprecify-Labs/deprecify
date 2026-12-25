@@ -10,6 +10,7 @@ from tree_sitter import Language, Parser
 
 from deprecify import theme
 from deprecify.ui.assets import ASSETS
+from tests.test_theme import tokens
 
 SCRIPTS = {name: body.decode() for name, body in ASSETS.items() if name.endswith(".js")}
 PARSER = Parser(Language(tree_sitter_javascript.language()))
@@ -64,8 +65,7 @@ def test_every_icon_is_drawn():
 
 def test_the_styles_take_every_colour_from_the_theme():
     styles = ASSETS["app.css"].decode()
-    tokens = theme.tokens()
     used = set(re.findall(r"var\((--[\w-]+)\)", styles + "".join(SCRIPTS.values())))
-    assert used - set(tokens) <= {"--height"}  # set by the page: how high the sun stands
+    assert used - set(tokens()) <= {"--height"}  # set by the page: how high the sun stands
     fixed = set(re.findall(r"#[0-9a-f]{3,8}\b", styles))
     assert fixed <= {"#fff", "#e3eaff", "#b9c5ec", "#8fabff", "#ffffff14", "#ffffff24"}

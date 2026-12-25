@@ -11,6 +11,7 @@ are only comparable when they come from the same ecosystem.
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable
 from functools import lru_cache
 
 from packaging.version import InvalidVersion, Version
@@ -47,6 +48,13 @@ def key(ecosystem: str, version: str):
         return Version(version)
     except InvalidVersion:
         return None
+
+
+def in_order(ecosystem: str, versions: Iterable[str]) -> list[str]:
+    """Oldest first. Text that no registry reads, such as "latest", stands before them."""
+    keys = {version: key(ecosystem, version) for version in sorted(versions)}
+    odd = [version for version in keys if keys[version] is None]
+    return odd + sorted((v for v in keys if keys[v] is not None), key=lambda v: keys[v])
 
 
 def early(ecosystem: str, version: str) -> bool:

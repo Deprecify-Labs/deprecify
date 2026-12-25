@@ -7,7 +7,7 @@ loaded from another site.
 ```bash
 npm ci
 npm run dev      # http://127.0.0.1:3000
-npm test         # dates, sorting, and the guide
+npm test         # dates, sorting, the guide and its pictures
 npm run lint     # types
 npm run build    # writes dist/, and fails on a link that leads nowhere
 ```
@@ -23,7 +23,7 @@ You need Node.js 22. Run the commands in `website/`.
 | `src/logic.ts` | Days left, what stops next, and how Explore filters and sorts. Tested in `logic.test.ts` |
 | `src/config.ts` | Addresses and numbers. `tests/test_website_data.py` checks each number against the code |
 | `src/site.css` | The look. Colours and fonts are the dashboard's: `src/deprecify/theme/theme.css` |
-| `scripts/plugins.ts` | Reads `docs/GUIDE.md` for the guide page, and copies the dashboard to `/dashboard` |
+| `scripts/plugins.ts` | Reads `docs/GUIDE.md` and its pictures for the guide page, and copies the dashboard to `/dashboard` |
 | `scripts/pages.mjs` | Writes the pages and `sitemap.xml`, and checks the links |
 | `public/_headers` | The security rules that Cloudflare Pages sends: only this site's own files may load |
 
@@ -34,7 +34,7 @@ You need Node.js 22. Run the commands in `website/`.
 | `src/content/deadlines.json` | `uv run python tools/website_data.py` | A shutdown is added or changed |
 | `public/explore/`, `src/content/explore.json` | `uv run python tools/explore.py --latest` | Every Monday, in a pull request |
 | `public/example.json` | `uv run python tools/example/make.py` (needs Docker) | Every Monday, in the same pull request |
-| `public/shots/` | `uv run tools/dashboard_images.py` (needs Google Chrome) | The dashboard looks different |
+| `public/shots/` | `uv run tools/dashboard_images.py` (needs Google Chrome) | The dashboard looks different. The README and the guide show these pictures too |
 | `public/og.jpg` | `uv run python tools/brand_images.py` (needs Google Chrome) | The look changes |
 
 The dashboard on `/try` and `/explore/…` is the real one from `src/deprecify/ui/static`, on a saved

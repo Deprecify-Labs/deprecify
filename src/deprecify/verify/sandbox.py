@@ -26,7 +26,6 @@ def caches(root: str) -> list[tuple[str, str]]:
 class Result:
     code: int
     output: str
-    timed_out: bool = False
 
 
 TEXT = {"text": True, "encoding": "utf-8", "errors": "replace"}  # the same on every OS
@@ -40,7 +39,6 @@ def _as_me() -> tuple[str, ...]:
 
 class Docker:
     name = "a Docker container: no network for the tests, no host environment"
-    isolated = True
 
     def __init__(self, cache: Path) -> None:
         self.cache, self._running, self._stopped = cache, "", False
@@ -77,5 +75,5 @@ class Docker:
             done = subprocess.run(command, capture_output=True, timeout=timeout, **TEXT)
         except subprocess.TimeoutExpired:
             subprocess.run(["docker", "kill", name], capture_output=True, timeout=60)
-            return Result(124, f"timed out after {timeout} s", timed_out=True)
+            return Result(124, f"timed out after {timeout} s")
         return Result(done.returncode, done.stdout + done.stderr)

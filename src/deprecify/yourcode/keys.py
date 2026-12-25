@@ -13,7 +13,6 @@ from importlib import resources
 from deprecify.yourcode.key_real import NEAR, public, real, sum_fits
 
 _AWS_SECRET = re.compile(r"(?<![A-Za-z0-9/+])[A-Za-z0-9/+]{40}(?![A-Za-z0-9/+=])")
-_NEAR = 300  # characters between the two halves of an AWS key
 
 
 @dataclass(frozen=True)

@@ -284,7 +284,7 @@ def test_the_docker_sandbox_isolates_the_tests(tmp_path, monkeypatch):
         "npm_config_cache=/cache/npm" in tests
         and "MAVEN_OPTS=-Dmaven.repo.local=/cache/m2" in tests
     )
-    assert not any(part.startswith("OPENAI") or part.startswith("AWS") for part in tests)
+    assert not any(part.startswith(("OPENAI", "AWS")) for part in tests)
 
 
 def test_timeouts_and_a_missing_docker(tmp_path, monkeypatch):
@@ -297,11 +297,10 @@ def test_timeouts_and_a_missing_docker(tmp_path, monkeypatch):
         raise subprocess.TimeoutExpired(command, 5)
 
     monkeypatch.setattr(subprocess, "run", slow)
-    assert Docker(tmp_path).run(tmp_path, "x", network=False, timeout=5, image=PY312).timed_out
-    assert (
-        killed
-        and Local(tmp_path).run(tmp_path, "x", network=False, timeout=5, image=PY312).code == 124
-    )
+    for sandbox in (Docker(tmp_path), Local(tmp_path)):
+        done = sandbox.run(tmp_path, "x", network=False, timeout=5, image=PY312)
+        assert done.code == 124 and "timed out after 5 s" in done.output
+    assert killed
     monkeypatch.setattr("shutil.which", lambda name: None)
     assert Docker.available() is False
 

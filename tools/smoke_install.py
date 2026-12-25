@@ -76,7 +76,7 @@ def get(url: str, token: str | None = None) -> bytes:
     request = urllib.request.Request(url)
     if token:
         request.add_header("Authorization", f"Bearer {token}")
-    with urllib.request.urlopen(request, timeout=5) as response:  # noqa: S310 (our own server)
+    with urllib.request.urlopen(request, timeout=5) as response:  # our own server
         return response.read()
 
 

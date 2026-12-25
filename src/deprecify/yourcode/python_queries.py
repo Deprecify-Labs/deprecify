@@ -57,28 +57,43 @@ class PythonFlow(Flow):
             case ast.Name():
                 return node.id in self.sent
             case ast.Attribute():
-                asked = isinstance(node.value, ast.Name) and node.value.id == "request"
-                mine = isinstance(node.value, ast.Attribute) and node.value.attr == "request"
-                return (asked or mine) and node.attr in SENT
-            case ast.Subscript() | ast.Await():
-                return self.tainted(node.value)
-            case ast.BoolOp():
-                return any(map(self.tainted, node.values))
-            case ast.IfExp():
-                return self.tainted(node.body) or self.tainted(node.orelse)
-            case ast.BinOp(op=ast.Add() | ast.Mod()):
-                return self.tainted(node.left) or self.tainted(node.right)
-            case ast.Tuple() | ast.List():
-                return any(map(self.tainted, node.elts))
-            case ast.JoinedStr():
-                values = [v.value for v in node.values if isinstance(v, ast.FormattedValue)]
-                return any(map(self.tainted, values))
-            case ast.Call() if ast.unparse(node) in self.checked:
-                return False
+                return node.attr in SENT and _is_request(node.value)
+            case ast.Call():
+                return self._gives(node)
+        return any(map(self.tainted, _parts(node)))
+
+    def _gives(self, call: ast.Call) -> bool:
+        """Whether what a call returns is text that a user sent."""
+        if ast.unparse(call) in self.checked:
+            return False
+        match call:
             case ast.Call(func=ast.Attribute(attr=name, value=owner)) if name in SAME | ASKS:
-                given = name in ("join", "format") and any(map(self.tainted, node.args))
-                named = name == "format" and any(self.tainted(k.value) for k in node.keywords)
+                given = name in ("join", "format") and any(map(self.tainted, call.args))
+                named = name == "format" and any(self.tainted(k.value) for k in call.keywords)
                 return given or named or name in ASKS or self.tainted(owner)
             case ast.Call(func=ast.Name(id="str"), args=[inner]):
                 return self.tainted(inner)
         return False
+
+
+def _is_request(node: ast.AST) -> bool:
+    """`request`, or `self.request`."""
+    return "request" in (getattr(node, "id", ""), getattr(node, "attr", ""))
+
+
+def _parts(node: ast.AST) -> list[ast.AST]:
+    """The expressions that this one hands on or puts together."""
+    match node:
+        case ast.Subscript() | ast.Await():
+            return [node.value]
+        case ast.BoolOp():
+            return node.values
+        case ast.IfExp():
+            return [node.body, node.orelse]
+        case ast.BinOp(op=ast.Add() | ast.Mod()):
+            return [node.left, node.right]
+        case ast.Tuple() | ast.List():
+            return node.elts
+        case ast.JoinedStr():
+            return [v.value for v in node.values if isinstance(v, ast.FormattedValue)]
+    return []

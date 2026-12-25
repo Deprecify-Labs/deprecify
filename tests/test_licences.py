@@ -100,6 +100,15 @@ def test_the_projects_own_rule_wins():
     assert judge("MIT OR Apache-2.0", rules) == ("allowed", "Apache-2.0")
 
 
+def test_notices_have_one_kind_of_line_ending(tmp_path):
+    """A package made on Windows ends its lines in \\r\\n. Mixed with ours, the file had both, and
+    on Windows an empty line after each. The same text with other endings is the same text."""
+    (tmp_path / "LICENSE").write_bytes(MIT.replace("\n", "\r\n").encode())
+    (tmp_path / "LICENSE.txt").write_bytes(MIT.encode())
+    said = notices("shop", [(Package("npm", "left", "1.0.0", "x"), "MIT", tmp_path)])
+    assert "\r" not in said and said.count(MIT) == 1
+
+
 def test_the_notices_file(tmp_path):
     (tmp_path / "LICENSE").write_text(MIT, encoding="utf-8")
     (tmp_path / "licenses").mkdir()

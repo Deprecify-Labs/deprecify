@@ -52,7 +52,7 @@ class Usage:
     def _top(ecosystem: str, module: str) -> str:
         """The first part, in small letters: PIL and pil are the same to this index only."""
         if ecosystem == PYPI:
-            return module.split(".")[0].lower()
+            return module.partition(".")[0].lower()
         return ".".join(module.split(".")[:2]) if ecosystem == MAVEN else module
 
     def imports(self, ecosystem: str, wanted: str) -> set[tuple[str, int]]:

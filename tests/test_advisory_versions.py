@@ -4,7 +4,7 @@ the tests of its ComparableVersion; npm's from semver.org."""
 import pytest
 
 from deprecify.advisories.maven_versions import compare
-from deprecify.advisories.versions import early, key, small_step
+from deprecify.advisories.versions import early, in_order, key, small_step
 
 MAVEN_SAME = [
     ("1", "1.0"), ("1", "1.0.0"), ("1.0", "1-0"), ("1.0-ga", "1"), ("1.0.final", "1.0"),
@@ -48,6 +48,15 @@ def test_python_versions_follow_pep_440():
     order = ["1.0.dev1", "1.0a1", "1.0rc1", "1.0", "1.0.post1", "1.1", "1.10", "1!0.5"]
     keys = [key("pypi", version) for version in order]
     assert keys == sorted(keys)
+
+
+@pytest.mark.parametrize("ecosystem", ["pypi", "npm", "maven"])
+def test_a_list_of_versions_is_the_same_every_time(ecosystem):
+    """Oldest first, by number and not by letter, whatever order they were found in."""
+    order = ["latest", "0.9", "1.9.0", "1.10.0", "2.0"]
+    for found in (order, order[::-1], set(order)):
+        assert in_order(ecosystem, found) == order
+    assert in_order("maven", ["1.0.0", "1.0"]) == in_order("maven", ["1.0", "1.0.0"])
 
 
 @pytest.mark.parametrize("ecosystem", ["pypi", "npm", "maven"])
