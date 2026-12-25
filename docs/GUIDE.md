@@ -192,17 +192,69 @@ pinned repositories, in Python, JavaScript and Java, against pinned versions of
 OpenAI's and Stripe's published specs. Each SDK method linked goes to the right
 operation; webhook helpers and endpoints Stripe has since removed stay unlinked.
 
+## `deprecify audit`: everything at once
+
+`deprecify audit` finds what the dashboard finds, in the terminal: a health score out of 100, then
+every problem with the most urgent first.
+
+```text
+Health score: 63 of 100. Since 2026-12-24: 1 new, 0 gone, score 65 to 63.
+
+CRITICAL (2)
+  ✖ GPT-4 32k shuts down on the OpenAI API
+    shutdown · OpenAI · Already off
+  ✖ 56 known security problems in pillow
+    security · pillow · Partly fixable
+    The most serious: Heap buffer overflow in _tiffWriteProc when saving TIFF to BytesIO (rated critical).
+    Will it break? Unknown. It's a big step, and a new first number often changes how a package is used.
+    Upgrade pillow to 13.0.0 or later. No version fixes CVE-2026-137940 yet.
+```
+
+(Shortened.) `--fail-on high` ends with exit code 1 when a problem is that serious or worse, for a
+check in CI. `--json` writes the report that `deprecify ui report.json` opens, and `--format sarif`
+is for GitHub code scanning. `scan` and `check` stay as they are: quick, and always offline.
+
+### Security problems
+
+For every package with a known security problem you see how serious it is, the version that fixes
+it, the files that import it, and what brings it in when you didn't ask for it yourself. Versions
+come from your lockfiles: `uv.lock`, `poetry.lock`, `Pipfile.lock`, `package-lock.json`,
+`npm-shrinkwrap.json`, `yarn.lock`, `pnpm-lock.yaml` and Gradle's `gradle.lockfile`. Without one, only
+packages that a manifest pins to one exact version can be checked, and the dashboard says how many
+couldn't be.
+
+- **Harmful packages**, which were published to attack whoever installs them, are always critical.
+- **Will it break?** has three answers. *Lines that use it*: the upgrade passes a removal that
+  Deprecify knows, and your code uses what was removed. *No break found*: it is a small step by its
+  version number, and it passes no removal that we know of. *We can't tell*: anything else. It never
+  says that an upgrade is safe: only your tests can.
+- **Used in your code** means that a file imports the package. It doesn't mean that your code
+  reaches the weak part: the public data almost never says which part that is.
+
+The list of known problems is downloaded once a day, about 4 MB, from
+[a release of this repository](https://github.com/Deprecify-Labs/deprecify/releases/tag/advisories),
+and the check runs on your computer. **The download is the same for everybody, and says nothing
+about you, your code or your packages.** Its SHA-256 is checked before it is used. Without the
+internet, the list from before is used, and after three days Deprecify says how old it is.
+`--offline`, or the switch in the dashboard's Settings, turns the download off. For computers that
+are never online, put the release's two files in a folder and set `DEPRECIFY_ADVISORIES` to it.
+
+The data comes from [OSV.dev](https://osv.dev): the GitHub Advisory Database, the PyPI Advisory
+Database and OpenSSF's Malicious Packages. It covers PyPI, npm and Maven, from every year.
+
 ## `deprecify ui`: a dashboard on your machine
 
 `deprecify ui` starts a server on `127.0.0.1:8787` and opens your browser. The page appears at
 once and fills in when the scan finishes (a few seconds for a repository of 1,000 files).
 
 - **Overview:** a health score out of 100, how it moved, and the first five things to fix.
-- **Problems:** every problem in one list, with filters by seriousness and type. Click one to see
+- **Problems:** shutdowns and security problems in one list, with filters by seriousness and type. Click one to see
   what happens and when, the code around each place, what to use instead, and what fixing it does
   to the score.
 - **Packages:** the services your code talks to, what it uses of each, and every deadline in order.
-- **Settings:** folders to skip, ignored problems, your own key for AI fixes, and the colours:
+- **History:** the score over 30 days, 90 days or a year, and what moved it: the problems that are
+  new, that went away, or that became more serious. Open a day to see its list.
+- **Settings:** what may use the internet, folders to skip, ignored problems, your own key for AI fixes, and the colours:
   light, night, or the same as your computer.
 
 ⌘K or Ctrl+K searches pages, services, files and problems. The arrow keys move through the list.
@@ -212,8 +264,9 @@ change, and it holds file names and line numbers, never code.
 
 ### The health score
 
-A critical problem costs 8 points, a high one 4, a medium one 2 and a low one 1, and a quarter of
-that when it is only in tests, examples or docs. All medium problems together cost at most 40, and
+A critical problem costs 8 points, a high one 4, a medium one 2 and a low one 1. It costs a quarter
+of that when it is only in tests, examples or docs, in a package that is only for development, or in
+one that another package brings in. A harmful package always costs all of it. All medium problems together cost at most 40, and
 all low ones at most 10. The score is `100 × e^(−points / 100)`, rounded: it falls fast at first and
 slower after, so every fix raises it. It is 100 only when nothing was found.
 
@@ -222,6 +275,7 @@ slower after, so every fix raises it. It is 100 only when nothing was found.
 | **A shutdown** | already off, or within 30 days | within 90 days | later | no date yet |
 | **Removed from an SDK** | the version you use no longer has it | no version is pinned | the version you pin still has it | |
 | **An SDK that loses support** | | already, or within 30 days | within 90 days | later |
+| **A security problem** | as its public notice says, and every harmful package | as its notice says | as its notice says, or not rated yet | as its notice says |
 
 ### Ignore a problem
 
@@ -242,8 +296,8 @@ fails today can't be silenced by accident.
 
 ### What stays on your computer
 
-Each scan saves the day's score and the names of the problems, never code, so the dashboard can show
-how the score moved. They are in `~/.local/share/deprecify` (on Windows, `%LOCALAPPDATA%\deprecify`;
+Each scan saves the day's score and the names of the problems, never code, so History can show how
+the score moved. They are in `~/.local/share/deprecify` (on Windows, `%LOCALAPPDATA%\deprecify`;
 set `DEPRECIFY_DATA` to move it), with your settings.
 
 It is built to be safe to leave running:
@@ -258,8 +312,9 @@ It is built to be safe to leave running:
 - Code is only shown around the places the scan reported. In `.env` and other
   settings files, only the matching line is shown, so a key on the next line stays
   hidden.
-- Nothing is sent anywhere: no telemetry, no AI calls, no fonts or scripts from
-  the web.
+- Nothing about you or your code is sent anywhere: no telemetry, no AI calls, no fonts or scripts
+  from the web. The one thing it downloads is the [daily security list](#security-problems), and
+  Settings can turn that off.
 
 To share it with your team, run it with `--host 0.0.0.0` and a password of 12
 characters or more, behind HTTPS. The [`Dockerfile`](../Dockerfile) does this for a
@@ -523,6 +578,7 @@ entry, so `--kit` changes nothing for code that doesn't use your API.
 |---|---|
 | `deprecify scan [PATH]` | Which API SDKs a repository uses, and where (default: current directory) |
 | `deprecify check [PATH]` | Which deprecations affect it, how soon, what replaces them, and the source |
+| `deprecify audit [PATH]` | Everything at once: a health score, shutdowns and known security problems, with what fixes each |
 | `deprecify apis [NAME]` | The 108 supported providers: SDK packages, API hosts, changelog pages |
 | `deprecify diff OLD NEW` | What changed between two versions of an OpenAPI spec (files or https URLs), for clients. With `--code PATH`, the places each change reaches |
 | `deprecify migrate [PATH]` | Show the fixes the recipes would make, as a diff; `--apply` writes them |
@@ -548,10 +604,10 @@ entry, so `--kit` changes nothing for code that doesn't use your API.
 | `--max-cost`, `--monthly-cap`, `--max-fixes` | `migrate` (the first two also `agent-check`) | Limits for AI fixes: dollars this run (default 2), dollars this month (default 20, or `DEPRECIFY_MONTHLY_CAP`), and how many fixes (default 5) |
 | `--timeout` | `migrate`, `agent-check` | Seconds each install and test run may take (default 900) |
 | `--output`, `-o FILE` | all | Write the report to a file instead of printing it |
-| `--all` | `scan`, `check` | Show every place instead of the first five |
+| `--all` | `scan`, `check`, `audit` | Show every place instead of the first five |
 | `--ecosystem`, `-e` | `scan`, `check`, `apis` | Only `python`, `js` or `java`. Repeatable |
 | `--provider`, `-p` | `scan`, `check`, `deprecations` | Only this provider, such as `openai`. Repeatable |
-| `--exclude`, `-x GLOB` | `scan`, `check`, `migrate`, `ui`, `diff --code` | Skip matching folders or files, such as `tests` or `*.spec.ts`. Repeatable |
+| `--exclude`, `-x GLOB` | `scan`, `check`, `audit`, `migrate`, `ui`, `diff --code` | Skip matching folders or files, such as `tests` or `*.spec.ts`. Repeatable |
 | `--code PATH` | `diff` | Scan this repository and list the places each breaking change or deprecation reaches |
 | `--provider`, `-p` | `diff` | Whose API the spec describes, such as `stripe`, when its `servers` don't say. Needed to link SDK calls |
 | `--port` | `ui` | Port to listen on (default 8787, or the next free one) |
@@ -560,8 +616,10 @@ entry, so `--kit` changes nothing for code that doesn't use your API.
 | `--no-browser` | `ui` | Print the address instead of opening it |
 | `--fail-on` | `check` | Exit with code 1 when anything is `overdue`, due within 90 days (`soon`), or at all (`any`) |
 | `--fail-on` | `diff` | Exit with code 1 on `breaking` changes, or on `deprecation`s too. With `--code`, only changes that reach your code count |
+| `--fail-on` | `audit` | Exit with code 1 when a problem is this serious or worse: `critical`, `high`, `medium` or `low` |
+| `--offline` | `audit` | Download nothing. The security list from before is used, if there is one |
 | `--as-of DATE` | `check` | Judge deadlines on another day, such as your next release date |
-| `--kb PATH` | `check`, `deprecations` | Add your own knowledge-base TOML file or folder |
+| `--kb PATH` | `check`, `audit`, `deprecations` | Add your own knowledge-base TOML file or folder |
 | `--kit PATH` | `check`, `migrate` | Add a provider's migration kit: its deprecations, and for `migrate` the `provider-kit` recipe |
 | `--docs`, `--tasks`, `--limit` | `agent-check` | The API's docs folder; your own tasks (TOML), or how many to derive from the spec (default 5) |
 | `--agent`, `--recorded`, `--record` | `agent-check` | `claude` (your key) or `recorded` (replay a saved file); save attempts to replay later |
@@ -571,7 +629,7 @@ entry, so `--kit` changes nothing for code that doesn't use your API.
 | Exit code | Meaning |
 |---|---|
 | `0` | Completed (unreadable files are listed, not fatal) |
-| `1` | `check --fail-on` or `diff --fail-on` matched at least one finding, or `migrate --verify` found a recipe that breaks tests |
+| `1` | `check --fail-on`, `audit --fail-on` or `diff --fail-on` matched at least one finding, or `migrate --verify` found a recipe that breaks tests |
 | `2` | Bad input: the path is not a directory, an option is invalid, or a knowledge-base file is malformed |
 
 ### JSON output

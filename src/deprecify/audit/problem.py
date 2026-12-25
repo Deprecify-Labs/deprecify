@@ -8,6 +8,8 @@ from dataclasses import asdict, dataclass, field
 
 CRITICAL, HIGH, MEDIUM, LOW = SEVERITIES = ("critical", "high", "medium", "low")
 
+PARTS = ("code", "examples", "docs", "inside", "dev", "tests")  # what matters most, first
+
 SHUTDOWN, SECURITY, CODE, OUTDATED, LICENCE, UNUSED = KINDS = (
     "shutdown", "security", "code", "outdated", "licence", "unused",
 )  # fmt: skip
@@ -18,7 +20,8 @@ class Place:
     file: str  # relative to the scanned folder
     line: int
     what: str = ""  # the call, the model or the package found there
-    part: str = "code"  # "code", "tests", "examples" or "docs" (audit/parts.py)
+    part: str = "code"  # "code", "tests", "examples" or "docs" (audit/parts.py); for a package
+    # also "dev", only for development, and "inside", brought in by another package
 
 
 @dataclass
@@ -41,18 +44,21 @@ class Problem:
     recipes: list[str] = field(default_factory=list)  # fixes Deprecify can make by itself
     due: str | None = None  # the date something stops, as 2027-01-14
     details: dict[str, str] = field(default_factory=dict)  # more facts, label -> text
+    # The public notices behind it: {"id", "cve", "severity", "title", "date", "url"}
+    notices: list[dict] = field(default_factory=list)
 
     @property
     def part(self) -> str:
         """Where it matters most: the app's own code, if any place is in it."""
         parts = {place.part for place in self.places} or {"code"}
-        return next(p for p in ("code", "examples", "docs", "tests") if p in parts)
+        return next(p for p in PARTS if p in parts)
 
     def state(self) -> str:
-        """Changes when the problem does: worse, in more files, or with another fix. Lines are
-        left out, so editing the code above a place doesn't count as a change."""
+        """Changes when the problem does: worse, in more files, with another fix or a new
+        notice. Lines are left out, so editing the code above a place isn't a change."""
         where = sorted({f"{p.file} {p.what}" for p in self.places})
-        told = "\n".join([self.severity, self.fix, *where])
+        notices = sorted(notice["id"] for notice in self.notices)
+        told = "\n".join([self.severity, self.fix, *where, *notices])
         return hashlib.sha256(told.encode()).hexdigest()[:12]
 
     def to_dict(self) -> dict:

@@ -1,9 +1,10 @@
 // How healthy the code is, and what to do first.
 
-import { h, plural } from "../dom.js";
+import { day, h, plural } from "../dom.js";
 import { KIND, problems, scoreWithout, store } from "../store.js";
 import { card, empty, facts, problemRow, severityBar } from "../parts.js";
 import { scoreLine } from "../charts.js";
+import { moved } from "./history.js";
 
 const FIRST = 5;
 
@@ -33,15 +34,8 @@ function summary() {
         h("span.muted", list.length ? ` of ${list.length}` : "")), severityBar(list)),
       first.length ? h("p.muted", first.length < list.length ? `Fixing the first ${first.length} brings it to ${after}.` : `Fixing ${first.length > 1 ? "them" : "it"} brings it to ${after}.`)
         : h("p.muted", "Nothing to fix."))),
-    h("div.inside", h("div.line", h("h2", "Last 90 days"), read),
+    h("div.inside", h("div.line", h("h2", "Last 90 days"), read, h("a.button.quiet", { href: "#/history" }, "History")),
       days.length ? scoreLine(days, 90, 190, read, moved) : h("p.muted", "Scores are saved each time you open the dashboard at home.")));
-}
-
-// What a day changed: its new problem, or the one that went away.
-export function moved(d) {
-  const say = (word, list, count) => `${word}: ${list[0].title}${count > 1 ? `, and ${count - 1} more` : ""}`;
-  if (d.new_count) return say("New", d.new, d.new_count);
-  return d.gone_count ? say("Gone", d.gone, d.gone_count) : "";
 }
 
 function byKind() {
@@ -58,22 +52,33 @@ function whatWasRead() {
   const languages = Object.entries(read.languages).sort((a, b) => b[1] - a[1]).map(([name]) => name).join(", ");
   return facts([
     ["Files read", read.files.toLocaleString("en-GB")], ["Languages", languages],
-    ["Services your code uses", String(services.length)], ["Known shutdowns checked", String(read.shutdowns)],
+    ["Services your code uses", String(services.length)], ["Packages", (read.packages || 0).toLocaleString("en-GB")],
+    ["Known shutdowns checked", String(read.shutdowns)],
+    ["Security list from", read.security?.made ? day(read.security.made) : ""],
     ["Commit", repo.commit.slice(0, 7)],
   ], true);
 }
 
+// What people should know before they trust "nothing found".
+function warnings() {
+  const { stale, security: list, unpinned } = store.report.read, said = stale ? [stale] : [];
+  if (list && !list.made) said.push(`Security problems weren't checked. ${list.note}`);
+  else if (list?.note || list?.old) said.push(`${list.note} The security list is from ${day(list.made)}.`.trim());
+  if (list?.made && unpinned) said.push(`No file says which version of ${plural(unpinned, "package")} is used, so known security problems in ${unpinned === 1 ? "it" : "them"} can't be checked. A lockfile solves that.`);
+  return said.map((text) => h("p.notice", text));
+}
+
 function unread() {
-  const { unread: files, stale } = store.report.read;
-  return [stale ? h("p.notice", stale) : null, files.length ? h("details.card.notes", h("summary", h("b", `${plural(files.length, "file")} couldn't be read`),
-    h("span.muted", "so nothing in them was checked")), h("ul", files.slice(0, 100).map((line) => h("li.mono", line)))) : null];
+  const { unread: files } = store.report.read;
+  return files.length ? h("details.card.notes", h("summary", h("b", `${plural(files.length, "file")} couldn't be read`),
+    h("span.muted", "so nothing in them was checked")), h("ul", files.slice(0, 100).map((line) => h("li.mono", line)))) : null;
 }
 
 export function overview() {
   const list = problems(), { files, unread: missed } = store.report.read;
   if (!files && !list.length) return h("div.page", empty("No code here to check",
     missed.length ? "The files below couldn't be read." : "Deprecify reads Python, JavaScript, TypeScript and Java. Open the dashboard in a folder with code in one of them."), unread());
-  return h("div.page", unread(), summary(), h("div.two",
+  return h("div.page", warnings(), unread(), summary(), h("div.two",
     card("Needs you now", h("a.button.quiet", { href: "#/problems" }, "All problems"),
       list.length ? list.slice(0, FIRST).map((p) => problemRow(p)) : h("p.muted.inside", `Nothing found in ${plural(files, "file")}.`)),
     h("div.stack", card("Problems by type", null, h("div.inside", byKind())), card("What was read", null, h("div.inside", whatWasRead())))));

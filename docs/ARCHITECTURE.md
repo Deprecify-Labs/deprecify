@@ -75,7 +75,7 @@ A breaking change becomes a merged fix in five steps:
 | **Verify before suggesting** | No change is presented as a fix unless the repo's tests pass against it. |
 | **A human always merges** | Deprecify opens pull requests. It never pushes to a default branch and never auto-merges. |
 | **Every deprecation cites a source** | Knowledge-base entries require a link to the provider's changelog or notice. |
-| **Your code stays local** | `scan` and `check` make no network calls: the knowledge base ships inside the package. The LLM fallback is off by default and uses your own key. |
+| **Your code stays local** | `scan` and `check` make no network calls: the knowledge base ships inside the package. `audit` and the dashboard download one list a day, the same for everybody, and compare it on your computer. The LLM fallback is off by default and uses your own key. |
 
 ## The code
 
@@ -352,12 +352,33 @@ runs each `safe` snippet and requires it not to be, and checks that every listed
 model ID is found. Unknown keys, a missing `source`, a non-`https` link,
 duplicate IDs and dates in the wrong order are rejected when the file loads.
 
+### `deprecify audit`, step by step
+
+1. `check()` scans the code. An `ImportFinder` hook reads the same files for every import, of any
+   package, so nothing is read twice.
+2. `packages.read()` reads the lockfiles and manifests into one inventory: each package's name,
+   version, file, and what it requires, so `Paths` can say what brings it in.
+3. `advisories.get()` returns the security list, downloaded first when the last look was before
+   today. Each entry is compared by its registry's own version order: `packaging` for PyPI, semver
+   for npm, and Maven's rules, which are in `maven_versions.py`.
+4. `shutdowns.py` and `security.py` turn both into `Problem`s: one shape, with a seriousness, the
+   places, what to do, and whether the fix breaks something.
+5. The score is worked out, the day is saved, and the terminal, JSON, SARIF and the dashboard all
+   show the same `Audit`.
+
+**Where the security list comes from.** Every night, `workflows/advisories.yml` runs
+`tools/advisories/build.py`: it reads OSV.dev's public files for the three registries (about 265,000
+entries), joins the entries that describe one problem under several names, keeps what the check
+needs, and publishes one 3.5 MB file with its SHA-256 as the files of a release. A list that shrank by
+more than a tenth isn't published. `benchmarks/security.py` compares Deprecify's answers with
+OSV.dev's own.
+
 ## Tech stack
 
 ```mermaid
 flowchart LR
     subgraph RUN["Runs on your machine: uv tool install deprecify"]
-        TY["Typer<br/><small>CLI: scan, check, diff, migrate, ui, ...</small>"]
+        TY["Typer<br/><small>CLI: audit, scan, check, migrate, ui, ...</small>"]
         AST["Python ast<br/><small>Python code</small>"]
         TS["tree-sitter<br/><small>JavaScript, TypeScript, Java</small>"]
         STD["tomllib, json, xml.etree, configparser<br/><small>16 manifest formats, knowledge base</small>"]
@@ -385,9 +406,10 @@ flowchart LR
 | Layer | What it uses |
 |---|---|
 | Language | Python 3.12+. Scans Python, JavaScript/TypeScript and Java |
-| CLI | [Typer](https://typer.tiangolo.com/): `scan`, `check`, `diff`, `migrate`, `ui`, `apis`, `deprecations`, `mcp`, `assistants`, `key`, `agent-check`, `kit` |
+| CLI | [Typer](https://typer.tiangolo.com/): `audit`, `scan`, `check`, `diff`, `migrate`, `ui`, `apis`, `deprecations`, `mcp`, `assistants`, `key`, `agent-check`, `kit` |
 | Dashboard | [Starlette](https://www.starlette.io/) and [uvicorn](https://www.uvicorn.org/), on 127.0.0.1. The page is plain HTML, CSS and JavaScript: no build step, no Node, nothing loaded from the web. One theme file for it, the HTML reports and the website |
 | Knowledge base | TOML read with the standard library's `tomllib`; 153 entries, each with a source and tested examples. A daily workflow watches 45 providers' deprecation pages and opens a pull request with new dates, model IDs and API paths. API providers' migration kits add their own entries (`--kit`) |
+| Security data | [OSV.dev](https://osv.dev), made into one small file each night by a GitHub Actions job and checked on your computer; versions are ordered by [packaging](https://packaging.pypa.io/) for PyPI, and by code here for npm and Maven |
 | Code analysis | Standard-library `ast` for Python; [tree-sitter](https://tree-sitter.github.io/) with the JavaScript, TypeScript and Java grammars, across files for JavaScript modules and Java's own factory methods; [LibCST](https://github.com/Instagram/LibCST) for Python rewrites, and edits to tree-sitter's tree for JavaScript, TypeScript and Java, both keeping formatting and comments |
 | Manifests | `tomllib`, `json`, `configparser`, `xml.etree`, `ast` and a PEP 508 parser: 16 formats across PyPI, npm and Maven/Gradle, including 7 lockfiles |
 | API specs | OpenAPI 3.0 / 3.1 in JSON or YAML ([PyYAML](https://pyyaml.org/), C loader), `$ref` resolution, a client-side diff of operations, parameters, bodies, responses and authentication. Changes are linked to call sites: raw HTTP calls by URL, SDK calls by method name, and request fields written out in the call |
@@ -400,7 +422,7 @@ flowchart LR
 | Security | [gitleaks](https://github.com/gitleaks/gitleaks) on every commit and over the whole history in CI, private vulnerability reporting; a project's tests run in a sandbox, without its secrets files |
 | Docs | Markdown in this repository, and [deprecify.pages.dev](https://deprecify.pages.dev): a static React site on Cloudflare Pages |
 
-Runtime dependencies: **Typer**, **PyYAML**, **LibCST**, **tree-sitter** with its JavaScript,
+Runtime dependencies: **Typer**, **PyYAML**, **LibCST**, **packaging**, **tree-sitter** with its JavaScript,
 TypeScript and Java grammars, and the dashboard's server, **Starlette** and **uvicorn**. All ship
 prebuilt wheels, so nothing is compiled on install. AI fixes need the `ai` extra: the **Anthropic SDK** and **keyring**. The
 Anthropic SDK depends on the OpenTelemetry API package, which records and sends nothing
@@ -429,6 +451,9 @@ src/deprecify/                 Every Python module is at most 100 lines (a test 
   kit/                         Migration kits: loading, the rename recipe, drafts from two specs, the workflow
   assistants/                  The MCP server, its tools, and setup for each AI assistant
   textfile.py                  Read and write files in their own encoding (UTF-8, UTF-16)
+  advisories/                  The security list: the daily download, version order, what an entry covers
+  packages/                    Every package of a repository: lockfiles, manifests, imports, and what
+                               brings each one in
   audit/                       audit(): every problem in one shape, the health score, deprecify.toml,
                                and saved days. The dashboard shows its report and nothing else
   theme/                       The colours, letters and fonts of the dashboard and the reports
@@ -450,10 +475,12 @@ tests/                         One file per area, such as test_python_scanner.py
   workflows/ci.yml       Hooks, a history secret scan, tests and installs on Linux, macOS and Windows,
                          the Action on all three, the website
   workflows/release.yml  Build and publish to PyPI (trusted publishing) after a merge to main
+  workflows/advisories.yml  Nightly: make the security list from OSV.dev, publish it as a release
   workflows/explore.yml  Weekly: recheck the Explore page's projects, open a pull request
   workflows/watch-changelogs.yml  Daily: compare providers' deprecation pages, open a PR
   ISSUE_TEMPLATE/        Bug report and API request forms
 tools/changelog_watch/   Read deprecation pages, keep their facts, report what's new
+tools/advisories/        Make the nightly security list from OSV.dev's data
 tools/                   Also: release.py (version bumps), smoke_install.py (CI's install check),
                          website_data.py (the site's numbers), brand_images.py (README and social
                          pictures), explore.py and explore.toml (the website's Explore page)
@@ -463,6 +490,7 @@ benchmarks/
   run.py, review.py      Fetch, scan and build review sheets (code is parsed, never run)
   RESULTS.md, review/    Precision and recall, with every reviewed row
   openapi_history.py     deprecify diff on four pinned changes to OpenAI's published spec
+  security.py            Our answers about known security problems against OSV.dev's
   spec_links.py          Calls in four pinned repos linked to OpenAI's and Stripe's specs
   migrate_real.py        scrapeghost migrated from openai 0.x to 1.x, its tests run before and after
 action.yml, action/        The GitHub Action: check (SARIF, summary, comment) and migrate (pull requests)

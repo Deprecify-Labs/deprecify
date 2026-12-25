@@ -6,6 +6,7 @@ from __future__ import annotations
 import hashlib
 import json
 from collections import Counter
+from collections.abc import Iterable
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -16,18 +17,24 @@ from deprecify.places import data_folder, write_whole
 KEEP = 400  # days
 
 
-def day(problems: list[Problem], on: date) -> dict:
-    """One day's entry: the score, and what it was made of."""
+def _kept(problem: Problem) -> dict:
+    said = {"title": problem.title, "severity": problem.severity, "kind": problem.kind,
+            "cost": cost(problem)}  # fmt: skip
+    if problem.notices:  # so a new one about the same package shows
+        said |= {"subject": problem.subject, "notices": [n["id"] for n in problem.notices]}
+    return said
+
+
+def day(problems: list[Problem], on: date, checked: Iterable[str]) -> dict:
+    """One day's entry: the score, what it was made of, and which kinds were looked for."""
     return {
         "date": on.isoformat(),
         "score": score(problems),
         "points": round(points(problems), 2),
         "severities": dict(Counter(p.severity for p in problems)),
         "kinds": dict(Counter(p.kind for p in problems)),
-        "problems": {
-            p.id: {"title": p.title, "severity": p.severity, "kind": p.kind, "cost": cost(p)}
-            for p in problems
-        },
+        "checked": list(checked),
+        "problems": {p.id: _kept(p) for p in problems},
     }
 
 
@@ -64,8 +71,8 @@ def save(root: Path, days: list[dict]) -> bool:
     return True
 
 
-def remember(root: Path, problems: list[Problem], on: date) -> list[dict]:
+def remember(root: Path, problems: list[Problem], on: date, checked: Iterable[str]) -> list[dict]:
     """Save today's scan and give back every day kept."""
-    days = add(load(root), day(problems, on))
+    days = add(load(root), day(problems, on, checked))
     save(root, days)
     return days

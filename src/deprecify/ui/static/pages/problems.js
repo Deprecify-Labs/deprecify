@@ -1,6 +1,6 @@
 // Every problem in one list, with the details beside it.
 
-import { copyButton, dot, h, link, segments } from "../dom.js";
+import { copyButton, day, dot, h, link, plural, segments } from "../dom.js";
 import { KIND, PART, SEVERITIES, SEVERITY, live, matches, problems, scoreWithout, store } from "../store.js";
 import { empty, facts, placeList, problemRow, toProblem } from "../parts.js";
 import { askToIgnore } from "../dialogs.js";
@@ -30,11 +30,22 @@ function filters() {
 function verdict(p) {
   if (!p.breakable) return null;
   const [colour, title, text] = p.breaks === null
-    ? ["medium", "Will it break? We can't tell", "There isn't enough information. A person should check before changing it."]
+    ? ["medium", "Will it break? We can't tell", p.effect || "There isn't enough information. A person should check before changing it."]
     : p.breaks
       ? [p.severity, p.breaks === 1 ? "1 line of your code uses it" : `${p.breaks} lines of your code use it`, p.effect]
-      : ["ok", "No break found", "We found nothing in your code that uses what changed."];
+      : ["ok", "No break found", p.effect || "We found nothing in your code that uses what changed."];
   return h("div.verdict", { style: { "border-color": `var(--${colour})` } }, h("b", title), h("span.muted", text));
+}
+
+// The public notices behind a security problem, the most serious first.
+const FIRST = 6;
+function notices(list) {
+  const row = (n) => h("li", dot(n.severity || "medium"), h("div", link(n.url, n.title || n.id),
+    h("div.muted", [n.cve || n.id, n.severity ? SEVERITY[n.severity].toLowerCase() : "not rated yet", n.date ? day(n.date) : ""].filter(Boolean).join(", "))));
+  const more = h("button.button.quiet", { type: "button" }, `Show ${plural(list.length - FIRST, "more")}`);
+  const box = h("ul.notices", list.slice(0, FIRST).map(row));
+  more.addEventListener("click", () => { box.append(...list.slice(FIRST).map(row)); more.remove(); });
+  return h("section", h("h2", list.length === 1 ? "The public notice" : `${list.length} public notices`), box, list.length > FIRST ? more : null);
 }
 
 export function howToFix(p) {
@@ -51,7 +62,7 @@ function inspector(p) {
     h("div.body", { "data-scroll": `inspector:${p.id}` },
       h("div", h("h1", p.title), h("p.muted", p.why)), verdict(p),
       p.places.length ? h("section", h("h2", "Where"), placeList(p.places)) : null,
-      howToFix(p),
+      howToFix(p), p.notices?.length ? notices(p.notices) : null,
       facts([["About", p.subject], ["When", p.when], ...Object.entries(p.details), ["Part of the code", PART[p.part]],
         ["Score", `${now} to ${scoreWithout([p.id])} once it's fixed`], ["Source", p.source ? link(p.source, new URL(p.source).hostname) : null]])),
     live ? h("div.act", h("span.space"), h("button.button.quiet", { type: "button", onclick: () => askToIgnore(p, save) }, "Ignore")) : null);

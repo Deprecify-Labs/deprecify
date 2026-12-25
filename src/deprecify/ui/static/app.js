@@ -28,7 +28,7 @@ function menu() {
   const pages = available().filter(([, page]) => page.title && !page.last);
   const last = available().filter(([, page]) => page.last);
   return h("nav.menu", { "aria-label": "Pages" },
-    h("a.brand", { href: "#/", "aria-label": "Deprecify, overview" },
+    h("a.home", { href: "#/", "aria-label": "Deprecify, overview" },
       h("img", { src: "assets/icon.svg", alt: "", width: 26, height: 26 }), h("span", "Deprecify")),
     pages.map(entry), h("div.last", last.map(entry)));
 }

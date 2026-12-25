@@ -247,6 +247,24 @@ repositories before and after: the reports were byte-for-byte identical. Growing
 the registry from 38 to 108 providers only added new providers to the reports;
 no existing finding changed.
 
+## `deprecify audit`: known security problems against OSV.dev
+
+**25 December 2026.** [`security.py`](security.py) asks OSV.dev, whose data the nightly list is made
+from, about the same packages and versions, and compares the answers. It looks for mistakes in how
+Deprecify reads versions and ranges, and in how the list is made.
+
+| What was asked | Packages | Same answer |
+|---|---|---|
+| Random packages with a known problem, at a version on the edge of it (200 for each of PyPI, npm and Maven) | 600 | **600** |
+| Every locked package of Saleor, Cal.com, Apache Druid and MLflow, at their pinned commits | 4,860 | **4,859** |
+
+The one that differs does so on purpose. Cal.com's lockfile has `http 0.0.1-security`, the empty
+version that npm publishes in place of a harmful package it removed. OSV.dev calls every version of
+`http` harmful; Deprecify leaves npm's placeholder out.
+
+Earlier runs of 1,536 random packages, while the check was being written, differed on one: a version
+of an npm package that npm itself can't read (`0.1.99a1`).
+
 ## Per-repository results
 
 Sites include imports. Errors are files that could not be parsed.

@@ -51,9 +51,17 @@ export const KIND = {
   shutdown: "Shutdown", security: "Security", code: "Your code",
   outdated: "Outdated", licence: "Licence", unused: "Unused",
 };
-export const PART = { code: "", tests: "only in tests", examples: "only in examples", docs: "only in docs" };
+export const PART = {
+  code: "", tests: "only in tests", examples: "only in examples", docs: "only in docs",
+  dev: "only for development", inside: "brought in by another package",
+};
 
 export const problems = () => store.report.problems;
+// New since the day before, by the days saved on this computer.
+export function isNew(p) {
+  const last = store.report.days.at(-1);
+  return last?.date === store.report.as_of && (last.new || []).some((n) => n.id === p.id);
+}
 export const problem = (id) => problems().find((p) => p.id === id);
 
 // The score with some problems gone: the same sum as deprecify/audit/score.py.

@@ -1,7 +1,7 @@
 // Pieces that several pages share.
 
 import { dot, h, link, plural, toast } from "./dom.js";
-import { KIND, NeedToken, PART, SEVERITIES, SEVERITY, call, impact, live, placeLink, store } from "./store.js";
+import { KIND, NeedToken, PART, SEVERITIES, SEVERITY, call, impact, isNew, live, placeLink, store } from "./store.js";
 
 export const toProblem = (id) => `#/problems/${encodeURIComponent(id)}`;
 
@@ -10,7 +10,7 @@ export function problemRow(p, selected) {
   return h("a.row", {
     href: toProblem(p.id), "data-key": `row:${p.id}`,
     "aria-current": selected ? "true" : null, "aria-label": `${SEVERITY[p.severity]}: ${p.title}. ${about}. ${p.when}`,
-  }, dot(p.severity), h("span", h("span.title", p.title), h("span.muted", about)), h("span.muted", p.when));
+  }, dot(p.severity), h("span", h("span.title", p.title), h("span.muted", about)), isNew(p) ? h("b.new", "New today") : h("span.muted", p.when));
 }
 
 export const facts = (rows, wide) => h(wide ? "dl.wide" : "dl", rows.filter(([, value]) => value)

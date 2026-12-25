@@ -11,6 +11,7 @@ from deprecify import __version__
 from deprecify.cli.agent_check_command import agent_check
 from deprecify.cli.apis_command import apis
 from deprecify.cli.assistants_command import assistants, mcp
+from deprecify.cli.audit_command import audit
 from deprecify.cli.check_command import check
 from deprecify.cli.deprecations_command import deprecations
 from deprecify.cli.diff_command import diff
@@ -54,6 +55,7 @@ def _utf8() -> None:
             stream.reconfigure(encoding="utf-8", errors="replace")
 
 
+app.command()(audit)
 app.command()(scan)
 app.command()(check)
 app.command()(diff)
