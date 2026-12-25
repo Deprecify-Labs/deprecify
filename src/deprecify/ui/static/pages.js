@@ -3,6 +3,8 @@
 
 import { overview } from "./pages/overview.js";
 import { problemsPage } from "./pages/problems.js";
+import { fixPage } from "./pages/fix.js";
+import { planPage } from "./pages/plan.js";
 import { historyPage } from "./pages/history.js";
 import { packagesPage } from "./pages/packages.js";
 import { settingsPage } from "./pages/settings.js";
@@ -11,7 +13,9 @@ import { live } from "./store.js";
 export const PAGES = {
   overview: { title: "Overview", draw: overview },
   problems: { title: "Problems", draw: problemsPage },
+  fix: { title: "Fix it", under: "problems", draw: fixPage, hidden: true },
   packages: { title: "Packages", draw: packagesPage },
+  plan: { title: "Fix plan", draw: planPage },
   history: { title: "History", draw: historyPage },
   settings: { title: "Settings", draw: settingsPage, last: true, when: () => live },
 };

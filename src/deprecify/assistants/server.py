@@ -57,12 +57,12 @@ def build() -> MCPServer:
         in Docker and write only changes that broke no test. Ask the user first."""
         sandbox = None
         if verify:
-            from deprecify.cli.verify_options import cache
             from deprecify.verify import Docker
+            from deprecify.verify.cache import folder
 
             if not Docker.available():
                 return {"error": "verify needs Docker running; start it or apply without it"}
-            sandbox = Docker(cache())
+            sandbox = Docker(folder())
         return migrations.run(path, recipe, verify, sandbox)
 
     return server

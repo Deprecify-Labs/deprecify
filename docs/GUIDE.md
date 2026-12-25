@@ -252,6 +252,8 @@ once and fills in when the scan finishes (a few seconds for a repository of 1,00
   what happens and when, the code around each place, what to use instead, and what fixing it does
   to the score.
 - **Packages:** the services your code talks to, what it uses of each, and every deadline in order.
+- **Fix plan:** the same problems in the order to fix them: what fails now, the quick fixes, the
+  bigger changes, and what a person has to decide, with your score after each step.
 - **History:** the score over 30 days, 90 days or a year, and what moved it: the problems that are
   new, that went away, or that became more serious. Open a day to see its list.
 - **Settings:** what may use the internet, folders to skip, ignored problems, your own key for AI fixes, and the colours:
@@ -261,6 +263,38 @@ once and fills in when the scan finishes (a few seconds for a repository of 1,00
 
 `deprecify ui report.json` opens a report saved as JSON in the same dashboard. Nothing in it can
 change, and it holds file names and line numbers, never code.
+
+### Fix it
+
+**Fix it** makes the change for a problem, or for a whole step of the Fix plan, and shows every
+changed file with the added lines in green and the removed ones in red.
+
+1. **It works on a copy of your last commit.** Your files, your branch and your staged work are never
+   touched, and unsaved work isn't part of the change: the page says how many files that is.
+2. **It makes the change** with the [recipes below](#deprecify-migrate-fix-it-with-tested-recipes),
+   or by raising the package's version where your manifest asks for it. When a provider names several
+   new models, you pick one first. The lockfile is updated by your own package manager, in a
+   container.
+3. **It looks at the changed copy again.** A problem that is still there, or that is only fixed in some
+   places, is named under *For you to do*.
+4. **It runs your tests** before and after, in the container and with no internet. There are three
+   answers: *Your tests pass*, *It breaks your tests*, with the names of the tests, and *Not tested*,
+   with the reason. It never says that a change is safe.
+5. **Save to a new branch** adds one commit on a branch such as `deprecify/upgrade-jinja2-to-3-1-6`.
+   Your own hooks don't run. Then the page gives you the command to push it, a title and a
+   description, and you open the pull request yourself. In a folder without Git you get a patch for
+   `git apply`.
+
+| | What it can change |
+|---|---|
+| **Versions** | `requirements*.txt`, `pyproject.toml` (Poetry too), `setup.py`, `setup.cfg`, `Pipfile`, `package.json`, `pom.xml`, Gradle scripts and `libs.versions.toml` |
+| **Lockfiles** | `uv.lock`, `poetry.lock`, `package-lock.json`, `npm-shrinkwrap.json`, `pnpm-lock.yaml` and `yarn.lock` (Yarn 1 and later). For `Pipfile.lock`, `pdm.lock` and files that pip-compile writes, you get the command to run |
+| **Code** | What the eight recipes cover, and any retired model with a named replacement |
+
+Lockfiles and tests need [Docker](https://www.docker.com/) to be running, or
+[OrbStack](https://orbstack.dev/) on a Mac. Without it you still get the change, marked *Not tested*, and the command for the lockfile. Your package manager uses the
+internet to install packages, as it does when you run it yourself. The tests never do. Install scripts
+are off while a lockfile is updated.
 
 ### The health score
 
@@ -314,7 +348,9 @@ It is built to be safe to leave running:
   hidden.
 - Nothing about you or your code is sent anywhere: no telemetry, no AI calls, no fonts or scripts
   from the web. The one thing it downloads is the [daily security list](#security-problems), and
-  Settings can turn that off.
+  Settings can turn that off. When you click **Fix it**, your own package manager installs your
+  packages in a container, from the registries your project uses.
+- Tests run in a container without your settings, keys or `.env` files, and with no internet.
 
 To share it with your team, run it with `--host 0.0.0.0` and a password of 12
 characters or more, behind HTTPS. The [`Dockerfile`](../Dockerfile) does this for a
@@ -338,7 +374,7 @@ something in it has no rewrite, it stays as it was, and the notes say what.
 |---|---|
 | `openai-python-v1` | openai 0.x to 1.x. `openai.ChatCompletion.create(...)` becomes `client.chat.completions.create(...)`, with one client per file made from the module settings 0.x used. `resp["choices"][0]["message"]` becomes `resp.choices[0].message` for names that hold a response, streams included. `openai.error.*` moves to the top level under its new names (`Timeout` is `APITimeoutError`), keeping local aliases. Per-call `api_key=` becomes `client.with_options(...)`, and `request_timeout` becomes `timeout`. Tests follow: `patch("app.openai.ChatCompletion.create")` patches the 1.x resource class, and fake responses are built with `openai.types` classes. The requirement moves to `openai>=1,<2.34`: from 2.34 on, a client can't be made without a key, and the recipe makes one when the module is imported (so tests that mock the calls run without a key). Azure configurations, `acreate` with runtime settings and removed endpoints are reported, not guessed |
 | `openai-node-v4` | openai (Node) v3 to the current client. `new OpenAIApi(new Configuration({ apiKey }))` becomes `new OpenAI({ apiKey })` (`basePath` is `baseURL`), in ESM and CommonJS; `openai.createChatCompletion(req)` becomes `openai.chat.completions.create(req)`, and the positional methods (`createTranscription(file, model)`) get one request object. v3 returned axios responses: `res.data.choices` becomes `res.choices` and `const { data } = await ...` becomes `const data = await ...`. In the `catch` around them, `error.response.status` becomes `error.status` and `if (error.response)` becomes `error instanceof OpenAI.APIError`. v3's types (`ChatCompletionRequestMessage`) become `OpenAI.Chat.*`. The requirement moves to `openai@^6.0.0` (7 needs Node.js 22). Removed endpoints, axios options, mocks of v3's classes and the client's new need for a key at construction are noted |
-| `aws-java-sdk-s3-v2` | AWS SDK for Java 1.x to 2.x, for S3: the client (`AmazonS3ClientBuilder` chains, `defaultClient()`, and the `new AmazonS3Client(...)` constructors AWS's own tool leaves, kept on us-east-1 as in 1.x), credentials providers, `putObject`, `getObjectAsString`, deletes, copies, listings and their getters, and the S3 and service exception types and getters. The dependency moves to `software.amazon.awssdk:s3` in `pom.xml` or Gradle, and 1.x stays alongside while any file still uses it |
+| `aws-java-sdk-s3-v2` | AWS SDK for Java 1.x to 2.x, for S3: the client (`AmazonS3ClientBuilder` chains, `defaultClient()`, and the `new AmazonS3Client(...)` constructors AWS's own tool leaves, kept on us-east-1 as in 1.x), credentials providers, `putObject`, `getObjectAsString`, deletes, copies, listings and their getters, and the S3 and service exception types and getters. The dependency moves to `software.amazon.awssdk:s3` in `pom.xml` or Gradle, and 1.x stays alongside while any file still uses it. Files that share a client, or that catch its errors, move together or not at all |
 | `model-ids` | A retired model ID becomes the one its provider names, wherever code or settings choose a model (`model="gpt-4o"`, `"model": ...`, `.model("gpt-4o")` in Java builders, `OPENAI_MODEL=` in `.env`), in any language. Only where the provider's notice names exactly one replacement (125 mappings, each checked against the notice's own text). Price tables and test expectations that merely mention a model are left alone |
 | `langchain-classic` | LangChain 1.0: imports from the modules that moved (chains, retrievers, the hub and others) come from `langchain_classic` |
 | `pinecone-v3-client` | `pinecone.init(...)` becomes a `Pinecone` client, and `pinecone.Index(...)` uses it |

@@ -16,6 +16,8 @@ from deprecify.scanner.files import walk
 
 LINK = "Not changed: a symbolic link. The file it points to is changed if it's in this repository"
 
+NOT_TEXT = "Not changed: this file isn't UTF-8 text. Save it as UTF-8, then run this again"
+
 
 def _files(chosen: Recipe, report, sources: list[str], read) -> dict[str, list[CallSite]]:
     """The files a recipe should rewrite: those its entries flag, and any it also wants
@@ -63,6 +65,9 @@ def migrate(
         if (base / file).is_symlink():  # writing through it could reach outside the repo
             out.notes.append(Note(file, 1, by, LINK))
             return
+        if textfile.LOST in read(file):  # writing it back would spoil those letters
+            out.notes.append(Note(file, 1, by, NOT_TEXT))
+            return
         originals.setdefault(file, read(file))
         texts[file] = after
         changed_by.setdefault(file, []).append(by)
@@ -70,10 +75,10 @@ def migrate(
     source_files = [p.relative_to(base).as_posix() for p in sources]
     manifest_files = [p.relative_to(base).as_posix() for p in manifests]
     for current in chosen:
-        touched = False
+        touched, done = False, {}
         for file, sites in _files(current, report, source_files, read).items():
-            before = read(file)
-            after, notes = current.rewrite(before, file, sites, kb)
+            done[file] = (read(file), *current.rewrite(read(file), file, sites, kb))
+        for file, (before, after, notes) in current.settle(done).items():
             out.notes += notes
             if after != before:
                 change(file, after, current.id)

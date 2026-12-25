@@ -41,7 +41,13 @@ class Problem:
     breakable: bool = False
     breaks: int | None = None
     effect: str = ""  # what happens to those lines, and when
-    recipes: list[str] = field(default_factory=list)  # fixes Deprecify can make by itself
+    # What Deprecify can change by itself: with recipes, with a model that a person picks
+    # {old: [new, ...]}, by moving a package {installed: fixed in}, or by taking it out
+    recipes: list[str] = field(default_factory=list)
+    options: dict[str, list[str]] = field(default_factory=dict)
+    package: dict[str, str] = field(default_factory=dict)  # {"ecosystem", "name"}
+    upgrade: dict[str, str] = field(default_factory=dict)
+    remove: bool = False
     due: str | None = None  # the date something stops, as 2027-01-14
     details: dict[str, str] = field(default_factory=dict)  # more facts, label -> text
     # The public notices behind it: {"id", "cve", "severity", "title", "date", "url"}
@@ -53,6 +59,10 @@ class Problem:
         parts = {place.part for place in self.places} or {"code"}
         return next(p for p in PARTS if p in parts)
 
+    @property
+    def fixable(self) -> bool:
+        return bool(self.recipes or self.options or self.upgrade or self.remove)
+
     def state(self) -> str:
         """Changes when the problem does: worse, in more files, with another fix or a new
         notice. Lines are left out, so editing the code above a place isn't a change."""
@@ -62,4 +72,5 @@ class Problem:
         return hashlib.sha256(told.encode()).hexdigest()[:12]
 
     def to_dict(self) -> dict:
-        return {**asdict(self), "part": self.part, "state": self.state()}
+        return {**asdict(self), "part": self.part, "state": self.state(),
+                "fixable": self.fixable}  # fmt: skip

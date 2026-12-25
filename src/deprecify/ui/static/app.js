@@ -23,9 +23,9 @@ export function go(hash) {
 function menu() {
   const entry = ([id, page]) => h("a.entry", {
     href: `#/${id === "overview" ? "" : id}`, title: page.title, "aria-label": page.title,
-    "aria-current": store.page === (page.under || id) ? "page" : null,
+    "aria-current": id === (PAGES[store.page].under || store.page) ? "page" : null,
   }, icon(page.icon || id), h("span", page.title), id === "problems" ? h("em", problems().length) : null);
-  const pages = available().filter(([, page]) => page.title && !page.last);
+  const pages = available().filter(([, page]) => !page.hidden && !page.last);
   const last = available().filter(([, page]) => page.last);
   return h("nav.menu", { "aria-label": "Pages" },
     h("a.home", { href: "#/", "aria-label": "Deprecify, overview" },
@@ -55,7 +55,7 @@ export function draw() {
   stopDrawing();
   const page = PAGES[store.page] || PAGES.overview;
   document.documentElement.dataset.theme = store.settings.colours;
-  document.title = `${page.title || "Fix it"} · ${store.report.repo.name} · Deprecify`;
+  document.title = `${page.title} · ${store.report.repo.name} · Deprecify`;
   main = h("main", { tabindex: "-1", "data-scroll": store.page });
   frame = h("div.frame", menu(), h("div.column", top(), main));
   app.replaceChildren(frame);

@@ -19,6 +19,8 @@ from starlette.routing import Route
 from deprecify.ui import actions
 from deprecify.ui.ai_key import ai_key
 from deprecify.ui.assets import asset
+from deprecify.ui.fixes import Fixes
+from deprecify.ui.fixes import routes as fix_routes
 from deprecify.ui.state import State
 
 HEADERS = {
@@ -32,7 +34,9 @@ HEADERS = {
 }
 
 
-def create_app(state: State, token: str, hosts: set[str] | None) -> Starlette:
+def create_app(
+    state: State, token: str, hosts: set[str] | None, fixes: Fixes | None = None
+) -> Starlette:
     """`hosts`: the Host headers to accept, such as "127.0.0.1:8787"; None accepts any."""
 
     async def guard(request: Request, call_next) -> Response:
@@ -69,6 +73,7 @@ def create_app(state: State, token: str, hosts: set[str] | None) -> Starlette:
         Route("/api/code", code),
         Route("/api/ai-key", ai_key, methods=["GET", "POST", "DELETE"]),
         *actions.routes(state),
+        *fix_routes(fixes or Fixes(state), state),
     ]
     middleware = [Middleware(BaseHTTPMiddleware, dispatch=guard)]
     return Starlette(routes=routes, middleware=middleware)

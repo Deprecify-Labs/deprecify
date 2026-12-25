@@ -14,6 +14,7 @@ export const store = {
   report: null, status: null, page: "overview", part: "",
   query: "", severity: "", kind: "", tab: "", range: 90,
   settings: { colours: "light" }, open: false,
+  fixed: {}, // problem id -> the branch its fix was saved on
 };
 
 export class NeedToken extends Error {}

@@ -103,10 +103,10 @@ def test_fixing_windows_files_adds_no_unix_line_endings(tmp_path: Path) -> None:
 
 
 def test_the_local_sandbox_explains_a_missing_sh(tmp_path: Path, monkeypatch) -> None:
-    from deprecify.verify import sandbox
+    from deprecify.verify import local
 
     monkeypatch.setenv("PATH", str(tmp_path))  # nothing to run here, sh included
-    done = sandbox.Local(tmp_path / "cache").run(
+    done = local.Local(tmp_path / "cache").run(
         tmp_path, "true", network=False, timeout=30, image=""
     )
     assert done.code == 127 and "WSL" in done.output

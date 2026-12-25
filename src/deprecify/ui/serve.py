@@ -12,6 +12,7 @@ from pathlib import Path
 
 import uvicorn
 
+from deprecify.ui.fixes import Fixes
 from deprecify.ui.saved import opened
 from deprecify.ui.server import create_app
 
@@ -69,7 +70,8 @@ def run(
     sock = bind(host, port)
     port = sock.getsockname()[1]
     token = password or secrets.token_urlsafe(24)
-    app = create_app(state, token, allowed_hosts(host, port))
+    fixes = Fixes(state)
+    app = create_app(state, token, allowed_hosts(host, port), fixes)
     name = f"[{host}]" if ":" in host else host
     url = f"http://{name}:{port}/"
     if host in WILDCARD:  # 0.0.0.0 isn't an address a browser can open
@@ -84,4 +86,7 @@ def run(
     server = uvicorn.Server(uvicorn.Config(app, log_level="warning", access_log=False))
     if open_browser and host not in WILDCARD:
         threading.Thread(target=_open_when_started, args=(server, url), daemon=True).start()
-    server.run(sockets=[sock])
+    try:
+        server.run(sockets=[sock])
+    finally:
+        fixes.discard({})  # its copies in the temporary folder

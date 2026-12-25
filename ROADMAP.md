@@ -33,9 +33,9 @@ in a browser.*
 
 | Phase | What you get | Target | Status |
 |---|---|---|---|
-| [1. One theme and the new dashboard](#phase-1-one-theme-and-the-new-dashboard) | One look for everything, health score, one list of problems, deadlines, settings | 31 December 2026 | Next |
-| [2. Security, and what changed](#phase-2-security-and-what-changed) | Known security problems, updated every day, and today against yesterday | 6 January 2027 | Planned |
-| [3. Fix it](#phase-3-fix-it) | Every changed file in red and green, tested, on a new branch, and a fix plan | 12 January 2027 | Planned |
+| [1. One theme and the new dashboard](#phase-1-one-theme-and-the-new-dashboard) | One look for everything, health score, one list of problems, deadlines, settings | 31 December 2026 | Built |
+| [2. Security, and what changed](#phase-2-security-and-what-changed) | Known security problems, updated every day, and today against yesterday | 6 January 2027 | Built |
+| [3. Fix it](#phase-3-fix-it) | Every changed file in red and green, tested, on a new branch, and a fix plan | 12 January 2027 | Built |
 | [4. Your packages and licences](#phase-4-your-packages-and-licences) | Old and unused packages, licences, the interactive chart | 24 January 2027 | Planned |
 | [5. Your code, and every place it runs](#phase-5-your-code-and-every-place-it-runs) | Checks on your own code, code map, shared report, GitHub Actions, AI assistants | 1 February 2027 | Planned |
 | [6. The website, Explore and the release](#phase-6-the-website-explore-and-the-release) | The new website, the 12 Explore reports, a full example to try, 2.0.0 | 10 February 2027 | Planned |
@@ -336,22 +336,22 @@ Deprecify never needs access to a GitHub account. One-click opening can come aft
 
 **What we build**
 
-- [ ] The Fix it screen: a list of files with the lines added and removed, and each file's change.
-- [ ] Today's 8 recipes, available from the dashboard.
-- [ ] A new automatic fix for simple cases: raise a version, in the manifest and the lockfile.
-- [ ] Clear words when there is no Docker or there are no tests: *not tested*, never *safe*.
+- [x] The Fix it screen: a list of files with the lines added and removed, and each file's change.
+- [x] Today's 8 recipes, available from the dashboard.
+- [x] A new automatic fix for simple cases: raise a version, in the manifest and the lockfile.
+- [x] Clear words when there is no Docker or there are no tests: *not tested*, never *safe*.
 - [ ] Unused packages are removed automatically, after the same tests.
-- [ ] Steps to follow by hand when no recipe exists. AI fixes stay off until you add your own key and
+- [x] Steps to follow by hand when no recipe exists. AI fixes stay off until you add your own key and
       a spending limit.
-- [ ] New recipes, starting with the problems that the benchmark repositories have most often.
-- [ ] **Fix plan:** failing things first, risky things last, with the work it takes and the score after
+- [x] New recipes, starting with the problems that the benchmark repositories have most often.
+- [x] **Fix plan:** failing things first, risky things last, with the work it takes and the score after
       each step.
 
 **Done when**
 
-- [ ] Every recipe runs from the dashboard on a real public repository.
-- [ ] Saving is tested with unsaved work, a branch name that already exists, and a folder without Git.
-- [ ] A change that breaks a test can't be saved as tested.
+- [x] Every recipe runs from the dashboard on a real public repository.
+- [x] Saving is tested with unsaved work, a branch name that already exists, and a folder without Git.
+- [x] A change that breaks a test can't be saved as tested.
 
 ### Stop: ten people try it
 
