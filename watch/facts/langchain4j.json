@@ -1,10 +1,24 @@
 {
  "url": "https://github.com/langchain4j/langchain4j/releases",
  "facts": [
+  "date:2027-01-01",
   "id:agentic-a2a",
-  "id:com.squareup.okhttp3",
+  "id:context7.json",
+  "id:gpt-6-luna",
+  "id:gpt-oss-120b",
   "id:httpcore5-h2",
-  "id:langchain4j-test",
-  "id:org.apache.httpcomponents.core5"
+  "id:jina-decision-v1",
+  "id:langchain4j-bom",
+  "id:langchain4j-embeddings-all-minilm-l6-v2",
+  "id:langchain4j-gpu-llama3",
+  "id:langchain4j-jlama",
+  "id:langchain4j-ollama",
+  "id:langchain4j-pinecone",
+  "id:langchain4j-web-search-engine-google-custom",
+  "id:langchain4j-web-search-engine-tavily",
+  "id:langchain4j.http",
+  "id:llama3.2",
+  "id:org.apache.httpcomponents.core5",
+  "id:wangentong50-cmyk"
  ]
 }

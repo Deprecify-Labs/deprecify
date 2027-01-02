@@ -2,6 +2,7 @@
  "url": "https://github.com/huggingface/huggingface_hub/releases",
  "facts": [
   "date:2026-12-01",
+  "id:a10g-small",
   "id:aws-us-east-1-nvidia-l4-x1",
   "id:baked-orange-m863gx7d",
   "id:gee-46",
