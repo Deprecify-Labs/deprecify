@@ -248,6 +248,7 @@
   "id:tts-1-hd",
   "id:whisper-1",
   "path:/v1/answers",
+  "path:/v1/audio/speech",
   "path:/v1/audio/translations",
   "path:/v1/chat/completions",
   "path:/v1/classifications",
